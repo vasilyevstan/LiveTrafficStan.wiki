@@ -34,38 +34,51 @@ npm test -- --run
 npm run build
 ```
 
+The protected `validate` workflow runs the same gate for pull requests and
+pushes targeting `dev` or `main`.
+
+## Branch flow
+
+1. Create a focused branch from current `dev`.
+2. Open a detailed pull request back to `dev`.
+3. Merge only after `validate` succeeds.
+4. Publish checked work through a `dev`-to-`main` release pull request.
+
+Protected branches block force pushes/deletion. Normal work does not use the
+administrator emergency bypass.
+
 ## Automated coverage
 
-Fixtures and deterministic tests cover configuration, ADSB.lol normalization,
-metric conversion, exact-radius filtering, Digitraffic REST/MQTT normalization,
-AIS dimensions and ETA, vessel filtering, freshness/expiry, trail pruning and
-caps, and interpolation/no extrapolation.
+The V1.1 suite contains 41 deterministic tests covering:
 
-Live providers and WebGL need browser verification.
+- configuration and endpoint validation;
+- ADSB.lol normalization and exact-radius filtering;
+- aircraft revisions, cadence, cancellation, stale-result rejection, and
+  rate-limit backoff;
+- Digitraffic normalization, cache filtering, REST gating, and MQTT reuse;
+- geolocation permission outcomes, permission changes, rounding, and failures;
+- theme storage fallback and browser colors;
+- idempotent MapLibre style installation, data, paint, and visibility;
+- freshness/expiry, filtering, history, and interpolation.
 
 ## Browser checklist
 
-1. Base-map vector geometry and labels render.
-2. Status reaches `LIVE` or a truthful provider-specific degraded state.
-3. Radius, layer, and vessel-length controls update correctly.
-4. Aircraft and vessel selection cards show only available values.
-5. Hidden layers or expired objects clear invalid selection.
-6. Mobile layout has no horizontal overflow.
-7. Attribution remains visible.
-8. Blocking aircraft leaves marine usable.
-9. Blocking marine leaves aircraft usable.
-10. Blocking the map style leaves traffic status and controls usable.
-11. Restoring a provider recovers without a page reload.
+1. OpenFreeMap labels, vector geometry, worker, sprites, and glyphs render.
+2. Providers reach `LIVE` or truthful provider-specific degraded states.
+3. Pure zoom does not change query scope or provider activity.
+4. Settled pan updates the query area without an immediate aircraft request or
+   marine reconnect.
+5. Center and radius fitting preserve unrelated controls.
+6. Granted, prompt, denied, and changed-to-granted location flows behave
+   without coordinate persistence.
+7. Repeated and rapid Light/Dark changes preserve one map, camera, data,
+   layers, radius, trail, and provider connections.
+8. 390 x 844 and short 390 x 568 layouts remain usable.
+9. Light and Dark attribution remains readable.
+10. Blocking one provider leaves the other provider and controls usable.
 
-Repeat with `npm run build && npm run preview`. Confirm
-`dist/assets/maplibre-gl-worker-*.js` exists and vector tiles render; the style
-JSON loading alone is not sufficient.
-
-## Fixture discipline
-
-Tests should contain only the provider fields needed to prove behavior. Avoid
-committing large live captures. Recheck official provider documentation and use
-small, rate-conscious probes whenever changing a provider adapter.
+Repeat with `npm run build && npm run preview`; confirm the emitted
+`maplibre-gl-worker-*.js` asset and rendered vector tiles.
 
 Canonical detail:
 [docs/development-and-testing.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md).

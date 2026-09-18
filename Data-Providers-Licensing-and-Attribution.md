@@ -5,7 +5,8 @@ changing request volume.
 
 ## Map: OpenFreeMap
 
-- Style: `https://tiles.openfreemap.org/styles/positron`
+- Light style: `https://tiles.openfreemap.org/styles/positron`
+- Dark style: `https://tiles.openfreemap.org/styles/dark`
 - Authentication: none
 - Browser access: direct
 - Data: OpenStreetMap-derived OpenMapTiles vector tiles
@@ -22,32 +23,17 @@ Official links:
 - Radius unit: nautical miles
 - Authentication: none for the current public API
 - Data license: ODbL 1.0
-- Browser access: no CORS headers observed, so V1 uses a same-origin proxy
+- Browser access: same-origin proxy because browser CORS is not exposed
 - Rate limits: dynamic with service load
 
-The app polls one geographic query about every 20 seconds while visible. The
-provider warns that keys may be required in the future, so access assumptions
-must be rechecked before deployment.
+One scheduler polls no faster than every 20 seconds while visible. Pan, radius,
+and location changes replace the latest desired query instead of creating extra
+requests. `429` and `Retry-After` produce explicit bounded backoff.
 
 Official links:
 [API](https://api.adsb.lol/docs),
 [open-data documentation](https://www.adsb.lol/docs/open-data/api/), and
 [API source/rate notes](https://github.com/adsblol/api).
-
-### Why not Airplanes.live?
-
-Airplanes.live was evaluated first. Its point endpoint returned `403` asking
-the project to contact the provider and did not expose browser CORS headers.
-V1 did not wait on a manual external access grant and used the approved
-ADSB.lol fallback.
-
-[Airplanes.live API documentation](https://airplanes.live/api-docs/)
-
-### Why not OpenSky?
-
-Anonymous daily credits are too limited for sustained 20-second polling.
-Authenticated access introduces protected OAuth credentials and a server-side
-component. It remains a roadmap candidate.
 
 ## Marine: Fintraffic Digitraffic
 
@@ -58,28 +44,21 @@ component. It remains a roadmap candidate.
 - Attribution: `Source: Fintraffic / digitraffic.fi, license CC 4.0 BY`
 - Browser access: direct REST CORS and secure MQTT WebSockets
 
-REST supplies initial locations and metadata. MQTT topics provide live updates:
+REST supplies initial locations and metadata. One global MQTT connection
+supplies live updates. Query changes reuse that connection and refilter cached
+records; query-triggered REST initialization is gated to five minutes.
 
-```text
-vessels-v2/+/location
-vessels-v2/+/metadata
-vessels-v2/status
-```
+## Source-license separation
 
-Vessel length and width come only from valid AIS reference-point dimensions.
-ETA displays month/day and UTC time without inventing a year.
+LiveTrafficStan source uses
+[Apache License 2.0](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/LICENSE).
+Distributed derivatives must retain applicable license, copyright, and
+[`NOTICE`](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/NOTICE)
+attribution to the original project and author.
 
-Official links:
-[marine traffic](https://www.digitraffic.fi/en/marine-traffic/),
-[instructions](https://www.digitraffic.fi/en/support/instructions/), and
-[terms](https://www.digitraffic.fi/en/terms-of-service/).
-
-## License separation
-
-The MIT repository license covers application source. It does not relicense
-provider data. The map visibly identifies OpenFreeMap/OpenMapTiles/OpenStreetMap,
-ADSB.lol/ODbL, and Fintraffic Digitraffic/CC BY 4.0. V1 does not persist or
-redistribute a derived traffic database.
+Apache-2.0 does not relicense map, aircraft, or marine data. Runtime attribution
+continues to identify OpenFreeMap/OpenMapTiles/OpenStreetMap, ADSB.lol/ODbL, and
+Fintraffic Digitraffic/CC BY 4.0.
 
 Canonical detail:
 [docs/data-sources-and-licensing.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md).

@@ -1,7 +1,8 @@
 ## LiveTrafficStan
 
 - [Home](Home)
-- [Product and V1 Scope](Product-and-V1-Scope)
+- [Product and V1.1 Scope](Product-and-V1-Scope)
+- [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
 - [Architecture](Architecture)
 - [Data Providers, Licensing, and Attribution](Data-Providers-Licensing-and-Attribution)
 - [Configuration](Configuration)
@@ -13,6 +14,7 @@
 
 ---
 
-[Repository](https://github.com/vasilyevstan/LiveTrafficStan)  
-[Issues](https://github.com/vasilyevstan/LiveTrafficStan/issues)  
-[MIT source license](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/LICENSE)
+- [Repository](https://github.com/vasilyevstan/LiveTrafficStan)
+- [Issues](https://github.com/vasilyevstan/LiveTrafficStan/issues)
+- [Apache-2.0 source license](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/LICENSE)
+- [NOTICE attribution](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/NOTICE)

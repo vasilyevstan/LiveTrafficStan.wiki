@@ -1,21 +1,26 @@
 # LiveTrafficStan
 
-LiveTrafficStan is a lightweight live map of aircraft and significant vessels
-around Tallinn, Estonia. It combines open traffic data with a MapLibre map in a
-single responsive React application.
+LiveTrafficStan V1.1 is a lightweight live map of aircraft and significant
+vessels. It combines open traffic data with MapLibre in one responsive React
+application without accounts, a database, analytics, or persistent location
+tracking.
 
-![LiveTrafficStan showing Tallinn-area traffic](https://raw.githubusercontent.com/vasilyevstan/LiveTrafficStan/main/docs/images/live-traffic-map.png)
+![LiveTrafficStan V1.1 showing Tallinn-area traffic](https://raw.githubusercontent.com/vasilyevstan/LiveTrafficStan/main/docs/images/live-traffic-map.png)
 
-## What V1 provides
+## What V1.1 provides
 
-- Live ADSB.lol aircraft refreshed approximately every 20 seconds.
-- Live Fintraffic Digitraffic vessels initialized by REST and updated by MQTT.
-- OpenFreeMap vector mapping rendered with MapLibre GL JS.
-- 10, 20, 50, and 100 km radius controls.
-- Independent aircraft/ship layers and minimum ship-length filters.
-- Honest details, freshness, provider health, observed-position interpolation,
-  and a bounded selected-object trail.
-- No accounts, database, analytics, persistent tracking, or API keys.
+- Live ADSB.lol aircraft on a provider-safe 20-second scheduler.
+- Live Fintraffic Digitraffic vessels initialized by REST and updated by one
+  MQTT connection.
+- OpenFreeMap Light and Dark vector styles rendered by one MapLibre instance.
+- Automatic traffic-area changes after settled pans; zoom remains visual and
+  the selected 10/20/50/100 km radius remains the data boundary.
+- Center returns to the session home.
+- Privacy-safe one-shot browser location with Tallinn fallback, rounded
+  coordinates, and no coordinate persistence.
+- Persisted explicit Light/Dark preference.
+- Independent aircraft/ship layers, vessel-length filters, detail cards,
+  provider health, freshness/expiry, interpolation, and selected-object trails.
 
 ## Start locally
 
@@ -26,34 +31,31 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. The checked-in Tallinn defaults require no
-configuration.
+Open <http://localhost:5173>. The checked-in defaults require no API keys.
 
 ## Provider summary
 
 | Purpose | Provider | Data license/access |
 | --- | --- | --- |
 | Map | OpenFreeMap, OpenMapTiles, OpenStreetMap | Provider/OSM attribution, direct browser access |
-| Aircraft | ADSB.lol | ODbL 1.0, local same-origin proxy |
+| Aircraft | ADSB.lol | ODbL 1.0, same-origin proxy |
 | Marine | Fintraffic Digitraffic | CC BY 4.0, direct REST and MQTT |
 
-The repository is MIT-licensed, but runtime provider data keeps its own license
-and attribution requirements.
+LiveTrafficStan source is licensed under Apache License 2.0. Distributed
+derivatives must preserve applicable [`NOTICE`](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/NOTICE)
+attribution. Runtime provider data retains its own licenses and visible
+attribution.
 
 ## Where to go next
 
-- [Product and V1 Scope](Product-and-V1-Scope) explains what V1 does and
-  intentionally does not do.
-- [Architecture](Architecture) covers provider adapters, lifecycle, MapLibre,
-  motion, and deployment boundaries.
+- [Product and V1.1 Scope](Product-and-V1-Scope)
+- [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
+- [Architecture](Architecture)
+- [Configuration](Configuration)
 - [Data Providers, Licensing, and Attribution](Data-Providers-Licensing-and-Attribution)
-  records the provider decisions.
-- [Configuration](Configuration) lists all browser-safe overrides and
-  operational defaults.
-- [Local Development and Testing](Local-Development-and-Testing) provides the
-  validation workflow.
-- [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index) links every
-  detailed deferred-work issue.
+- [Local Development and Testing](Local-Development-and-Testing)
+- [Troubleshooting and Provider Failure Modes](Troubleshooting-and-Provider-Failure-Modes)
+- [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

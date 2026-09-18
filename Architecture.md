@@ -1,16 +1,16 @@
 # Architecture
 
-LiveTrafficStan is a static-first browser application. React owns controls and
-details, provider adapters own external protocols, and MapLibre owns geographic
-rendering.
+LiveTrafficStan is a static-first browser application. React owns application
+state and semantic controls, provider adapters own external protocols, and one
+MapLibre instance owns geographic rendering.
 
 ```text
-ADSB.lol -> same-origin proxy -> aircraft adapter --\
-                                                     -> normalized traffic
-Digitraffic REST + MQTT -> marine adapter ---------/
-                                                     -> freshness / filters
-                                                     -> history / interpolation
-                                                     -> MapLibre + React UI
+ADSB.lol -> same-origin proxy -> aircraft scheduler --\
+                                                        -> normalized traffic
+Digitraffic REST + MQTT -> marine provider ------------/
+                                                        -> freshness / filters
+                                                        -> history / interpolation
+                                                        -> MapLibre + React UI
 ```
 
 ## Main boundaries
@@ -18,69 +18,97 @@ Digitraffic REST + MQTT -> marine adapter ---------/
 | Area | Responsibility |
 | --- | --- |
 | `src/config` | Typed defaults and Vite environment validation |
-| `src/domain` | Normalized models, geography, and metric formatting |
-| `src/providers` | External requests/streams, guards, timestamps, and normalization |
-| `src/app` | React provider, time, and history lifecycle hooks |
-| `src/traffic` | Filtering, freshness, expiry, trails, and interpolation |
-| `src/map` | MapLibre map, sources, layers, icons, radius, selection |
+| `src/domain` | Normalized models, center helpers, geography, metric formatting |
+| `src/providers` | External requests/streams, guards, timestamps, normalization |
+| `src/app` | React lifecycle, provider scheduler, location, theme, history |
+| `src/traffic` | Filtering, freshness, expiry, trails, interpolation |
+| `src/map` | Persistent MapLibre map, style rehydration, sources, layers, icons |
 | `src/components` | Status, controls, and detail cards |
+
+## Navigation state boundary
+
+The app deliberately separates:
+
+| State | Meaning |
+| --- | --- |
+| Session home | Configured Tallinn fallback or rounded one-shot browser location |
+| Query center | Center currently used for provider/radius filtering |
+| Map camera | Freely pannable and zoomable MapLibre view |
+| Radius | Explicit 10/20/50/100 km provider boundary |
+
+Settled user pans update the query center. Pure zoom changes only the camera.
+Programmatic startup, Center, radius, location, resize, and style movements do
+not feed back as user pans.
 
 ## Aircraft flow
 
-The app requests ADSB.lol through `/api/aircraft`. Vite rewrites that path to
-the provider because ADSB.lol does not currently return browser CORS headers.
-The adapter converts kilometres to an integer nautical-mile provider radius,
-then applies exact kilometre filtering in the client. Provider imperial units
-are converted to metric values at normalization time.
+The app requests ADSB.lol through `/api/aircraft`; Vite provides the local
+same-origin proxy required because the provider does not currently expose
+browser CORS.
 
-Aircraft polls do not overlap. Obsolete requests are aborted, background tabs
-stop polling, and returning to the page triggers an immediate request.
+One revision-aware scheduler owns all aircraft work:
+
+- requests never overlap;
+- starts remain at least 20 seconds apart;
+- rapid query changes retain only the newest desired center/radius;
+- obsolete in-flight work is aborted and obsolete results are ignored;
+- `429` and `Retry-After` produce bounded visible backoff;
+- hidden tabs pause without a catch-up burst.
 
 ## Marine flow
 
-Digitraffic REST initializes recent radius-filtered locations and current vessel
-metadata. Secure MQTT topics then deliver live locations, metadata, and service
-status. The provider keeps the latest record per MMSI, filters exact distance,
-removes expired records, and emits at most one React snapshot per second.
+Digitraffic REST initializes recent locations and metadata. One global
+`vessels-v2/#` MQTT connection supplies live locations, metadata, and service
+status. Query changes immediately refilter cached records without reconnecting.
+Query-triggered REST refreshes are gated to five minutes. Snapshots reach React
+at most once per second.
 
-MQTT is dynamically imported so marine streaming remains a separate production
-chunk. A disconnected stream reconnects while reporting a truthful unavailable
-state. Radius changes reuse the MQTT connection and restart only the
-radius-limited REST location request.
+## Browser location
 
-## Map and movement
+The Permissions API is checked without prompting. Already-granted permission,
+or a change to granted while the page is open, causes one
+`getCurrentPosition` lookup. Coordinates are rounded before application/provider
+use, never persisted, never reverse-geocoded, and never continuously watched.
 
-One MapLibre instance owns persistent GeoJSON sources for aircraft, vessels, the
-radius, and the selected trail. Source data and layer visibility change in
-place; React does not create one DOM marker per object.
+## Map and theme lifecycle
 
-Movement interpolation lasts no more than 1.5 seconds and ends at the newest
-provider position. There is no extrapolation. Trails contain provider
-observations only, last at most 15 minutes, hold at most 180 points per object,
-and render only for the selected object.
+MapLibre owns persistent GeoJSON sources for aircraft, vessels, radius, and the
+selected trail. Traffic movement updates source data rather than creating one
+DOM marker per object.
 
-## Freshness
+Light/Dark changes call `map.setStyle` on the existing map. Because this removes
+custom style-owned state, an idempotent installer restores:
+
+- three marker images;
+- four GeoJSON sources;
+- seven custom layers;
+- current data, visibility, radius, and selected trail;
+- theme-specific overlay paint.
+
+A style generation prevents obsolete rapid toggles from rehydrating state.
+Camera, React selection/history, provider scheduler, and MQTT connection remain.
+
+## Motion and freshness
+
+Interpolation lasts no more than 1.5 seconds and ends at the newest provider
+position; there is no extrapolation. Trails contain provider observations only,
+last at most 15 minutes, hold at most 180 points per object, and render only for
+the selected object.
 
 | Traffic | Stale after | Expires after |
 | --- | --- | --- |
 | Aircraft | 45 seconds | 120 seconds |
 | Marine | 2 minutes | 10 minutes |
 
-Provider observation time is preferred; receipt time is the fallback.
+## MapLibre/Vite worker and deployment
 
-## MapLibre/Vite worker
-
-MapLibre 6 parses vector tiles in a module worker. Vite prebundling means
-MapLibre cannot infer a valid adjacent worker URL. The application explicitly
-imports `maplibre-gl-worker.mjs?worker&url` and calls `setWorkerUrl` before map
-construction. Production output must include the hashed
+MapLibre 6 uses an explicitly bundled
+`maplibre-gl-worker.mjs?worker&url`; production output must include the hashed
 `maplibre-gl-worker-*.js` asset.
 
-## Deployment boundary
-
 The built UI is static except for aircraft CORS. Production needs a narrow
-same-origin aircraft proxy or a browser-compatible replacement provider. It
-does not need a database or general application server for V1.
+same-origin aircraft proxy or a browser-compatible replacement provider. No
+database or general application server is required.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

@@ -1,69 +1,74 @@
-# Product and V1 Scope
+# Product and V1.1 Scope
 
 ## Product goal
 
 LiveTrafficStan gives a quick, honest view of current air and significant
-marine traffic around Tallinn. The primary interaction is the map: users can
-change geographic radius and vessel-size threshold, toggle traffic layers, and
-select an object for details.
+marine traffic. The primary interaction is the map: users can move the active
+traffic area, keep an explicit radius, return home, change theme, filter
+traffic, and select an object for details.
 
-The product favors trustworthy fields and a small operational surface over
-speculative enrichment or a broad tracking platform.
+The product favors trustworthy fields, privacy, and a small operational surface
+over speculative enrichment or a broad tracking platform.
 
-## V1 user flow
+## V1.1 user flow
 
-1. Open the app at the default Tallinn center and 20 km radius.
-2. See provider-specific connection state and current visible counts.
-3. Toggle aircraft and ship layers independently.
-4. Choose a 10, 20, 50, or 100 km radius.
-5. Filter vessels to a minimum length of 25, 50, 100, or 150 metres.
-6. Select an aircraft or vessel for available identifiers, movement,
-   dimensions, timestamps, and source.
-7. Watch short movement interpolation and, after observations accumulate, the
-   selected object's bounded trail.
+1. Open at the configured Tallinn fallback and 20 km radius.
+2. If location permission is already granted, or becomes granted while the
+   page is open, use one rounded one-shot location as the session home.
+3. Otherwise keep Tallinn and expose **Use location** without prompting
+   automatically.
+4. Pan to move the active traffic query after movement settles.
+5. Zoom freely without changing provider scope or the selected radius.
+6. Use **Center** to return to the session home and fit the current radius.
+7. Select Light or Dark; the explicit choice persists locally.
+8. Toggle traffic layers, choose radius and vessel length, and inspect honest
+   details and observed trails.
 
-## Included in V1
+## Included in V1.1
 
-- Fixed configurable center, currently Tallinn.
-- Real aircraft and vessel provider integrations.
-- Runtime payload validation and application-owned normalized models.
-- Metric presentation and honest missing values.
-- Provider freshness, expiry, cancellation, reconnect, and partial-failure UX.
-- Browser visibility pause/resume.
-- Persistent MapLibre GeoJSON sources and original programmatic marker images.
-- Responsive controls, keyboard-focus styling, reduced-motion support, and
-  visible attribution.
-- Deterministic unit tests plus live browser/build verification.
-- Comprehensive repository documentation, Wiki, and roadmap issues.
+- Real aircraft and vessel integrations with independent failure states.
+- Provider-safe pan/radius/location updates.
+- Separate session home, active query center, MapLibre camera, and radius.
+- Privacy-safe one-shot browser location; no `watchPosition`.
+- One persistent MapLibre instance with Light/Dark style rehydration.
+- Validated theme storage containing only `light` or `dark`.
+- Metric normalized models, honest missing values, freshness, expiry,
+  cancellation, reconnect, and partial-failure UX.
+- Responsive semantic controls, focus styling, readable attribution, and
+  compact short-height mobile layouts.
+- Apache-2.0 source licensing with preserved `NOTICE` attribution.
+- Protected feature-to-`dev` and `dev`-to-`main` pull-request delivery.
 
 ## Explicit non-goals
 
-V1 does not include:
+V1.1 does not include:
 
 - login, accounts, analytics, or a user database;
-- browser geolocation or arbitrary place search;
-- remembered settings or shareable state;
+- continuous location tracking or persisted home/query coordinates;
+- arbitrary place search or geocoding;
 - route, origin, destination, airline, airport-board, or port inference;
 - persistent history or playback;
-- weather/aviation overlays, clustering, themes, or offline mode;
-- production cloud hosting, a deployment pipeline, or a general backend.
+- automatic/system/solar theme selection;
+- weather/aviation overlays or clustering;
+- generalized saved preferences, shareable URLs, units, PWA, or offline mode;
+- a general application backend.
 
-These are not forgotten tasks. They are specified in
+These remain tracked in
 [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index).
 
 ## Data-integrity principles
 
 - Never infer a route or destination from heading.
-- Never invent unavailable metadata or dimensions.
-- Interpolate only between two positions already observed by a provider.
+- Never invent unavailable metadata or vessel dimensions.
+- Interpolate only between positions already observed by a provider.
 - Keep provider source and update age visible.
 - Treat zero traffic as valid when the provider is healthy.
-- Let one provider fail without taking down the other provider or map controls.
+- Let one provider fail without disabling the other provider or map controls.
 - Remove expired traffic rather than leaving indefinitely stale markers.
+- Never turn map movement into unbounded provider requests.
 
-## Completion definition
+## Released version
 
-V1 is complete when the public repository contains the working application,
-provider/legal decisions, automated checks, live failure-isolation evidence,
-repository documentation, this Wiki, and detailed future issues, with all
-changes committed and pushed.
+V1.1 is published on `main` at
+[`8fb39f7`](https://github.com/vasilyevstan/LiveTrafficStan/commit/8fb39f756c670bd2ed9137c3ddeccb96d59963e0)
+through release PR [#18](https://github.com/vasilyevstan/LiveTrafficStan/pull/18).
