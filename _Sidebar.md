@@ -1,7 +1,7 @@
 ## LiveTrafficStan
 
 - [Home](Home)
-- [Product and V1.1 Scope](Product-and-V1-Scope)
+- [Product and V1.2 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
 - [Architecture](Architecture)
 - [Data Providers, Licensing, and Attribution](Data-Providers-Licensing-and-Attribution)

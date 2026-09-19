@@ -7,22 +7,46 @@
 No accounts, database, or persistent backend are required. Raw provider fields
 stop at adapters; UI/map code consumes normalized application models.
 
-### Provider-safe movable traffic area
+### Provider-safe viewport-driven traffic
 
-Session home, query center, camera, and radius are distinct. Settled pan updates
-the query center, pure zoom is visual, and Center returns home. Aircraft
-requests remain cadence-capped; marine movement reuses the MQTT connection.
+Session Home, camera, viewport footprint, and conservative provider query are
+distinct. Settled pan, zoom, rotation, pitch, Home, and real resize changes
+update the full-canvas footprint. Eligible views use an enclosing-circle query
+and exact polygon display filtering. Views requiring more than 100 km, or
+unsafe geometry, hide traffic and pause providers rather than presenting
+partial coverage.
+
+Aircraft requests remain cadence-capped and session-lived; marine movement
+reuses the MQTT connection and five-minute REST gate. Digitraffic's global
+incoming stream remains a known bandwidth limitation.
 
 ### Privacy-safe one-shot location
 
 Permission is checked without prompting. Granted permission triggers one
 rounded lookup, including grants made while the page is open. Coordinates are
-session-only and never continuously watched or persisted.
+session-only and never continuously watched or persisted. Position acquisition
+may take up to 20 seconds; timeout keeps the current Home and supports an
+explicit retry without accepting obsolete late callbacks.
 
 ### Explicit persisted Light and Dark
 
 Light is the default; Dark is manual. Only `light|dark` is stored. Theme changes
-reuse MapLibre and deterministically rehydrate custom style state.
+reuse MapLibre and deterministically rehydrate custom style state. Traffic uses
+theme-aware cyan/amber artwork across ten bounded provider-reported silhouette
+families.
+
+### Exact-first touch selection
+
+Mouse remains exact. A completed single-touch tap can use an 8 CSS-pixel box
+only after an exact miss and only when one unique currently eligible
+application ID remains after world-copy deduplication. Drag, pinch, unknown
+input, ambiguity, hidden traffic, and expired traffic are never guessed.
+
+### Local map failure containment
+
+Synchronous MapLibre construction failure is contained around map creation.
+The map reports unavailable while controls and provider state remain mounted;
+no general recovery framework or automatic retry loop was added.
 
 ### Observed motion only
 
@@ -47,8 +71,8 @@ author credit. Provider-data licenses remain separate.
 - Default aircraft access needs a same-origin production proxy.
 - Digitraffic is regionally focused and its global MQTT stream is filtered in
   the browser.
-- Zoom can show map outside the radius, but traffic remains limited to the
-  explicit radius.
+- A view needing more than a 100 km enclosing query pauses traffic rather than
+  subdividing or clamping the visible area.
 - Browser location may be approximate and is never retained after refresh.
 - No arbitrary place search or remembered center.
 - No route/origin/destination, airline, airport-board, or port inference.
@@ -63,12 +87,14 @@ author credit. Provider-data licenses remain separate.
 
 Provider, deployment, map, and enrichment changes must preserve:
 
-- exact-radius semantics and provider-safe cadence;
+- full-canvas viewport truthfulness and provider-safe cadence;
 - legal access and visible attribution;
 - honest unknown values and timestamps;
 - independent provider failures;
 - one-shot location privacy;
-- persistent MapLibre worker/style lifecycle;
+- persistent MapLibre worker/style lifecycle and local constructor-failure
+  containment;
+- exact-first input handling and provider-reported category truthfulness;
 - bounded resource use and no exposed secrets.
 
 Canonical detail:

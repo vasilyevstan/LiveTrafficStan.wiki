@@ -49,36 +49,58 @@ administrator emergency bypass.
 
 ## Automated coverage
 
-The V1.1 suite contains 41 deterministic tests covering:
+The V1.2 suite contains 69 deterministic tests across 18 files covering:
 
 - configuration and endpoint validation;
-- ADSB.lol normalization and exact-radius filtering;
+- ADSB.lol normalization, viewport enclosing-circle transport, and exact
+  polygon filtering;
 - aircraft revisions, cadence, cancellation, stale-result rejection, and
   rate-limit backoff;
-- Digitraffic normalization, cache filtering, REST gating, and MQTT reuse;
-- geolocation permission outcomes, permission changes, rounding, and failures;
+- Digitraffic normalization, cache filtering, pause/resume, REST/metadata
+  gating, and MQTT reuse;
+- antimeridian, rotation, pitch, invalid geometry, outside-polygon results, and
+  the exact 100 km viewport boundary;
+- geolocation permission outcomes, slow success, timeout/retry, stale callback,
+  rounding, duplicate suppression, and unmount;
+- synchronous MapLibre construction failure containment;
 - theme storage fallback and browser colors;
-- idempotent MapLibre style installation, data, paint, and visibility;
+- all ten theme-aware silhouette IDs and provider-category boundaries;
+- exact-first touch selection, CSS-pixel threshold, ambiguity, drag, pinch,
+  high-DPI behavior, and hidden/expired IDs;
+- idempotent MapLibre style installation, image replacement, data, paint, and
+  visibility;
 - freshness/expiry, filtering, history, and interpolation.
 
 ## Browser checklist
 
 1. OpenFreeMap labels, vector geometry, worker, sprites, and glyphs render.
 2. Providers reach `LIVE` or truthful provider-specific degraded states.
-3. Pure zoom does not change query scope or provider activity.
-4. Settled pan updates the query area without an immediate aircraft request or
-   marine reconnect.
-5. Center and radius fitting preserve unrelated controls.
-6. Granted, prompt, denied, and changed-to-granted location flows behave
-   without coordinate persistence.
-7. Repeated and rapid Light/Dark changes preserve one map, camera, data,
-   layers, radius, trail, and provider connections.
-8. 390 x 844 and short 390 x 568 layouts remain usable.
-9. Light and Dark attribution remains readable.
-10. Blocking one provider leaves the other provider and controls usable.
+3. Settled pan, zoom, rotation, pitch, Home, and resize update the full-canvas
+   traffic footprint without snapping the camera.
+4. An eligible view displays exact polygon-filtered traffic while a view above
+   100 km hides traffic/trails and shows the zoom/tilt prompt.
+5. Rapid viewport changes preserve one aircraft scheduler, one marine provider,
+   20-second aircraft spacing, 15-second MQTT spacing, and five-minute marine
+   REST/metadata gates.
+6. Center restores session Home without reintroducing radius controls.
+7. Granted, prompt, denied, changed-to-granted, slow-success, timeout, and retry
+   location flows behave without coordinate persistence.
+8. Repeated Light/Dark changes preserve one map, camera, data, all ten image
+   families, layers, trail, and provider connections.
+9. Exact and near touch selection works only for one eligible marker; outside,
+   ambiguous, drag, pinch, and mouse cases are not guessed.
+10. 390 x 844 and short 390 x 568 layouts remain usable.
+11. Light and Dark attribution remains readable.
+12. Blocking one provider leaves the other provider and controls usable.
+13. Disabling WebGL shows **Map unavailable** with zero canvases and usable
+    sibling controls.
 
 Repeat with `npm run build && npm run preview`; confirm the emitted
 `maplibre-gl-worker-*.js` asset and rendered vector tiles.
+
+Use local fixtures, fake clocks, fake maps, mocked fetch, and mocked MQTT for
+repeated lifecycle checks. A milestone should make one bounded real-provider
+smoke rather than turning browser loops into provider load.
 
 Canonical detail:
 [docs/development-and-testing.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md).

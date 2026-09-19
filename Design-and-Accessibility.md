@@ -2,19 +2,23 @@
 
 ## Visual direction
 
-V1.1 keeps the restrained radar-inspired interface and adds explicit Light and
-Dark map/application themes:
+V1.2 keeps the restrained radar-inspired interface with explicit Light and Dark
+map/application themes:
 
 - deep blue translucent semantic panels;
 - cyan borders, focus, and active states;
 - compact uppercase control labels;
 - orange vessels and blue aircraft;
-- a visible dashed radius boundary;
-- original programmatically drawn marker silhouettes;
+- original programmatically drawn, theme-aware marker silhouettes;
 - readable provider attribution in both themes.
 
 Light preserves the original Positron presentation. Dark uses OpenFreeMap Dark
-with brighter radius/trail paint and higher-contrast attribution.
+with brighter trail/selection paint and higher-contrast attribution.
+
+The released silhouette vocabulary is intentionally small: four aircraft
+families and six vessel families. Shape communicates a provider-reported
+category while cyan/amber retains traffic-kind identity. Unknown categories
+use generic artwork rather than visual inference.
 
 ## Responsive behavior
 
@@ -23,7 +27,7 @@ details lower left. At narrow widths:
 
 - panels use eight-pixel margins and available width;
 - controls remain in a readable button grid;
-- 390 x 844 and 390 x 568 layouts keep all theme, view, radius, and filter
+- 390 x 844 and 390 x 568 layouts keep all theme, view, layer, and filter
   actions accessible;
 - selected details become a bottom-width panel;
 - secondary provider labels may compact while the main text status remains;
@@ -42,10 +46,14 @@ details lower left. At narrow widths:
 - Focus and contrast remain visible in Light and Dark.
 - Reduced-motion preference disables the pulsing status indicator.
 - Missing values are omitted instead of replaced with misleading placeholders.
+- Wide or unsafe views use explicit zoom/tilt text rather than silently empty
+  traffic.
+- Touch tolerance is limited to one unique isolated marker and does not alter
+  exact mouse behavior.
 
 ## Map-specific constraint
 
-MapLibre's canvas is less accessible than ordinary semantic content. V1.1 keeps
+MapLibre's canvas is less accessible than ordinary semantic content. V1.2 keeps
 configuration controls, provider state, and selected-object details in semantic
 DOM overlays. A searchable semantic traffic list remains roadmap work.
 
