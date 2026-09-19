@@ -2,7 +2,7 @@
 
 ## Visual direction
 
-V1.3 retains the restrained radar-inspired interface:
+V1.4 retains the restrained radar-inspired interface:
 
 - deep blue translucent semantic panels;
 - cyan borders, focus, and active states;
@@ -10,6 +10,7 @@ V1.3 retains the restrained radar-inspired interface:
 - original theme-aware traffic silhouettes;
 - explicit Auto, Light, and Dark controls;
 - readable source attribution in every theme.
+- unmistakable LIVE, HISTORY, OFFLINE, PAUSED, and fallback-map wording.
 
 The silhouette vocabulary remains bounded: four aircraft families and six
 vessel families. Shape communicates only normalized provider category; unknown
@@ -42,6 +43,10 @@ details lower left. At narrow widths:
 - Search and bounded context lists are keyboard reachable.
 - Escape and Close restore focus to the originating control where practical.
 - Detail panels have labelled headings and explicit Close buttons.
+- History controls expose text labels, a range input, play/pause, speed, source
+  range, gap state, and one-action Return to Live outside the map canvas.
+- Preference/share/install/update actions use ordinary reachable controls and
+  never depend on color alone.
 - Focus and contrast remain visible in every theme.
 - Reduced motion disables pulsing status and animated cluster expansion.
 - Missing values are omitted rather than replaced with misleading text.
@@ -50,9 +55,11 @@ details lower left. At narrow widths:
 
 ## Semantic context beyond the canvas
 
-MapLibre's canvas is less accessible than ordinary DOM content. V1.3 adds
+MapLibre's canvas is less accessible than ordinary DOM content. V1.4 adds
 semantic local aircraft/vessel discovery, airport context, weather results, and
-detail panels outside the canvas. These lists do not change provider cadence.
+detail panels outside the canvas. Historical mode and update/offline status are
+also expressed in semantic DOM text. These controls do not change provider
+cadence.
 
 ## Motion integrity
 

@@ -1,4 +1,4 @@
-# Product and V1.3 Scope
+# Product and V1.4 Scope
 
 ## Product goal
 
@@ -11,7 +11,7 @@ The product favors trustworthy fields, explicit provenance, privacy, and a
 small operational surface over speculative enrichment or a broad tracking
 platform.
 
-## V1.3 user flow
+## V1.4 user flow
 
 1. Open at the configured Tallinn fallback.
 2. Optionally use one rounded browser location as session Home.
@@ -27,8 +27,16 @@ platform.
    live details and observed trails.
 9. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
+10. Optionally enable private local history, enter a frozen historical range,
+    scrub or play it at 0.5×/1×/2×/4×, and return to live in one action.
+11. Choose Metric or aviation/nautical presentation and save allowlisted
+    preferences without saving Home, search text, selection, or history.
+12. Explicitly create a rounded share fragment for the current camera and
+    supported controls. Opening a link does not save it.
+13. Install the application shell. Offline startup never labels retained data
+    live and never claims that external basemap tiles are cached.
 
-## Included in V1.3
+## Included in V1.4
 
 - Independent ADSB.lol and Digitraffic live providers.
 - Provider-safe full-canvas viewport acquisition and exact polygon filtering.
@@ -43,13 +51,24 @@ platform.
 - Optional bounded AWC METAR/SPECI observations.
 - Strict same-origin aircraft and weather Worker routes plus static asset cache
   rules and exact-SHA deployment workflow.
+- Configurable selected trails with deterministic memory bounds.
+- Explicit opt-in, origin-local IndexedDB history with bounded retention,
+  provider provenance, deletion, quota/corruption handling, and cross-tab
+  invalidation.
+- Frozen-range historical playback while eligible live ingestion continues in
+  the background.
+- Versioned preferences, explicit share fragments, rounded camera restoration,
+  reset, and metric or aviation/nautical presentation.
+- Root-scoped installability, shell-only caching, truthful source-free offline
+  fallback, explicit updates, current/predecessor cache handover, and
+  retirement rollback.
 - Honest missing, stale, expired, waiting, paused, unavailable, and coverage
   states.
 - Protected feature-to-`dev` and `dev`-to-`main` delivery.
 
 ## Explicit non-goals and blockers
 
-V1.3 does not include:
+V1.4 does not include:
 
 - login, accounts, analytics, or a user database;
 - continuous location tracking or persisted Home coordinates;
@@ -57,9 +76,11 @@ V1.3 does not include:
 - arrivals/departures boards without an authorized airport/time-window source;
 - inferred routes, operators, port calls, boards, weather forecasts, or global
   coverage;
-- persistent history or playback;
-- generalized saved preferences, shareable state, unit selection, PWA, or
-  offline live traffic;
+- account, cloud, shared, exported, or cross-device history;
+- automatic URL sharing, persisted Home, persisted camera, persisted search, or
+  persisted selection;
+- cached live/provider responses or an offline OpenFreeMap basemap;
+- a claim that retained historical observations are live while offline;
 - a general application backend or open forward proxy;
 - a claimed public deployment before permanent Cloudflare credentials exist.
 
@@ -87,9 +108,10 @@ Open external prerequisites are explicit:
 
 ## Released version
 
-V1.3 runtime behavior is published at
-[`bee6747`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bee67479f54d892adb59e35e10b48d6d5d87cbe3)
-through release PR [#51](https://github.com/vasilyevstan/LiveTrafficStan/pull/51).
-Current validated `main` is
-[`9fb6b67`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9fb6b677afb81451269f7e9809f2f01f3550304a)
-after screenshot PR [#53](https://github.com/vasilyevstan/LiveTrafficStan/pull/53).
+V1.4 is published at
+[`3759940`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3759940c6dac8ce1cd060eaf14248df11ac8cab3)
+through release PR [#61](https://github.com/vasilyevstan/LiveTrafficStan/pull/61).
+The released tree is
+`9d96e4302b222e024f582ee278259a8fad62ffe4`; exact `main` validation run
+[35448612145](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35448612145)
+passed.

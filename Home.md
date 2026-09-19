@@ -1,14 +1,15 @@
 # LiveTrafficStan
 
-LiveTrafficStan V1.3 is a lightweight live map of aircraft and significant
-vessels with optional search, static context, clustering, and observed aviation
-weather. It combines open data with one persistent MapLibre map in a responsive
-React application without accounts, analytics, a user database, or persistent
-location tracking.
+LiveTrafficStan V1.4 is a lightweight live map of aircraft and significant
+vessels with optional search, static context, clustering, observed aviation
+weather, private local playback, portable preferences, and an installable
+application shell. It combines open data with one persistent MapLibre map in a
+responsive React application without accounts, analytics, a server database, or
+persistent location tracking.
 
-![LiveTrafficStan V1.3 showing Tallinn-area context, clusters, and METAR controls](https://raw.githubusercontent.com/vasilyevstan/LiveTrafficStan/main/docs/images/live-traffic-map.png)
+![LiveTrafficStan V1.4 showing Tallinn-area context, clusters, and METAR controls](https://raw.githubusercontent.com/vasilyevstan/LiveTrafficStan/main/docs/images/live-traffic-map.png)
 
-## What V1.3 provides
+## What V1.4 provides
 
 - Live ADSB.lol aircraft on one non-overlapping 20-second scheduler.
 - Live Fintraffic Digitraffic vessels initialized by REST and updated through
@@ -27,6 +28,20 @@ location tracking.
 - Exact-first marker selection plus a touch-only unique-marker fallback.
 - A scrollable mobile control panel that preserves a touchable map strip at
   both 390x844 and 390x568.
+- Configurable 5/15/30/60-minute selected trails.
+- Default-off private origin-local IndexedDB history with bounded 1/6/24-hour
+  retention, explicit HISTORY playback, scrub, speed, and Return to Live.
+- A validated preference schema for themes, units, layers, structured vessel
+  filters, and trail settings.
+- Explicit share links for rounded camera and allowlisted control state; links
+  never automatically save browser Home, searches, selection, or history.
+- Metric or aviation/nautical presentation without changing provider queries
+  or metric domain values.
+- An installable shell that caches only versioned application files. Cold
+  offline startup states that live traffic and basemap tiles are unavailable
+  while retained private history can render over a plain local background.
+- Explicit application updates, two-generation cache handover, and a protected
+  retirement build that preserves preferences and private history.
 - A deploy-ready Cloudflare Worker/static-assets boundary. Public deployment
   remains blocked only on authorized Cloudflare account credentials in
   [Issue #39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
@@ -63,7 +78,7 @@ and visible attribution.
 
 ## Where to go next
 
-- [Product and V1.3 Scope](Product-and-V1-Scope)
+- [Product and V1.4 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
 - [Architecture](Architecture)
 - [Configuration](Configuration)
@@ -72,13 +87,15 @@ and visible attribution.
 - [Troubleshooting and Provider Failure Modes](Troubleshooting-and-Provider-Failure-Modes)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-V1.3 runtime behavior was released through
-[PR #51](https://github.com/vasilyevstan/LiveTrafficStan/pull/51) at
-[`bee6747`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bee67479f54d892adb59e35e10b48d6d5d87cbe3).
-The current validated `main` head is
-[`9fb6b67`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9fb6b677afb81451269f7e9809f2f01f3550304a)
-after the documentation-only V1.3 screenshot release in
-[PR #53](https://github.com/vasilyevstan/LiveTrafficStan/pull/53).
+V1.4 was released through
+[PR #61](https://github.com/vasilyevstan/LiveTrafficStan/pull/61) at
+[`3759940`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3759940c6dac8ce1cd060eaf14248df11ac8cab3).
+Exact released-`main` validation run
+[35448612145](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35448612145)
+passed. Persistent `dev` was ancestry-synchronized through
+[PR #62](https://github.com/vasilyevstan/LiveTrafficStan/pull/62) at
+[`a582722`](https://github.com/vasilyevstan/LiveTrafficStan/commit/a5827227584f6c49701a3cc354ebb8364c8fc173)
+with the identical release tree.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

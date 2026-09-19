@@ -47,9 +47,22 @@ Theme preference and resolved rendering theme are separate:
 - only Auto subscribes to later system changes;
 - pre-paint and React resolution use the same rules.
 
-The value `auto|light|dark` is stored under `livetrafficstan.theme`. Theme
-changes retain one MapLibre instance, camera, Home, viewport, data, selection,
-trails, provider timing, and connections.
+The value is stored in `livetrafficstan.preferences.v1`; the legacy
+`livetrafficstan.theme` key is migrated/mirrored for rollback. Theme changes
+retain one MapLibre instance, camera, Home, viewport, data, selection, trails,
+provider timing, and connections.
+
+## Restored and shared camera state
+
+Valid explicit share state wins over saved preferences and startup
+geolocation. A shared camera restores latitude, longitude, zoom, bearing, and
+pitch directly during map construction, avoiding a corrective fit. A later
+valid geolocation result may update session Home for **Center** but cannot move
+the shared camera.
+
+Share links are created only after **SHARE VIEW**. Coordinates are rounded to
+three decimals, unsupported keys fail safely, and opening a link does not save
+it. Browser-derived Home is never serialized automatically.
 
 ## Optional map context
 
@@ -88,3 +101,11 @@ Marine traffic can refilter immediately from cached MQTT data. Aircraft may
 show **updating area** until the next allowed 20-second start. Weather may show
 a truthful one-minute wait. These boundaries prevent camera interaction from
 increasing provider load.
+
+## Offline fallback
+
+The installed shell does not cache OpenFreeMap tiles, labels, sprites, or
+glyphs. If the external style is unavailable, the existing MapLibre instance
+uses a source-free Light/Dark background so retained private history and trails
+can still render. The interface explicitly says that basemap tiles are not
+cached and retries the configured style in the same map after reconnect.

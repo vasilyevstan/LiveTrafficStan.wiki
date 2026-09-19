@@ -55,6 +55,35 @@ Cloudflare Worker routes are fixed, input validated, response bounded, and not
 general forwarders. Deployment requires exact current `main`, protected
 credentials, serialized production execution, and post-deploy smoke.
 
+### Private history is explicit, local, and bounded
+
+Durable observations require user opt-in and remain in origin-local IndexedDB.
+Only allowlisted normalized provider observations with provenance and source
+time are stored. Retention stops at the first time, count, or logical-byte
+limit. No export, sharing, synchronization, backend, or Service Worker live
+cache is implied.
+
+### Preferences and sharing exclude sensitive state
+
+The versioned preference record contains only display choices. Explicit share
+fragments use rounded camera values and supported controls, apply atomically,
+and never automatically store browser Home/location, searches, selection,
+provider state, observations, playback, or history consent/data.
+
+### Offline shell is not offline live traffic or an offline basemap
+
+The Service Worker caches only versioned application-shell files. Provider,
+map, search, weather, context, and history responses bypass it. Cold offline
+startup labels live traffic unavailable and uses a source-free background only
+to render retained private history truthfully.
+
+### Updates and retirement preserve user data
+
+First install never claims the page. Waiting updates require explicit refresh
+and retain only current plus the actual active predecessor. A protected
+retirement artifact removes application-shell control/cache state without
+deleting preferences or IndexedDB history.
+
 ## Known limitations
 
 - Public providers offer no application SLA.
@@ -67,8 +96,11 @@ credentials, serialized production execution, and post-deploy smoke.
 - AWC coverage depends on reporting stations and the pinned airport projection.
 - No selected-flight route enrichment until #44 is satisfied.
 - No airport arrival/departure boards until #46 is satisfied.
-- No persistent history/playback, generalized preference schema, sharing,
-  units, PWA, or offline live traffic yet.
+- Private history is device/origin-local only; there is no export, account,
+  cloud backup, synchronization, or shared history.
+- Offline startup has no external basemap and never presents cached live
+  provider output as current.
+- Share links are explicit snapshots, not continuously synchronized sessions.
 - The main MapLibre bundle is intentionally substantial; MQTT is split.
 
 ## Change policy

@@ -70,15 +70,43 @@ same-origin proxy.
 
 ## Browser storage
 
-`livetrafficstan.theme` stores only `auto`, `light`, or `dark`. Missing,
-invalid, inaccessible, or unsupported storage resolves to Light.
+`livetrafficstan.preferences.v1` is a validated versioned JSON record containing
+only:
 
-V1.3 does not persist:
+- `auto|light|dark` theme preference;
+- metric or aviation/nautical presentation units;
+- aircraft, vessel, port, airport, cluster, and weather visibility;
+- structured vessel filters without search text;
+- selected-trail visibility and 5/15/30/60-minute duration.
 
-- browser-derived or manually entered coordinates;
-- selected objects or search history;
-- traffic or weather observations;
-- layer, clustering, filter, or trail preferences.
+The legacy `livetrafficstan.theme` key is safely migrated/mirrored for rollback.
+Missing, invalid, inaccessible, unsupported, old-version, or overlong data
+falls back to documented defaults.
+
+Explicit sharing uses a maximum 2,048-character URL fragment. Supported camera
+coordinates are rounded to three decimals. Opening a link applies it for that
+session but does not automatically save it.
+
+`livetrafficstan.history.settings.v1` stores private-history consent and
+retention choice separately. Durable observations live in
+`livetrafficstan-history` IndexedDB only after explicit opt-in. Clear and
+Disable remove rows atomically; no user history is uploaded.
+
+The application does not persist browser Home/location, search text/results,
+selected objects, provider state, playback position, METAR, static metadata,
+or an automatic camera.
+
+## Installable shell
+
+`npm run build` emits the normal generated Service Worker. The 4 MiB-bounded
+shell contains only root/index, hashed build assets, manifest, favicon, and
+versioned icons. Live/provider/map/search/weather/context/history responses are
+excluded.
+
+`npm run build:pwa-retire` emits the one-time no-registration retirement
+artifact. In the protected production workflow select `pwa-retirement` for the
+exact current-main SHA before rolling back to a release that no longer
+registers a worker. Keep stable `/sw.js` available for dormant registrations.
 
 ## Cloudflare deployment
 
@@ -104,5 +132,6 @@ npm run check:aircraft-metadata
 npm run check:airports
 npm run check:ports
 npm run build
+npm run build:pwa-retire
 npm run check:deploy
 ```

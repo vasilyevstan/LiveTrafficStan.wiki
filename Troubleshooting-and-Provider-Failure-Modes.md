@@ -15,6 +15,11 @@ Check:
 Do not create providers, listeners, timers, or style work without a map
 instance.
 
+If **Basemap unavailable** appears over a plain Light/Dark background, the map
+instance is still usable. OpenFreeMap resources are external and are not
+Service Worker cached. Retained local history may render over the source-free
+background; reconnect retries the configured style in the same canvas.
+
 ## Traffic disappeared after zooming out, rotation, or pitch
 
 This is often expected. If the full canvas needs more than a 100 km enclosing
@@ -120,6 +125,71 @@ ignores system changes. Missing/invalid/inaccessible storage resolves to Light.
 
 If a style fails, the failure is isolated; provider state and camera should
 remain intact.
+
+## Private history is empty, suspended, or did not survive reload
+
+- Durable history is off by default; select **ENABLE LOCAL** and wait for the
+  ready state before expecting writes.
+- Only provider-qualified observations are stored. Interpolation frames, METAR,
+  static metadata, destination/ETA enrichment, and browser location are
+  excluded.
+- Retention stops at the first 1/6/24-hour, 100,000-record, or 32 MiB logical
+  limit.
+- Quota, transaction, and corruption failures are visible and suspend writes
+  rather than pretending success.
+- **CLEAR HISTORY** and **DISABLE LOCAL** invalidate pending work and other tabs;
+  they are intentionally destructive for stored traffic rows.
+- HISTORY playback uses the frozen available range. Gaps remain gaps, and
+  scrubbing never queries providers.
+
+Preferences and `livetrafficstan.history.settings.v1` are separate. Resetting
+preferences does not clear history consent/data; disabling history does.
+
+## Installed shell is not ready or an update is waiting
+
+Service Worker registration occurs only in a production build, secure context,
+and supporting browser. `npm run dev` intentionally does not register it.
+
+Check that:
+
+- `/manifest.webmanifest`, both PNG icons, and `/sw.js` return successfully;
+- `/sw.js` is JavaScript, revalidated, and allowed at scope `/`;
+- the generated shell remains below 4 MiB and all ten allowlisted responses are
+  available;
+- provider, map, search, weather, context, and history responses do not appear
+  in a `livetrafficstan-shell-*` cache.
+
+First install does not claim the open page or show **REFRESH APP**. Reload once
+after the shell reports ready. A later waiting worker activates only after
+**REFRESH APP** and reloads each controlled tab once.
+
+At most current and predecessor shell caches are expected. A failed precache
+leaves the active generation usable. An incomplete inactive cache is rebuilt on
+the next install; an active cache is never replaced in place.
+
+## Cold offline startup
+
+An installed controlled shell can start offline, but this does not make live
+traffic or OpenFreeMap available:
+
+- live aircraft/marine status explicitly pauses or reports unavailable;
+- external basemap tiles are not cached;
+- a plain local background keeps one MapLibre canvas;
+- explicitly retained IndexedDB observations can be viewed only as HISTORY.
+
+Reconnect restores normal provider boundaries and retries the external map
+style in the same canvas.
+
+## Retiring the Service Worker
+
+Before deploying a release that no longer registers a worker, build and deploy
+the protected `pwa-retirement` artifact from exact current `main`. Keep stable
+`/sw.js` available for dormant registrations.
+
+Successful retirement removes the registration and only
+`livetrafficstan-shell-*` caches. Preferences, history settings, unrelated
+caches, and IndexedDB rows must remain. If they do not, treat it as a rollback
+regression.
 
 ## Mobile map cannot be dragged
 

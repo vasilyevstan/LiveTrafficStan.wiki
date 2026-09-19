@@ -14,7 +14,7 @@ data retain their own terms and attribution.
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 
-V1.3 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
+V1.4 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
 It retains Digitraffic after dated global-AIS evaluation because no authorized
 alternative proved a compatible improvement. Digitraffic is regionally focused
 and empty output is not presented as a global coverage statement.
@@ -65,13 +65,21 @@ The application does not claim:
 
 ## Data handling and retention
 
-- Live traffic, search results, and observations are kept only in memory.
+- Live traffic remains in bounded memory for current display.
 - Location is rounded to three decimals and remains session-only.
-- No provider response is persisted as historical truth.
+- Explicit opt-in private history stores only allowlisted normalized ADSB.lol
+  and Digitraffic observations with identity, provenance, and source time in
+  origin-local IndexedDB.
+- The ADSB.lol ODbL and Fintraffic CC BY reviews authorize only personal local
+  playback in that browser origin. No export, sharing, synchronization, backend
+  history, public retained-history output, or Service Worker live cache is
+  covered.
+- Durable retention is bounded to 1/6/24 hours, 100,000 records, and 32 MiB
+  logical size; the first reached limit prunes oldest receipt-time rows.
+- METAR, static metadata/context, destination/ETA enrichment, interpolation
+  frames, browser location, and search results are excluded from history.
 - No service worker caches live provider, search, tile, or weather responses.
 - Static datasets are pinned and regenerated through checked scripts.
-- Device-local history is deferred until Issue #9 completes a provider-license
-  and retention decision.
 
 ## Redistribution and attribution
 

@@ -12,7 +12,10 @@ Browser
   ├─ Digitraffic REST bootstrap + one direct MQTT stream
   ├─ Photon adapter → explicit named-place requests
   ├─ lazy immutable aircraft/airport/port data
-  └─ weather controller → same-origin /api/weather/metar
+  ├─ weather controller → same-origin /api/weather/metar
+  ├─ bounded volatile history + opt-in IndexedDB history/playback
+  ├─ versioned preferences + explicit share-fragment startup state
+  └─ generated shell-only Service Worker
 
 Vite development middleware or Cloudflare Worker
   ├─ exact validated aircraft route → fixed ADSB.lol upstream
@@ -98,6 +101,48 @@ changes. After every style generation it reinstalls:
 
 Generation guards stop stale style callbacks and late async work.
 
+## Preferences, history, and playback
+
+`livetrafficstan.preferences.v1` stores only allowlisted non-sensitive display
+choices: theme, presentation units, six layer flags, structured vessel filters,
+and selected-trail settings. Explicit share fragments can override supported
+startup state without writing it to storage. Camera, Home/location, searches,
+selection, provider state, observations, playback, and history authorization
+remain outside the preference blob.
+
+Volatile provider-observed history is always bounded. Durable history is
+default-off and records only provider-qualified normalized observations after
+explicit consent. IndexedDB transactions enforce authorization epochs, 1/6/24
+hour retention, 100,000-record and 32 MiB logical limits, cross-tab Clear/
+Disable invalidation, strict stored-row validation, and failure visibility.
+
+Historical playback freezes an available range and changes display time only.
+Eligible live acquisition continues behind it; scrubbing never queries a
+provider or changes the viewport query.
+
+## Application shell and offline lifecycle
+
+The build generates stable `/sw.js` from exact Vite output and worker policy.
+The normal shell contains root/index, hashed application assets, manifest,
+favicon, and versioned icons only, with a 4 MiB uncompressed budget.
+
+APIs, MQTT, OpenFreeMap resources, Photon, AWC, static context datasets, and
+private history bypass the Service Worker. Root navigation is network-first;
+exact shell assets are cache-first; unrelated routes receive no cached HTML
+fallback.
+
+First install does not claim or prompt. A waiting update activates only after
+**REFRESH APP**. Cached metadata tracks the actually active predecessor rather
+than CacheStorage insertion order; activation retains current plus that
+predecessor. Failed and interrupted inactive installs recover without replacing
+an active cache.
+
+If the external style cannot load, the existing MapLibre instance receives a
+source-free theme background and reinstalls traffic/history overlays. This is
+not an offline basemap. Reconnect retries the configured style in the same map.
+The retirement build unregisters and deletes only LiveTrafficStan shell caches,
+preserving preferences, history settings, unrelated caches, and IndexedDB.
+
 ## Deployment boundary
 
 `worker/index.ts` dispatches exact aircraft and weather routes before
@@ -105,7 +150,8 @@ Cloudflare Static Assets fallback. Inputs are validated before upstream access;
 targets are fixed in source; secrets are not embedded in the browser.
 
 The workflow builds, dry-runs, deploys exact current `main`, and runs production
-smoke. Actual public deployment remains blocked by authorized permanent
+smoke. It can explicitly select the one-time `pwa-retirement` artifact before a
+pre-PWA rollback. Actual public deployment remains blocked by authorized permanent
 `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in
 [Issue #39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
 

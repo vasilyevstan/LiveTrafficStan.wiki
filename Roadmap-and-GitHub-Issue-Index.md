@@ -1,6 +1,6 @@
 # Roadmap and GitHub Issue Index
 
-V1.3 is released. Remaining work stays in detailed GitHub Issues and explicit
+V1.4 is released. Remaining work stays in detailed GitHub Issues and explicit
 blockers rather than being silently expanded.
 
 ## Delivered through V1.2
@@ -28,6 +28,16 @@ blockers rather than being silently expanded.
 - [#10 Themes, clustering, and weather](https://github.com/vasilyevstan/LiveTrafficStan/issues/10):
   Auto, separate AIR/SEA clusters, and bounded AWC METAR/SPECI.
 
+## Delivered in V1.4
+
+- [#9 Persistent history, trails, and playback](https://github.com/vasilyevstan/LiveTrafficStan/issues/9):
+  configurable selected trails, explicit opt-in bounded origin-local history,
+  cross-tab invalidation, and frozen-range playback.
+- [#12 PWA, shareable state, preferences, filters, and units](https://github.com/vasilyevstan/LiveTrafficStan/issues/12):
+  versioned preferences, explicit rounded share state, camera restoration,
+  presentation units, installability, truthful cold-offline behavior, update
+  handover, and retirement rollback.
+
 ## Partially delivered and explicitly blocked
 
 - [#11 Hosting and deployment](https://github.com/vasilyevstan/LiveTrafficStan/issues/11):
@@ -43,11 +53,6 @@ blockers rather than being silently expanded.
   local aircraft search and OurAirports context are delivered; operational
   boards remain blocked by
   [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46).
-
-## V1.4 workstreams
-
-- [#9 Persistent history, trails, and playback](https://github.com/vasilyevstan/LiveTrafficStan/issues/9)
-- [#12 PWA, shareable state, preferences, filters, and units](https://github.com/vasilyevstan/LiveTrafficStan/issues/12)
 
 ## Roadmap principles
 
