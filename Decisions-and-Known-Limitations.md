@@ -26,6 +26,24 @@ explicit navigation.
 Stored preference is `auto|light|dark`; resolved rendering remains Light or
 Dark. Only Auto follows system changes. All styles reuse one MapLibre instance.
 
+### Incremental map updates preserve complete traffic state
+
+Traffic features retain stable application IDs. Incremental MapLibre updates
+add or replace current properties and remove only keys actually absent from the
+next feature; property removal is never combined with retained replacement
+properties. Selection therefore preserves marker artwork, heading, scale,
+selected state, stale state, identity, details, trails, and camera through
+ordinary updates and style rehydration.
+
+### Controls are compact task-based disclosures
+
+Navigation/exploration and settings are separate compact surfaces. Search,
+Center, Aircraft, Ships, Auto/Light/Dark, and Trails stay immediately
+available; secondary controls use two native More disclosures with only one
+open at a time. Search remains mounted, active HISTORY controls stay outside
+both disclosures, and one urgent recovery action may be promoted without
+duplication.
+
 ### Local discovery does not schedule providers
 
 Aircraft and vessel search and vessel filters operate on current normalized
@@ -113,7 +131,10 @@ Provider, deployment, map, and enrichment changes must preserve:
 - independent optional/live-provider failures;
 - one-shot location privacy and explicit search disclosure;
 - one persistent MapLibre lifecycle;
+- complete property retention across incremental source updates;
 - exact-first input handling and transient cluster identity;
+- compact task ownership, deterministic focus return, and reachable urgent/
+  HISTORY actions;
 - a genuinely touchable map at supported mobile sizes;
 - bounded resource use and no exposed secrets.
 

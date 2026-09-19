@@ -2,14 +2,15 @@
 
 ## Visual direction
 
-V1.4 retains the restrained radar-inspired interface:
+V1.4.1 retains the restrained radar-inspired interface:
 
 - deep blue translucent semantic panels;
 - cyan borders, focus, and active states;
 - orange vessels and blue aircraft;
 - original theme-aware traffic silhouettes;
 - explicit Auto, Light, and Dark controls;
-- readable source attribution in every theme.
+- two compact task-based control panels with secondary controls behind More;
+- readable source attribution in every theme;
 - unmistakable LIVE, HISTORY, OFFLINE, PAUSED, and fallback-map wording.
 
 The silhouette vocabulary remains bounded: four aircraft families and six
@@ -25,7 +26,11 @@ On desktop, identity/status sits upper left, controls upper right, and selected
 details lower left. At narrow widths:
 
 - panels use small margins and available width;
-- the control panel is capped at 58% of viewport height and scrolls internally;
+- the collapsed Navigate and Explore and Settings panels require no internal
+  scrolling and each remains within 112 CSS px;
+- only one native More disclosure opens at a time;
+- the combined expanded stack is capped at 58% of viewport height and scrolls
+  internally;
 - an unobscured map strip remains available for real touch drag;
 - 390x844 and 390x568 keep location, layers, search, filters, and source
   information reachable;
@@ -41,10 +46,18 @@ details lower left. At narrow widths:
 - Loading, waiting, stale, empty, unavailable, and paused states have distinct
   wording.
 - Search and bounded context lists are keyboard reachable.
+- Native More summaries support keyboard activation and remove closed
+  descendants from the tab order.
+- Search input and request state remain mounted while feedback/results are
+  disclosed.
 - Escape and Close restore focus to the originating control where practical.
+- If a closing panel hides the origin, focus returns to its visible More
+  summary.
 - Detail panels have labelled headings and explicit Close buttons.
 - History controls expose text labels, a range input, play/pause, speed, source
   range, gap state, and one-action Return to Live outside the map canvas.
+- Active HISTORY controls and one urgent actionable recovery notice remain
+  reachable while both More disclosures are closed.
 - Preference/share/install/update actions use ordinary reachable controls and
   never depend on color alone.
 - Focus and contrast remain visible in every theme.
@@ -55,7 +68,7 @@ details lower left. At narrow widths:
 
 ## Semantic context beyond the canvas
 
-MapLibre's canvas is less accessible than ordinary DOM content. V1.4 adds
+MapLibre's canvas is less accessible than ordinary DOM content. V1.4.1 adds
 semantic local aircraft/vessel discovery, airport context, weather results, and
 detail panels outside the canvas. Historical mode and update/offline status are
 also expressed in semantic DOM text. These controls do not change provider

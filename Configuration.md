@@ -94,7 +94,9 @@ Disable remove rows atomically; no user history is uploaded.
 
 The application does not persist browser Home/location, search text/results,
 selected objects, provider state, playback position, METAR, static metadata,
-or an automatic camera.
+an automatic camera, or the open/closed state of either More disclosure. Typed
+search state survives disclosure switching only while the application remains
+mounted.
 
 ## Installable shell
 

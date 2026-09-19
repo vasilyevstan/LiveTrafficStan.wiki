@@ -1,6 +1,6 @@
 # Roadmap and GitHub Issue Index
 
-V1.4 is released. Remaining work stays in detailed GitHub Issues and explicit
+V1.4.1 is released. Remaining work stays in detailed GitHub Issues and explicit
 blockers rather than being silently expanded.
 
 ## Delivered through V1.2
@@ -37,6 +37,27 @@ blockers rather than being silently expanded.
   versioned preferences, explicit rounded share state, camera restoration,
   presentation units, installability, truthful cold-offline behavior, update
   handover, and retirement rollback.
+
+## Delivered in V1.4.1
+
+- [#64 Keep selected aircraft and vessels visible](https://github.com/vasilyevstan/LiveTrafficStan/issues/64):
+  corrected incremental MapLibre property diffs and verified stable aircraft/
+  vessel selection, details, trails, camera, and provider behavior.
+- [#65 Compact progressive-disclosure controls](https://github.com/vasilyevstan/LiveTrafficStan/issues/65):
+  split navigation/exploration from settings, bounded the mobile stack,
+  preserved search state, and added deterministic focus return.
+- [#66 Full V1.1-V1.4 regression acceptance](https://github.com/vasilyevstan/LiveTrafficStan/issues/66):
+  exact-candidate deterministic, rendered-browser, history, PWA lifecycle, and
+  one bounded live-provider acceptance.
+
+V1.4.1 was promoted through
+[release PR #71](https://github.com/vasilyevstan/LiveTrafficStan/pull/71) at
+[`389a045`](https://github.com/vasilyevstan/LiveTrafficStan/commit/389a0457d1831cbc787e04f8ae85721eb25e5296).
+
+## Separate follow-up
+
+- [#68 Registration/allocation country](https://github.com/vasilyevstan/LiveTrafficStan/issues/68)
+  remains a separate enhancement and did not expand stabilization scope.
 
 ## Partially delivered and explicitly blocked
 

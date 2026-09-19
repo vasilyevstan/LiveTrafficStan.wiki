@@ -5,6 +5,7 @@
 ```text
 Browser
   ├─ React application state and semantic panels
+  ├─ compact Navigate and Explore / Settings task panels
   ├─ one persistent MapLibre GL JS map
   ├─ OpenFreeMap style, OpenMapTiles tiles, OpenStreetMap attribution
   ├─ Worker-emitted MapLibre runtime asset
@@ -43,6 +44,12 @@ providers or lose user state.
 9. Filter display to the exact polygon.
 10. Apply local vessel filters and optional separate clustering.
 11. Publish one aircraft and one vessel GeoJSON source.
+
+Incremental source updates retain stable application IDs, add or replace
+current properties, and remove only keys absent from the next feature.
+Selection-driven updates therefore preserve marker artwork, heading, scale,
+selection, stale state, identity, and geometry rather than clearing the
+feature's property object.
 
 Camera movement never creates a second scheduler. Aircraft starts remain
 non-overlapping and at least 20 seconds apart; MQTT connection attempts remain
@@ -100,6 +107,11 @@ changes. After every style generation it reinstalls:
 - trails, visibility, ordering, selection, and interpolation frame.
 
 Generation guards stop stale style callbacks and late async work.
+
+The two compact task panels are application-owned DOM, not map state. Their
+native More disclosures are mutually exclusive, keep search state mounted,
+leave active HISTORY controls and one urgent recovery action reachable, and
+return focus to a visible owner when disclosed content closes.
 
 ## Preferences, history, and playback
 

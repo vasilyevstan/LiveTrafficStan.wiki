@@ -1,15 +1,15 @@
 # LiveTrafficStan
 
-LiveTrafficStan V1.4 is a lightweight live map of aircraft and significant
+LiveTrafficStan V1.4.1 is a lightweight live map of aircraft and significant
 vessels with optional search, static context, clustering, observed aviation
 weather, private local playback, portable preferences, and an installable
 application shell. It combines open data with one persistent MapLibre map in a
 responsive React application without accounts, analytics, a server database, or
 persistent location tracking.
 
-![LiveTrafficStan V1.4 showing Tallinn-area context, clusters, and METAR controls](https://raw.githubusercontent.com/vasilyevstan/LiveTrafficStan/main/docs/images/live-traffic-map.png)
+![LiveTrafficStan V1.4.1 showing Tallinn-area traffic and compact task panels](https://raw.githubusercontent.com/wiki/vasilyevstan/LiveTrafficStan/images/live-traffic-map-v141.png)
 
-## What V1.4 provides
+## What V1.4.1 provides
 
 - Live ADSB.lol aircraft on one non-overlapping 20-second scheduler.
 - Live Fintraffic Digitraffic vessels initialized by REST and updated through
@@ -26,7 +26,15 @@ persistent location tracking.
 - Default-off NOAA/NWS Aviation Weather Center METAR/SPECI observations with
   timestamps, age, details, attribution, and isolated failure.
 - Exact-first marker selection plus a touch-only unique-marker fallback.
-- A scrollable mobile control panel that preserves a touchable map strip at
+- Selected aircraft and vessel markers retain their complete rendered
+  properties, selected halo, details, and exact camera through incremental
+  source updates.
+- Two compact task panels: **Navigate and Explore** for search/navigation/live
+  layers and **Settings** for theme/trails/preferences. Secondary controls use
+  mutually exclusive native **More** disclosures.
+- Active HISTORY playback and one urgent recovery action remain reachable
+  while both disclosures are closed.
+- A bounded expanded panel stack that preserves a real touchable map strip at
   both 390x844 and 390x568.
 - Configurable 5/15/30/60-minute selected trails.
 - Default-off private origin-local IndexedDB history with bounded 1/6/24-hour
@@ -78,7 +86,7 @@ and visible attribution.
 
 ## Where to go next
 
-- [Product and V1.4 Scope](Product-and-V1-Scope)
+- [Product and V1.4.1 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
 - [Architecture](Architecture)
 - [Configuration](Configuration)
@@ -87,15 +95,19 @@ and visible attribution.
 - [Troubleshooting and Provider Failure Modes](Troubleshooting-and-Provider-Failure-Modes)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-V1.4 was released through
-[PR #61](https://github.com/vasilyevstan/LiveTrafficStan/pull/61) at
-[`3759940`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3759940c6dac8ce1cd060eaf14248df11ac8cab3).
+V1.4.1 was released through
+[PR #71](https://github.com/vasilyevstan/LiveTrafficStan/pull/71) at
+[`389a045`](https://github.com/vasilyevstan/LiveTrafficStan/commit/389a0457d1831cbc787e04f8ae85721eb25e5296).
+The accepted source was
+[`e7cc9cc`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e7cc9ccd27d3e288ae38057740bb670e0b10ac17);
+both commits have tree `ac97d4eb608c1ba31410651e8983f361e8ae754a`.
 Exact released-`main` validation run
-[35448612145](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35448612145)
-passed. Persistent `dev` was ancestry-synchronized through
-[PR #62](https://github.com/vasilyevstan/LiveTrafficStan/pull/62) at
-[`a582722`](https://github.com/vasilyevstan/LiveTrafficStan/commit/a5827227584f6c49701a3cc354ebb8364c8fc173)
-with the identical release tree.
+[35467051431](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35467051431)
+passed. Persistent `dev` was fast-forwarded to the same release commit and
+passed [run 35467097938](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35467097938).
+No Cloudflare production workflow was dispatched while
+[Issue #39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39) remains
+open.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

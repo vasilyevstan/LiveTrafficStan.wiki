@@ -28,6 +28,25 @@ pauses acquisition, and shows zoom/tilt guidance.
 
 Zoom in or reduce tilt. Do not expect clamped partial coverage.
 
+## Selected traffic disappears after click or tap
+
+V1.4.1 preserves every rendered traffic property and the exact camera through
+selection-driven and ordinary incremental source updates. A selected aircraft
+or vessel should retain its marker, halo, details, and observed trail.
+
+First distinguish an intentional eligibility change:
+
+- the Aircraft or Ships layer was hidden;
+- a vessel filter excluded the entity;
+- explicit navigation or mutually exclusive airport/port/weather context was
+  selected;
+- the provider record truly expired or was removed.
+
+If an otherwise eligible marker disappears on selection or refresh, confirm
+that an installed waiting update has been activated with **REFRESH APP**, then
+record the entity ID, input method, theme, layer/filter state, and whether
+details also closed. Treat recurrence on V1.4.1 as a regression.
+
 ## Aircraft is waiting or rate-limited
 
 - Settled camera changes update the latest desired query.
@@ -193,11 +212,13 @@ regression.
 
 ## Mobile map cannot be dragged
 
-At supported narrow sizes the control panel should occupy at most 58% of the
-viewport height and scroll internally. Drag from a visibly unobscured point
-below it. At 390x844 and 390x568 a map strip must remain touchable.
+At supported narrow sizes each collapsed task panel should remain within 112
+CSS px without internal scrolling. Only one More disclosure opens at a time;
+the combined expanded stack should occupy at most 58% of viewport height and
+scroll internally. Drag from a visibly unobscured point below it. At 390x844
+and 390x568 a map strip must remain touchable.
 
-If the panel covers the full map, record viewport size, panel bounds, and the
+If the panels cover the full map, record viewport size, panel bounds, and the
 attempted touch coordinates as a regression.
 
 ## Production deployment is unavailable

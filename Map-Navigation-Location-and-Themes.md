@@ -91,9 +91,28 @@ CSS-pixel box only when exactly one currently eligible application ID remains.
 Clusters are handled separately; weather, airport, and port context follows
 traffic in deterministic order.
 
-At 390x844 and 390x568, the control panel is scrollable and capped at 58% of
-viewport height. A real map strip remains unobscured for touch drag while
-controls and attribution stay reachable.
+Selecting an eligible aircraft or vessel preserves its marker icon, scale,
+heading, selected halo, stale state, identity, details, and observed trail
+through repeated incremental source updates. Selection and ordinary refreshes
+do not change latitude, longitude, zoom, bearing, pitch, theme, provider
+scheduling, or connections. Explicit Close, committed navigation, mutually
+exclusive context selection, layer/filter exclusion, and true removal still
+clear selection intentionally.
+
+V1.4.1 uses two task-based surfaces:
+
+- **Navigate and Explore** keeps search, Center, Aircraft, and Ships visible;
+- **Settings** keeps Auto/Light/Dark and Trails visible;
+- secondary controls live under native **More** disclosures with shared
+  ownership, so opening one closes the other;
+- active HISTORY playback and one urgent recovery action remain outside closed
+  disclosures;
+- typed search state survives disclosure switching.
+
+At desktop, 390x844, and 390x568, each collapsed panel needs no internal scroll
+and remains within 112 CSS px. The combined expanded stack is capped at 58% of
+viewport height and scrolls internally. A real map strip remains unobscured for
+touch drag while controls and attribution stay reachable.
 
 ## Expected status during movement
 
