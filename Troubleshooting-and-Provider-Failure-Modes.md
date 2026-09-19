@@ -1,115 +1,144 @@
 # Troubleshooting and Provider Failure Modes
 
-## Blank map or broken theme switch
+## Map does not initialize
 
-Inspect style, worker, vector tile, sprite, and glyph requests. Production must
-contain:
+The application catches synchronous MapLibre construction failure and keeps
+the header, controls, and status panels mounted.
 
-```text
-dist/assets/maplibre-gl-worker-*.js
-```
+Check:
 
-If the interface shows **Map unavailable**, MapLibre failed before an instance
-could be created. Reload once and check WebGL2/graphics support. The rest of the
-interface remains mounted intentionally, and the app does not automatically
-retry an unknown constructor failure.
+- WebGL/browser support;
+- configured style URLs and network access;
+- whether the emitted MapLibre worker loads;
+- browser diagnostics and content blockers.
 
-If a base map appears after a theme change but traffic disappears,
-inspect `style.load` rehydration. Duplicate source/layer errors indicate a
-non-idempotent installer. Verify both `VITE_MAP_STYLE_URL` and
-`VITE_MAP_DARK_STYLE_URL`, then restart Vite after environment changes.
+Do not create providers, listeners, timers, or style work without a map
+instance.
 
-To reset theme preference, remove `livetrafficstan.theme` from site storage.
+## Traffic disappeared after zooming out, rotation, or pitch
 
-## Browser location is not used
+This is often expected. If the full canvas needs more than a 100 km enclosing
+query or has unsafe projection geometry, LiveTrafficStan hides traffic/trails,
+pauses acquisition, and shows zoom/tilt guidance.
 
-- Use HTTPS or localhost.
-- Enable operating-system and site-specific browser location access.
-- Return to the open page after granting access; supported browsers trigger one
-  automatic lookup.
-- If the browser does not emit a permission-change event, choose
-  **Use location** or reload once.
-- Permission grants authorization but does not guarantee a timely
-  operating-system position. The bounded lookup allows up to 20 seconds.
-- If lookup times out, the current Home stays active and **Use location**
-  remains available for an explicit retry.
-- Treat an approximate result as expected: coordinates are rounded and never
-  persisted.
+Zoom in or reduce tilt. Do not expect clamped partial coverage.
 
-The app intentionally never uses continuous `watchPosition`.
+## Aircraft is waiting or rate-limited
 
-## Pan, zoom, rotation, or pitch shows unexpected traffic
+- Settled camera changes update the latest desired query.
+- Starts remain at least 20 seconds apart and never overlap.
+- `Retry-After` can extend the wait.
+- A stale request cannot publish into a newer viewport.
 
-The full settled canvas is the traffic footprint. Providers receive a
-conservative enclosing circle, but the app displays only objects inside the
-actual viewport polygon. Aircraft may wait for the next 20-second boundary
-while marine traffic refilters immediately.
+The current cached display may remain visible while the next eligible request
+waits.
 
-If the enclosing radius exceeds 100 km, or geometry is unsafe, traffic and
-trails hide and the interface shows **Zoom in to see live traffic** or
-**Zoom in or reduce tilt to see live traffic**. This is a deliberate pause,
-not an empty provider response. Zoom in or reduce tilt; provider work resumes
-at the next allowed cadence/reconnect/REST boundary.
+## Marine data is empty or disconnected
 
-If movement causes request bursts, verify settled updates are coalesced,
-aircraft cadence remains session-lived, and marine changes do not create a new
-MQTT client or bypass the five-minute REST gate.
+Digitraffic is regionally focused; empty output does not prove worldwide
+coverage absence.
 
-## Aircraft unavailable
+Check:
 
-The default `/api/aircraft` endpoint needs Vite's proxy. Common causes:
+- secure WebSocket connectivity;
+- REST bootstrap status;
+- whether the view is eligible;
+- whether filters exclude unknown values;
+- 15-second reconnect and five-minute REST/metadata gates.
 
-- opening `dist/index.html` directly;
-- deploying static files without an equivalent same-origin proxy;
-- temporary ADSB.lol rate limiting or outage;
-- network filtering;
-- an absolute replacement endpoint without browser CORS.
+Aircraft should remain independently usable.
 
-`429` is visible and produces bounded backoff. Zero aircraft is valid when the
-provider is healthy; it differs from `Aircraft unavailable`.
+## Browser location timed out
 
-## Marine unavailable or reconnecting
+Permission and acquisition are different. A granted request can still fail to
+produce a fix within 20 seconds.
 
-Verify HTTPS and WebSocket access to `meri.digitraffic.fi`. VPNs, proxies,
-firewalls, and privacy extensions may block MQTT over WebSockets. Reconnect
-attempts occur no more often than every 15 seconds. Query movement must reuse
-the current connection.
+- Keep the current session Home.
+- Use explicit Retry, coordinates, or named search.
+- Ensure system location services are available.
+- Do not expect continuous tracking or stored coordinates.
+- Late callbacks cannot override a newer explicit navigation.
 
-## Partial operation
+## Named-place search failed
 
-Aircraft and marine state is independent. `PARTIAL` means one remains current
-while the other is unavailable. Map errors are also isolated: controls and
-provider status remain visible.
+Coordinate entry remains local and available.
 
-## Low counts or disappearing selection
+Check:
 
-- pan or zoom within the supported viewport limit;
-- lower minimum vessel length;
-- enable the relevant layer;
-- account for provider coverage and expiry;
-- remember that exact polygon filtering excludes objects inside the larger
-  enclosing query circle but outside the visible footprint;
-- remember that vessels with unknown dimensions cannot pass a positive length
-  filter because size is not guessed.
+- explicit submit was used;
+- `VITE_GEOCODER_ENDPOINT` points to the intended Photon endpoint;
+- Photon availability/rate response;
+- browser network/CORS diagnostics;
+- whether the request was canceled by a newer query.
 
-Selection clears when its layer is hidden, filtering removes the object, or it
-expires. Trails contain observations only, are bounded to 15 minutes/180
-points, and clear on refresh.
+The search text is disclosed to Photon only after submission.
 
-For touch, an exact marker hit is always preferred. An isolated near miss can
-select within 8 CSS pixels, but multiple eligible IDs are intentionally
-ambiguous and produce the normal empty-hit behavior.
+## Aircraft metadata is missing
 
-## Startup configuration or npm errors
+The live marker remains valid. Metadata may be absent because:
 
-Invalid coordinate ranges, malformed URLs, insecure map/REST protocols, or
-insecure marine WebSockets fail startup explicitly.
+- the relevant shard has not loaded;
+- the ICAO24 key is missing;
+- registration conflicts with the live record;
+- the static record is malformed, ambiguous, or older;
+- the optional asset request failed.
 
-For shared-machine npm cache errors, use a writable isolated cache:
+Retry or select another aircraft; do not infer operator or type.
 
-```bash
-npm install --cache /tmp/livetrafficstan-npm-cache
-```
+## Airport or port context failed
 
-Canonical detail:
+Both are optional static datasets with isolated failure and explicit Retry.
+They never affect live traffic. Airports are not boards or operational status;
+ports are not port-call truth.
+
+## Clusters are missing or movement looks less smooth
+
+Clustering is default-off and separate for AIR and SEA. It is visible only
+through its configured zoom range and needs at least three points. Per-frame
+interpolation is intentionally suspended while clustering is enabled.
+
+Click a cluster to expand. Cluster IDs cannot open entity details or trails.
+
+## METAR is waiting, empty, stale, or unavailable
+
+- Weather is default-off and has no recurring poller.
+- First enable or station-set changes may wait for the 60-second start gate.
+- Longer `Retry-After` is honored.
+- Views with zero eligible stations or more than 50 make no request.
+- Reports stale after 75 minutes and disappear after 120 minutes.
+- Empty HTTP 200, malformed data, unsafe content type, redirects, timeout, and
+  unsupported success statuses are errors.
+- HTTP 204 or JSON `[]` is a truthful empty response.
+
+Use explicit Refresh/Retry after the displayed gate. Weather failure does not
+block traffic, airports, ports, or map interaction.
+
+## Theme does not follow the system
+
+Only Auto follows `prefers-color-scheme`. Explicit Light or Dark intentionally
+ignores system changes. Missing/invalid/inaccessible storage resolves to Light.
+
+If a style fails, the failure is isolated; provider state and camera should
+remain intact.
+
+## Mobile map cannot be dragged
+
+At supported narrow sizes the control panel should occupy at most 58% of the
+viewport height and scroll internally. Drag from a visibly unobscured point
+below it. At 390x844 and 390x568 a map strip must remain touchable.
+
+If the panel covers the full map, record viewport size, panel bounds, and the
+attempted touch coordinates as a regression.
+
+## Production deployment is unavailable
+
+The repository is deploy-ready but public deployment is not complete until
+protected permanent Cloudflare account/token values exist. See
+[#39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
+
+Do not place Cloudflare credentials in `VITE_*` variables, source, client
+assets, screenshots, logs, or Issue comments. Local Vite and production preview
+remain supported.
+
+Canonical runbook:
 [docs/troubleshooting.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md).

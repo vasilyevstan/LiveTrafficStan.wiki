@@ -1,8 +1,12 @@
 # Local Development and Testing
 
-## Setup
+## Requirements
 
-Use Node.js 20.19 or newer and npm 10 or newer.
+- Node.js 20.19+; repository CI currently uses Node 24.
+- npm 10+.
+- A browser with ES modules, WebSocket, and WebGL support.
+
+## Run the application
 
 ```bash
 git clone https://github.com/vasilyevstan/LiveTrafficStan.git
@@ -11,96 +15,108 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>.
+Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
+middleware, so no browser-exposed provider credential is required.
 
-## Commands
+## Validation matrix
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Vite development server and aircraft proxy |
-| `npm run lint` | Oxlint |
-| `npm run typecheck` | Strict TypeScript checks |
-| `npm test -- --run` | Deterministic Vitest suite |
-| `npm run test:watch` | Watch-mode tests |
-| `npm run build` | Type-check and create `dist/` |
-| `npm run preview` | Serve production output with local aircraft proxy |
-
-Full local validation:
+Run the same core checks used by protected pull requests:
 
 ```bash
 npm run lint
 npm run typecheck
 npm test -- --run
+npm run check:aircraft-metadata
+npm run check:airports
+npm run check:ports
 npm run build
+npm run check:deploy
+git diff --check
 ```
 
-The protected `validate` workflow runs the same gate for pull requests and
-pushes targeting `dev` or `main`.
+V1.3 release evidence:
 
-## Branch flow
+- 57 Vitest files passed.
+- 286 tests passed.
+- ESLint and strict TypeScript passed.
+- Aircraft metadata, airport, and port integrity checks passed.
+- Production build and production smoke passed.
+- Wrangler dry run passed at 13.64 KiB raw / 3.16 KiB gzip.
+- Exact synchronized `dev` validation:
+  [run 35434846985](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35434846985).
 
-1. Create a focused branch from current `dev`.
-2. Open a detailed pull request back to `dev`.
-3. Merge only after `validate` succeeds.
-4. Publish checked work through a `dev`-to-`main` release pull request.
+## Production preview
 
-Protected branches block force pushes/deletion. Normal work does not use the
-administrator emergency bypass.
+```bash
+npm run build
+npm run preview -- --host 127.0.0.1
+```
 
-## Automated coverage
+Use the production preview for browser acceptance so emitted chunks, worker
+asset, CSS, and lazy datasets match the release build.
 
-The V1.2 suite contains 69 deterministic tests across 18 files covering:
+## V1.3 browser acceptance
 
-- configuration and endpoint validation;
-- ADSB.lol normalization, viewport enclosing-circle transport, and exact
-  polygon filtering;
-- aircraft revisions, cadence, cancellation, stale-result rejection, and
-  rate-limit backoff;
-- Digitraffic normalization, cache filtering, pause/resume, REST/metadata
-  gating, and MQTT reuse;
-- antimeridian, rotation, pitch, invalid geometry, outside-polygon results, and
-  the exact 100 km viewport boundary;
-- geolocation permission outcomes, slow success, timeout/retry, stale callback,
-  rounding, duplicate suppression, and unmount;
-- synchronous MapLibre construction failure containment;
-- theme storage fallback and browser colors;
-- all ten theme-aware silhouette IDs and provider-category boundaries;
-- exact-first touch selection, CSS-pixel threshold, ambiguity, drag, pinch,
-  high-DPI behavior, and hidden/expired IDs;
-- idempotent MapLibre style installation, image replacement, data, paint, and
-  visibility;
-- freshness/expiry, filtering, history, and interpolation.
+Check at minimum:
 
-## Browser checklist
+- one MapLibre canvas and emitted MapLibre worker;
+- constructor failure containment;
+- eligible, empty, wide, pitched, rotated, wrapped/dateline, and resized views;
+- aircraft 20-second cadence and independent marine behavior;
+- one direct MQTT connection and preserved reconnect/REST/metadata gates;
+- coordinate entry with zero Photon request;
+- explicit Photon result, cancellation, keyboard/focus, and cache reuse;
+- late geolocation unable to override explicit navigation;
+- local aircraft/vessel search and vessel filters;
+- lazy metadata, airport, and port load/failure/retry isolation;
+- Auto, Light, Dark, storage fallback, and system changes;
+- separate AIR/SEA clusters, expansion, filtering, selection, and touch rules;
+- METAR first-enable, waiting, station-set changes, stale/expiry, retry,
+  visibility, and A-to-B-to-A recovery;
+- pointer, wheel, double-click, keyboard, and real touch map movement;
+- desktop, 390x844, and 390x568 layouts;
+- a real unobscured touch point below the scrollable mobile panel;
+- readable attribution and no application diagnostics.
 
-1. OpenFreeMap labels, vector geometry, worker, sprites, and glyphs render.
-2. Providers reach `LIVE` or truthful provider-specific degraded states.
-3. Settled pan, zoom, rotation, pitch, Home, and resize update the full-canvas
-   traffic footprint without snapping the camera.
-4. An eligible view displays exact polygon-filtered traffic while a view above
-   100 km hides traffic/trails and shows the zoom/tilt prompt.
-5. Rapid viewport changes preserve one aircraft scheduler, one marine provider,
-   20-second aircraft spacing, 15-second MQTT spacing, and five-minute marine
-   REST/metadata gates.
-6. Center restores session Home without reintroducing radius controls.
-7. Granted, prompt, denied, changed-to-granted, slow-success, timeout, and retry
-   location flows behave without coordinate persistence.
-8. Repeated Light/Dark changes preserve one map, camera, data, all ten image
-   families, layers, trail, and provider connections.
-9. Exact and near touch selection works only for one eligible marker; outside,
-   ambiguous, drag, pinch, and mouse cases are not guessed.
-10. 390 x 844 and short 390 x 568 layouts remain usable.
-11. Light and Dark attribution remains readable.
-12. Blocking one provider leaves the other provider and controls usable.
-13. Disabling WebGL shows **Map unavailable** with zero canvases and usable
-    sibling controls.
+Measured release examples:
 
-Repeat with `npm run build && npm run preview`; confirm the emitted
-`maplibre-gl-worker-*.js` asset and rendered vector tiles.
+- 2,000-vessel fixture: 1,513 visible at default filters.
+- Vessel filter updates: 37.6-49.6 ms, no long task.
+- Final cluster toggle: 24.6 ms.
+- First weather publication: 106 ms.
+- Mobile 390x844 panel bottom: 615.5 px; successful drag at y=730.
+- Mobile 390x568 panel bottom: 441.4 px; successful drag at y=505.
 
-Use local fixtures, fake clocks, fake maps, mocked fetch, and mocked MQTT for
-repeated lifecycle checks. A milestone should make one bounded real-provider
-smoke rather than turning browser loops into provider load.
+Existing external OpenFreeMap font-range 404 responses may appear; they are not
+application diagnostics.
 
-Canonical detail:
-[docs/development-and-testing.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md).
+## Provider-test discipline
+
+- Prefer fake clocks, deterministic fixtures, mocked fetch/MQTT, and local
+  middleware.
+- Use one rate-conscious live provider smoke per milestone.
+- Do not repeatedly probe public providers.
+- Preserve provider timing and backoff through theme, map, visibility,
+  eligibility, filtering, clustering, and optional-layer tests.
+- Keep raw provider fixtures at adapter boundaries and normalized fixtures in
+  domain/map tests.
+
+## Dataset verification
+
+Generated static data must be reproducible from pinned sources:
+
+```bash
+npm run check:aircraft-metadata
+npm run check:airports
+npm run check:ports
+```
+
+Do not manually edit generated projections to make a test pass. Update the
+pinned source/transform with license, version, hash, size, and attribution
+evidence.
+
+## Canonical references
+
+- [docs/development-and-testing.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md)
+- [docs/hosting-and-deployment.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md)
+- [GitHub Actions](https://github.com/vasilyevstan/LiveTrafficStan/actions)

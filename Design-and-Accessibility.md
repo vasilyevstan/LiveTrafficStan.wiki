@@ -2,63 +2,61 @@
 
 ## Visual direction
 
-V1.2 keeps the restrained radar-inspired interface with explicit Light and Dark
-map/application themes:
+V1.3 retains the restrained radar-inspired interface:
 
 - deep blue translucent semantic panels;
 - cyan borders, focus, and active states;
-- compact uppercase control labels;
 - orange vessels and blue aircraft;
-- original programmatically drawn, theme-aware marker silhouettes;
-- readable provider attribution in both themes.
+- original theme-aware traffic silhouettes;
+- explicit Auto, Light, and Dark controls;
+- readable source attribution in every theme.
 
-Light preserves the original Positron presentation. Dark uses OpenFreeMap Dark
-with brighter trail/selection paint and higher-contrast attribution.
+The silhouette vocabulary remains bounded: four aircraft families and six
+vessel families. Shape communicates only normalized provider category; unknown
+values use generic art rather than inference.
 
-The released silhouette vocabulary is intentionally small: four aircraft
-families and six vessel families. Shape communicates a provider-reported
-category while cyan/amber retains traffic-kind identity. Unknown categories
-use generic artwork rather than visual inference.
+Ports, airports, weather, clusters, and live traffic are visually distinct.
+Static points and weather never imitate live traffic markers.
 
 ## Responsive behavior
 
 On desktop, identity/status sits upper left, controls upper right, and selected
 details lower left. At narrow widths:
 
-- panels use eight-pixel margins and available width;
-- controls remain in a readable button grid;
-- 390 x 844 and 390 x 568 layouts keep all theme, view, layer, and filter
-  actions accessible;
-- selected details become a bottom-width panel;
-- secondary provider labels may compact while the main text status remains;
-- the document has no horizontal overflow;
-- attribution remains visible.
+- panels use small margins and available width;
+- the control panel is capped at 58% of viewport height and scrolls internally;
+- an unobscured map strip remains available for real touch drag;
+- 390x844 and 390x568 keep location, layers, search, filters, and source
+  information reachable;
+- selected details use a bounded bottom panel;
+- there is no horizontal document overflow;
+- MapLibre/provider attribution remains visible.
 
 ## Accessibility decisions
 
-- Controls are native buttons grouped by labelled fieldsets.
-- Toggle, theme, and preset state uses `aria-pressed`.
-- Provider state uses text (`LIVE`, `PARTIAL`, `OFFLINE`, `PAUSED`) as well as
-  color.
-- Status changes use polite live regions.
-- Location messages explain privacy and fallback without blocking the map.
-- Detail panels have labelled headings and an explicit Close button.
-- Focus and contrast remain visible in Light and Dark.
-- Reduced-motion preference disables the pulsing status indicator.
-- Missing values are omitted instead of replaced with misleading placeholders.
-- Wide or unsafe views use explicit zoom/tilt text rather than silently empty
-  traffic.
-- Touch tolerance is limited to one unique isolated marker and does not alter
-  exact mouse behavior.
+- Controls are native buttons, inputs, selects, and labelled fieldsets.
+- Toggle and theme state uses `aria-pressed`.
+- Provider state uses text as well as color.
+- Loading, waiting, stale, empty, unavailable, and paused states have distinct
+  wording.
+- Search and bounded context lists are keyboard reachable.
+- Escape and Close restore focus to the originating control where practical.
+- Detail panels have labelled headings and explicit Close buttons.
+- Focus and contrast remain visible in every theme.
+- Reduced motion disables pulsing status and animated cluster expansion.
+- Missing values are omitted rather than replaced with misleading text.
+- Wide views show explicit zoom/tilt guidance.
+- Touch fallback never guesses among multiple objects.
 
-## Map-specific constraint
+## Semantic context beyond the canvas
 
-MapLibre's canvas is less accessible than ordinary semantic content. V1.2 keeps
-configuration controls, provider state, and selected-object details in semantic
-DOM overlays. A searchable semantic traffic list remains roadmap work.
+MapLibre's canvas is less accessible than ordinary DOM content. V1.3 adds
+semantic local aircraft/vessel discovery, airport context, weather results, and
+detail panels outside the canvas. These lists do not change provider cadence.
 
 ## Motion integrity
 
-Interpolation improves readability but never predicts a future location. It
-stops at the latest observation. Trails show provider reports, not animation
-frames.
+Unclustered interpolation improves readability but stops at the newest observed
+position. Trails contain provider observations only. Clustering disables
+per-frame interpolation because every `setData` would rebuild the spatial
+index.

@@ -2,97 +2,89 @@
 
 ## Viewport traffic model
 
-The settled visible MapLibre canvas is the V1.2 traffic footprint:
+The settled visible MapLibre canvas is the traffic footprint:
 
-- **Pan, zoom, rotation, pitch, and resize:** update the footprint after a
-  350 ms settled-view delay.
-- **Full canvas:** includes map area under floating controls.
-- **Provider query:** uses a conservative enclosing circle around that
-  footprint.
-- **Display:** filters normalized results to the actual unwrapped viewport
-  polygon.
-- **Eligibility:** a safe footprint requiring at most 100 km is eligible.
-- **Wide or unsafe view:** hides traffic and trails, clears invalid selection,
-  pauses providers, and asks the user to zoom in or reduce tilt.
-- **Center:** restores the session Home using local framing comparable to the
-  earlier 20 km view. That framing is not a selectable traffic radius.
+- pan, zoom, rotation, pitch, and resize settle after 350 ms;
+- the full canvas, including the area under floating controls, is assessed;
+- providers receive a conservative enclosing circle;
+- normalized results are filtered to the actual unwrapped viewport polygon;
+- safe views requiring at most 100 km are eligible;
+- wider or unsafe views hide traffic/trails and pause providers;
+- **Center** returns to session Home without restoring a selectable radius.
 
-The app never clamps a wide view, divides it into partial requests, or presents
-an empty successful result as proof of coverage. At exactly 100 km,
-ADSB.lol's integer transport unit requires 54 NM (100.008 km); eligibility and
-display remain bounded to 100 km and the exact viewport polygon.
+At exactly 100 km, ADSB.lol's integer transport unit requires 54 NM
+(100.008 km). Eligibility and display remain bounded to 100 km and the exact
+polygon.
 
-Aircraft query changes use the existing non-overlapping 20-second scheduler.
-Marine data refilters immediately from the global MQTT cache without opening a
-new connection; location REST starts remain gated to five minutes. Page
-visibility and viewport eligibility compose, so satisfying one pause reason
-cannot accidentally resume the other.
+## Home, coordinates, and named search
 
-## Session home and location privacy
+Session Home begins at configured Tallinn unless one rounded browser-location
+lookup succeeds.
 
-The session home starts at configured Tallinn unless a rounded one-shot browser
-location succeeds.
+- Permission is checked without prompting.
+- Granted permission uses `getCurrentPosition`; `watchPosition` is never used.
+- Acquisition is bounded to 20 seconds with explicit retry.
+- Coordinates are rounded to three decimals and remain session-only.
+- Explicit coordinate or search navigation wins over late location callbacks.
 
-- Permission is checked without opening an automatic prompt.
-- Already-granted permission is used on startup.
-- If permission changes to granted while the page is open, one new lookup runs
-  automatically.
-- Other states keep Tallinn and expose **Use location**.
-- `getCurrentPosition` is used; `watchPosition` is never used.
-- A lookup may take up to 20 seconds so a cold operating-system position is not
-  treated as an immediate permission failure.
-- Timeout keeps the current Home and leaves **Use location** available for an
-  explicit retry.
-- One logical request is allowed at a time; obsolete late callbacks cannot move
-  a newer view.
-- Latitude/longitude are rounded to three decimals before state/provider use.
-- Coordinates are not stored, reverse-geocoded, or shown precisely.
+The location field accepts decimal `latitude, longitude` values or an
+explicitly submitted place query:
 
-If a browser does not emit a permission-change event after settings change,
-choose **Use location** or reload once.
+- coordinate entry is validated locally and does not call Photon;
+- named search sends the submitted text to Photon;
+- obsolete requests are canceled and late results cannot move the map;
+- results are keyboard reachable and Escape restores focus;
+- search failure leaves the current map and coordinate entry usable;
+- selecting a result does not replace session Home.
 
-## Light and Dark themes
+## Auto, Light, and Dark
 
-Light is the default. Light and Dark are explicit controls; there is no
-automatic/system mode in V1.2.
+Theme preference and resolved rendering theme are separate:
 
-Only `livetrafficstan.theme=light|dark` is persisted. A theme change preserves:
+- **Auto** follows `prefers-color-scheme`;
+- **Light** and **Dark** are explicit overrides;
+- missing, invalid, inaccessible, or unsupported storage resolves to Light;
+- only Auto subscribes to later system changes;
+- pre-paint and React resolution use the same rules.
 
-- the MapLibre instance and camera;
-- Home and current viewport;
-- aircraft/ship visibility and vessel threshold;
-- selected object and trail when still in scope;
-- aircraft scheduler and marine MQTT connection.
+The value `auto|light|dark` is stored under `livetrafficstan.theme`. Theme
+changes retain one MapLibre instance, camera, Home, viewport, data, selection,
+trails, provider timing, and connections.
 
-OpenFreeMap Positron and Dark are the defaults. MapLibre style changes remove
-custom state, so the app restores all traffic images, sources, layers, data,
-visibility, and trail after every accepted style load.
+## Optional map context
 
-## Traffic silhouettes
+- **PORTS:** pinned generalized Natural Earth points, zoom ranked and
+  non-operational.
+- **AIRPORTS:** pinned OurAirports large/medium context, not boards or current
+  airport status.
+- **CLUSTERS:** default-off separate AIR and SEA clusters using 42 px radius,
+  minimum 3, and maximum cluster zoom 10.
+- **METAR:** default-off observed METAR/SPECI reports for qualifying visible
+  ICAO airports.
 
-The map uses original Light/Dark canvas artwork while retaining cyan for
-aircraft and amber for vessels:
+Clusters expand the map but never become application entities, search results,
+details, trails, history, or touch-fallback candidates. Clustering suspends
+per-frame traffic interpolation to avoid continuous index rebuilding.
 
-- light/small fixed-wing, generic fixed-wing, heavy fixed-wing, helicopter;
-- cargo, tanker, passenger, fishing, tug, generic vessel.
+METAR has no startup request and no recurring poller. First enable, station-set
+changes, refresh, and retry share a session-lived 60-second start gate and
+honor longer `Retry-After` deadlines. Wide/ineligible or over-50-station views
+make no weather request.
 
-Only normalized provider categories choose the shape. Unknown or unsupported
-values use a generic fallback; speed, altitude, name, callsign, operator,
-route, destination, position, and movement are never used to infer a category.
+## Selection and mobile interaction
 
-## Touch selection
+Traffic exact hits come first. A completed single-touch miss may use an 8
+CSS-pixel box only when exactly one currently eligible application ID remains.
+Clusters are handled separately; weather, airport, and port context follows
+traffic in deterministic order.
 
-Every selection first queries the exact rendered point. Only a completed
-single-touch tap that misses exactly may query an 8 CSS-pixel box. Duplicate
-world copies collapse by application ID, and the fallback selects only one
-unique currently eligible object.
-
-Mouse, unknown input, drag, pinch, cancellation, hidden/expired traffic, and
-multiple nearby IDs retain exact or empty behavior.
+At 390x844 and 390x568, the control panel is scrollable and capped at 58% of
+viewport height. A real map strip remains unobscured for touch drag while
+controls and attribution stay reachable.
 
 ## Expected status during movement
 
-Marine traffic can update immediately from cached MQTT records. Aircraft may
-briefly show **updating area** until the next allowed request. This is expected
-and prevents camera interaction from increasing provider load. Wide or unsafe
-views show a zoom/tilt prompt instead of an empty live state.
+Marine traffic can refilter immediately from cached MQTT data. Aircraft may
+show **updating area** until the next allowed 20-second start. Weather may show
+a truthful one-minute wait. These boundaries prevent camera interaction from
+increasing provider load.

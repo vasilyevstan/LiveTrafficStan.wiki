@@ -1,100 +1,99 @@
 # Data Providers, Licensing, and Attribution
 
-Provider behavior can change. Recheck official terms before deploying or
-changing request volume.
+LiveTrafficStan separates application source licensing from provider and
+dataset rights. Apache-2.0 covers application source; runtime and distributed
+data retain their own terms and attribution.
 
-## Map: OpenFreeMap
+## Runtime providers
 
-- Light style: `https://tiles.openfreemap.org/styles/positron`
-- Dark style: `https://tiles.openfreemap.org/styles/dark`
-- Authentication: none
-- Browser access: direct
-- Data: OpenStreetMap-derived OpenMapTiles vector tiles
-- Required behavior: preserve attribution supplied by the source
-- Service expectation: public service without an application SLA
+| Purpose | Source | Boundary and attribution |
+| --- | --- | --- |
+| Basemap | OpenFreeMap / OpenMapTiles / OpenStreetMap | Direct browser access; MapLibre attribution control remains visible |
+| Aircraft | ADSB.lol | ODbL 1.0; fixed same-origin proxy; source attribution in UI |
+| Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
+| Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
+| Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 
-Official links:
-[quick start](https://openfreemap.org/quick_start/) and
-[terms](https://openfreemap.org/tos/).
+V1.3 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
+It retains Digitraffic after dated global-AIS evaluation because no authorized
+alternative proved a compatible improvement. Digitraffic is regionally focused
+and empty output is not presented as a global coverage statement.
 
-## Aircraft: ADSB.lol
+## Bundled immutable datasets
 
-- Query: `/v2/point/{latitude}/{longitude}/{radius}`
-- Radius unit: nautical miles
-- Authentication: none for the current public API
-- Data license: ODbL 1.0
-- Browser access: same-origin proxy because browser CORS is not exposed
-- Rate limits: dynamic with service load
+### Aircraft metadata
 
-One scheduler polls no faster than every 20 seconds while the page is visible
-and the viewport is eligible. Settled viewport and Home changes replace the
-latest desired query instead of creating extra requests. Hidden or wide-view
-pauses retain cadence and `Retry-After` deadlines. `429` remains explicit and
-produces bounded backoff.
+- Source: pinned Mictronics aircraft database release/projection.
+- Rights: ODC-By 1.0 database with DbCL 1.0 individual contents.
+- Use: lazily loaded ICAO24 shards for registration, manufacturer/model,
+  registered operator, and registration-country context.
+- Guard: registration conflicts, missing records, reassignment risk, and
+  malformed data remain unavailable rather than being guessed.
+- Footprint: 6,996,485 raw bytes and 2,605,020 deterministic gzip-9 bytes for
+  the generated metadata directory.
 
-The application tests the footprint against its 100 km limit before converting
-the conservative enclosing radius to ADSB.lol's integer nautical miles. An
-exact 100 km footprint therefore uses 54 NM (100.008 km) transport coverage,
-then filters display to the actual viewport polygon.
+### Airports
 
-ADSB.lol's normalized emitter category drives only the bounded aircraft
-silhouette mapping:
+- Source: pinned OurAirports snapshot.
+- Rights: public domain.
+- Use: 5,280 large/medium airports for optional map/search/weather context.
+- Footprint: 1,329,838 raw bytes and 225,625 deterministic gzip-9 bytes.
+- Non-goal: not an operational status, arrivals, departures, or route source.
 
-- A1/A2: light/small fixed-wing;
-- A5: heavy fixed-wing;
-- A7: helicopter;
-- A3/A4/A6, missing, or unsupported: generic fixed-wing.
+### Ports
 
-The mapping follows published DO-260B emitter-category definitions. No model,
-speed, altitude, operator, route, or movement inference is used.
+- Source: pinned Natural Earth populated-places projection filtered to
+  generalized port context.
+- Rights: public domain.
+- Use: optional zoom-aware static map context.
+- Footprint: 154,218 raw bytes and 22,482 deterministic gzip-9 bytes.
+- Non-goal: not port calls, berth status, destination truth, or comprehensive
+  port operations.
 
-Official links:
-[API](https://api.adsb.lol/docs),
-[open-data documentation](https://www.adsb.lol/docs/open-data/api/), and
-[API source/rate notes](https://github.com/adsblol/api).
+## Aviation weather
 
-## Marine: Fintraffic Digitraffic
+The AWC route requests only current METAR/SPECI data for explicit qualifying
+ICAO station IDs. The UI shows observation time, age, station, source, and
+attribution. Reports stale after 75 minutes and expire after 120 minutes.
 
-- REST: `https://meri.digitraffic.fi`
-- MQTT: `wss://meri.digitraffic.fi:443/mqtt`
-- Authentication: none
-- Data license: CC BY 4.0
-- Attribution: `Source: Fintraffic / digitraffic.fi, license CC 4.0 BY`
-- Browser access: direct REST CORS and secure MQTT WebSockets
+The application does not claim:
 
-REST supplies initial locations and metadata. One global MQTT connection
-supplies live updates. Query changes reuse that connection and refilter cached
-records; query-triggered REST initialization is gated to five minutes.
-Digitraffic's subscription remains global, so local viewport filtering does not
-reduce incoming MQTT bandwidth.
+- forecast or route weather;
+- radar, chart, or global station coverage;
+- that an airport without an observation has no weather;
+- that a weather station result is an airport operations status.
 
-AIS `shipType` drives only the bounded vessel silhouette mapping:
+## Data handling and retention
 
-- 30: fishing;
-- 52: tug;
-- 60-69: passenger;
-- 70-79: cargo;
-- 80-89: tanker;
-- missing, invalid, or other values: generic vessel.
+- Live traffic, search results, and observations are kept only in memory.
+- Location is rounded to three decimals and remains session-only.
+- No provider response is persisted as historical truth.
+- No service worker caches live provider, search, tile, or weather responses.
+- Static datasets are pinned and regenerated through checked scripts.
+- Device-local history is deferred until Issue #9 completes a provider-license
+  and retention decision.
 
-These boundaries follow ITU-R M.1371. Vessel name, speed, navigation status,
-destination, position, and movement do not alter the category.
+## Redistribution and attribution
 
-Official classification references:
-[DO-260B emitter categories](https://support.adsbexchange.com/hc/en-us/articles/44705224053517-Emitter-Category-ADS-B-DO-260B-2-2-3-2-5-2)
-and [ITU-R M.1371](https://www.itu.int/rec/R-REC-M.1371/en).
+Distributed derivatives must preserve:
 
-## Source-license separation
+- application Apache-2.0 notices;
+- ADSB.lol ODbL attribution;
+- Fintraffic CC BY 4.0 attribution;
+- OpenStreetMap/OpenMapTiles/OpenFreeMap attribution;
+- Photon/OSM search attribution;
+- Mictronics/ODC-By/DbCL notices;
+- applicable NOAA/NWS/AWC attribution and source identification.
 
-LiveTrafficStan source uses
-[Apache License 2.0](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/LICENSE).
-Distributed derivatives must retain applicable license, copyright, and
+See the repository
 [`NOTICE`](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/NOTICE)
-attribution to the original project and author.
+and canonical
+[provider documentation](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md).
 
-Apache-2.0 does not relicense map, aircraft, or marine data. Runtime attribution
-continues to identify OpenFreeMap/OpenMapTiles/OpenStreetMap, ADSB.lol/ODbL, and
-Fintraffic Digitraffic/CC BY 4.0.
+## Explicit authorization blockers
 
-Canonical detail:
-[docs/data-sources-and-licensing.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md).
+- Selected-flight route data: [#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
+- Airport/time-window boards: [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
+
+No callsign inference, scraping, visible-aircraft-generated board, or client-side
+secret is used as a workaround.

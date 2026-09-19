@@ -2,99 +2,87 @@
 
 ## Key decisions
 
-### Static-first and application-owned models
+### Static-first, application-owned models
 
-No accounts, database, or persistent backend are required. Raw provider fields
-stop at adapters; UI/map code consumes normalized application models.
+React and domain code own serializable state; adapters own raw provider
+protocols. There is no user database or general backend. Optional datasets are
+pinned, versioned, immutable, and loaded only when needed.
 
-### Provider-safe viewport-driven traffic
+### Provider-safe viewport traffic
 
-Session Home, camera, viewport footprint, and conservative provider query are
-distinct. Settled pan, zoom, rotation, pitch, Home, and real resize changes
-update the full-canvas footprint. Eligible views use an enclosing-circle query
-and exact polygon display filtering. Views requiring more than 100 km, or
-unsafe geometry, hide traffic and pause providers rather than presenting
-partial coverage.
+Session Home, camera, viewport footprint, and provider query remain distinct.
+Eligible views use an enclosing-circle request and exact polygon filtering.
+Wide or unsafe views pause rather than clamping or pretending to cover only
+part of the canvas.
 
-Aircraft requests remain cadence-capped and session-lived; marine movement
-reuses the MQTT connection and five-minute REST gate. Digitraffic's global
-incoming stream remains a known bandwidth limitation.
+### Explicit navigation and one-shot privacy
 
-### Privacy-safe one-shot location
+Coordinate entry is local. Named search is explicit-submit through Photon.
+Browser location is rounded, one-shot, session-only, and cannot override newer
+explicit navigation.
 
-Permission is checked without prompting. Granted permission triggers one
-rounded lookup, including grants made while the page is open. Coordinates are
-session-only and never continuously watched or persisted. Position acquisition
-may take up to 20 seconds; timeout keeps the current Home and supports an
-explicit retry without accepting obsolete late callbacks.
+### Auto is a preference, not a third map state
 
-### Explicit persisted Light and Dark
+Stored preference is `auto|light|dark`; resolved rendering remains Light or
+Dark. Only Auto follows system changes. All styles reuse one MapLibre instance.
 
-Light is the default; Dark is manual. Only `light|dark` is stored. Theme changes
-reuse MapLibre and deterministically rehydrate custom style state. Traffic uses
-theme-aware cyan/amber artwork across ten bounded provider-reported silhouette
-families.
+### Local discovery does not schedule providers
 
-### Exact-first touch selection
+Aircraft and vessel search and vessel filters operate on current normalized
+traffic. Airport and port context are static. None adds provider polling.
 
-Mouse remains exact. A completed single-touch tap can use an 8 CSS-pixel box
-only after an exact miss and only when one unique currently eligible
-application ID remains after world-copy deduplication. Drag, pinch, unknown
-input, ambiguity, hidden traffic, and expired traffic are never guessed.
+### Clusters are transient map state
 
-### Local map failure containment
+AIR and SEA cluster separately. Cluster IDs never enter application identity,
+selection, trails, history, or fallback picking. Interpolation is suspended
+while clustering is enabled.
 
-Synchronous MapLibre construction failure is contained around map creation.
-The map reports unavailable while controls and provider state remain mounted;
-no general recovery framework or automatic retry loop was added.
+### Observed weather only
 
-### Observed motion only
+METAR/SPECI uses explicit ICAO station IDs from the pinned airport projection.
+It is observed terminal weather, not a forecast, radar/chart, route, board, or
+airport status. Acquisition has no recurring poller.
 
-Interpolation ends at observed coordinates. Trails contain observations only.
-The app does not predict movement or infer routes.
+### Evidence-backed no-code blockers
 
-### Protected `dev` delivery
+Date-specific route enrichment and airport boards are not implemented without
+authorized sources. Public deployment is not claimed without permanent
+Cloudflare credentials. The measurable blockers are #44, #46, and #39.
 
-Feature changes enter checked pull requests to `dev`; releases enter `main`
-through checked `dev`-to-`main` pull requests. Force pushes and deletion are
-blocked on protected branches.
+### Strict edge boundary
 
-### Apache-2.0 with preserved attribution
-
-The source license is Apache-2.0 and `NOTICE` preserves original-project and
-author credit. Provider-data licenses remain separate.
+Cloudflare Worker routes are fixed, input validated, response bounded, and not
+general forwarders. Deployment requires exact current `main`, protected
+credentials, serialized production execution, and post-deploy smoke.
 
 ## Known limitations
 
-- Public provider coverage and availability vary; no provider gives this app
-  an SLA.
-- Default aircraft access needs a same-origin production proxy.
-- Digitraffic is regionally focused and its global MQTT stream is filtered in
-  the browser.
-- A view needing more than a 100 km enclosing query pauses traffic rather than
-  subdividing or clamping the visible area.
-- Browser location may be approximate and is never retained after refresh.
-- No arbitrary place search or remembered center.
-- No route/origin/destination, airline, airport-board, or port inference.
-- No persistent history or playback.
-- No automatic theme mode, weather/aviation overlays, or clustering.
-- No generalized preferences, shareable state, units, PWA, or offline traffic.
-- The MapLibre main bundle is intentionally substantial; MQTT is split.
-- Canvas traffic is less accessible than a semantic list, although controls,
-  status, and details use DOM semantics.
+- Public providers offer no application SLA.
+- Public production deployment remains blocked by #39.
+- Digitraffic is regionally focused and sends one global MQTT stream.
+- A view needing more than a 100 km enclosing query pauses live context.
+- Photon sees explicitly submitted search text and normal network metadata.
+- Static aircraft metadata may be missing, ambiguous, or older than live data.
+- Airports and ports are contextual subsets, not operational truth.
+- AWC coverage depends on reporting stations and the pinned airport projection.
+- No selected-flight route enrichment until #44 is satisfied.
+- No airport arrival/departure boards until #46 is satisfied.
+- No persistent history/playback, generalized preference schema, sharing,
+  units, PWA, or offline live traffic yet.
+- The main MapLibre bundle is intentionally substantial; MQTT is split.
 
 ## Change policy
 
 Provider, deployment, map, and enrichment changes must preserve:
 
-- full-canvas viewport truthfulness and provider-safe cadence;
-- legal access and visible attribution;
+- full-canvas truthfulness and provider-safe cadence;
+- legal access, immutable source decisions, and visible attribution;
 - honest unknown values and timestamps;
-- independent provider failures;
-- one-shot location privacy;
-- persistent MapLibre worker/style lifecycle and local constructor-failure
-  containment;
-- exact-first input handling and provider-reported category truthfulness;
+- independent optional/live-provider failures;
+- one-shot location privacy and explicit search disclosure;
+- one persistent MapLibre lifecycle;
+- exact-first input handling and transient cluster identity;
+- a genuinely touchable map at supported mobile sizes;
 - bounded resource use and no exposed secrets.
 
 Canonical detail:

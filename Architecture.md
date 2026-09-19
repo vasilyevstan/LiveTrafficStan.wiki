@@ -1,148 +1,113 @@
 # Architecture
 
-LiveTrafficStan is a static-first browser application. React owns application
-state and semantic controls, provider adapters own external protocols, and one
-MapLibre instance owns geographic rendering.
+## Runtime shape
 
 ```text
-ADSB.lol -> same-origin proxy -> aircraft scheduler --\
-                                                        -> normalized traffic
-Digitraffic REST + MQTT -> marine provider ------------/
-                                                        -> freshness / filters
-                                                        -> history / interpolation
-                                                        -> MapLibre + React UI
+Browser
+  ├─ React application state and semantic panels
+  ├─ one persistent MapLibre GL JS map
+  ├─ OpenFreeMap style, OpenMapTiles tiles, OpenStreetMap attribution
+  ├─ Worker-emitted MapLibre runtime asset
+  ├─ ADSB controller → same-origin /api/aircraft
+  ├─ Digitraffic REST bootstrap + one direct MQTT stream
+  ├─ Photon adapter → explicit named-place requests
+  ├─ lazy immutable aircraft/airport/port data
+  └─ weather controller → same-origin /api/weather/metar
+
+Vite development middleware or Cloudflare Worker
+  ├─ exact validated aircraft route → fixed ADSB.lol upstream
+  ├─ exact validated METAR route → fixed AWC upstream
+  └─ static assets fallback
 ```
 
-## Main boundaries
+MapLibre is intentionally not the owner of provider, selection, discovery,
+weather, or layer-preference state. React and application-domain modules retain
+plain values so style rehydration and optional data failures cannot recreate
+providers or lose user state.
 
-| Area | Responsibility |
-| --- | --- |
-| `src/config` | Typed defaults and Vite environment validation |
-| `src/domain` | Normalized models, center helpers, geography, metric formatting |
-| `src/providers` | External requests/streams, guards, timestamps, normalization |
-| `src/app` | React lifecycle, provider scheduler, location, theme, history |
-| `src/traffic` | Filtering, freshness, expiry, trails, interpolation |
-| `src/map` | Persistent MapLibre map, style rehydration, sources, layers, icons |
-| `src/components` | Status, controls, and detail cards |
+## Viewport and traffic pipeline
 
-## Navigation and viewport boundary
+1. Build an application-owned unwrapped polygon from the four canvas corners.
+2. Validate finite dimensions, pitch/rotation projection, and antimeridian
+   shape.
+3. Round the query center to the existing privacy precision.
+4. Compute a conservative enclosing radius.
+5. Pause if the application radius exceeds 100 km.
+6. Convert the eligible aircraft transport request outward to whole nautical
+   miles.
+7. Fetch aircraft or reuse the session-lived marine stream/cache.
+8. Normalize and freshness-filter provider records.
+9. Filter display to the exact polygon.
+10. Apply local vessel filters and optional separate clustering.
+11. Publish one aircraft and one vessel GeoJSON source.
 
-The app deliberately separates:
+Camera movement never creates a second scheduler. Aircraft starts remain
+non-overlapping and at least 20 seconds apart; MQTT connection attempts remain
+15 seconds apart; marine REST/metadata starts remain five minutes apart.
+Hidden, offline, ineligible, and unmounted pauses compose while preserving
+deadlines.
 
-| State | Meaning |
-| --- | --- |
-| Session Home | Configured Tallinn fallback or rounded one-shot browser location |
-| Map camera | Freely pannable, zoomable, rotatable, and pitchable MapLibre view |
-| Viewport footprint | Unwrapped polygon sampled from the settled full-canvas perimeter |
-| Provider query | Rounded center plus conservative enclosing circle for an eligible footprint |
+## Static and optional context
 
-`TrafficMap` mounts before providers start and reports geometry only after the
-map has a usable size. Settled pan, zoom, rotation, pitch, Home, and real resize
-changes recalculate the footprint. Floating controls do not reduce it.
+- Aircraft metadata: lazily imported Mictronics ICAO24 shards with
+  registration-consistency checks.
+- Airports: one pinned reduced OurAirports file with 5,280 large/medium
+  airports.
+- Ports: one pinned generalized Natural Earth file.
+- Weather: airport-derived ICAO station IDs drive bounded AWC requests.
 
-Domain code handles longitude wrapping and the antimeridian, rejects invalid or
-world-spanning geometry, and permits an enclosing radius no greater than
-100 km. Wider or unsafe views hide traffic/trails and pause both providers.
-Eligible provider results are filtered again to the actual footprint polygon.
-Provider data never fits or moves the camera.
+The static map order is ports, airports, weather, then live traffic/trails.
+Picking is traffic/cluster first, then weather, airport, and port. Traffic,
+weather, airport, and port selection are mutually exclusive.
 
-## Aircraft flow
+## Weather lifecycle
 
-The app requests ADSB.lol through `/api/aircraft`; Vite provides the local
-same-origin proxy required because the provider does not currently expose
-browser CORS.
+The browser accepts only a root-relative same-origin weather endpoint. The
+Worker accepts only canonical sorted unique uppercase four-letter ICAO IDs,
+maximum 50.
 
-One revision-aware scheduler owns all aircraft work:
+- fixed upstream: `https://aviationweather.gov/api/data/metar`;
+- timeout: 8 seconds;
+- response cap: 256 KiB;
+- redirects and unsafe content types rejected;
+- only 200 and 204 accepted;
+- empty 200 is an error; JSON `[]` is a valid empty observation set;
+- starts remain at least 60 seconds apart and honor longer `Retry-After`;
+- reports become stale after 75 minutes and expire after 120 minutes;
+- visibility and station-set generation guards reject obsolete callbacks.
 
-- requests never overlap;
-- starts remain at least 20 seconds apart;
-- rapid viewport changes retain only the newest desired enclosing query;
-- obsolete in-flight work is aborted and obsolete results are ignored;
-- `429` and `Retry-After` produce bounded visible backoff;
-- hidden or ineligible views pause without reconstructing the scheduler or
-  producing a catch-up burst.
+There is no startup request and no recurring weather poller.
 
-Eligibility is decided at 100 km before ADSB.lol's required integer
-nautical-mile conversion. An exact 100 km footprint therefore uses a 54 NM
-(100.008 km) transport query while display remains limited to the footprint.
+## Search and location
 
-## Marine flow
+Coordinate navigation is local. Photon search is typed, cancellable, bounded,
+explicit-submit, and cached in memory. One-shot location is rounded before
+application use and guarded by navigation revision so late success cannot
+override an explicit move.
 
-Digitraffic REST initializes recent locations and metadata. One global
-`vessels-v2/#` MQTT connection supplies live locations, metadata, and service
-status. Query changes immediately refilter cached records without reconnecting.
-Query-triggered REST refreshes are gated to five minutes. Hidden or ineligible
-views stop active provider resources while retaining caches and timing gates.
-Snapshots reach React at most once per second.
+## Map lifecycle and style rehydration
 
-Digitraffic's MQTT subscription is global. Local footprint filtering reduces
-rendered traffic but does not reduce incoming stream bandwidth.
+The application creates one MapLibre instance and uses `setStyle()` for theme
+changes. After every style generation it reinstalls:
 
-## Browser location
+- theme-keyed traffic images;
+- aircraft and vessel sources/layers;
+- optional cluster layers;
+- ports, airports, and weather;
+- trails, visibility, ordering, selection, and interpolation frame.
 
-The Permissions API is checked without prompting. Already-granted permission,
-or a change to granted while the page is open, causes one
-`getCurrentPosition` lookup. Coordinates are rounded before application/provider
-use, never persisted, never reverse-geocoded, and never continuously watched.
-Acquisition is bounded to 20 seconds; timeout keeps the current Home and leaves
-an explicit retry available. Request revisions prevent an obsolete late
-callback from moving a newer view.
+Generation guards stop stale style callbacks and late async work.
 
-## Map and theme lifecycle
+## Deployment boundary
 
-MapLibre owns persistent GeoJSON sources for aircraft, vessels, and the selected
-trail. Traffic movement updates source data rather than creating one DOM marker
-per object.
+`worker/index.ts` dispatches exact aircraft and weather routes before
+Cloudflare Static Assets fallback. Inputs are validated before upstream access;
+targets are fixed in source; secrets are not embedded in the browser.
 
-Light/Dark changes call `map.setStyle` on the existing map. Because this removes
-custom style-owned state, an idempotent installer restores:
-
-- ten marker images;
-- three GeoJSON sources;
-- five custom layers;
-- current data, visibility, and selected trail;
-- theme-specific overlay paint.
-
-A style generation prevents obsolete rapid toggles from rehydrating state.
-Camera, React selection/history, provider scheduler, and MQTT connection remain.
-
-Synchronous MapLibre construction failure is caught locally. The app shows
-**Map unavailable**, does not touch map listeners/resources without an
-instance, and keeps controls and provider status mounted.
-
-Provider normalization chooses one of ten application-owned silhouettes:
-light/small, generic, heavy, and helicopter for aircraft; cargo, tanker,
-passenger, fishing, tug, and generic for vessels. Raw category parsing remains
-inside adapters, unknown values use generic shapes, and classification is never
-inferred from movement or descriptive fields.
-
-Selection always queries the exact rendered point first. A completed
-single-touch tap may use an 8 CSS-pixel box after an exact miss, but only one
-unique currently eligible application ID may be selected. World copies
-deduplicate by ID; mouse, drag, pinch, ambiguity, hidden, and expired cases do
-not receive a guessed selection.
-
-## Motion and freshness
-
-Interpolation lasts no more than 1.5 seconds and ends at the newest provider
-position; there is no extrapolation. Trails contain provider observations only,
-last at most 15 minutes, hold at most 180 points per object, and render only for
-the selected object.
-
-| Traffic | Stale after | Expires after |
-| --- | --- | --- |
-| Aircraft | 45 seconds | 120 seconds |
-| Marine | 2 minutes | 10 minutes |
-
-## MapLibre/Vite worker and deployment
-
-MapLibre 6 uses an explicitly bundled
-`maplibre-gl-worker.mjs?worker&url`; production output must include the hashed
-`maplibre-gl-worker-*.js` asset.
-
-The built UI is static except for aircraft CORS. Production needs a narrow
-same-origin aircraft proxy or a browser-compatible replacement provider. No
-database or general application server is required.
+The workflow builds, dry-runs, deploys exact current `main`, and runs production
+smoke. Actual public deployment remains blocked by authorized permanent
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in
+[Issue #39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).
