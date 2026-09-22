@@ -30,7 +30,7 @@ Zoom in or reduce tilt. Do not expect clamped partial coverage.
 
 ## Selected traffic disappears after click or tap
 
-V1.4.1 preserves every rendered traffic property and the exact camera through
+V1.5.0 preserves every rendered traffic property and the exact camera through
 selection-driven and ordinary incremental source updates. A selected aircraft
 or vessel should retain its marker, halo, details, and observed trail.
 
@@ -45,7 +45,52 @@ First distinguish an intentional eligibility change:
 If an otherwise eligible marker disappears on selection or refresh, confirm
 that an installed waiting update has been activated with **REFRESH APP**, then
 record the entity ID, input method, theme, layer/filter state, and whether
-details also closed. Treat recurrence on V1.4.1 as a regression.
+details also closed. Treat recurrence on V1.5.0 as a regression.
+
+## Aircraft or vessel state looks wrong
+
+V1.5.0 does not use ordinary altitude/state circles around traffic.
+
+- Aircraft altitude is encoded by one of five theme-aware colors.
+- Aircraft and vessels use distinct wing/hull silhouettes.
+- A small red dot means the provider reported a finite non-negative speed below
+  one knot.
+- Missing, invalid, or negative speed is unknown and must not receive the red
+  dot.
+- Selection uses a neutral halo.
+
+On a fine pointer, hover should show only a short already-loaded summary.
+Vessel text says **AIS destination**, not route. Hover must not start route,
+metadata, photo, provider, reconnect, polling, or cache work.
+
+## Flight route is unavailable
+
+The route feature is production-disabled by default. In an explicitly enabled
+evaluation build:
+
+- selection alone must not make a request;
+- the user must activate **Find route**;
+- callsign and ICAO24 must be valid and match exactly;
+- ambiguity, conflicting registration, incomplete pagination, quota, provider,
+  and configuration failures remain unavailable;
+- successful exact-identity results may be reused in the current tab for six
+  hours;
+- **Refresh route** intentionally spends another attempt.
+
+Do not place the aviationstack access key in a `VITE_*` variable, browser log,
+Issue, screenshot, or source file. Public enablement remains blocked by #44.
+
+## Aircraft photo is unavailable
+
+The photo feature is also production-disabled by default. In an explicitly
+enabled fixture/evaluation build, selection still makes no request; the user
+must activate **Load aircraft photo** for a valid ICAO24.
+
+The browser calls Planespotters directly. A CORS failure, no-photo result,
+throttle, timeout, invalid response, or selection race remains local to the
+photo card. Do not proxy/rehost the image or rewrite returned URLs. Production
+enablement remains blocked by #79, and vessel photos require separate exact
+identity and licensing evidence.
 
 ## Aircraft is waiting or rate-limited
 

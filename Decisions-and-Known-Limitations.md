@@ -37,12 +37,32 @@ ordinary updates and style rehydration.
 
 ### Controls are compact task-based disclosures
 
-Navigation/exploration and settings are separate compact surfaces. Search,
-Center, Aircraft, Ships, Auto/Light/Dark, and Trails stay immediately
-available; secondary controls use two native More disclosures with only one
-open at a time. Search remains mounted, active HISTORY controls stay outside
-both disclosures, and one urgent recovery action may be promoted without
-duplication.
+Operations and Location & Settings are separate compact surfaces. Center,
+Aircraft, Ships, the location field, Auto/Light/Dark, and Trails stay
+immediately available; secondary controls use two native More disclosures with
+only one open at a time. Search remains mounted, active HISTORY controls stay
+outside both disclosures, and one urgent recovery action may be promoted
+without duplication.
+
+### Traffic state uses bounded shape, altitude color, and a stopped dot
+
+Aircraft shape communicates only a bounded provider-reported family, while
+five theme-aware colors communicate altitude bands. Vessel hulls remain
+visually distinct. A small red dot is reserved for a finite non-negative speed
+below one knot; unknown speed stays neutral. Selection uses a neutral halo.
+This replaces ordinary altitude/state circles that obscured the marker and
+mixed unrelated meanings.
+
+Fine-pointer hover summarizes only already-loaded fields and makes no provider
+or enrichment request. Aircraft show callsign/type/registration fallback;
+vessels show name/flag/**AIS destination**, not an inferred complete route.
+
+### Country and vessel units are presentation-only enrichment
+
+ICAO24 and ordinary MMSI country allocation comes from validated bundled
+tables and adds no runtime request or stored observation field. Vessel speed is
+normalized once in metric units and formatted in both km/h and knots in
+details. The exact one-knot motion boundary remains `1.852 km/h`.
 
 ### Local discovery does not schedule providers
 
@@ -61,11 +81,27 @@ METAR/SPECI uses explicit ICAO station IDs from the pinned airport projection.
 It is observed terminal weather, not a forecast, radar/chart, route, board, or
 airport status. Acquisition has no recurring poller.
 
-### Evidence-backed no-code blockers
+### Guarded route code does not imply production authorization
 
-Date-specific route enrichment and airport boards are not implemented without
-authorized sources. Public deployment is not claimed without permanent
-Cloudflare credentials. The measurable blockers are #44, #46, and #39.
+The route foundation is disabled by default and requires an explicit action,
+exact live identity, a server-held key, one global attempt guard, and bounded
+current-tab success reuse. It remains unavailable in production until #44
+records account-specific display, attribution, retention, and sample evidence.
+
+### Direct photo code does not imply production authorization
+
+The aircraft-photo foundation is disabled by default and follows the
+Planespotters direct-browser/no-proxy contract. It remains unavailable in
+production until #79 records dated API terms and successful exact-origin CORS
+evidence. Vessel photos require a separate exact-IMO, manually reviewed rights
+manifest.
+
+### Evidence-backed external blockers
+
+Public deployment is not claimed without permanent Cloudflare credentials.
+Route and photo production flags remain off without their provider evidence.
+Airport boards remain absent without an authorized source. The measurable
+blockers are #39, #44, #46, and #79.
 
 ### Strict edge boundary
 
@@ -112,7 +148,10 @@ deleting preferences or IndexedDB history.
 - Static aircraft metadata may be missing, ambiguous, or older than live data.
 - Airports and ports are contextual subsets, not operational truth.
 - AWC coverage depends on reporting stations and the pinned airport projection.
-- No selected-flight route enrichment until #44 is satisfied.
+- Selected-flight route code is present but production-disabled until #44 is
+  satisfied.
+- Aircraft photos are production-disabled, and vessel photos are absent, until
+  #79 is satisfied.
 - No airport arrival/departure boards until #46 is satisfied.
 - Private history is device/origin-local only; there is no export, account,
   cloud backup, synchronization, or shared history.
@@ -132,6 +171,8 @@ Provider, deployment, map, and enrichment changes must preserve:
 - one-shot location privacy and explicit search disclosure;
 - one persistent MapLibre lifecycle;
 - complete property retention across incremental source updates;
+- truthful shape/altitude/motion separation and request-free hover;
+- request-free country allocation and presentation-only dual vessel speed;
 - exact-first input handling and transient cluster identity;
 - compact task ownership, deterministic focus return, and reachable urgent/
   HISTORY actions;

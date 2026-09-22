@@ -5,7 +5,7 @@
 ```text
 Browser
   ├─ React application state and semantic panels
-  ├─ compact Navigate and Explore / Settings task panels
+  ├─ compact Operations / Location & Settings task panels
   ├─ one persistent MapLibre GL JS map
   ├─ OpenFreeMap style, OpenMapTiles tiles, OpenStreetMap attribution
   ├─ Worker-emitted MapLibre runtime asset
@@ -14,13 +14,18 @@ Browser
   ├─ Photon adapter → explicit named-place requests
   ├─ lazy immutable aircraft/airport/port data
   ├─ weather controller → same-origin /api/weather/metar
+  ├─ bundled ICAO24/MMSI country-allocation tables
+  ├─ selected route controller → same-origin /api/flight-route
+  ├─ selected photo controller → direct Planespotters hex endpoint
   ├─ bounded volatile history + opt-in IndexedDB history/playback
   ├─ versioned preferences + explicit share-fragment startup state
   └─ generated shell-only Service Worker
 
 Vite development middleware or Cloudflare Worker
-  ├─ exact validated aircraft route → fixed ADSB.lol upstream
+  ├─ exact validated aircraft proxy → fixed ADSB.lol upstream
   ├─ exact validated METAR route → fixed AWC upstream
+  ├─ default-disabled exact flight route → fixed aviationstack upstream
+  ├─ timestamp-only global route-attempt Durable Object
   └─ static assets fallback
 ```
 
@@ -70,6 +75,34 @@ The static map order is ports, airports, weather, then live traffic/trails.
 Picking is traffic/cluster first, then weather, airport, and port. Traffic,
 weather, airport, and port selection are mutually exclusive.
 
+## Selected-detail enrichment boundaries
+
+Country allocation is a bundled synchronous lookup over the selected entity's
+existing ICAO24 or ordinary ship-station MMSI. Generated tables are validated
+at build time and imported with the application bundle. Unknown,
+special-purpose, conflicting, invalid, and excluded rows produce no detail
+instead of a guessed country. Opening details creates no request or persistent
+record.
+
+Selected-flight routes are disabled by default. When both browser and Worker
+flags are enabled, an explicit **Find route** sends one same-origin request for
+the selected live callsign, ICAO24, and optional registration. The Worker
+reserves one of 90 attempts in a rolling 31-day window, makes one fixed
+aviationstack request, accepts only one active non-codeshare exact identity,
+and returns sanitized fields. Successful exact-identity routes may remain in a
+32-entry, six-hour current-tab cache. Failures are not cached; routes never
+enter Web Storage, IndexedDB, history, the Service Worker, or a shared Worker
+cache.
+
+Selected-aircraft photos are also disabled by default, but deliberately bypass
+the Worker. After explicit **Load aircraft photo**, one direct browser request
+uses the selected six-character ICAO24. Only the documented Planespotters API,
+CDN, and photo-page origins are accepted; URLs remain unchanged, the image
+loads from the provider CDN, and visible photographer credit links to the
+source page. Successful/no-photo JSON may remain in a 32-entry, one-hour
+current-tab cache. Image bytes and provider data are never rehosted or
+persisted by the application.
+
 ## Weather lifecycle
 
 The browser accepts only a root-relative same-origin weather endpoint. The
@@ -108,10 +141,10 @@ changes. After every style generation it reinstalls:
 
 Generation guards stop stale style callbacks and late async work.
 
-The two compact task panels are application-owned DOM, not map state. Their
-native More disclosures are mutually exclusive, keep search state mounted,
-leave active HISTORY controls and one urgent recovery action reachable, and
-return focus to a visible owner when disclosed content closes.
+The Operations and Location & Settings panels are application-owned DOM, not
+map state. Their native More disclosures are mutually exclusive, keep search
+state mounted, leave active HISTORY controls and one urgent recovery action
+reachable, and return focus to a visible owner when disclosed content closes.
 
 ## Preferences, history, and playback
 
@@ -138,10 +171,10 @@ The build generates stable `/sw.js` from exact Vite output and worker policy.
 The normal shell contains root/index, hashed application assets, manifest,
 favicon, and versioned icons only, with a 4 MiB uncompressed budget.
 
-APIs, MQTT, OpenFreeMap resources, Photon, AWC, static context datasets, and
-private history bypass the Service Worker. Root navigation is network-first;
-exact shell assets are cache-first; unrelated routes receive no cached HTML
-fallback.
+APIs, MQTT, OpenFreeMap resources, Photon, AWC, route/photo responses, static
+context datasets, and private history bypass the Service Worker. Root
+navigation is network-first; exact shell assets are cache-first; unrelated
+routes receive no cached HTML fallback.
 
 First install does not claim or prompt. A waiting update activates only after
 **REFRESH APP**. Cached metadata tracks the actually active predecessor rather
@@ -157,15 +190,19 @@ preserving preferences, history settings, unrelated caches, and IndexedDB.
 
 ## Deployment boundary
 
-`worker/index.ts` dispatches exact aircraft and weather routes before
-Cloudflare Static Assets fallback. Inputs are validated before upstream access;
-targets are fixed in source; secrets are not embedded in the browser.
+`worker/index.ts` dispatches exact aircraft, weather, and default-disabled
+flight-route paths before Cloudflare Static Assets fallback. Inputs are
+validated before upstream access; targets are fixed in source; the
+aviationstack secret never enters browser assets. The route Durable Object
+stores only accepted-attempt timestamps, never identity or route data.
 
 The workflow builds, dry-runs, deploys exact current `main`, and runs production
 smoke. It can explicitly select the one-time `pwa-retirement` artifact before a
 pre-PWA rollback. Actual public deployment remains blocked by authorized permanent
 `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in
 [Issue #39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
+The route flag stays false pending #44, and the client-only photo flag stays
+false pending #79.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

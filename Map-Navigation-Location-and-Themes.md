@@ -52,6 +52,30 @@ The value is stored in `livetrafficstan.preferences.v1`; the legacy
 retain one MapLibre instance, camera, Home, viewport, data, selection, trails,
 provider timing, and connections.
 
+## Traffic visual grammar
+
+V1.5.0 separates identity, altitude, motion, and selection without surrounding
+ordinary traffic in large state circles:
+
+- four aircraft silhouettes communicate bounded provider-reported aircraft
+  families;
+- five theme-aware aircraft colors communicate low, medium, high, cruise, or
+  unknown altitude;
+- long-hull and sailing/pleasure/high-speed vessel silhouettes remain
+  visually distinct from aircraft;
+- a small red dot appears only when the provider reports a finite
+  non-negative speed below one knot (`1.852 km/h`);
+- unknown, invalid, or negative speed is never labelled stopped;
+- the selected-object halo is neutral rather than another motion/altitude
+  signal.
+
+On fine pointers, hover shows a small summary from normalized data already in
+memory. Aircraft use callsign, provider-reported type, and
+registration/ICAO24 fallback. Vessels use name, MMSI-derived flag when known,
+and **AIS destination** rather than claiming a complete route. Hover starts no
+provider, route, metadata, photo, reconnect, polling, or cache work, and all
+provider strings enter the DOM through text content.
+
 ## Restored and shared camera state
 
 Valid explicit share state wins over saved preferences and startup
@@ -99,10 +123,11 @@ scheduling, or connections. Explicit Close, committed navigation, mutually
 exclusive context selection, layer/filter exclusion, and true removal still
 clear selection intentionally.
 
-V1.4.1 uses two task-based surfaces:
+V1.5.0 uses two task-based surfaces:
 
-- **Navigate and Explore** keeps search, Center, Aircraft, and Ships visible;
-- **Settings** keeps Auto/Light/Dark and Trails visible;
+- **Operations** keeps Center, Aircraft, and Ships visible;
+- **Location & Settings** keeps the one mounted location input,
+  Auto/Light/Dark, and Trails visible;
 - secondary controls live under native **More** disclosures with shared
   ownership, so opening one closes the other;
 - active HISTORY playback and one urgent recovery action remain outside closed
@@ -113,6 +138,11 @@ At desktop, 390x844, and 390x568, each collapsed panel needs no internal scroll
 and remains within 112 CSS px. The combined expanded stack is capped at 58% of
 viewport height and scrolls internally. A real map strip remains unobscured for
 touch drag while controls and attribution stay reachable.
+
+Selected details derive country/allocation locally from the existing ICAO24 or
+ordinary MMSI. The lookup is bundled and creates no request, cache, loading
+state, or history field. Vessel details show reported speed in both km/h and
+knots; the underlying normalized value remains metric.
 
 ## Expected status during movement
 

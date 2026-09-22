@@ -1,6 +1,6 @@
 # Roadmap and GitHub Issue Index
 
-V1.4.1 is released. Remaining work stays in detailed GitHub Issues and explicit
+V1.5.0 is released. Remaining work stays in detailed GitHub Issues and explicit
 blockers rather than being silently expanded.
 
 ## Delivered through V1.2
@@ -54,10 +54,34 @@ V1.4.1 was promoted through
 [release PR #71](https://github.com/vasilyevstan/LiveTrafficStan/pull/71) at
 [`389a045`](https://github.com/vasilyevstan/LiveTrafficStan/commit/389a0457d1831cbc787e04f8ae85721eb25e5296).
 
-## Separate follow-up
+## Delivered in V1.5.0
 
-- [#68 Registration/allocation country](https://github.com/vasilyevstan/LiveTrafficStan/issues/68)
-  remains a separate enhancement and did not expand stabilization scope.
+- [#68 Registration/allocation country](https://github.com/vasilyevstan/LiveTrafficStan/issues/68):
+  bundled request-free ICAO24/MMSI country allocation in selected details.
+- [#73 Vessel speed in km/h and knots](https://github.com/vasilyevstan/LiveTrafficStan/issues/73):
+  dual presentation without changing normalized metric values or filters.
+- [#77 Truthful traffic visual grammar](https://github.com/vasilyevstan/LiveTrafficStan/issues/77):
+  bounded aircraft/vessel silhouettes, moving-yacht eligibility, and shared
+  one-knot motion semantics.
+- [#78 Operations and Location & Settings](https://github.com/vasilyevstan/LiveTrafficStan/issues/78):
+  task ownership, accessible mutually exclusive disclosures, retained search
+  state, and mobile map access.
+- [#82 Compatible app-owned map-label fonts](https://github.com/vasilyevstan/LiveTrafficStan/issues/82):
+  style-compatible label stacks without changing provider scheduling.
+- [#86 Clear icons, color, and hover summaries](https://github.com/vasilyevstan/LiveTrafficStan/issues/86):
+  removed ordinary traffic rings, added altitude-colored aircraft, distinct
+  hull/wing shapes, stopped-only red dots, neutral selection, and request-free
+  text-safe hover.
+- [#3 Selected-flight route foundation](https://github.com/vasilyevstan/LiveTrafficStan/issues/3):
+  explicit exact-identity lookup, rolling attempt guard, and current-tab cache;
+  production enablement remains separately blocked by #44.
+- [#79 Rights-compliant photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/79):
+  the direct exact-ICAO24 aircraft-photo foundation is delivered and tested;
+  production origin/terms evidence and vessel-photo rights remain open.
+
+V1.5.0 was promoted through
+[release PR #89](https://github.com/vasilyevstan/LiveTrafficStan/pull/89) at
+[`1b67bdb`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1b67bdb9faaff82ec313a356cc779b4b9e474d2d).
 
 ## Partially delivered and explicitly blocked
 
@@ -66,14 +90,17 @@ V1.4.1 was promoted through
   rules, smoke, operations, and rollback guidance are delivered. Public
   deployment remains blocked by
   [#39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
-- [#3 Route enrichment](https://github.com/vasilyevstan/LiveTrafficStan/issues/3):
-  official-source evaluation is delivered; authorized date-specific data
-  remains blocked by
-  [#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44).
+- [#44 Route production authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/44):
+  guarded code and bounded evaluation are delivered; production enablement
+  still needs account-specific display/retention/attribution evidence.
 - [#5 Aircraft search, airports, and boards](https://github.com/vasilyevstan/LiveTrafficStan/issues/5):
   local aircraft search and OurAirports context are delivered; operational
   boards remain blocked by
   [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46).
+- [#79 Aircraft/vessel photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/79):
+  aircraft code is delivered but production-disabled pending dated terms and
+  exact-origin CORS evidence; vessel photos still need an exact-IMO reviewed
+  rights manifest.
 
 ## Roadmap principles
 

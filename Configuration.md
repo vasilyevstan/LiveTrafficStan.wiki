@@ -1,6 +1,7 @@
 # Configuration
 
-LiveTrafficStan runs with checked-in defaults and no provider key.
+LiveTrafficStan's checked-in default build needs no provider key and exposes no
+provider credential to the browser.
 
 ## Environment variables
 
@@ -12,6 +13,9 @@ LiveTrafficStan runs with checked-in defaults and no provider key.
 | `VITE_MAP_STYLE_URL` | OpenFreeMap Positron | Light style |
 | `VITE_MAP_DARK_STYLE_URL` | OpenFreeMap Dark | Dark style |
 | `VITE_AIRCRAFT_ENDPOINT` | `/api/aircraft` | Same-origin aircraft proxy |
+| `VITE_AIRCRAFT_PHOTO_ENABLED` | `false` | Exact `true` enables only the direct-browser Planespotters evaluation UI |
+| `VITE_FLIGHT_ROUTE_ENABLED` | `false` | Exact `true` exposes selected-flight lookup in the browser |
+| `VITE_FLIGHT_ROUTE_ENDPOINT` | `/api/flight-route` | Root-relative same-origin route endpoint |
 | `VITE_GEOCODER_ENDPOINT` | `https://photon.komoot.io/api/` | Explicit-submit Photon search |
 | `VITE_WEATHER_ENDPOINT` | `/api/weather/metar` | Same-origin METAR proxy |
 | `VITE_MARINE_MQTT_ENDPOINT` | Fintraffic secure WebSocket MQTT | Live vessel updates |
@@ -22,6 +26,11 @@ Absolute, protocol-relative, query-bearing, fragment-bearing, or root-only
 weather overrides are rejected before station IDs are sent. The aircraft
 endpoint accepts HTTPS or a root-relative path; production uses the checked-in
 same-origin proxy.
+
+The flight-route endpoint must also be root-relative and same-origin. The
+browser flag cannot enable the Worker by itself. `VITE_AIRCRAFT_PHOTO_ENABLED`
+contains no credential and adds no proxy; enabled photo evaluation requests
+Planespotters directly from the browser.
 
 ## Checked-in operational defaults
 
@@ -37,6 +46,20 @@ same-origin proxy.
 - Minimum request-start spacing: 20 seconds.
 - Requests do not overlap.
 - `Retry-After` and newer deadlines remain authoritative.
+- Four aircraft silhouettes use five altitude-color bands.
+- Selected country allocation is bundled and request-free.
+- Photo lookup is disabled by default; explicit exact-ICAO24 action only,
+  eight-second deadline, 32 KiB response cap, and 32-entry/one-hour tab cache.
+- Route lookup is disabled by default; explicit action only, ten-second client
+  deadline, 16 KiB sanitized response cap, and 32-entry/six-hour success cache.
+
+### Traffic motion and vessel presentation
+
+- One knot is exactly `1.852 km/h`.
+- A finite non-negative reported speed below one knot receives the small red
+  stopped/slow marker.
+- Missing, non-finite, or negative speed remains unknown and neutral.
+- Vessel details show the same normalized speed in km/h and knots.
 
 ### Marine
 
@@ -94,16 +117,21 @@ Disable remove rows atomically; no user history is uploaded.
 
 The application does not persist browser Home/location, search text/results,
 selected objects, provider state, playback position, METAR, static metadata,
-an automatic camera, or the open/closed state of either More disclosure. Typed
+country allocation, flight routes, photo JSON/URLs/credit/image bytes, an
+automatic camera, or the open/closed state of either More disclosure. Typed
 search state survives disclosure switching only while the application remains
 mounted.
+
+Successful selected-flight routes may remain only in the current tab's bounded
+memory cache. Successful/no-photo Planespotters JSON may likewise remain only
+in its bounded current-tab cache. Neither cache survives a tab close.
 
 ## Installable shell
 
 `npm run build` emits the normal generated Service Worker. The 4 MiB-bounded
 shell contains only root/index, hashed build assets, manifest, favicon, and
-versioned icons. Live/provider/map/search/weather/context/history responses are
-excluded.
+versioned icons. Live/provider/map/search/weather/route/photo/context/history
+responses are excluded.
 
 `npm run build:pwa-retire` emits the one-time no-registration retirement
 artifact. In the protected production workflow select `pwa-retirement` for the
@@ -122,6 +150,12 @@ client assets or commit them. Until the permanent authorized values are
 available, use local Vite or production preview and do not claim a public
 deployment.
 
+Enabling the optional route path additionally requires the protected
+`AVIATIONSTACK_ACCESS_KEY`, Worker variable `AVIATIONSTACK_ENABLED=true`, and
+the `FLIGHT_ROUTE_QUOTA` Durable Object binding. Production must keep the route
+flag false until #44 passes. The direct aircraft-photo flag must remain false
+until #79 passes; it never uses a Worker secret or proxy.
+
 ## Local commands
 
 ```bash
@@ -131,6 +165,7 @@ npm run lint
 npm run typecheck
 npm test -- --run
 npm run check:aircraft-metadata
+npm run check:country-allocations
 npm run check:airports
 npm run check:ports
 npm run build

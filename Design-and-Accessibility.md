@@ -2,20 +2,24 @@
 
 ## Visual direction
 
-V1.4.1 retains the restrained radar-inspired interface:
+V1.5.0 retains the restrained radar-inspired interface:
 
 - deep blue translucent semantic panels;
 - cyan borders, focus, and active states;
-- orange vessels and blue aircraft;
-- original theme-aware traffic silhouettes;
+- orange vessel hulls and four winged aircraft silhouettes;
+- five theme-aware aircraft altitude colors instead of altitude rings;
+- small red dots only for valid below-one-knot stopped/slow reports;
+- a neutral selected-object halo that does not imply motion or altitude;
 - explicit Auto, Light, and Dark controls;
-- two compact task-based control panels with secondary controls behind More;
+- compact Operations and Location & Settings panels with secondary controls
+  behind More;
 - readable source attribution in every theme;
 - unmistakable LIVE, HISTORY, OFFLINE, PAUSED, and fallback-map wording.
 
-The silhouette vocabulary remains bounded: four aircraft families and six
-vessel families. Shape communicates only normalized provider category; unknown
-values use generic art rather than inference.
+The silhouette vocabulary remains bounded. Shape communicates only normalized
+provider category; altitude color uses explicit bands; motion uses the shared
+one-knot threshold. Unknown values use generic or neutral presentation rather
+than inference.
 
 Ports, airports, weather, clusters, and live traffic are visually distinct.
 Static points and weather never imitate live traffic markers.
@@ -26,7 +30,7 @@ On desktop, identity/status sits upper left, controls upper right, and selected
 details lower left. At narrow widths:
 
 - panels use small margins and available width;
-- the collapsed Navigate and Explore and Settings panels require no internal
+- the collapsed Operations and Location & Settings panels require no internal
   scrolling and each remains within 112 CSS px;
 - only one native More disclosure opens at a time;
 - the combined expanded stack is capped at 58% of viewport height and scrolls
@@ -65,14 +69,18 @@ details lower left. At narrow widths:
 - Missing values are omitted rather than replaced with misleading text.
 - Wide views show explicit zoom/tilt guidance.
 - Touch fallback never guesses among multiple objects.
+- Fine-pointer hover is only a concise enhancement; click/touch details remain
+  the complete accessible path.
+- Hover summaries are request-free and use safe text insertion for provider
+  values.
 
 ## Semantic context beyond the canvas
 
-MapLibre's canvas is less accessible than ordinary DOM content. V1.4.1 adds
+MapLibre's canvas is less accessible than ordinary DOM content. V1.5.0 adds
 semantic local aircraft/vessel discovery, airport context, weather results, and
-detail panels outside the canvas. Historical mode and update/offline status are
-also expressed in semantic DOM text. These controls do not change provider
-cadence.
+detail panels outside the canvas. Country allocation, dual vessel-speed units,
+historical mode, and update/offline status are also expressed in semantic DOM
+text. These controls do not change provider cadence.
 
 ## Motion integrity
 

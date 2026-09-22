@@ -27,6 +27,7 @@ npm run lint
 npm run typecheck
 npm test -- --run
 npm run check:aircraft-metadata
+npm run check:country-allocations
 npm run check:airports
 npm run check:ports
 npm run build
@@ -36,20 +37,21 @@ npm run check:deploy
 git diff --check
 ```
 
-V1.4.1 release evidence:
+V1.5.0 release evidence:
 
-- 79 Vitest files passed.
-- 385 tests passed.
+- 92 Vitest files passed.
+- 529 tests passed.
 - Oxlint and strict TypeScript passed.
-- Aircraft metadata, airport, and port integrity checks passed.
+- Aircraft metadata, country allocation, airport, and port integrity checks
+  passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
 - Release PR validation:
-  [run 35466990100](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35466990100).
+  [run 35762032646](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35762032646).
 - Exact released-`main` validation:
-  [run 35467051431](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35467051431).
+  [run 35762138798](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35762138798).
 - Exact ancestry-synchronized `dev` validation:
-  [run 35467097938](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35467097938).
+  [run 35762305300](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35762305300).
 
 ## Production preview
 
@@ -61,7 +63,7 @@ npm run preview -- --host 127.0.0.1
 Use the production preview for browser acceptance so emitted chunks, worker
 asset, CSS, and lazy datasets match the release build.
 
-## V1.4.1 browser acceptance
+## V1.5.0 browser acceptance
 
 Check at minimum:
 
@@ -74,6 +76,8 @@ Check at minimum:
 - explicit Photon result, cancellation, keyboard/focus, and cache reuse;
 - late geolocation unable to override explicit navigation;
 - local aircraft/vessel search and vessel filters;
+- request-free selected-detail ICAO24/MMSI country allocation and dual vessel
+  speed units;
 - aircraft/vessel mouse and touch selection through repeated source updates,
   with complete marker properties, stable details/trails, exact camera, and no
   provider delta;
@@ -93,28 +97,38 @@ Check at minimum:
   two-tab A-to-B-to-A updates, predecessor assets, excluded navigation, failed/
   interrupted install, unrelated caches, and retirement preservation;
 - pointer, wheel, double-click, keyboard, and real touch map movement;
-- compact mutually exclusive Navigate and Explore / Settings disclosures,
+- compact mutually exclusive Operations / Location & Settings disclosures,
   retained search state, active HISTORY/urgent-action promotion, and focus
   return;
+- four aircraft silhouettes across five altitude colors, distinct vessel
+  hulls, stopped-only red dots, neutral selected halos, and no ordinary
+  altitude/state circles;
+- fine-pointer aircraft/vessel hover summaries, safe provider text, popup
+  cleanup, and zero hover-triggered provider/enrichment/cache work;
+- disabled-by-default photo fixture acceptance: explicit request only,
+  exact unchanged URL/credit/source-link behavior, bounded tab cache, race and
+  failure isolation, HISTORY exclusion, and no persisted provider data;
+- exact route E2E: selection made zero requests, Find route made one,
+  close/reselect reused the current-tab cache, and Refresh route made one
+  deliberate fresh request;
 - desktop, 390x844, and 390x568 collapsed/expanded layout bounds;
 - a real unobscured touch point below the bounded panel stack;
 - readable attribution and no application diagnostics.
 
 Measured release examples:
 
-- 2,000-vessel fixture: 1,513 visible at default filters.
-- Every measured dense-vessel input-to-paint duration remained below 50 ms
-  without a long task.
-- Four mouse/touch aircraft/vessel selection cases retained the same marker and
-  details with zero provider delta; two pre-selection trail points appeared.
-- Collapsed panel heights were 112 px and 75 px; urgent Settings was 106 px.
-- At 390x568, a successful touch drag retained 210 px of usable map.
-- V1.4.1 live smoke: 3 aircraft, 27 ships, one aircraft response, one
-  Digitraffic MQTT connection with 228 frames, Light/Dark style HTTP 200, one
-  canvas, and no diagnostics.
-- Actual V1.4.0-to-V1.4.1 PWA update, rollback, failed install, and retirement
-  passed; retirement preserved exact preferences, history settings, full
-  IndexedDB records, and unrelated caches before normal V1.4.1 was restored.
+- Exact route acceptance used live `SAS1716` / `45AB53` / `OY-JZS` and returned
+  active Kastrup (`CPH`) to Helsinki-vantaa (`HEL`) with no browser
+  diagnostics.
+- Final live smoke rendered 4 aircraft and 27 ships from one aircraft proxy
+  response and one Digitraffic MQTT connection with 282 frames.
+- Light and Dark styles returned HTTP 200; theme change added no aircraft
+  request or MQTT reconnect.
+- Desktop, 390x844, and 390x568 retained one map and no map error.
+- Actual released V1.4.1-to-V1.5.0 PWA update, rollback, failed install, and
+  retirement passed; retirement preserved exact preferences, history settings,
+  full IndexedDB records, and unrelated caches before normal V1.5.0 was
+  restored.
 
 Existing external OpenFreeMap font-range 404 responses may appear; they are not
 application diagnostics.
@@ -136,6 +150,7 @@ Generated static data must be reproducible from pinned sources:
 
 ```bash
 npm run check:aircraft-metadata
+npm run check:country-allocations
 npm run check:airports
 npm run check:ports
 ```

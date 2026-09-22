@@ -13,8 +13,10 @@ data retain their own terms and attribution.
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
+| Selected-flight route evaluation | aviationstack | Explicit fixed same-origin route; disabled for production pending account-specific authorization |
+| Selected-aircraft photo evaluation | Planespotters Photo API | Explicit direct browser request and provider-hosted image; disabled for production pending terms/CORS evidence |
 
-V1.4 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
+V1.5 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
 It retains Digitraffic after dated global-AIS evaluation because no authorized
 alternative proved a compatible improvement. Digitraffic is regionally focused
 and empty output is not presented as a global coverage statement.
@@ -50,6 +52,57 @@ and empty output is not presented as a global coverage statement.
 - Non-goal: not port calls, berth status, destination truth, or comprehensive
   port operations.
 
+### Country allocation
+
+- Sources: pinned open-licensed MMSI MID and ICAO24 allocation projections with
+  deterministic cross-checks.
+- Rights: Apache-2.0 and CC0 1.0 source data as identified in repository
+  notices and generated metadata.
+- Use: request-free selected-detail aircraft registration allocation or vessel
+  flag state from the already-loaded identifier.
+- Guard: invalid, special-purpose, conflicting, ambiguous, or excluded rows
+  produce no country label rather than a guess.
+
+## Selected-flight routes: disabled aviationstack foundation
+
+The released code contains a disabled-by-default route path for one selected
+live aircraft. Selection alone never calls aviationstack. An explicit
+**Find route** action is accepted only for a valid ICAO-like callsign and
+six-character ICAO24.
+
+The Worker keeps the access key server-side, reserves every accepted attempt
+against a global rolling 90-attempt/31-day ceiling, makes one fixed provider
+request, and follows no redirects, retries, or pagination. Only one active
+non-codeshare row with exact callsign and ICAO24 identity is shown; conflicting
+registration, ambiguity, incomplete pagination, or provider failure remains
+unavailable. Successful routes may be reused only from a 32-entry, six-hour
+current-tab cache; **Refresh route** deliberately makes a new attempt.
+
+Production remains disabled because the account-specific public-display,
+attribution, retention, combination, and sample evidence in
+[#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44) is incomplete.
+The implementation and bounded evaluation do not grant broader use rights.
+
+## Selected-aircraft photos: disabled Planespotters foundation
+
+The released code also contains a disabled-by-default exact-ICAO24
+Planespotters path. No request occurs on selection or in HISTORY. After
+**Load aircraft photo**, the browser calls the provider directly, accepts only
+the documented API/CDN/photo-page origins, keeps returned URLs unchanged,
+loads the image from the provider CDN, and shows visible photographer credit
+with a plain source-page link.
+
+The application does not proxy, rehost, transform, or persist image bytes.
+Successful/no-photo JSON may remain in a 32-entry, one-hour current-tab cache;
+it is never written to Web Storage, IndexedDB, the Service Worker, Worker
+Cache, KV, or R2.
+
+Production remains disabled. The API-specific terms page has no visible
+revision date, and the bounded browser-origin probe did not expose a readable
+CORS response. A Worker proxy is not an authorized workaround. Exact enablement
+criteria and the separate exact-IMO vessel-photo manifest requirement remain in
+[#79](https://github.com/vasilyevstan/LiveTrafficStan/issues/79).
+
 ## Aviation weather
 
 The AWC route requests only current METAR/SPECI data for explicit qualifying
@@ -76,9 +129,11 @@ The application does not claim:
   covered.
 - Durable retention is bounded to 1/6/24 hours, 100,000 records, and 32 MiB
   logical size; the first reached limit prunes oldest receipt-time rows.
-- METAR, static metadata/context, destination/ETA enrichment, interpolation
-  frames, browser location, and search results are excluded from history.
-- No service worker caches live provider, search, tile, or weather responses.
+- METAR, static metadata/context, country allocation, routes, photos,
+  destination/ETA enrichment, interpolation frames, browser location, and
+  search results are excluded from history.
+- No service worker caches live provider, search, tile, weather, route, or
+  photo responses.
 - Static datasets are pinned and regenerated through checked scripts.
 
 ## Redistribution and attribution
@@ -91,6 +146,7 @@ Distributed derivatives must preserve:
 - OpenStreetMap/OpenMapTiles/OpenFreeMap attribution;
 - Photon/OSM search attribution;
 - Mictronics/ODC-By/DbCL notices;
+- country-allocation source notices;
 - applicable NOAA/NWS/AWC attribution and source identification.
 
 See the repository
@@ -102,6 +158,7 @@ and canonical
 
 - Selected-flight route data: [#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
 - Airport/time-window boards: [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
+- Aircraft/vessel photos: [#79](https://github.com/vasilyevstan/LiveTrafficStan/issues/79)
 
 No callsign inference, scraping, visible-aircraft-generated board, or client-side
 secret is used as a workaround.
