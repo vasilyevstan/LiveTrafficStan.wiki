@@ -1,6 +1,7 @@
 # Roadmap and GitHub Issue Index
 
-V1.5.0 is released. Remaining work stays in detailed GitHub Issues and explicit
+V1.5.3 is released and publicly deployed. Remaining work stays in detailed
+GitHub Issues and explicit
 blockers rather than being silently expanded.
 
 ## Delivered through V1.2
@@ -76,31 +77,48 @@ V1.4.1 was promoted through
   explicit exact-identity lookup, rolling attempt guard, and current-tab cache;
   production enablement remains separately blocked by #44.
 - [#79 Rights-compliant photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/79):
-  the direct exact-ICAO24 aircraft-photo foundation is delivered and tested;
-  production origin/terms evidence and vessel-photo rights remain open.
+  the direct exact-ICAO24 aircraft-photo foundation was delivered and tested;
+  production activation followed in V1.5.3.
 
 V1.5.0 was promoted through
 [release PR #89](https://github.com/vasilyevstan/LiveTrafficStan/pull/89) at
 [`1b67bdb`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1b67bdb9faaff82ec313a356cc779b4b9e474d2d).
 
+## Delivered in V1.5.2 and V1.5.3
+
+- Aircraft hover/details show reported altitude in the active unit system, and
+  vessels show speed in both km/h and knots while preserving truthful
+  unreported values.
+- [#90 Fine-pointer aircraft photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/90):
+  one exact-ICAO24 direct Planespotters lookup after a 500 ms dwell, with race
+  protection and no traffic-scheduler changes.
+- [#79 Aircraft photo authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/79):
+  official browser policy, exact-origin CORS, exact thumbnail origins, visible
+  credit/source link, and no provider persistence were verified; the issue is
+  closed.
+- [#39 Cloudflare production authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/39):
+  Workers Free production, exact-SHA smoke, browser acceptance, and real
+  prior-version rollback/restoration were completed; the issue is closed.
+- [#5 Aircraft search and static airport context](https://github.com/vasilyevstan/LiveTrafficStan/issues/5):
+  delivered scope is closed; operational boards remain solely in #46.
+
+Current production is <https://livetrafficstan.syntal.workers.dev> at exact
+`main` `6d132907525f4f1479ae2b4f94485d76c151b86a`, Cloudflare version
+`5b17eeb9-e6ad-4720-8a8e-c52725b18aba`.
+
 ## Partially delivered and explicitly blocked
 
 - [#11 Hosting and deployment](https://github.com/vasilyevstan/LiveTrafficStan/issues/11):
-  CI, deploy-ready Cloudflare Worker/static assets, strict proxying, cache
-  rules, smoke, operations, and rollback guidance are delivered. Public
-  deployment remains blocked by
-  [#39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
+  public hosting, strict proxying, smoke, browser acceptance, and real rollback
+  are delivered. It remains open only for reliable ADSB.lol access from shared
+  Cloudflare Worker egress.
 - [#44 Route production authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/44):
   guarded code and bounded evaluation are delivered; production enablement
   still needs account-specific display/retention/attribution evidence.
-- [#5 Aircraft search, airports, and boards](https://github.com/vasilyevstan/LiveTrafficStan/issues/5):
-  local aircraft search and OurAirports context are delivered; operational
-  boards remain blocked by
-  [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46).
-- [#79 Aircraft/vessel photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/79):
-  aircraft code is delivered but production-disabled pending dated terms and
-  exact-origin CORS evidence; vessel photos still need an exact-IMO reviewed
-  rights manifest.
+- [#46 Airport boards](https://github.com/vasilyevstan/LiveTrafficStan/issues/46):
+  no provider/account/terms/budget/sample set is authorized.
+- [#114 Vessel photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/114):
+  requires an exact-IMO rights-cleared provider or manually reviewed manifest.
 
 ## Roadmap principles
 

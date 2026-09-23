@@ -53,9 +53,11 @@ below one knot; unknown speed stays neutral. Selection uses a neutral halo.
 This replaces ordinary altitude/state circles that obscured the marker and
 mixed unrelated meanings.
 
-Fine-pointer hover summarizes only already-loaded fields and makes no provider
-or enrichment request. Aircraft show callsign/type/registration fallback;
-vessels show name/flag/**AIS destination**, not an inferred complete route.
+Fine-pointer hover summarizes already-loaded fields. Aircraft show
+callsign/type/registration fallback; vessels show name/flag/**AIS
+destination**, not an inferred complete route. The one deliberate exception is
+the production-enabled aircraft-photo path after a 500 ms dwell; it remains
+isolated from traffic schedulers and other enrichment.
 
 ### Country and vessel units are presentation-only enrichment
 
@@ -88,26 +90,29 @@ exact live identity, a server-held key, one global attempt guard, and bounded
 current-tab success reuse. It remains unavailable in production until #44
 records account-specific display, attribution, retention, and sample evidence.
 
-### Direct photo code does not imply production authorization
+### Aircraft photos use the direct browser boundary
 
-The aircraft-photo foundation is disabled by default and follows the
-Planespotters direct-browser/no-proxy contract. It remains unavailable in
-production until #79 records dated API terms and successful exact-origin CORS
-evidence. Vessel photos require a separate exact-IMO, manually reviewed rights
-manifest.
+The checked-in aircraft-photo default remains false, but the protected
+production build enables the Planespotters direct-browser/no-proxy contract.
+Exact-origin CORS, unchanged provider thumbnail loading, visible credit/source
+linking, bounded tab-only JSON, and absence from persistent/cache storage are
+verified. Vessel photos require a separate exact-IMO, manually reviewed rights
+source or manifest in #114.
 
 ### Evidence-backed external blockers
 
-Public deployment is not claimed without permanent Cloudflare credentials.
-Route and photo production flags remain off without their provider evidence.
-Airport boards remain absent without an authorized source. The measurable
-blockers are #39, #44, #46, and #79.
+Public Cloudflare deployment and aircraft photos are now proven. The remaining
+measurable blockers are reliable ADSB.lol access from shared Cloudflare egress
+in #11, route authorization in #44, airport boards in #46, and vessel photos
+in #114.
 
-### Strict edge boundary
+### Strict edge boundary and rollback
 
 Cloudflare Worker routes are fixed, input validated, response bounded, and not
 general forwarders. Deployment requires exact current `main`, protected
-credentials, serialized production execution, and post-deploy smoke.
+credentials, serialized production execution, and post-deploy smoke. Rollback
+uses the same protected production lock, exact version/source inputs, current
+smoke policy, and a required restoration operation.
 
 ### Private history is explicit, local, and bounded
 
@@ -141,7 +146,10 @@ deleting preferences or IndexedDB history.
 ## Known limitations
 
 - Public providers offer no application SLA.
-- Public production deployment remains blocked by #39.
+- Production is live on Workers Free at
+  `https://livetrafficstan.syntal.workers.dev`.
+- ADSB.lol may intermittently return `429` to shared Cloudflare Worker egress;
+  the UI reports aircraft unavailable and does not synthesize an empty success.
 - Digitraffic is regionally focused and sends one global MQTT stream.
 - A view needing more than a 100 km enclosing query pauses live context.
 - Photon sees explicitly submitted search text and normal network metadata.
@@ -150,8 +158,8 @@ deleting preferences or IndexedDB history.
 - AWC coverage depends on reporting stations and the pinned airport projection.
 - Selected-flight route code is present but production-disabled until #44 is
   satisfied.
-- Aircraft photos are production-disabled, and vessel photos are absent, until
-  #79 is satisfied.
+- Aircraft photos are production-enabled; vessel photos remain absent pending
+  #114.
 - No airport arrival/departure boards until #46 is satisfied.
 - Private history is device/origin-local only; there is no export, account,
   cloud backup, synchronization, or shared history.
@@ -171,7 +179,7 @@ Provider, deployment, map, and enrichment changes must preserve:
 - one-shot location privacy and explicit search disclosure;
 - one persistent MapLibre lifecycle;
 - complete property retention across incremental source updates;
-- truthful shape/altitude/motion separation and request-free hover;
+- truthful shape/altitude/motion separation and request-bounded photo hover;
 - request-free country allocation and presentation-only dual vessel speed;
 - exact-first input handling and transient cluster identity;
 - compact task ownership, deterministic focus return, and reachable urgent/

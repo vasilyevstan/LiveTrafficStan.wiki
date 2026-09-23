@@ -37,21 +37,24 @@ npm run check:deploy
 git diff --check
 ```
 
-V1.5.0 release evidence:
+V1.5.3 current validation evidence:
 
-- 92 Vitest files passed.
-- 529 tests passed.
+- 95 Vitest files passed.
+- 545 tests passed.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, airport, and port integrity checks
   passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
-- Release PR validation:
-  [run 35762032646](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35762032646).
 - Exact released-`main` validation:
-  [run 35762138798](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35762138798).
+  [run 35922291298](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922291298).
+- Exact production deployment and smoke:
+  [run 35922373328](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922373328).
+- Prior-version rollback and current-version restoration:
+  [run 35922516989](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922516989) and
+  [run 35922782775](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922782775).
 - Exact ancestry-synchronized `dev` validation:
-  [run 35762305300](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35762305300).
+  [run 35925375394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35925375394).
 
 ## Production preview
 
@@ -63,7 +66,7 @@ npm run preview -- --host 127.0.0.1
 Use the production preview for browser acceptance so emitted chunks, worker
 asset, CSS, and lazy datasets match the release build.
 
-## V1.5.0 browser acceptance
+## V1.5.3 browser acceptance
 
 Check at minimum:
 
@@ -104,10 +107,11 @@ Check at minimum:
   hulls, stopped-only red dots, neutral selected halos, and no ordinary
   altitude/state circles;
 - fine-pointer aircraft/vessel hover summaries, safe provider text, popup
-  cleanup, and zero hover-triggered provider/enrichment/cache work;
-- disabled-by-default photo fixture acceptance: explicit request only,
-  exact unchanged URL/credit/source-link behavior, bounded tab cache, race and
-  failure isolation, HISTORY exclusion, and no persisted provider data;
+  cleanup, and no traffic/provider scheduler change;
+- production-enabled photo acceptance: explicit selected-detail request or
+  500 ms aircraft hover dwell, exact unchanged URL/credit/source-link behavior,
+  bounded tab cache, race and failure isolation, HISTORY exclusion, exact
+  thumbnail-origin allowlisting, and no persisted provider data;
 - exact route E2E: selection made zero requests, Find route made one,
   close/reselect reused the current-tab cache, and Refresh route made one
   deliberate fresh request;
@@ -127,8 +131,14 @@ Measured release examples:
 - Desktop, 390x844, and 390x568 retained one map and no map error.
 - Actual released V1.4.1-to-V1.5.0 PWA update, rollback, failed install, and
   retirement passed; retirement preserved exact preferences, history settings,
-  full IndexedDB records, and unrelated caches before normal V1.5.0 was
+  full IndexedDB records, and unrelated caches before the normal application was
   restored.
+- Fresh restored production acceptance rendered one 1280x900 MapLibre canvas,
+  loaded OpenFreeMap and Digitraffic, showed 32 ships with the marine stream
+  connected, observed the exact current release header, and reported no page
+  exception.
+- Exact-origin Planespotters acceptance returned HTTP 200, preserved the source
+  page, and rendered the unchanged 200x137 provider thumbnail.
 
 Existing external OpenFreeMap font-range 404 responses may appear; they are not
 application diagnostics.

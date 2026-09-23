@@ -14,12 +14,18 @@ data retain their own terms and attribution.
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 | Selected-flight route evaluation | aviationstack | Explicit fixed same-origin route; disabled for production pending account-specific authorization |
-| Selected-aircraft photo evaluation | Planespotters Photo API | Explicit direct browser request and provider-hosted image; disabled for production pending terms/CORS evidence |
+| Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
 
 V1.5 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
 It retains Digitraffic after dated global-AIS evaluation because no authorized
 alternative proved a compatible improvement. Digitraffic is regionally focused
 and empty output is not presented as a global coverage statement.
+
+ADSB.lol intermittently returns HTTP `429` to Cloudflare's shared Worker
+egress even when the same bounded request succeeds from a residential
+connection. The UI reports aircraft unavailable rather than an empty snapshot.
+No spoofed client identity, public relay, shared live cache, or unlicensed
+provider swap is used. Reliable production access remains tracked in #11.
 
 ## Bundled immutable datasets
 
@@ -81,27 +87,30 @@ current-tab cache; **Refresh route** deliberately makes a new attempt.
 Production remains disabled because the account-specific public-display,
 attribution, retention, combination, and sample evidence in
 [#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44) is incomplete.
-The implementation and bounded evaluation do not grant broader use rights.
+The implementation and **2 of 10** bounded evaluation calls do not grant
+broader use rights.
 
-## Selected-aircraft photos: disabled Planespotters foundation
+## Selected-aircraft photos: enabled direct Planespotters path
 
-The released code also contains a disabled-by-default exact-ICAO24
-Planespotters path. No request occurs on selection or in HISTORY. After
-**Load aircraft photo**, the browser calls the provider directly, accepts only
-the documented API/CDN/photo-page origins, keeps returned URLs unchanged,
-loads the image from the provider CDN, and shows visible photographer credit
-with a plain source-page link.
+The checked-in feature default is false, while the protected production build
+enables the exact-ICAO24 Planespotters path. No request occurs on selection or
+in HISTORY. A selected-details **Load aircraft photo** action or a 500 ms
+fine-pointer hover dwell calls the provider directly. The browser accepts only
+the exact API, `cdn.planespotters.net`, `t.plnspttrs.net`, and photo-page
+origins, keeps returned URLs unchanged, loads the image from the provider CDN,
+and shows visible photographer credit with a plain source-page link.
 
 The application does not proxy, rehost, transform, or persist image bytes.
 Successful/no-photo JSON may remain in a 32-entry, one-hour current-tab cache;
 it is never written to Web Storage, IndexedDB, the Service Worker, Worker
 Cache, KV, or R2.
 
-Production remains disabled. The API-specific terms page has no visible
-revision date, and the bounded browser-origin probe did not expose a readable
-CORS response. A Worker proxy is not an authorized workaround. Exact enablement
-criteria and the separate exact-IMO vessel-photo manifest requirement remain in
-[#79](https://github.com/vasilyevstan/LiveTrafficStan/issues/79).
+Official policy review confirmed that keyless public/free browser use does not
+require membership, email, provider contact, or prior written approval. Fresh
+exact-production-origin acceptance returned HTTP 200 and rendered the unchanged
+provider thumbnail directly. A Worker proxy remains unnecessary and
+prohibited. The separate exact-IMO vessel-photo source/manifest requirement is
+tracked in [#114](https://github.com/vasilyevstan/LiveTrafficStan/issues/114).
 
 ## Aviation weather
 
@@ -156,9 +165,10 @@ and canonical
 
 ## Explicit authorization blockers
 
+- Reliable ADSB.lol production access: [#11](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
 - Selected-flight route data: [#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
 - Airport/time-window boards: [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
-- Aircraft/vessel photos: [#79](https://github.com/vasilyevstan/LiveTrafficStan/issues/79)
+- Vessel photos: [#114](https://github.com/vasilyevstan/LiveTrafficStan/issues/114)
 
 No callsign inference, scraping, visible-aircraft-generated board, or client-side
 secret is used as a workaround.

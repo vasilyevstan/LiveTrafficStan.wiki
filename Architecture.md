@@ -94,14 +94,16 @@ and returns sanitized fields. Successful exact-identity routes may remain in a
 enter Web Storage, IndexedDB, history, the Service Worker, or a shared Worker
 cache.
 
-Selected-aircraft photos are also disabled by default, but deliberately bypass
-the Worker. After explicit **Load aircraft photo**, one direct browser request
-uses the selected six-character ICAO24. Only the documented Planespotters API,
-CDN, and photo-page origins are accepted; URLs remain unchanged, the image
-loads from the provider CDN, and visible photographer credit links to the
-source page. Successful/no-photo JSON may remain in a 32-entry, one-hour
-current-tab cache. Image bytes and provider data are never rehosted or
-persisted by the application.
+Selected-aircraft photos deliberately bypass the Worker. Production enables
+the client feature while the checked-in default remains false. An explicit
+**Load aircraft photo** action or a 500 ms fine-pointer hover dwell makes one
+direct browser request using the six-character ICAO24. Only the exact
+Planespotters API, `cdn.planespotters.net`, `t.plnspttrs.net`, and photo-page
+origins are accepted; URLs remain unchanged, the image loads from the provider
+CDN, and visible photographer credit links to the source page.
+Successful/no-photo JSON may remain in a 32-entry, one-hour current-tab cache.
+Image bytes and provider data are never rehosted or persisted by the
+application.
 
 ## Weather lifecycle
 
@@ -196,13 +198,20 @@ validated before upstream access; targets are fixed in source; the
 aviationstack secret never enters browser assets. The route Durable Object
 stores only accepted-attempt timestamps, never identity or route data.
 
-The workflow builds, dry-runs, deploys exact current `main`, and runs production
-smoke. It can explicitly select the one-time `pwa-retirement` artifact before a
-pre-PWA rollback. Actual public deployment remains blocked by authorized permanent
-`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in
-[Issue #39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
-The route flag stays false pending #44, and the client-only photo flag stays
-false pending #79.
+The protected deployment workflow builds, dry-runs, deploys exact current
+`main`, and runs production smoke at
+<https://livetrafficstan.syntal.workers.dev>. It can explicitly select the
+one-time `pwa-retirement` artifact before a pre-PWA rollback.
+
+A separate protected rollback workflow shares the same serialized production
+lock, verifies current-main and target ancestry, rebuilds the target source,
+restores an exact recorded Cloudflare version, and requires current smoke
+policy to pass. V1.5.3 has been rolled back to
+`479159aa-20a6-4cb7-adc6-26dd95a1f7f7` and restored to
+`5b17eeb9-e6ad-4720-8a8e-c52725b18aba`.
+
+The route flag stays false pending #44. The client-only aircraft-photo flag is
+true in production; vessel photos remain absent pending #114.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

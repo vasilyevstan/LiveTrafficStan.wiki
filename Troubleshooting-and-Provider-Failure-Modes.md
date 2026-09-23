@@ -30,7 +30,7 @@ Zoom in or reduce tilt. Do not expect clamped partial coverage.
 
 ## Selected traffic disappears after click or tap
 
-V1.5.0 preserves every rendered traffic property and the exact camera through
+V1.5.3 preserves every rendered traffic property and the exact camera through
 selection-driven and ordinary incremental source updates. A selected aircraft
 or vessel should retain its marker, halo, details, and observed trail.
 
@@ -45,11 +45,11 @@ First distinguish an intentional eligibility change:
 If an otherwise eligible marker disappears on selection or refresh, confirm
 that an installed waiting update has been activated with **REFRESH APP**, then
 record the entity ID, input method, theme, layer/filter state, and whether
-details also closed. Treat recurrence on V1.5.0 as a regression.
+details also closed. Treat recurrence on V1.5.3 as a regression.
 
 ## Aircraft or vessel state looks wrong
 
-V1.5.0 does not use ordinary altitude/state circles around traffic.
+V1.5.3 does not use ordinary altitude/state circles around traffic.
 
 - Aircraft altitude is encoded by one of five theme-aware colors.
 - Aircraft and vessels use distinct wing/hull silhouettes.
@@ -59,9 +59,10 @@ V1.5.0 does not use ordinary altitude/state circles around traffic.
   dot.
 - Selection uses a neutral halo.
 
-On a fine pointer, hover should show only a short already-loaded summary.
-Vessel text says **AIS destination**, not route. Hover must not start route,
-metadata, photo, provider, reconnect, polling, or cache work.
+On a fine pointer, hover shows a short summary. Vessel text says **AIS
+destination**, not route. Hover must not start route, metadata, traffic
+provider, reconnect, or polling work. The isolated exception is aircraft photo
+loading after a 500 ms dwell when the production photo flag is enabled.
 
 ## Flight route is unavailable
 
@@ -82,15 +83,16 @@ Issue, screenshot, or source file. Public enablement remains blocked by #44.
 
 ## Aircraft photo is unavailable
 
-The photo feature is also production-disabled by default. In an explicitly
-enabled fixture/evaluation build, selection still makes no request; the user
-must activate **Load aircraft photo** for a valid ICAO24.
+Aircraft photos are enabled in production. Selection alone makes no request.
+The user can activate **Load aircraft photo** for a valid ICAO24, or sustain a
+500 ms fine-pointer hover over a live aircraft.
 
 The browser calls Planespotters directly. A CORS failure, no-photo result,
 throttle, timeout, invalid response, or selection race remains local to the
-photo card. Do not proxy/rehost the image or rewrite returned URLs. Production
-enablement remains blocked by #79, and vessel photos require separate exact
-identity and licensing evidence.
+photo surface. Do not proxy/rehost the image or rewrite returned URLs. Current
+accepted image origins are exactly `cdn.planespotters.net` and
+`t.plnspttrs.net`; wildcard provider domains are rejected. Vessel photos
+require the separate exact-identity and licensing evidence in #114.
 
 ## Aircraft is waiting or rate-limited
 
@@ -101,6 +103,20 @@ identity and licensing evidence.
 
 The current cached display may remain visible while the next eligible request
 waits.
+
+## Aircraft is unavailable in Cloudflare production
+
+ADSB.lol can return HTTP `429` to Cloudflare's globally shared Worker egress
+while the same bounded request succeeds from a normal residential connection.
+LiveTrafficStan preserves that status as **Aircraft unavailable**; it does not
+turn it into an empty successful snapshot.
+
+This is not fixed by changing User-Agent, spoofing client IP headers, adding a
+public CORS relay, or rotating through other users' infrastructure. The current
+provider review found no free, rights-compatible, coverage-adequate replacement
+that is reachable from Workers egress. Issue #11 tracks provider allowlisting
+or API-key access. Marine, map, search, weather, static context, history, and
+aircraft photos remain independently usable.
 
 ## Marine data is empty or disconnected
 
@@ -266,15 +282,28 @@ and 390x568 a map strip must remain touchable.
 If the panels cover the full map, record viewport size, panel bounds, and the
 attempted touch coordinates as a regression.
 
-## Production deployment is unavailable
+## Production deployment or rollback failed
 
-The repository is deploy-ready but public deployment is not complete until
-protected permanent Cloudflare account/token values exist. See
-[#39](https://github.com/vasilyevstan/LiveTrafficStan/issues/39).
+Production is live at <https://livetrafficstan.syntal.workers.dev> on Workers
+Free. Deployment and rollback both use the protected `production` environment
+and shared `production-deployment` concurrency lock.
+
+The deployment workflow requires exact current `main`, rebuilds and dry-runs
+the artifact, publishes one Worker/Static Assets version, and runs exact-bundle
+smoke. The rollback workflow requires current-main and target-source SHAs, an
+ancestor target, a recorded Cloudflare version ID, target artifact/flags, and
+the same smoke policy.
+
+Cloudflare can report success before every edge serves the new Static Assets or
+Worker release. Current smoke uses bounded 0/1/2/4/8-second propagation checks
+through static responses and a locally rejected Worker request; it still makes
+only one live aircraft-provider request.
 
 Do not place Cloudflare credentials in `VITE_*` variables, source, client
-assets, screenshots, logs, or Issue comments. Local Vite and production preview
-remain supported.
+assets, screenshots, logs, or Issue comments. If a rollback smoke fails after
+the version command succeeds, verify the exact release header and rerun the
+same serialized restoration operation after propagation. Never leave
+production on the older version merely to preserve evidence.
 
 Canonical runbook:
 [docs/troubleshooting.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md).

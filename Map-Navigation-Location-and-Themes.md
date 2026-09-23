@@ -54,7 +54,7 @@ provider timing, and connections.
 
 ## Traffic visual grammar
 
-V1.5.0 separates identity, altitude, motion, and selection without surrounding
+V1.5.3 separates identity, altitude, motion, and selection without surrounding
 ordinary traffic in large state circles:
 
 - four aircraft silhouettes communicate bounded provider-reported aircraft
@@ -123,7 +123,7 @@ scheduling, or connections. Explicit Close, committed navigation, mutually
 exclusive context selection, layer/filter exclusion, and true removal still
 clear selection intentionally.
 
-V1.5.0 uses two task-based surfaces:
+V1.5.3 uses two task-based surfaces:
 
 - **Operations** keeps Center, Aircraft, and Ships visible;
 - **Location & Settings** keeps the one mounted location input,

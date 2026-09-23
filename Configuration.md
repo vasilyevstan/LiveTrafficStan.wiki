@@ -48,8 +48,10 @@ Planespotters directly from the browser.
 - `Retry-After` and newer deadlines remain authoritative.
 - Four aircraft silhouettes use five altitude-color bands.
 - Selected country allocation is bundled and request-free.
-- Photo lookup is disabled by default; explicit exact-ICAO24 action only,
-  eight-second deadline, 32 KiB response cap, and 32-entry/one-hour tab cache.
+- Photo lookup is disabled in the checked-in default but enabled by the
+  production deployment. Selected details use an explicit action; fine-pointer
+  hover uses a 500 ms dwell. Both retain the eight-second deadline, 32 KiB
+  response cap, and 32-entry/one-hour tab cache.
 - Route lookup is disabled by default; explicit action only, ten-second client
   deadline, 16 KiB sanitized response cap, and 32-entry/six-hour success cache.
 
@@ -146,15 +148,17 @@ The checked-in workflow expects protected repository/environment values:
 - `CLOUDFLARE_API_TOKEN`
 
 These are deployment credentials, not `VITE_*` values. Never place them in
-client assets or commit them. Until the permanent authorized values are
-available, use local Vite or production preview and do not claim a public
-deployment.
+client assets or commit them. They are configured only in the protected
+`production` environment. The live Workers Free origin is
+<https://livetrafficstan.syntal.workers.dev>.
 
 Enabling the optional route path additionally requires the protected
 `AVIATIONSTACK_ACCESS_KEY`, Worker variable `AVIATIONSTACK_ENABLED=true`, and
 the `FLIGHT_ROUTE_QUOTA` Durable Object binding. Production must keep the route
-flag false until #44 passes. The direct aircraft-photo flag must remain false
-until #79 passes; it never uses a Worker secret or proxy.
+flag false until #44 passes. The dedicated key and quota binding exist, but
+both public route flags remain false. The direct aircraft-photo flag is true in
+production; it never uses a Worker secret or proxy. Vessel-photo authorization
+is tracked separately in #114.
 
 ## Local commands
 

@@ -2,7 +2,7 @@
 
 ## Visual direction
 
-V1.5.0 retains the restrained radar-inspired interface:
+V1.5.3 retains the restrained radar-inspired interface:
 
 - deep blue translucent semantic panels;
 - cyan borders, focus, and active states;
@@ -76,7 +76,7 @@ details lower left. At narrow widths:
 
 ## Semantic context beyond the canvas
 
-MapLibre's canvas is less accessible than ordinary DOM content. V1.5.0 adds
+MapLibre's canvas is less accessible than ordinary DOM content. V1.5.3 adds
 semantic local aircraft/vessel discovery, airport context, weather results, and
 detail panels outside the canvas. Country allocation, dual vessel-speed units,
 historical mode, and update/offline status are also expressed in semantic DOM

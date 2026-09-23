@@ -1,4 +1,4 @@
-# Product and V1.5.0 Scope
+# Product and V1.5.3 Scope
 
 ## Product goal
 
@@ -11,7 +11,7 @@ The product favors trustworthy fields, explicit provenance, privacy, and a
 small operational surface over speculative enrichment or a broad tracking
 platform.
 
-## V1.5.0 user flow
+## V1.5.3 user flow
 
 1. Open at the configured Tallinn fallback.
 2. Optionally use one rounded browser location as session Home.
@@ -31,8 +31,9 @@ platform.
 9. Search current aircraft or vessels locally, apply vessel filters, and inspect
    live details and observed trails. Selection keeps the same eligible marker
    rendered and leaves the camera unchanged through live source updates.
-10. On a fine pointer, hover for a short request-free summary. Aircraft show
-    callsign/type/registration; vessels show name/flag/AIS destination.
+10. On a fine pointer, hover for a short summary. Aircraft show
+    callsign/type/registration and, after a 500 ms dwell, may load one direct
+    exact-ICAO24 Planespotters photo; vessels show name/flag/AIS destination.
 11. Read request-free country allocation in selected details and vessel speed
     in km/h and knots.
 12. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
@@ -46,7 +47,7 @@ platform.
 16. Install the application shell. Offline startup never labels retained data
     live and never claims that external basemap tiles are cached.
 
-## Included in V1.5.0
+## Included in V1.5.3
 
 - Independent ADSB.lol and Digitraffic live providers.
 - Provider-safe full-canvas viewport acquisition and exact polygon filtering.
@@ -56,7 +57,8 @@ platform.
 - Four aircraft silhouettes in five theme-aware altitude colors, distinct
   vessel hulls, a neutral selected halo, and a small red stopped marker only
   for a valid reported speed below one knot.
-- Truthful request-free fine-pointer hover summaries with safe text insertion.
+- Truthful fine-pointer hover summaries with safe text insertion; only the
+  bounded aircraft-photo dwell may add an enrichment request.
 - Bundled offline ICAO24/MMSI country allocation in selected details.
 - Vessel speed in both km/h and knots.
 - Property-safe incremental MapLibre source updates that preserve selected
@@ -74,9 +76,12 @@ platform.
 - A disabled-by-default, explicit-action aviationstack route foundation with
   exact live identity matching, server-side secret isolation, a rolling global
   attempt guard, and a bounded successful-route current-tab cache.
-- A disabled-by-default, explicit-action direct Planespotters aircraft-photo
-  foundation with exact ICAO24 lookup, unchanged returned URLs, mandatory
-  credit/source link, and no image-byte persistence or proxying.
+- Production-enabled direct Planespotters aircraft photos through selected
+  details or a 500 ms fine-pointer dwell, with exact ICAO24 lookup, unchanged
+  returned URLs, mandatory credit/source link, and no image-byte persistence or
+  proxying.
+- Public Cloudflare Workers Free hosting with exact-main deployment smoke and
+  protected prior-version rollback/restoration.
 - Configurable selected trails with deterministic memory bounds.
 - Explicit opt-in, origin-local IndexedDB history with bounded retention,
   provider provenance, deletion, quota/corruption handling, and cross-tab
@@ -94,14 +99,12 @@ platform.
 
 ## Explicit non-goals and blockers
 
-V1.5.0 does not include:
+V1.5.3 does not include:
 
 - login, accounts, analytics, or a user database;
 - continuous location tracking or persisted Home coordinates;
 - production-enabled selected-flight origin/destination until #44 records
   account-specific public-display, attribution, retention, and sample evidence;
-- production-enabled aircraft photos until #79 records dated terms and an
-  exact approved-origin CORS result;
 - automatic vessel photos without an exact-IMO, rights-reviewed manifest;
 - arrivals/departures boards without an authorized airport/time-window source;
 - inferred routes, operators, port calls, boards, weather forecasts, or global
@@ -112,14 +115,14 @@ V1.5.0 does not include:
 - cached live/provider responses or an offline OpenFreeMap basemap;
 - a claim that retained historical observations are live while offline;
 - a general application backend or open forward proxy;
-- a claimed public deployment before permanent Cloudflare credentials exist.
+- a claim that public providers offer an availability SLA.
 
 Open external prerequisites are explicit:
 
-- [#39 Cloudflare production authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/39)
+- [#11 reliable ADSB.lol production access](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
 - [#44 selected-flight route authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
 - [#46 airport-board authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
-- [#79 aircraft/vessel photo authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/79)
+- [#114 vessel-photo authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/114)
 
 ## Data-integrity principles
 
@@ -139,10 +142,16 @@ Open external prerequisites are explicit:
 
 ## Released version
 
-V1.5.0 is published at
-[`1b67bdb`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1b67bdb9faaff82ec313a356cc779b4b9e474d2d)
-through release PR [#89](https://github.com/vasilyevstan/LiveTrafficStan/pull/89).
-The released tree is
-`7f8a785dc87fea7b1c49260124558b2ba84983d4`; exact `main` validation run
-[35762138798](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35762138798)
-passed.
+V1.5.3 is live at <https://livetrafficstan.syntal.workers.dev>.
+
+- exact `main`:
+  [`6d13290`](https://github.com/vasilyevstan/LiveTrafficStan/commit/6d132907525f4f1479ae2b4f94485d76c151b86a);
+- exact-main validation:
+  [35922291298](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922291298);
+- deployment and smoke:
+  [35922373328](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922373328);
+- Cloudflare version:
+  `5b17eeb9-e6ad-4720-8a8e-c52725b18aba`;
+- rollback/restoration proof:
+  [35922516989](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922516989) and
+  [35922782775](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922782775).
