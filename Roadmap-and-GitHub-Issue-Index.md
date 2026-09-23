@@ -102,9 +102,11 @@ V1.5.0 was promoted through
 - [#5 Aircraft search and static airport context](https://github.com/vasilyevstan/LiveTrafficStan/issues/5):
   delivered scope is closed; operational boards remain solely in #46.
 
-Current production is <https://livetrafficstan.syntal.workers.dev> at exact
-`main` `6d132907525f4f1479ae2b4f94485d76c151b86a`, Cloudflare version
-`5b17eeb9-e6ad-4720-8a8e-c52725b18aba`.
+Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
+application source `6d132907525f4f1479ae2b4f94485d76c151b86a`,
+Cloudflare version `5b17eeb9-e6ad-4720-8a8e-c52725b18aba`. Later
+documentation-only repository commits do not change that artifact; the public
+release header identifies the running source.
 
 ## Partially delivered and explicitly blocked
 

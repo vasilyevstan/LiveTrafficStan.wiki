@@ -144,9 +144,9 @@ Open external prerequisites are explicit:
 
 V1.5.3 is live at <https://livetrafficstan.syntal.workers.dev>.
 
-- exact `main`:
+- deployed application source:
   [`6d13290`](https://github.com/vasilyevstan/LiveTrafficStan/commit/6d132907525f4f1479ae2b4f94485d76c151b86a);
-- exact-main validation:
+- application-source validation:
   [35922291298](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922291298);
 - deployment and smoke:
   [35922373328](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922373328);
@@ -155,3 +155,9 @@ V1.5.3 is live at <https://livetrafficstan.syntal.workers.dev>.
 - rollback/restoration proof:
   [35922516989](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922516989) and
   [35922782775](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922782775).
+
+Repository documentation later advanced to `main`
+[`9f2e739`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f2e73923dbd210f3ed1bcff260a7178b8efcf69)
+and synchronized `dev`
+[`e6b493b`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e6b493bda7028e8a8f49a098ccfa6567b544acdc)
+without changing the deployed application artifact.

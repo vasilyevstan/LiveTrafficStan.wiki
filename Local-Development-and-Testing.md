@@ -53,8 +53,10 @@ V1.5.3 current validation evidence:
 - Prior-version rollback and current-version restoration:
   [run 35922516989](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922516989) and
   [run 35922782775](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922782775).
+- Documentation-only `main` validation:
+  [run 35927124849](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35927124849).
 - Exact ancestry-synchronized `dev` validation:
-  [run 35925375394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35925375394).
+  [run 35927264565](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35927264565).
 
 ## Production preview
 

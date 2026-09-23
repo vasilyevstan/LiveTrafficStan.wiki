@@ -109,9 +109,10 @@ and visible attribution.
 
 Current V1.5.3 production:
 
-- exact `main`: [`6d13290`](https://github.com/vasilyevstan/LiveTrafficStan/commit/6d132907525f4f1479ae2b4f94485d76c151b86a);
-- tree: `78533479c6e1306803264979f95b1d27d93f9ba4`;
-- exact-main validation:
+- deployed application source:
+  [`6d13290`](https://github.com/vasilyevstan/LiveTrafficStan/commit/6d132907525f4f1479ae2b4f94485d76c151b86a);
+- deployed application tree: `78533479c6e1306803264979f95b1d27d93f9ba4`;
+- application-source validation:
   [35922291298](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922291298);
 - production deployment and smoke:
   [35922373328](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922373328);
@@ -121,10 +122,18 @@ Current V1.5.3 production:
   [35922516989](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922516989);
 - restoration and matching smoke:
   [35922782775](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922782775).
-- ancestry-synchronized persistent `dev`:
-  [`d642c30`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d642c3066770e1ce8fc81a34083f08e0c907c87b),
+- documentation-only repository `main`:
+  [`9f2e739`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f2e73923dbd210f3ed1bcff260a7178b8efcf69),
   validated by
-  [35925375394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35925375394).
+  [35927124849](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35927124849);
+- ancestry-synchronized persistent `dev`:
+  [`e6b493b`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e6b493bda7028e8a8f49a098ccfa6567b544acdc),
+  validated by
+  [35927264565](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35927264565).
+
+The documentation-only commits do not change the deployed artifact. The public
+`X-LiveTrafficStan-Release` header continues to identify the running
+application source.
 
 Remaining explicit work is limited to reliable ADSB.lol access from shared
 Cloudflare egress in #11, selected-flight route authorization in #44,
