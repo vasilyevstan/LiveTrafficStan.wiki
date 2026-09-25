@@ -14,8 +14,7 @@ provider credential to the browser.
 | `VITE_MAP_DARK_STYLE_URL` | OpenFreeMap Dark | Dark style |
 | `VITE_AIRCRAFT_ENDPOINT` | `/api/aircraft` | Same-origin aircraft proxy |
 | `VITE_AIRCRAFT_PHOTO_ENABLED` | `false` | Exact `true` enables only the direct-browser Planespotters evaluation UI |
-| `VITE_FLIGHT_ROUTE_ENABLED` | `false` | Exact `true` exposes selected-flight lookup in the browser |
-| `VITE_FLIGHT_ROUTE_ENDPOINT` | `/api/flight-route` | Root-relative same-origin route endpoint |
+| `VITE_FLIGHT_ROUTE_ENABLED` | `true` | Exact `false` hides explicit ADSB.lol plausible-route lookup |
 | `VITE_GEOCODER_ENDPOINT` | `https://photon.komoot.io/api/` | Explicit-submit Photon search |
 | `VITE_WEATHER_ENDPOINT` | `/api/weather/metar` | Same-origin METAR proxy |
 | `VITE_MARINE_MQTT_ENDPOINT` | Fintraffic secure WebSocket MQTT | Live vessel updates |
@@ -27,10 +26,11 @@ weather overrides are rejected before station IDs are sent. The aircraft
 endpoint accepts HTTPS or a root-relative path; production uses the checked-in
 same-origin proxy.
 
-The flight-route endpoint must also be root-relative and same-origin. The
-browser flag cannot enable the Worker by itself. `VITE_AIRCRAFT_PHOTO_ENABLED`
-contains no credential and adds no proxy; enabled photo evaluation requests
-Planespotters directly from the browser.
+The plausible-route source URL is fixed in application code at the ADSB.lol
+standing-data origin and is not environment-selectable. The route flag adds no
+Worker route or credential. `VITE_AIRCRAFT_PHOTO_ENABLED` likewise contains no
+credential and adds no proxy; enabled photo evaluation requests Planespotters
+directly from the browser.
 
 ## Checked-in operational defaults
 
@@ -52,8 +52,9 @@ Planespotters directly from the browser.
   production deployment. Selected details use an explicit action; fine-pointer
   hover uses a 500 ms dwell. Both retain the eight-second deadline, 32 KiB
   response cap, and 32-entry/one-hour tab cache.
-- Route lookup is disabled by default; explicit action only, ten-second client
-  deadline, 16 KiB sanitized response cap, and 32-entry/six-hour success cache.
+- Plausible route lookup is enabled by default; explicit action only,
+  ten-second client deadline, 32 KiB response cap, local great-circle
+  plausibility validation, and 32-entry/six-hour success cache.
 
 ### Traffic motion and vessel presentation
 
@@ -119,14 +120,15 @@ Disable remove rows atomically; no user history is uploaded.
 
 The application does not persist browser Home/location, search text/results,
 selected objects, provider state, playback position, METAR, static metadata,
-country allocation, flight routes, photo JSON/URLs/credit/image bytes, an
+country allocation, plausible routes, photo JSON/URLs/credit/image bytes, an
 automatic camera, or the open/closed state of either More disclosure. Typed
 search state survives disclosure switching only while the application remains
 mounted.
 
-Successful selected-flight routes may remain only in the current tab's bounded
-memory cache. Successful/no-photo Planespotters JSON may likewise remain only
-in its bounded current-tab cache. Neither cache survives a tab close.
+Successful selected-aircraft plausible routes may remain only in the current
+tab's bounded memory cache. Successful/no-photo Planespotters JSON may
+likewise remain only in its bounded current-tab cache. Neither cache survives
+a tab close.
 
 ## Installable shell
 
@@ -152,13 +154,13 @@ client assets or commit them. They are configured only in the protected
 `production` environment. The live Workers Free origin is
 <https://livetrafficstan.syntal.workers.dev>.
 
-Enabling the optional route path additionally requires the protected
-`AVIATIONSTACK_ACCESS_KEY`, Worker variable `AVIATIONSTACK_ENABLED=true`, and
-the `FLIGHT_ROUTE_QUOTA` Durable Object binding. Production must keep the route
-flag false until #44 passes. The dedicated key and quota binding exist, but
-both public route flags remain false. The direct aircraft-photo flag is true in
-production; it never uses a Worker secret or proxy. Vessel-photo authorization
-is tracked separately in #114.
+Plausible routes require no secret, Worker variable, or runtime storage. The
+protected production build keeps `VITE_FLIGHT_ROUTE_ENABLED=true` and reads the
+fixed ADSB.lol standing-data origin directly from the browser. The deleted
+`FlightRouteQuota` declaration in `wrangler.jsonc` is lifecycle-only metadata
+for retiring the obsolete namespace; no runtime binding or class exists. The
+direct aircraft-photo flag is also true in production and never uses a Worker
+secret or proxy. Vessel-photo authorization is tracked separately in #114.
 
 ## Local commands
 

@@ -1,4 +1,4 @@
-# Product and V1.5.3 Scope
+# Product and V1.6.0 Scope
 
 ## Product goal
 
@@ -11,7 +11,7 @@ The product favors trustworthy fields, explicit provenance, privacy, and a
 small operational surface over speculative enrichment or a broad tracking
 platform.
 
-## V1.5.3 user flow
+## V1.6.0 user flow
 
 1. Open at the configured Tallinn fallback.
 2. Optionally use one rounded browser location as session Home.
@@ -36,18 +36,22 @@ platform.
     exact-ICAO24 Planespotters photo; vessels show name/flag/AIS destination.
 11. Read request-free country allocation in selected details and vessel speed
     in km/h and knots.
-12. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
+12. For an eligible selected aircraft, explicitly choose **Find plausible
+    route** to request one callsign-based ADSB.lol/VRS standing-data route.
+    Treat a plausible result as context, never as a filed plan, schedule, or
+    operational status.
+13. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
-13. Optionally enable private local history, enter a frozen historical range,
+14. Optionally enable private local history, enter a frozen historical range,
     scrub or play it at 0.5×/1×/2×/4×, and return to live in one action.
-14. Choose Metric or aviation/nautical presentation and save allowlisted
+15. Choose Metric or aviation/nautical presentation and save allowlisted
     preferences without saving Home, search text, selection, or history.
-15. Explicitly create a rounded share fragment for the current camera and
+16. Explicitly create a rounded share fragment for the current camera and
     supported controls. Opening a link does not save it.
-16. Install the application shell. Offline startup never labels retained data
+17. Install the application shell. Offline startup never labels retained data
     live and never claims that external basemap tiles are cached.
 
-## Included in V1.5.3
+## Included in V1.6.0
 
 - Independent ADSB.lol and Digitraffic live providers.
 - Provider-safe full-canvas viewport acquisition and exact polygon filtering.
@@ -61,6 +65,9 @@ platform.
   bounded aircraft-photo dwell may add an enrichment request.
 - Bundled offline ICAO24/MMSI country allocation in selected details.
 - Vessel speed in both km/h and knots.
+- Exact reported `Sailing vessel` and `Pleasure craft` yacht treatment with
+  distinct silhouettes and moving/fresh/length eligibility; Digitraffic's
+  Class A-only source still excludes many smaller Class B yachts.
 - Property-safe incremental MapLibre source updates that preserve selected
   markers, halos, identity, details, trails, and exact camera state.
 - Operations and Location & Settings panels with native mutually exclusive
@@ -73,9 +80,10 @@ platform.
 - Optional bounded AWC METAR/SPECI observations.
 - Strict same-origin aircraft and weather Worker routes plus static asset cache
   rules and exact-SHA deployment workflow.
-- A disabled-by-default, explicit-action aviationstack route foundation with
-  exact live identity matching, server-side secret isolation, a rolling global
-  attempt guard, and a bounded successful-route current-tab cache.
+- A default-enabled, explicit-action plausible-route path using direct
+  credential-free ADSB.lol/VRS standing data, exact normalized callsign
+  identity, local great-circle plausibility, a 32 KiB response cap, and a
+  bounded successful-route current-tab cache.
 - Production-enabled direct Planespotters aircraft photos through selected
   details or a 500 ms fine-pointer dwell, with exact ICAO24 lookup, unchanged
   returned URLs, mandatory credit/source link, and no image-byte persistence or
@@ -99,12 +107,13 @@ platform.
 
 ## Explicit non-goals and blockers
 
-V1.5.3 does not include:
+V1.6.0 does not include:
 
 - login, accounts, analytics, or a user database;
 - continuous location tracking or persisted Home coordinates;
-- production-enabled selected-flight origin/destination until #44 records
-  account-specific public-display, attribution, retention, and sample evidence;
+- authoritative filed flight plans, date-specific schedules, diversion state,
+  arrival/departure status, or operational intent; the displayed route is
+  truthfully labeled **Plausible** standing-data context;
 - automatic vessel photos without an exact-IMO, rights-reviewed manifest;
 - arrivals/departures boards without an authorized airport/time-window source;
 - inferred routes, operators, port calls, boards, weather forecasts, or global
@@ -120,14 +129,14 @@ V1.5.3 does not include:
 Open external prerequisites are explicit:
 
 - [#11 reliable ADSB.lol production access](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
-- [#44 selected-flight route authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
 - [#46 airport-board authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
 - [#114 vessel-photo authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/114)
 
 ## Data-integrity principles
 
-- Never infer a route, operator, destination, port call, board, or weather
-  state from movement or empty results.
+- Never infer an operator, vessel destination, port call, board, or weather
+  state from movement or empty results. Never present a plausible standing
+  route as a filed or date-specific operational route.
 - Keep provider observation time, retrieval time, metadata age, and source age
   distinct.
 - Interpolate only between observed positions and stop at the newest report.
@@ -142,22 +151,22 @@ Open external prerequisites are explicit:
 
 ## Released version
 
-V1.5.3 is live at <https://livetrafficstan.syntal.workers.dev>.
+V1.6.0 is live at <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`6d13290`](https://github.com/vasilyevstan/LiveTrafficStan/commit/6d132907525f4f1479ae2b4f94485d76c151b86a);
+  [`05bb39a`](https://github.com/vasilyevstan/LiveTrafficStan/commit/05bb39a0620f8ef2304c8bc96d1988ecded5325d);
 - application-source validation:
-  [35922291298](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922291298);
+  [36188141347](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188141347);
 - deployment and smoke:
-  [35922373328](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922373328);
+  [36188232329](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188232329);
 - Cloudflare version:
-  `5b17eeb9-e6ad-4720-8a8e-c52725b18aba`;
+  `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad`;
 - rollback/restoration proof:
-  [35922516989](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922516989) and
-  [35922782775](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922782775).
+  [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
+  [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
 
 Repository documentation later advanced to `main`
-[`9f2e739`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f2e73923dbd210f3ed1bcff260a7178b8efcf69)
+[`df7c1e9`](https://github.com/vasilyevstan/LiveTrafficStan/commit/df7c1e96f7f9a058098d463f8642acc6bb52aa25)
 and synchronized `dev`
-[`e6b493b`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e6b493bda7028e8a8f49a098ccfa6567b544acdc)
+[`f769e5d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/f769e5deca3eb2a7b47dc1b35eec6c2b75e91cec)
 without changing the deployed application artifact.

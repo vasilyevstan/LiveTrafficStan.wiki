@@ -54,7 +54,7 @@ provider timing, and connections.
 
 ## Traffic visual grammar
 
-V1.5.3 separates identity, altitude, motion, and selection without surrounding
+V1.6.0 separates identity, altitude, motion, and selection without surrounding
 ordinary traffic in large state circles:
 
 - four aircraft silhouettes communicate bounded provider-reported aircraft
@@ -72,9 +72,17 @@ ordinary traffic in large state circles:
 On fine pointers, hover shows a small summary from normalized data already in
 memory. Aircraft use callsign, provider-reported type, and
 registration/ICAO24 fallback. Vessels use name, MMSI-derived flag when known,
-and **AIS destination** rather than claiming a complete route. Hover starts no
-provider, route, metadata, photo, reconnect, polling, or cache work, and all
-provider strings enter the DOM through text content.
+and **AIS destination** rather than claiming a complete route. Immediate hover
+starts no route, metadata, traffic-provider, reconnect, or polling work. The
+only request-bounded exception is one exact-ICAO24 aircraft-photo lookup after
+a 500 ms fine-pointer dwell. All provider strings enter the DOM through text
+content.
+
+Exact AIS types `Sailing vessel` and `Pleasure craft` use yacht silhouettes
+when known length is at least 8 m, reported speed is at least one knot,
+position age is no more than 120 seconds, and the active maximum-length filter
+allows them. Digitraffic Class A-only coverage excludes many smaller Class B
+yachts.
 
 ## Restored and shared camera state
 
@@ -123,7 +131,7 @@ scheduling, or connections. Explicit Close, committed navigation, mutually
 exclusive context selection, layer/filter exclusion, and true removal still
 clear selection intentionally.
 
-V1.5.3 uses two task-based surfaces:
+V1.6.0 uses two task-based surfaces:
 
 - **Operations** keeps Center, Aircraft, and Ships visible;
 - **Location & Settings** keeps the one mounted location input,

@@ -2,7 +2,7 @@
 
 ## Visual direction
 
-V1.5.3 retains the restrained radar-inspired interface:
+V1.6.0 retains the restrained radar-inspired interface:
 
 - deep blue translucent semantic panels;
 - cyan borders, focus, and active states;
@@ -71,12 +71,13 @@ details lower left. At narrow widths:
 - Touch fallback never guesses among multiple objects.
 - Fine-pointer hover is only a concise enhancement; click/touch details remain
   the complete accessible path.
-- Hover summaries are request-free and use safe text insertion for provider
-  values.
+- Immediate hover summaries are request-free and use safe text insertion for
+  provider values; the separately disclosed aircraft photo may begin only
+  after the 500 ms fine-pointer dwell.
 
 ## Semantic context beyond the canvas
 
-MapLibre's canvas is less accessible than ordinary DOM content. V1.5.3 adds
+MapLibre's canvas is less accessible than ordinary DOM content. V1.6.0 adds
 semantic local aircraft/vessel discovery, airport context, weather results, and
 detail panels outside the canvas. Country allocation, dual vessel-speed units,
 historical mode, and update/offline status are also expressed in semantic DOM

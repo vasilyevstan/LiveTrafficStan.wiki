@@ -30,7 +30,7 @@ Zoom in or reduce tilt. Do not expect clamped partial coverage.
 
 ## Selected traffic disappears after click or tap
 
-V1.5.3 preserves every rendered traffic property and the exact camera through
+V1.6.0 preserves every rendered traffic property and the exact camera through
 selection-driven and ordinary incremental source updates. A selected aircraft
 or vessel should retain its marker, halo, details, and observed trail.
 
@@ -45,11 +45,11 @@ First distinguish an intentional eligibility change:
 If an otherwise eligible marker disappears on selection or refresh, confirm
 that an installed waiting update has been activated with **REFRESH APP**, then
 record the entity ID, input method, theme, layer/filter state, and whether
-details also closed. Treat recurrence on V1.5.3 as a regression.
+details also closed. Treat recurrence on V1.6.0 as a regression.
 
 ## Aircraft or vessel state looks wrong
 
-V1.5.3 does not use ordinary altitude/state circles around traffic.
+V1.6.0 does not use ordinary altitude/state circles around traffic.
 
 - Aircraft altitude is encoded by one of five theme-aware colors.
 - Aircraft and vessels use distinct wing/hull silhouettes.
@@ -64,22 +64,28 @@ destination**, not route. Hover must not start route, metadata, traffic
 provider, reconnect, or polling work. The isolated exception is aircraft photo
 loading after a 500 ms dwell when the production photo flag is enabled.
 
-## Flight route is unavailable
+## Plausible route is unavailable or implausible
 
-The route feature is production-disabled by default. In an explicitly enabled
-evaluation build:
+The route feature is enabled in production but explicit-action only:
 
 - selection alone must not make a request;
-- the user must activate **Find route**;
-- callsign and ICAO24 must be valid and match exactly;
-- ambiguity, conflicting registration, incomplete pagination, quota, provider,
-  and configuration failures remain unavailable;
+- the user must activate **Find plausible route**;
+- the aircraft needs a normalizable airline callsign, six-character ICAO24,
+  and finite current position;
+- the browser makes one credential-free request to the fixed ADSB.lol/VRS
+  standing-data origin;
+- returned callsign, airports, coordinates, and route length must validate;
+- the aircraft must fit at least one consecutive great-circle segment within
+  the larger of 50 NM or 20 percent of segment length;
 - successful exact-identity results may be reused in the current tab for six
   hours;
-- **Refresh route** intentionally spends another attempt.
+- **Refresh plausible route** intentionally makes one new request.
 
-Do not place the aviationstack access key in a `VITE_*` variable, browser log,
-Issue, screenshot, or source file. Public enablement remains blocked by #44.
+Not found, incomplete, implausible, throttled, oversized, malformed, timeout,
+and cancellation states remain local to the route section and are not cached.
+A successful **Plausible** result is standing-data context, not a filed flight
+plan, date-specific schedule, diversion, or operational status. No route key,
+Worker endpoint, quota store, or Durable Object is used.
 
 ## Aircraft photo is unavailable
 
@@ -116,7 +122,9 @@ public CORS relay, or rotating through other users' infrastructure. The current
 provider review found no free, rights-compatible, coverage-adequate replacement
 that is reachable from Workers egress. Issue #11 tracks provider allowlisting
 or API-key access. Marine, map, search, weather, static context, history, and
-aircraft photos remain independently usable.
+aircraft photos remain independently usable. Plausible-route transport is also
+independent, but the UI needs a selected live aircraft before it can request a
+route.
 
 ## Marine data is empty or disconnected
 
@@ -295,15 +303,19 @@ ancestor target, a recorded Cloudflare version ID, target artifact/flags, and
 the same smoke policy.
 
 Cloudflare can report success before every edge serves the new Static Assets or
-Worker release. Current smoke uses bounded 0/1/2/4/8-second propagation checks
-through static responses and a locally rejected Worker request; it still makes
-only one live aircraft-provider request.
+Worker release. Current smoke retries transient status responses and
+successful-but-stale bytes over one bounded 60-second schedule while retaining
+exact SHA-256 equality. It checks the release header through a locally rejected
+Worker request and still makes only one live aircraft-provider request.
 
 Do not place Cloudflare credentials in `VITE_*` variables, source, client
 assets, screenshots, logs, or Issue comments. If a rollback smoke fails after
-the version command succeeds, verify the exact release header and rerun the
-same serialized restoration operation after propagation. Never leave
-production on the older version merely to preserve evidence.
+the version command succeeds, distinguish propagation, upstream smoke failure,
+and target-build mismatch. Rollback inputs record whether the target originally
+set `VITE_AIRCRAFT_ENDPOINT`; pre-delivery-mode V1.5.3 requires the implicit
+source default for byte-identical reconstruction. Rerun only after the
+demonstrated condition is resolved, and never leave production on the older
+version merely to preserve evidence.
 
 Canonical runbook:
 [docs/troubleshooting.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md).

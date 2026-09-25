@@ -37,26 +37,26 @@ npm run check:deploy
 git diff --check
 ```
 
-V1.5.3 current validation evidence:
+V1.6.0 current validation evidence:
 
-- 95 Vitest files passed.
-- 545 tests passed.
+- 93 Vitest files passed.
+- 529 tests passed.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, airport, and port integrity checks
   passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
 - Exact released-`main` validation:
-  [run 35922291298](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922291298).
+  [run 36188141347](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188141347).
 - Exact production deployment and smoke:
-  [run 35922373328](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922373328).
+  [run 36188232329](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188232329).
 - Prior-version rollback and current-version restoration:
-  [run 35922516989](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922516989) and
-  [run 35922782775](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922782775).
+  [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
+  [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
 - Documentation-only `main` validation:
-  [run 35927124849](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35927124849).
+  [run 36188840228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188840228).
 - Exact ancestry-synchronized `dev` validation:
-  [run 35927264565](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35927264565).
+  [run 36188896285](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188896285).
 
 ## Production preview
 
@@ -68,7 +68,7 @@ npm run preview -- --host 127.0.0.1
 Use the production preview for browser acceptance so emitted chunks, worker
 asset, CSS, and lazy datasets match the release build.
 
-## V1.5.3 browser acceptance
+## V1.6.0 browser acceptance
 
 Check at minimum:
 
@@ -114,20 +114,24 @@ Check at minimum:
   500 ms aircraft hover dwell, exact unchanged URL/credit/source-link behavior,
   bounded tab cache, race and failure isolation, HISTORY exclusion, exact
   thumbnail-origin allowlisting, and no persisted provider data;
-- exact route E2E: selection made zero requests, Find route made one,
-  close/reselect reused the current-tab cache, and Refresh route made one
-  deliberate fresh request;
+- exact plausible-route E2E: selection made zero requests, **Find plausible
+  route** made one fixed-origin request, cache reuse made no request, and
+  **Refresh plausible route** made one deliberate fresh request;
 - desktop, 390x844, and 390x568 collapsed/expanded layout bounds;
 - a real unobscured touch point below the bounded panel stack;
 - readable attribution and no application diagnostics.
 
 Measured release examples:
 
-- Exact route acceptance used live `SAS1716` / `45AB53` / `OY-JZS` and returned
-  active Kastrup (`CPH`) to Helsinki-vantaa (`HEL`) with no browser
-  diagnostics.
-- Final live smoke rendered 4 aircraft and 27 ships from one aircraft proxy
-  response and one Digitraffic MQTT connection with 282 frames.
+- Exact plausible-route acceptance selected `FIN949`, made no request until
+  the explicit action, fetched only
+  `https://vrs-standing-data.adsb.lol/routes/FI/FIN949.json`, rendered HEL to
+  TRD as **Plausible** with both attributions and the non-authoritative
+  disclaimer, and made exactly one additional request on refresh.
+- Final production deployment, rollback, and restoration smoke all accepted
+  the truthful ADSB.lol `429` aircraft degradation while verifying exact
+  assets, release headers, weather, Digitraffic REST/MQTT, CSP, and Worker
+  rejection paths.
 - Light and Dark styles returned HTTP 200; theme change added no aircraft
   request or MQTT reconnect.
 - Desktop, 390x844, and 390x568 retained one map and no map error.
@@ -135,7 +139,7 @@ Measured release examples:
   retirement passed; retirement preserved exact preferences, history settings,
   full IndexedDB records, and unrelated caches before the normal application was
   restored.
-- Fresh restored production acceptance rendered one 1280x900 MapLibre canvas,
+- The V1.5.3 baseline production acceptance rendered one 1280x900 MapLibre canvas,
   loaded OpenFreeMap and Digitraffic, showed 32 ships with the marine stream
   connected, observed the exact current release header, and reported no page
   exception.

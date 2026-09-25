@@ -15,7 +15,7 @@ Browser
   ├─ lazy immutable aircraft/airport/port data
   ├─ weather controller → same-origin /api/weather/metar
   ├─ bundled ICAO24/MMSI country-allocation tables
-  ├─ selected route controller → same-origin /api/flight-route
+  ├─ selected route controller → direct ADSB.lol standing-data JSON
   ├─ selected photo controller → direct Planespotters hex endpoint
   ├─ bounded volatile history + opt-in IndexedDB history/playback
   ├─ versioned preferences + explicit share-fragment startup state
@@ -24,8 +24,6 @@ Browser
 Vite development middleware or Cloudflare Worker
   ├─ exact validated aircraft proxy → fixed ADSB.lol upstream
   ├─ exact validated METAR route → fixed AWC upstream
-  ├─ default-disabled exact flight route → fixed aviationstack upstream
-  ├─ timestamp-only global route-attempt Durable Object
   └─ static assets fallback
 ```
 
@@ -84,15 +82,21 @@ special-purpose, conflicting, invalid, and excluded rows produce no detail
 instead of a guessed country. Opening details creates no request or persistent
 record.
 
-Selected-flight routes are disabled by default. When both browser and Worker
-flags are enabled, an explicit **Find route** sends one same-origin request for
-the selected live callsign, ICAO24, and optional registration. The Worker
-reserves one of 90 attempts in a rolling 31-day window, makes one fixed
-aviationstack request, accepts only one active non-codeshare exact identity,
-and returns sanitized fields. Successful exact-identity routes may remain in a
-32-entry, six-hour current-tab cache. Failures are not cached; routes never
-enter Web Storage, IndexedDB, history, the Service Worker, or a shared Worker
-cache.
+Plausible route lookup is enabled by default but remains explicit-action only.
+**Find plausible route** makes one credential-free browser GET to the fixed
+ADSB.lol/VRS standing-data origin. The selected aircraft must have a
+normalizable airline callsign, six-character ICAO24, and finite current
+position. The provider callsign and airport/coordinate schema are validated,
+then every consecutive great-circle segment is checked locally; the aircraft
+must be within the larger of 50 NM or 20 percent of segment length.
+
+Successful exact-identity routes may remain in a 32-entry, six-hour
+current-tab cache. Explicit refresh bypasses and replaces that entry.
+Unavailable, malformed, incomplete, implausible, throttled, aborted, and
+expired results are not cached. Routes never enter Web Storage, IndexedDB,
+history, the Service Worker, Worker cache, KV, R2, or a Durable Object. The UI
+labels a result **Plausible** and never presents it as a filed plan, schedule,
+diversion, or operational status.
 
 Selected-aircraft photos deliberately bypass the Worker. Production enables
 the client feature while the checked-in default remains false. An explicit
@@ -192,11 +196,12 @@ preserving preferences, history settings, unrelated caches, and IndexedDB.
 
 ## Deployment boundary
 
-`worker/index.ts` dispatches exact aircraft, weather, and default-disabled
-flight-route paths before Cloudflare Static Assets fallback. Inputs are
-validated before upstream access; targets are fixed in source; the
-aviationstack secret never enters browser assets. The route Durable Object
-stores only accepted-attempt timestamps, never identity or route data.
+`worker/index.ts` dispatches only the exact aircraft and weather paths before
+Cloudflare Static Assets fallback. Inputs are validated before upstream
+access, targets are fixed in source, and no route secret or runtime route
+binding exists. `wrangler.jsonc` retains only a deleted-state
+`FlightRouteQuota` tombstone so Cloudflare can retire the obsolete namespace
+created by the removed aviationstack evaluation.
 
 The protected deployment workflow builds, dry-runs, deploys exact current
 `main`, and runs production smoke at
@@ -206,12 +211,13 @@ one-time `pwa-retirement` artifact before a pre-PWA rollback.
 A separate protected rollback workflow shares the same serialized production
 lock, verifies current-main and target ancestry, rebuilds the target source,
 restores an exact recorded Cloudflare version, and requires current smoke
-policy to pass. V1.5.3 has been rolled back to
-`479159aa-20a6-4cb7-adc6-26dd95a1f7f7` and restored to
-`5b17eeb9-e6ad-4720-8a8e-c52725b18aba`.
+policy to pass. V1.6.0 was rolled back to accepted V1.5.3 version
+`5b17eeb9-e6ad-4720-8a8e-c52725b18aba` in run `36188474191` and restored to
+V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 
-The route flag stays false pending #44. The client-only aircraft-photo flag is
-true in production; vessel photos remain absent pending #114.
+The plausible-route and client-only aircraft-photo flags are true in
+production. Vessel photos remain absent pending exact-IMO identity and
+rights-cleared evidence in #114.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

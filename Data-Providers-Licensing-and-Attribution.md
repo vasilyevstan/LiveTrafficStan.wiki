@@ -13,10 +13,10 @@ data retain their own terms and attribution.
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
-| Selected-flight route evaluation | aviationstack | Explicit fixed same-origin route; disabled for production pending account-specific authorization |
+| Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | Explicit direct browser request; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
 
-V1.5 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
+V1.6 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
 It retains Digitraffic after dated global-AIS evaluation because no authorized
 alternative proved a compatible improvement. Digitraffic is regionally focused
 and empty output is not presented as a global coverage statement.
@@ -26,6 +26,13 @@ egress even when the same bounded request succeeds from a residential
 connection. The UI reports aircraft unavailable rather than an empty snapshot.
 No spoofed client identity, public relay, shared live cache, or unlicensed
 provider swap is used. Reliable production access remains tracked in #11.
+
+Digitraffic publishes Class A AIS only. LiveTrafficStan recognizes exact
+`Sailing vessel` and `Pleasure craft` types as yachts and gives them distinct
+silhouettes when known length is at least 8 m, reported speed is at least one
+knot, position age is no more than 120 seconds, and the active maximum-length
+filter allows them. Many smaller Class B yachts are outside this source and
+must not be presented as covered.
 
 ## Bundled immutable datasets
 
@@ -69,26 +76,33 @@ provider swap is used. Reliable production access remains tracked in #11.
 - Guard: invalid, special-purpose, conflicting, ambiguous, or excluded rows
   produce no country label rather than a guess.
 
-## Selected-flight routes: disabled aviationstack foundation
+## Selected-aircraft plausible routes: ADSB.lol standing data
 
-The released code contains a disabled-by-default route path for one selected
-live aircraft. Selection alone never calls aviationstack. An explicit
-**Find route** action is accepted only for a valid ICAO-like callsign and
-six-character ICAO24.
+V1.6.0 can show callsign-based plausible origin/destination context for one
+selected live aircraft. Selection alone makes no route request. **Find
+plausible route** sends one direct credential-free GET to the fixed
+`https://vrs-standing-data.adsb.lol` origin, omits credentials, rejects
+redirects, disables browser caching for the request, enforces a ten-second
+deadline, and caps the response at 32 KiB.
 
-The Worker keeps the access key server-side, reserves every accepted attempt
-against a global rolling 90-attempt/31-day ceiling, makes one fixed provider
-request, and follows no redirects, retries, or pagination. Only one active
-non-codeshare row with exact callsign and ICAO24 identity is shown; conflicting
-registration, ambiguity, incomplete pagination, or provider failure remains
-unavailable. Successful routes may be reused only from a 32-entry, six-hour
-current-tab cache; **Refresh route** deliberately makes a new attempt.
+ADSB.lol public data is identified as ODbL 1.0. The underlying
+[VRS Standing Data](https://github.com/vradarserver/standing-data) repository
+applies CC0 1.0. The UI visibly attributes both sources.
 
-Production remains disabled because the account-specific public-display,
-attribution, retention, combination, and sample evidence in
-[#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44) is incomplete.
-The implementation and **2 of 10** bounded evaluation calls do not grant
-broader use rights.
+The application requires exact normalized callsign identity and validates
+airport fields, coordinates, and route length. It accepts a route only when
+the aircraft's current position is compatible with at least one consecutive
+great-circle airport segment within the larger of 50 NM or 20 percent of
+segment length. Successful routes may remain only in a 32-entry, six-hour
+current-tab cache; **Refresh plausible route** deliberately makes one new
+request. Failed, incomplete, implausible, throttled, malformed, aborted, and
+expired results are not cached or persisted.
+
+This is standing-data context, not a filed flight plan, date-specific schedule,
+diversion state, arrival/departure status, or operational intent. The removed
+aviationstack key, Worker route, rolling quota, and Durable Object are not part
+of V1.6.0. [#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
+is superseded by this narrower, truthfully labeled scope.
 
 ## Selected-aircraft photos: enabled direct Planespotters path
 
@@ -111,6 +125,11 @@ exact-production-origin acceptance returned HTTP 200 and rendered the unchanged
 provider thumbnail directly. A Worker proxy remains unnecessary and
 prohibited. The separate exact-IMO vessel-photo source/manifest requirement is
 tracked in [#114](https://github.com/vasilyevstan/LiveTrafficStan/issues/114).
+Automatic vessel imagery remains unavailable until a source or manually
+reviewed manifest proves exact hull identity, preferably by IMO, and explicit
+reusable-image rights with author, source, license, license URL, retention, and
+takedown handling. MMSI/name fuzzy matches, sister ships, generic images,
+scraping, and undocumented APIs are not acceptable substitutes.
 
 ## Aviation weather
 
@@ -151,6 +170,7 @@ Distributed derivatives must preserve:
 
 - application Apache-2.0 notices;
 - ADSB.lol ODbL attribution;
+- VRS Standing Data CC0 attribution when plausible routes are displayed;
 - Fintraffic CC BY 4.0 attribution;
 - OpenStreetMap/OpenMapTiles/OpenFreeMap attribution;
 - Photon/OSM search attribution;
@@ -166,7 +186,6 @@ and canonical
 ## Explicit authorization blockers
 
 - Reliable ADSB.lol production access: [#11](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
-- Selected-flight route data: [#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
 - Airport/time-window boards: [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
 - Vessel photos: [#114](https://github.com/vasilyevstan/LiveTrafficStan/issues/114)
 

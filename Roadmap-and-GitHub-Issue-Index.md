@@ -1,6 +1,6 @@
 # Roadmap and GitHub Issue Index
 
-V1.5.3 is released and publicly deployed. Remaining work stays in detailed
+V1.6.0 is released and publicly deployed. Remaining work stays in detailed
 GitHub Issues and explicit
 blockers rather than being silently expanded.
 
@@ -75,7 +75,8 @@ V1.4.1 was promoted through
   text-safe hover.
 - [#3 Selected-flight route foundation](https://github.com/vasilyevstan/LiveTrafficStan/issues/3):
   explicit exact-identity lookup, rolling attempt guard, and current-tab cache;
-  production enablement remains separately blocked by #44.
+  that aviationstack design was later removed and superseded by the V1.6.0
+  plausible-route scope.
 - [#79 Rights-compliant photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/79):
   the direct exact-ICAO24 aircraft-photo foundation was delivered and tested;
   production activation followed in V1.5.3.
@@ -102,9 +103,30 @@ V1.5.0 was promoted through
 - [#5 Aircraft search and static airport context](https://github.com/vasilyevstan/LiveTrafficStan/issues/5):
   delivered scope is closed; operational boards remain solely in #46.
 
+## Delivered in V1.6.0
+
+- Credential-free selected-aircraft **Plausible route** through direct
+  ADSB.lol/VRS standing data: explicit action only, exact normalized callsign,
+  local great-circle plausibility, six-hour bounded tab cache, and visible
+  non-authoritative wording/attribution.
+- Removed the aviationstack key, Worker endpoint, global attempt quota, and
+  runtime Durable Object. The remaining deleted-state tombstone only retires
+  the obsolete Cloudflare namespace.
+- Rendered browser acceptance verified no selection-time route request, one
+  explicit request, plausible HEL-to-TRD presentation, disclaimer/attribution,
+  and one explicit refresh request.
+- Cloudflare exact-byte smoke now retries successful-but-stale assets within a
+  bounded 60-second propagation window and rebuilds rollback targets with the
+  original environment-variable presence.
+- [#44 Route production authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
+  is superseded by the narrower callsign-based plausible-route requirement; no
+  authoritative schedule or filed-plan claim was made.
+
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `6d132907525f4f1479ae2b4f94485d76c151b86a`,
-Cloudflare version `5b17eeb9-e6ad-4720-8a8e-c52725b18aba`. Later
+application source `05bb39a0620f8ef2304c8bc96d1988ecded5325d`,
+Cloudflare version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad`. Rollback run
+`36188474191` restored accepted V1.5.3, and restoration run `36188545228`
+returned production to V1.6.0 with exact smoke. Later
 documentation-only repository commits do not change that artifact; the public
 release header identifies the running source.
 
@@ -114,9 +136,6 @@ release header identifies the running source.
   public hosting, strict proxying, smoke, browser acceptance, and real rollback
   are delivered. It remains open only for reliable ADSB.lol access from shared
   Cloudflare Worker egress.
-- [#44 Route production authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/44):
-  guarded code and bounded evaluation are delivered; production enablement
-  still needs account-specific display/retention/attribution evidence.
 - [#46 Airport boards](https://github.com/vasilyevstan/LiveTrafficStan/issues/46):
   no provider/account/terms/budget/sample set is authorized.
 - [#114 Vessel photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/114):

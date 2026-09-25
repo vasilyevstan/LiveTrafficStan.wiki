@@ -59,6 +59,11 @@ destination**, not an inferred complete route. The one deliberate exception is
 the production-enabled aircraft-photo path after a 500 ms dwell; it remains
 isolated from traffic schedulers and other enrichment.
 
+Exact AIS types `Sailing vessel` and `Pleasure craft` receive distinct yacht
+silhouettes when known length is at least 8 m, reported speed is at least one
+knot, and position age is no more than 120 seconds. Digitraffic publishes
+Class A AIS only, so many smaller Class B yachts remain outside coverage.
+
 ### Country and vessel units are presentation-only enrichment
 
 ICAO24 and ordinary MMSI country allocation comes from validated bundled
@@ -83,12 +88,19 @@ METAR/SPECI uses explicit ICAO station IDs from the pinned airport projection.
 It is observed terminal weather, not a forecast, radar/chart, route, board, or
 airport status. Acquisition has no recurring poller.
 
-### Guarded route code does not imply production authorization
+### Plausible routes use direct standing data and local truth checks
 
-The route foundation is disabled by default and requires an explicit action,
-exact live identity, a server-held key, one global attempt guard, and bounded
-current-tab success reuse. It remains unavailable in production until #44
-records account-specific display, attribution, retention, and sample evidence.
+The route feature is enabled by default but requires an explicit selected-
+aircraft action. It uses one credential-free direct ADSB.lol/VRS standing-data
+request, validates exact normalized callsign and bounded airport geometry, and
+accepts only a route compatible with the aircraft's current position.
+Successful exact-identity results may be reused only in the bounded current-tab
+cache.
+
+The product labels the result **Plausible** and disclaims filed-plan, schedule,
+date-specific occurrence, diversion, and operational meaning. The removed
+aviationstack key, Worker route, global attempt quota, and Durable Object are
+not restored. #44 is superseded by this narrower scope.
 
 ### Aircraft photos use the direct browser boundary
 
@@ -103,7 +115,7 @@ source or manifest in #114.
 
 Public Cloudflare deployment and aircraft photos are now proven. The remaining
 measurable blockers are reliable ADSB.lol access from shared Cloudflare egress
-in #11, route authorization in #44, airport boards in #46, and vessel photos
+in #11, airport boards in #46, and exact-identity rights-cleared vessel photos
 in #114.
 
 ### Strict edge boundary and rollback
@@ -156,8 +168,8 @@ deleting preferences or IndexedDB history.
 - Static aircraft metadata may be missing, ambiguous, or older than live data.
 - Airports and ports are contextual subsets, not operational truth.
 - AWC coverage depends on reporting stations and the pinned airport projection.
-- Selected-flight route code is present but production-disabled until #44 is
-  satisfied.
+- Plausible standing-data routes are production-enabled but are not filed
+  plans, schedules, diversions, or operational status.
 - Aircraft photos are production-enabled; vessel photos remain absent pending
   #114.
 - No airport arrival/departure boards until #46 is satisfied.

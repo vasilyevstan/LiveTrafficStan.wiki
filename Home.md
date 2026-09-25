@@ -1,6 +1,6 @@
 # LiveTrafficStan
 
-LiveTrafficStan V1.5.3 is a lightweight live map of aircraft and significant
+LiveTrafficStan V1.6.0 is a lightweight live map of aircraft and significant
 vessels with truthful traffic identity, motion, altitude, country, and speed
 presentation; optional search and static context; private local playback; and
 an installable application shell. It combines open data with one persistent
@@ -11,12 +11,16 @@ server database, or persistent location tracking.
 
 ![LiveTrafficStan V1.5 experience showing altitude-colored aircraft, distinct vessel silhouettes, and compact task panels](https://raw.githubusercontent.com/wiki/vasilyevstan/LiveTrafficStan/images/live-traffic-map-v150.png)
 
-## What V1.5.3 provides
+## What V1.6.0 provides
 
 - ADSB.lol aircraft on one non-overlapping 20-second scheduler, with truthful
   unavailable state when shared Cloudflare egress is throttled.
 - Live Fintraffic Digitraffic vessels initialized by REST and updated through
   one MQTT connection.
+- Distinct `Sailing vessel` and `Pleasure craft` silhouettes for reported
+  Class A yachts at least 8 m long, moving at least one knot, and no more than
+  120 seconds old. Many smaller Class B yachts remain outside Digitraffic
+  coverage.
 - Full-canvas traffic scope following settled pan, zoom, rotation, pitch,
   Center, and resize, with a truthful 100 km eligibility boundary.
 - Coordinate navigation, explicit-submit Photon named-place search, and
@@ -51,10 +55,12 @@ server database, or persistent location tracking.
 - An installable shell that caches only versioned application files, supports
   explicit updates and two-generation handover, and truthfully distinguishes
   retained HISTORY from unavailable live traffic and uncached basemap tiles.
-- A guarded selected-flight route foundation: no selection-time request,
-  explicit **Find route**, exact callsign/ICAO24 matching, a global attempt
-  guard, and a bounded six-hour current-tab success cache. Production remains
-  disabled pending [Issue #44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44).
+- A production-enabled selected-aircraft **Plausible route**: no
+  selection-time request, one direct ADSB.lol/VRS standing-data request after
+  **Find plausible route**, exact normalized callsign validation, local
+  geographic plausibility, and a bounded six-hour current-tab success cache.
+  It is explicitly not a filed flight plan, schedule, diversion, or
+  operational status.
 - Production-enabled rights-bounded Planespotters aircraft photos through the
   selected-details action or 500 ms fine-pointer dwell: exact ICAO24 lookup,
   direct unchanged provider image, visible photographer credit/source link,
@@ -88,7 +94,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Airports | OurAirports | Pinned public-domain large/medium projection |
 | Ports | Natural Earth | Pinned public-domain generalized projection |
 | METAR/SPECI | NOAA/NWS Aviation Weather Center | Same-origin proxy; generally U.S. public domain unless marked otherwise |
-| Selected-flight route evaluation | aviationstack | Explicit same-origin Worker request; disabled in production |
+| Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | Direct explicit browser request; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters | Direct browser request and unchanged provider-hosted image; enabled in production |
 
 LiveTrafficStan source is Apache-2.0. Distributed derivatives must preserve
@@ -98,7 +104,7 @@ and visible attribution.
 
 ## Where to go next
 
-- [Product and V1.5.3 Scope](Product-and-V1-Scope)
+- [Product and V1.6.0 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
 - [Architecture](Architecture)
 - [Configuration](Configuration)
@@ -107,38 +113,38 @@ and visible attribution.
 - [Troubleshooting and Provider Failure Modes](Troubleshooting-and-Provider-Failure-Modes)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current V1.5.3 production:
+Current V1.6.0 production:
 
 - deployed application source:
-  [`6d13290`](https://github.com/vasilyevstan/LiveTrafficStan/commit/6d132907525f4f1479ae2b4f94485d76c151b86a);
-- deployed application tree: `78533479c6e1306803264979f95b1d27d93f9ba4`;
+  [`05bb39a`](https://github.com/vasilyevstan/LiveTrafficStan/commit/05bb39a0620f8ef2304c8bc96d1988ecded5325d);
 - application-source validation:
-  [35922291298](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922291298);
+  [36188141347](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188141347);
 - production deployment and smoke:
-  [35922373328](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922373328);
+  [36188232329](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188232329);
 - Cloudflare version:
-  `5b17eeb9-e6ad-4720-8a8e-c52725b18aba`;
-- rollback to prior accepted V1.5.3 and smoke:
-  [35922516989](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922516989);
+  `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad`;
+- rollback to accepted V1.5.3 and smoke:
+  [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191);
 - restoration and matching smoke:
-  [35922782775](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35922782775).
+  [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
 - documentation-only repository `main`:
-  [`9f2e739`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f2e73923dbd210f3ed1bcff260a7178b8efcf69),
+  [`df7c1e9`](https://github.com/vasilyevstan/LiveTrafficStan/commit/df7c1e96f7f9a058098d463f8642acc6bb52aa25),
   validated by
-  [35927124849](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35927124849);
+  [36188840228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188840228);
 - ancestry-synchronized persistent `dev`:
-  [`e6b493b`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e6b493bda7028e8a8f49a098ccfa6567b544acdc),
+  [`f769e5d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/f769e5deca3eb2a7b47dc1b35eec6c2b75e91cec),
   validated by
-  [35927264565](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/35927264565).
+  [36188896285](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188896285).
 
 The documentation-only commits do not change the deployed artifact. The public
 `X-LiveTrafficStan-Release` header continues to identify the running
 application source.
 
 Remaining explicit work is limited to reliable ADSB.lol access from shared
-Cloudflare egress in #11, selected-flight route authorization in #44,
-airport-board authorization in #46, and exact-identity vessel-photo
-authorization in #114.
+Cloudflare egress in #11, airport-board authorization in #46, and
+exact-identity, rights-cleared vessel-photo authorization in #114. Issue #44
+was superseded by the truthfully labeled credential-free plausible-route
+scope.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).
