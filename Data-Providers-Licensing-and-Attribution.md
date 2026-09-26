@@ -98,11 +98,18 @@ current-tab cache; **Refresh plausible route** deliberately makes one new
 request. Failed, incomplete, implausible, throttled, malformed, aborted, and
 expired results are not cached or persisted.
 
-This is standing-data context, not a filed flight plan, date-specific schedule,
-diversion state, arrival/departure status, or operational intent. The removed
-aviationstack key, Worker route, rolling quota, and Durable Object are not part
-of V1.6.0. [#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
-is superseded by this narrower, truthfully labeled scope.
+The action appears immediately below the selected-aircraft heading. Results
+use **Plausible origin**, **Plausible destination**, and
+**Standing-data file last modified**. A readable provider `Retry-After` is
+honored up to five minutes; other failures apply a 60-second local cooldown.
+The action is disabled during that interval and no retry is automatic.
+
+This is standing-data context that may be stale or wrong, not a filed flight
+plan, date-specific schedule, diversion state, arrival/departure status, or
+operational intent. The removed aviationstack key, Worker route, rolling
+quota, and Durable Object are not part of V1.6.0.
+[#44](https://github.com/vasilyevstan/LiveTrafficStan/issues/44) is superseded
+by this narrower, truthfully labeled scope.
 
 ## Selected-aircraft photos: enabled direct Planespotters path
 

@@ -54,7 +54,8 @@ directly from the browser.
   response cap, and 32-entry/one-hour tab cache.
 - Plausible route lookup is enabled by default; explicit action only,
   ten-second client deadline, 32 KiB response cap, local great-circle
-  plausibility validation, and 32-entry/six-hour success cache.
+  plausibility validation, 32-entry/six-hour success cache, 60-second failure
+  cooldown, and five-minute maximum accepted `Retry-After`.
 
 ### Traffic motion and vessel presentation
 
@@ -128,7 +129,8 @@ mounted.
 Successful selected-aircraft plausible routes may remain only in the current
 tab's bounded memory cache. Successful/no-photo Planespotters JSON may
 likewise remain only in its bounded current-tab cache. Neither cache survives
-a tab close.
+a tab close. Route cooldown state is likewise current-controller memory only:
+it is not persisted, does not schedule a retry, and is cleared by a reload.
 
 ## Installable shell
 

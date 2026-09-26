@@ -115,6 +115,10 @@ V1.5.0 was promoted through
 - Rendered browser acceptance verified no selection-time route request, one
   explicit request, plausible HEL-to-TRD presentation, disclaimer/attribution,
   and one explicit refresh request.
+- [#131 Plausible-route discoverability](https://github.com/vasilyevstan/LiveTrafficStan/issues/131)
+  moved the action below the selected-aircraft heading, reset details scrolling
+  on selection, clarified plausible labels/caveats, and added bounded
+  `Retry-After`/fallback cooldown without automatic retry.
 - Cloudflare exact-byte smoke now retries successful-but-stale assets within a
   bounded 60-second propagation window and rebuilds rollback targets with the
   original environment-variable presence.
@@ -123,8 +127,12 @@ V1.5.0 was promoted through
   authoritative schedule or filed-plan claim was made.
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `05bb39a0620f8ef2304c8bc96d1988ecded5325d`,
-Cloudflare version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad`. Rollback run
+application source `816c6e128a2a17f9430720784d8298eb45d0970f`,
+Cloudflare version `624059ce-bbd1-4e70-ba1a-b13d89d01201`. Deployment run
+`36245204496` passed exact-source validation and smoke. Route browser
+acceptance passed at desktop 1280x900, 390x844, and 390x568 with zero lookup on
+selection, exact activation counts, scroll reset, cooldown, cache retention,
+one map canvas, and no browser diagnostics. Rollback run
 `36188474191` restored accepted V1.5.3, and restoration run `36188545228`
 returned production to V1.6.0 with exact smoke. Later
 documentation-only repository commits do not change that artifact; the public

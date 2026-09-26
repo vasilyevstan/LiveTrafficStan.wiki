@@ -39,6 +39,8 @@ details lower left. At narrow widths:
 - 390x844 and 390x568 keep location, layers, search, filters, and source
   information reachable;
 - selected details use a bounded bottom panel;
+- selected-aircraft details put the compact plausible-route action directly
+  below the heading, and a selection change resets that panel to the top;
 - there is no horizontal document overflow;
 - MapLibre/provider attribution remains visible.
 
@@ -58,6 +60,8 @@ details lower left. At narrow widths:
 - If a closing panel hides the origin, focus returns to its visible More
   summary.
 - Detail panels have labelled headings and explicit Close buttons.
+- Route cooldown is conveyed with disabled-button state plus text and an
+  absolute retry time; it never relies on color or starts an automatic retry.
 - History controls expose text labels, a range input, play/pause, speed, source
   range, gap state, and one-action Return to Live outside the map canvas.
 - Active HISTORY controls and one urgent actionable recovery notice remain

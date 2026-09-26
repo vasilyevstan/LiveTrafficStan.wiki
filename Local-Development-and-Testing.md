@@ -117,6 +117,9 @@ Check at minimum:
 - exact plausible-route E2E: selection made zero requests, **Find plausible
   route** made one fixed-origin request, cache reuse made no request, and
   **Refresh plausible route** made one deliberate fresh request;
+- route-discoverability acceptance: action before telemetry, 517 px to 0
+  selection scroll reset, numeric/HTTP-date `Retry-After`, provider-wide
+  cooldown, cached result during cooldown, and no automatic retry;
 - desktop, 390x844, and 390x568 collapsed/expanded layout bounds;
 - a real unobscured touch point below the bounded panel stack;
 - readable attribution and no application diagnostics.
@@ -128,6 +131,11 @@ Measured release examples:
   `https://vrs-standing-data.adsb.lol/routes/FI/FIN949.json`, rendered HEL to
   TRD as **Plausible** with both attributions and the non-authoritative
   disclaimer, and made exactly one additional request on refresh.
+- Release `816c6e128a2a17f9430720784d8298eb45d0970f` repeated the deterministic
+  route check against deployed production assets at desktop 1280x900,
+  390x844, and 390x568. It observed zero requests on selection, one on
+  activation, a second throttled request, cached-route retention, reachable
+  attribution/action controls, one MapLibre canvas, and no browser diagnostic.
 - Final production deployment, rollback, and restoration smoke all accepted
   the truthful ADSB.lol `429` aircraft degradation while verifying exact
   assets, release headers, weather, Digitraffic REST/MQTT, CSP, and Worker

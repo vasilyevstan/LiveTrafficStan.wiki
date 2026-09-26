@@ -95,8 +95,15 @@ current-tab cache. Explicit refresh bypasses and replaces that entry.
 Unavailable, malformed, incomplete, implausible, throttled, aborted, and
 expired results are not cached. Routes never enter Web Storage, IndexedDB,
 history, the Service Worker, Worker cache, KV, R2, or a Durable Object. The UI
-labels a result **Plausible** and never presents it as a filed plan, schedule,
-diversion, or operational status.
+places the action directly below the selected-aircraft heading, resets the
+details scroll position when selection changes, labels the origin and
+destination **Plausible**, and never presents the result as a filed plan,
+schedule, date-specific occurrence, diversion, or operational status.
+
+Readable provider `Retry-After` seconds or HTTP dates establish a
+provider-wide current-controller cooldown capped at five minutes. Other
+provider failures use a 60-second fallback. Cached results remain visible, but
+the action is disabled until the deadline; no timer or automatic retry exists.
 
 Selected-aircraft photos deliberately bypass the Worker. Production enables
 the client feature while the checked-in default remains false. An explicit

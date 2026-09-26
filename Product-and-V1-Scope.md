@@ -37,9 +37,11 @@ platform.
 11. Read request-free country allocation in selected details and vessel speed
     in km/h and knots.
 12. For an eligible selected aircraft, explicitly choose **Find plausible
-    route** to request one callsign-based ADSB.lol/VRS standing-data route.
-    Treat a plausible result as context, never as a filed plan, schedule, or
-    operational status.
+    route** directly below its heading to request one callsign-based
+    ADSB.lol/VRS standing-data route. Treat a plausible result as context,
+    never as a filed plan, schedule, date-specific departure/arrival,
+    diversion, or operational status. If the provider fails, wait until the
+    displayed cooldown ends; the app does not retry automatically.
 13. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
 14. Optionally enable private local history, enter a frozen historical range,
@@ -83,7 +85,9 @@ platform.
 - A default-enabled, explicit-action plausible-route path using direct
   credential-free ADSB.lol/VRS standing data, exact normalized callsign
   identity, local great-circle plausibility, a 32 KiB response cap, and a
-  bounded successful-route current-tab cache.
+  bounded successful-route current-tab cache. The prominent selected-details
+  action and cached result respect provider `Retry-After` or a bounded local
+  fallback cooldown.
 - Production-enabled direct Planespotters aircraft photos through selected
   details or a 500 ms fine-pointer dwell, with exact ICAO24 lookup, unchanged
   returned URLs, mandatory credit/source link, and no image-byte persistence or
@@ -154,19 +158,16 @@ Open external prerequisites are explicit:
 V1.6.0 is live at <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`05bb39a`](https://github.com/vasilyevstan/LiveTrafficStan/commit/05bb39a0620f8ef2304c8bc96d1988ecded5325d);
+  [`816c6e1`](https://github.com/vasilyevstan/LiveTrafficStan/commit/816c6e128a2a17f9430720784d8298eb45d0970f);
 - application-source validation:
-  [36188141347](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188141347);
+  [36244958711](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36244958711);
 - deployment and smoke:
-  [36188232329](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188232329);
+  [36245204496](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36245204496);
 - Cloudflare version:
-  `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad`;
+  `624059ce-bbd1-4e70-ba1a-b13d89d01201`;
 - rollback/restoration proof:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
-  [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
-
-Repository documentation later advanced to `main`
-[`df7c1e9`](https://github.com/vasilyevstan/LiveTrafficStan/commit/df7c1e96f7f9a058098d463f8642acc6bb52aa25)
-and synchronized `dev`
-[`f769e5d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/f769e5deca3eb2a7b47dc1b35eec6c2b75e91cec)
-without changing the deployed application artifact.
+  [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
+- route feature and release PRs:
+  [#132](https://github.com/vasilyevstan/LiveTrafficStan/pull/132) and
+  [#133](https://github.com/vasilyevstan/LiveTrafficStan/pull/133).

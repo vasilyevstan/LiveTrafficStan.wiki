@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Product and V1.6.0 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
+- [Aircraft Plausible Routes](Aircraft-Plausible-Routes)
 - [Architecture](Architecture)
 - [Data Providers, Licensing, and Attribution](Data-Providers-Licensing-and-Attribution)
 - [Configuration](Configuration)

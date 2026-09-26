@@ -56,11 +56,13 @@ server database, or persistent location tracking.
   explicit updates and two-generation handover, and truthfully distinguishes
   retained HISTORY from unavailable live traffic and uncached basemap tiles.
 - A production-enabled selected-aircraft **Plausible route**: no
-  selection-time request, one direct ADSB.lol/VRS standing-data request after
+  selection-time request, a prominent action directly below the aircraft
+  heading, one direct ADSB.lol/VRS standing-data request after
   **Find plausible route**, exact normalized callsign validation, local
   geographic plausibility, and a bounded six-hour current-tab success cache.
-  It is explicitly not a filed flight plan, schedule, diversion, or
-  operational status.
+  Provider `Retry-After` or a bounded local cooldown disables immediate retry
+  without scheduling one. The result is explicitly not a filed flight plan,
+  schedule, date-specific departure/arrival, diversion, or operational status.
 - Production-enabled rights-bounded Planespotters aircraft photos through the
   selected-details action or 500 ms fine-pointer dwell: exact ICAO24 lookup,
   direct unchanged provider image, visible photographer credit/source link,
@@ -106,6 +108,7 @@ and visible attribution.
 
 - [Product and V1.6.0 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
+- [Aircraft Plausible Routes](Aircraft-Plausible-Routes)
 - [Architecture](Architecture)
 - [Configuration](Configuration)
 - [Data Providers, Licensing, and Attribution](Data-Providers-Licensing-and-Attribution)
@@ -116,28 +119,22 @@ and visible attribution.
 Current V1.6.0 production:
 
 - deployed application source:
-  [`05bb39a`](https://github.com/vasilyevstan/LiveTrafficStan/commit/05bb39a0620f8ef2304c8bc96d1988ecded5325d);
+  [`816c6e1`](https://github.com/vasilyevstan/LiveTrafficStan/commit/816c6e128a2a17f9430720784d8298eb45d0970f);
 - application-source validation:
-  [36188141347](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188141347);
+  [36244958711](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36244958711);
 - production deployment and smoke:
-  [36188232329](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188232329);
+  [36245204496](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36245204496);
 - Cloudflare version:
-  `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad`;
+  `624059ce-bbd1-4e70-ba1a-b13d89d01201`;
 - rollback to accepted V1.5.3 and smoke:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191);
 - restoration and matching smoke:
-  [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
-- documentation-only repository `main`:
-  [`df7c1e9`](https://github.com/vasilyevstan/LiveTrafficStan/commit/df7c1e96f7f9a058098d463f8642acc6bb52aa25),
-  validated by
-  [36188840228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188840228);
-- ancestry-synchronized persistent `dev`:
-  [`f769e5d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/f769e5deca3eb2a7b47dc1b35eec6c2b75e91cec),
-  validated by
-  [36188896285](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188896285).
+  [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
+- route feature and release PRs:
+  [#132](https://github.com/vasilyevstan/LiveTrafficStan/pull/132) and
+  [#133](https://github.com/vasilyevstan/LiveTrafficStan/pull/133).
 
-The documentation-only commits do not change the deployed artifact. The public
-`X-LiveTrafficStan-Release` header continues to identify the running
+The public `X-LiveTrafficStan-Release` header identifies the running
 application source.
 
 Remaining explicit work is limited to reliable ADSB.lol access from shared

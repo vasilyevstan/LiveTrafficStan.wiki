@@ -83,9 +83,16 @@ The route feature is enabled in production but explicit-action only:
 
 Not found, incomplete, implausible, throttled, oversized, malformed, timeout,
 and cancellation states remain local to the route section and are not cached.
-A successful **Plausible** result is standing-data context, not a filed flight
-plan, date-specific schedule, diversion, or operational status. No route key,
-Worker endpoint, quota store, or Durable Object is used.
+A readable `Retry-After` is capped at five minutes. Other provider failures
+use a 60-second fallback. During either interval the action says
+**Try again later**, shows the retry time, and remains disabled; waiting never
+starts a request automatically. A previously cached exact-identity result may
+remain visible while its refresh action is disabled.
+
+A successful **Plausible** result may still be stale or wrong. It is
+standing-data context, not a filed flight plan, date-specific schedule,
+diversion, or operational status. No route key, Worker endpoint, quota store,
+or Durable Object is used.
 
 ## Aircraft photo is unavailable
 
