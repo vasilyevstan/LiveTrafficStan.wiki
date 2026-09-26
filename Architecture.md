@@ -23,7 +23,9 @@ Browser
   └─ generated shell-only Service Worker
 
 Vite development middleware or Cloudflare Worker
-  ├─ exact validated aircraft proxy → fixed ADSB.lol upstream
+  ├─ exact validated aircraft proxy
+  │    └─ Workers VPC Service → private Tunnel → OCI loopback relay
+  │         └─ fixed ADSB.lol upstream
   ├─ exact validated METAR route → fixed AWC upstream
   └─ static assets fallback
 ```
@@ -227,8 +229,11 @@ preserving preferences, history settings, unrelated caches, and IndexedDB.
 
 `worker/index.ts` dispatches only the exact aircraft and weather paths before
 Cloudflare Static Assets fallback. Inputs are validated before upstream
-access, targets are fixed in source, and no route secret or runtime route
-binding exists. `wrangler.jsonc` retains only a deleted-state
+access and targets are fixed in source. Protected `oci-private-relay` mode uses
+one exact VPC Service binding and one Worker secret added only to the newly
+constructed relay request. Missing private configuration returns local
+`503 Retry-After` and never falls back to shared Cloudflare egress.
+`wrangler.jsonc` also retains a deleted-state
 `FlightRouteQuota` tombstone so Cloudflare can retire the obsolete namespace
 created by the removed aviationstack evaluation.
 
@@ -247,9 +252,10 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The five-file vessel-photo manifest and stable exact-IMO hover are
 also live without a runtime provider. Production source
-`d56f8900d25bd57338c459487df6b992edab62f4` was validated in run
-`36265842006` and deployed successfully in run `36266052761` as Cloudflare
-version `0c84f9de-8a5e-443c-9fc5-b539b7464fec`.
+`1f9a2fd322f141fe761d3bf00113e1ab60526e6c` was validated in run
+`36268497210` and deployed successfully in run `36268576908` as Cloudflare
+version `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37` with
+`aircraft_delivery=oci-private-relay`.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

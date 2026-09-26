@@ -129,12 +129,26 @@ stable-hover presentation retains the exact source, rights, IMO, and
 historical-reference context. Images bypass the Service Worker and use
 immutable same-origin paths.
 
-### Evidence-backed external blockers
+### Private relay preserves the Cloudflare failure boundary
+
+Shared Cloudflare Worker egress was not a reliable ADSB.lol transport and
+successful provider responses did not expose usable browser CORS. Production
+therefore keeps Cloudflare as the public application host and routes only the
+validated same-origin aircraft point request through one fixed Workers VPC
+Service, private Tunnel, and isolated OCI loopback relay.
+
+The relay has no public hostname or inbound listener, cache, provider
+fallback, or address rotation. It enforces one in-flight upstream request and
+one start per 20 seconds globally. Missing private configuration, admission
+pressure, Tunnel/OCI failure, and provider failure remain explicit
+aircraft-only states.
+
+### Evidence-backed external blocker
 
 Public Cloudflare deployment, aircraft photos, plausible routes, and the
-five-file exact-IMO vessel-photo slice are proven. The remaining measurable
-blockers are reliable ADSB.lol access from shared Cloudflare egress in #11
-and airport boards in #46.
+five-file exact-IMO vessel-photo slice are proven. Reliable ADSB.lol delivery
+through the private relay is also proven. The remaining measurable external
+blocker is airport boards in #46.
 
 ### Strict edge boundary and rollback
 
@@ -178,8 +192,9 @@ deleting preferences or IndexedDB history.
 - Public providers offer no application SLA.
 - Production is live on Workers Free at
   `https://livetrafficstan.syntal.workers.dev`.
-- ADSB.lol may intermittently return `429` to shared Cloudflare Worker egress;
-  the UI reports aircraft unavailable and does not synthesize an empty success.
+- Aircraft production depends on one no-SLA OCI Always Free relay and private
+  Cloudflare Tunnel. Local admission, Tunnel, VPC, OCI, and provider failures
+  remain explicit and affect aircraft only; there is no shared-egress fallback.
 - Digitraffic is regionally focused and sends one global MQTT stream.
 - A view needing more than a 100 km enclosing query pauses live context.
 - Photon sees explicitly submitted search text and normal network metadata.

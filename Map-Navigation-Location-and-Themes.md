@@ -77,7 +77,10 @@ starts no route, metadata, traffic-provider, reconnect, or polling work. The
 only request-bounded exceptions after a 500 ms fine-pointer dwell are one
 exact-ICAO24 aircraft-photo lookup or one same-origin bundled image for a
 reviewed checksum-valid exact-IMO vessel. All provider strings enter the DOM
-through text content.
+through text content. Hover and selected aircraft details share only the
+bounded provider-result cache: if details are already open for the exact same
+ICAO24, a hover result updates them without a second request; other identities,
+loading requests, and HISTORY remain isolated.
 
 Photo popups disable automatic MapLibre focus transfer, remain reachable while
 pointer or focus traverses the full popup, close on Escape with focus returned

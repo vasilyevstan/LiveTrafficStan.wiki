@@ -137,29 +137,33 @@ V1.5.0 was promoted through
   states photo-free.
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `d56f8900d25bd57338c459487df6b992edab62f4`,
-Cloudflare version `0c84f9de-8a5e-443c-9fc5-b539b7464fec`. Validation run
-`36265842006` and deployment run `36266052761` passed. Vessel-photo browser
-acceptance covers five selected-detail exact matches plus stable-hover
-sub-dwell gating, fixed source/rights context, focus/pointer/Escape behavior,
-stale-marker cleanup, unmatched omission, no external image-provider requests,
-one MapLibre canvas, and responsive desktop/390-pixel layouts. Rollback run
+application source `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`,
+Cloudflare version `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37`. Validation run
+`36268497210` and deployment run `36268576908` passed with
+`oci-private-relay`. Rendered acceptance proved exact-release private aircraft
+responses, bounded local admission recovery, four real aircraft, one MapLibre
+canvas, responsive desktop/mobile layouts, and select-first/hover-second photo
+synchronization with one request. Rollback run
 `36188474191` restored accepted V1.5.3, and restoration run `36188545228`
 returned production to V1.6.0 with exact smoke. Later
 documentation-only repository commits do not change that artifact; the public
 release header identifies the running source.
 
-## Partially delivered and explicitly blocked
+## Delivered private aircraft recovery
 
 - [#11 Hosting and deployment](https://github.com/vasilyevstan/LiveTrafficStan/issues/11):
-  public hosting, strict proxying, smoke, browser acceptance, and real rollback
-  are delivered. It remains open only for reliable ADSB.lol access from shared
-  Cloudflare Worker egress.
+  reliable aircraft now uses the fixed private Worker/VPC/Tunnel/OCI path with
+  exact-source deployment, real JSON smoke, rendered browser acceptance, and
+  recorded rollback.
+- [#130 Cloudflare private transport permissions](https://github.com/vasilyevstan/LiveTrafficStan/issues/130):
+  the protected token was updated; Tunnel/VPC bootstrap, encrypted handoff,
+  QUIC connector, service/VM restart recovery, and fail-closed Worker binding
+  passed.
+
+## Explicitly blocked
+
 - [#46 Airport boards](https://github.com/vasilyevstan/LiveTrafficStan/issues/46):
   no provider/account/terms/budget/sample set is authorized.
-- [#130 Cloudflare private transport permissions](https://github.com/vasilyevstan/LiveTrafficStan/issues/130):
-  the relay is proven, but Tunnel/VPC bootstrap needs the protected token's
-  required Connectivity permissions.
 
 ## Roadmap principles
 

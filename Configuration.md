@@ -154,6 +154,7 @@ The checked-in workflow expects protected repository/environment values:
 
 - `CLOUDFLARE_ACCOUNT_ID`
 - `CLOUDFLARE_API_TOKEN`
+- `AIRCRAFT_RELAY_AUTH_TOKEN`
 
 These are deployment credentials, not `VITE_*` values. Never place them in
 client assets or commit them. They are configured only in the protected
@@ -168,6 +169,17 @@ for retiring the obsolete namespace; no runtime binding or class exists. The
 direct aircraft-photo flag is also true in production and never uses a Worker
 secret or proxy. Vessel reference photos require no flag or secret and are
 served as versioned immutable Static Assets.
+
+Production selects one protected aircraft-delivery value:
+
+- `worker-proxy`: same-origin Worker with shared Cloudflare egress;
+- `oci-private-relay`: same browser route through the exact VPC Service,
+  private Tunnel, and OCI loopback relay;
+- `adsb-lol-direct`: dormant provider-approved browser-CORS mode.
+
+Private mode is current production. The relay secret is installed only as a
+Worker secret and is never a `VITE_*` value. Missing binding/secret or VPC
+failure is explicit aircraft unavailability with no shared-egress fallback.
 
 ## Local commands
 

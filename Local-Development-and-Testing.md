@@ -160,6 +160,18 @@ Measured release examples:
   the truthful ADSB.lol `429` aircraft degradation while verifying exact
   assets, release headers, weather, Digitraffic REST/MQTT, CSP, and Worker
   rejection paths.
+- Release `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` activated the private
+  aircraft path. Automated smoke returned real aircraft JSON through the VPC
+  Service/Tunnel/OCI relay. Rendered acceptance observed a bounded local
+  `503 Retry-After: 19` followed by exact-release `200` responses, four real
+  aircraft in one MapLibre canvas, and no horizontal overflow at 1280x900 or
+  390x844. A 70-second host canary measured 0.2374% combined relay/connector
+  CPU, zero restarts, zero swap, no OOM, and approximately 65 MB combined
+  service memory.
+- The same release verified select-first/hover-second aircraft photos:
+  selection made zero photo requests, stable hover made exactly one, and the
+  same exact image/source appeared in the already-open details panel without a
+  second request. HISTORY and other identities remained photo-free.
 - Light and Dark styles returned HTTP 200; theme change added no aircraft
   request or MQTT reconnect.
 - Desktop, 390x844, and 390x568 retained one map and no map error.

@@ -13,8 +13,10 @@ server database, or persistent location tracking.
 
 ## What V1.6.0 provides
 
-- ADSB.lol aircraft on one non-overlapping 20-second scheduler, with truthful
-  unavailable state when shared Cloudflare egress is throttled.
+- ADSB.lol aircraft on one non-overlapping 20-second scheduler through the
+  same-origin Worker, fixed Workers VPC Service, private Cloudflare Tunnel,
+  and isolated OCI relay. Relay admission and provider failures remain
+  truthful and affect aircraft only.
 - Live Fintraffic Digitraffic vessels initialized by REST and updated through
   one MQTT connection.
 - Distinct `Sailing vessel` and `Pleasure craft` silhouettes for reported
@@ -73,7 +75,8 @@ server database, or persistent location tracking.
 - Production-enabled rights-bounded Planespotters aircraft photos through the
   selected-details action or 500 ms fine-pointer dwell: exact ICAO24 lookup,
   direct unchanged provider image, visible photographer credit/source link,
-  bounded current-tab JSON only, and no proxying or persistence.
+  bounded current-tab JSON only, and no proxying or persistence. A matching
+  hover result updates already-open selected details without another request.
 - A live Cloudflare Workers Free deployment containing the client, Static
   Assets, strict aircraft/weather routes, exact-SHA smoke, and protected
   prior-version rollback/restoration.
@@ -95,7 +98,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Purpose | Source | Access / rights |
 | --- | --- | --- |
 | Map | OpenFreeMap, OpenMapTiles, OpenStreetMap | Direct browser access; visible attribution |
-| Aircraft | ADSB.lol | ODbL 1.0; same-origin proxy |
+| Aircraft | ADSB.lol | ODbL 1.0; same-origin Worker through private OCI relay |
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT |
 | Place search | Photon / OpenStreetMap | Explicit submitted query; OSM attribution |
 | Aircraft metadata | Mictronics aircraft database projection | Pinned ODC-By/DbCL static shards |
@@ -129,33 +132,42 @@ and visible attribution.
 Current V1.6.0 production:
 
 - deployed application source:
-  [`d56f890`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d56f8900d25bd57338c459487df6b992edab62f4);
+  [`1f9a2fd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1f9a2fd322f141fe761d3bf00113e1ab60526e6c);
 - application-source validation:
-  [36265842006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265842006);
+  [36268497210](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268497210);
 - production deployment and smoke:
-  [36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761);
+  [36268576908](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268576908);
 - Cloudflare version:
-  `0c84f9de-8a5e-443c-9fc5-b539b7464fec`;
+  `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37`;
 - deployed `index.html` SHA-256:
-  `f9999fd6abd43ff1f780796292eaa26a6a9ed0800747d1a33010a26ca880b7c8`;
+  `18d70a60fc56c9aae86bb704ea9745cc3094658b06890702c5e5b86a96214117`;
+- build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
+  plausible routes `true`;
+- private transport bootstrap:
+  [36267393879](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36267393879);
+- private-relay feature, ancestry-sync, and release PRs:
+  [#149](https://github.com/vasilyevstan/LiveTrafficStan/pull/149),
+  [#151](https://github.com/vasilyevstan/LiveTrafficStan/pull/151), and
+  [#150](https://github.com/vasilyevstan/LiveTrafficStan/pull/150);
 - rollback to accepted V1.5.3 and smoke:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191);
 - restoration and matching smoke:
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
-- vessel-tooltip feature, ancestry-sync, and release PRs:
-  [#141](https://github.com/vasilyevstan/LiveTrafficStan/pull/141),
-  [#143](https://github.com/vasilyevstan/LiveTrafficStan/pull/143), and
-  [#142](https://github.com/vasilyevstan/LiveTrafficStan/pull/142).
+- rendered acceptance: exact-release `200 application/json`, a bounded local
+  `503 Retry-After: 19` followed by `200`, four real aircraft rendered,
+  one MapLibre canvas, and no horizontal overflow at 1280x900 or 390x844;
+- selected-aircraft photo acceptance: selection made zero photo requests,
+  stable hover made exactly one, and the same exact source appeared in the
+  already-open details panel without another request.
 
 The public `X-LiveTrafficStan-Release` header identifies the running
 application source.
 
-Remaining explicit work includes reliable ADSB.lol delivery through the
-private relay tracked in #11 and its Cloudflare permission blocker #130, plus
-airport-board authorization in #46. Issue #44 was superseded by the truthfully
-labeled credential-free plausible-route scope; #114 is delivered by the
-reviewed exact-IMO manifest, and #140 adds the same exact-hull reference to a
-stable fine-pointer tooltip without broadening coverage.
+Reliable ADSB.lol delivery through the private relay in #11 and the Cloudflare
+permission blocker #130 are delivered. Remaining explicit external work
+includes airport-board authorization in #46. Issue #44 was superseded by the
+truthfully labeled credential-free plausible-route scope; #114 and #140 are
+delivered by the reviewed exact-IMO details/hover manifest.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

@@ -86,7 +86,9 @@ platform.
 - Optional separate AIR/SEA clustering.
 - Optional bounded AWC METAR/SPECI observations.
 - Strict same-origin aircraft and weather Worker routes plus static asset cache
-  rules and exact-SHA deployment workflow.
+  rules and exact-SHA deployment workflow. Aircraft production uses a fixed
+  private VPC Service/Tunnel/OCI relay with no public ingress or shared-egress
+  fallback.
 - A default-enabled, explicit-action plausible-route path using direct
   credential-free ADSB.lol/VRS standing data, exact normalized callsign
   identity, local great-circle plausibility, a 32 KiB response cap, and a
@@ -96,7 +98,8 @@ platform.
 - Production-enabled direct Planespotters aircraft photos through selected
   details or a 500 ms fine-pointer dwell, with exact ICAO24 lookup, unchanged
   returned URLs, mandatory credit/source link, and no image-byte persistence or
-  proxying.
+  proxying. A hover-loaded exact match is published to already-open matching
+  details without another request.
 - Five bundled historical vessel reference photos selected only by valid exact
   AIS IMO, with fixed Commons revisions, file-specific rights, visible
   attribution/change notices in selected details and stable fine-pointer
@@ -140,9 +143,8 @@ V1.6.0 does not include:
 - a general application backend or open forward proxy;
 - a claim that public providers offer an availability SLA.
 
-Open external prerequisites are explicit:
+The remaining external prerequisite is explicit:
 
-- [#11 reliable ADSB.lol production access](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
 - [#46 airport-board authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
 
 ## Data-integrity principles
@@ -167,17 +169,18 @@ Open external prerequisites are explicit:
 V1.6.0 is live at <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`d56f890`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d56f8900d25bd57338c459487df6b992edab62f4);
+  [`1f9a2fd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1f9a2fd322f141fe761d3bf00113e1ab60526e6c);
 - application-source validation:
-  [36265842006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265842006);
+  [36268497210](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268497210);
 - deployment and smoke:
-  [36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761);
+  [36268576908](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268576908);
 - Cloudflare version:
-  `0c84f9de-8a5e-443c-9fc5-b539b7464fec`;
+  `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37`;
+- aircraft delivery: `oci-private-relay`;
 - rollback/restoration proof:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
-- vessel-tooltip feature, ancestry-sync, and release PRs:
-  [#141](https://github.com/vasilyevstan/LiveTrafficStan/pull/141),
-  [#143](https://github.com/vasilyevstan/LiveTrafficStan/pull/143), and
-  [#142](https://github.com/vasilyevstan/LiveTrafficStan/pull/142).
+- private-relay feature, ancestry-sync, and release PRs:
+  [#149](https://github.com/vasilyevstan/LiveTrafficStan/pull/149),
+  [#151](https://github.com/vasilyevstan/LiveTrafficStan/pull/151), and
+  [#150](https://github.com/vasilyevstan/LiveTrafficStan/pull/150).

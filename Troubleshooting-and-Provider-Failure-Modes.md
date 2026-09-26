@@ -142,21 +142,25 @@ manifest so a takedown is not blocked on finding a replacement.
 The current cached display may remain visible while the next eligible request
 waits.
 
-## Aircraft is unavailable in Cloudflare production
+## Aircraft is unavailable or temporarily waiting
 
-ADSB.lol can return HTTP `429` to Cloudflare's globally shared Worker egress
-while the same bounded request succeeds from a normal residential connection.
-LiveTrafficStan preserves that status as **Aircraft unavailable**; it does not
-turn it into an empty successful snapshot.
+Current production uses `oci-private-relay`: the same-origin Worker validates
+the exact point path, adds its protected relay credential, and sends the
+request through the fixed VPC Service, private Tunnel, and loopback OCI relay.
 
-This is not fixed by changing User-Agent, spoofing client IP headers, adding a
-public CORS relay, or rotating through other users' infrastructure. The current
-provider review found no free, rights-compatible, coverage-adequate replacement
-that is reachable from Workers egress. Issue #11 tracks provider allowlisting
-or API-key access. Marine, map, search, weather, static context, history, and
-aircraft photos remain independently usable. Plausible-route transport is also
-independent, but the UI needs a selected live aircraft before it can request a
-route.
+- `503` plus numeric `Retry-After` is relay admission or persisted backoff.
+  That request did not reach ADSB.lol; the existing scheduler waits and retries
+  without reporting an empty sky.
+- `401` means the Worker and relay secrets do not match.
+- `502` means VPC/Tunnel/upstream connection, redirect, or body-limit failure.
+- `504` means the bounded upstream deadline expired.
+- provider `429` means ADSB.lol throttled the stable OCI identity and is a stop
+  condition for operator review.
+
+Do not change User-Agent, spoof client IP headers, expose a public CORS relay,
+rotate infrastructure identity, or fall back to shared Cloudflare egress.
+Marine, map, search, weather, static context, history, routes, and aircraft
+photos remain independently usable.
 
 ## Marine data is empty or disconnected
 

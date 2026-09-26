@@ -9,7 +9,7 @@ data retain their own terms and attribution.
 | Purpose | Source | Boundary and attribution |
 | --- | --- | --- |
 | Basemap | OpenFreeMap / OpenMapTiles / OpenStreetMap | Direct browser access; MapLibre attribution control remains visible |
-| Aircraft | ADSB.lol | ODbL 1.0; fixed same-origin proxy; source attribution in UI |
+| Aircraft | ADSB.lol | ODbL 1.0; fixed same-origin Worker through private OCI relay; source attribution in UI |
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
@@ -21,11 +21,17 @@ It retains Digitraffic after dated global-AIS evaluation because no authorized
 alternative proved a compatible improvement. Digitraffic is regionally focused
 and empty output is not presented as a global coverage statement.
 
-ADSB.lol intermittently returns HTTP `429` to Cloudflare's shared Worker
-egress even when the same bounded request succeeds from a residential
-connection. The UI reports aircraft unavailable rather than an empty snapshot.
-No spoofed client identity, public relay, shared live cache, or unlicensed
-provider swap is used. Reliable production access remains tracked in #11.
+ADSB.lol returned HTTP `429` to Cloudflare's shared Worker egress even when the
+same bounded request succeeded from a stable OCI IPv6 identity. Production now
+keeps the public Worker boundary but routes only the validated aircraft point
+request through a fixed Workers VPC Service, private Tunnel, and isolated OCI
+relay. No spoofed client identity, public relay, shared live cache, or
+unlicensed provider swap is used.
+
+The relay keeps one global in-flight request and one upstream start per 20
+seconds, preserves provider `Retry-After`, and stores only admission state.
+A relay-local `503 Retry-After` means the request did not reach ADSB.lol; the
+existing aircraft scheduler waits without reporting an empty sky.
 
 Digitraffic publishes Class A AIS only. LiveTrafficStan recognizes exact
 `Sailing vessel` and `Pleasure craft` types as yachts and gives them distinct

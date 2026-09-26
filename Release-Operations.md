@@ -4,21 +4,28 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`d56f890`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d56f8900d25bd57338c459487df6b992edab62f4)
+  [`1f9a2fd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1f9a2fd322f141fe761d3bf00113e1ab60526e6c)
 - Exact-main validation:
-  [36265842006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265842006)
+  [36268497210](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268497210)
 - Deployment and smoke:
-  [36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761)
-- Cloudflare version: `0c84f9de-8a5e-443c-9fc5-b539b7464fec`
+  [36268576908](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268576908)
+- Cloudflare version: `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37`
 - Deployed `index.html` SHA-256:
-  `f9999fd6abd43ff1f780796292eaa26a6a9ed0800747d1a33010a26ca880b7c8`
-- Build inputs: `application`, `worker-proxy`, aircraft photos `true`,
+  `18d70a60fc56c9aae86bb704ea9745cc3094658b06890702c5e5b86a96214117`
+- Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`
+- Relay release: `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
+- Retained relay rollback release:
+  `76540a21291878b44e7f92ceecb37d03a366c0c7`
 
 The public `X-LiveTrafficStan-Release` header returns the exact application
-source. Aircraft remains truthfully degraded when ADSB.lol throttles shared
-Cloudflare egress; that provider condition does not invalidate static assets,
-marine traffic, search, weather, routes, or photos.
+source. Private-relay smoke returned real aircraft JSON. Rendered acceptance
+then observed exact-release `200` responses, a bounded local
+`503 Retry-After: 19` recovering to `200`, four real aircraft, one MapLibre
+canvas, and responsive 1280x900/390x844 layouts. A 70-second canary measured
+0.2374% combined relay/cloudflared CPU, approximately 65 MB combined service
+memory, zero restarts, zero swap, no OOM evidence, and approximately 460 MB
+available memory.
 
 The first deployment attempt,
 [36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),
@@ -31,7 +38,10 @@ bounded retry for this Worker-header propagation race.
 Rendered production acceptance also verified the stable exact-IMO tooltip
 photo, fixed source/rights context, keyboard-focus preservation, popup
 interaction and Escape behavior, stale-marker cleanup, unmatched omission, one
-MapLibre canvas, and no external image-provider traffic.
+MapLibre canvas, and no external image-provider traffic. Aircraft-photo
+acceptance selected the aircraft before hover, made zero selection/sub-dwell
+requests, then made exactly one photo request and updated both tooltip and the
+already-open details panel with the same exact source.
 
 ## Release path
 
@@ -64,6 +74,9 @@ The protected production workflow:
   checks, build, and Wrangler dry run;
 - publishes one Worker/Static Assets version under the shared
   `production-deployment` concurrency lock;
+- installs the protected relay bearer value as a Worker secret only for
+  `oci-private-relay`;
+- binds the exact VPC Service and never falls back to shared egress;
 - verifies exact index and worker bytes, release headers, static security/cache
   policy, aircraft status semantics, weather, Digitraffic REST/MQTT, PWA, and
   every manifest vessel-photo byte/MIME/cache header.
@@ -89,6 +102,11 @@ Historical proof:
 Versioned vessel photos add no database, migration, provider credential, or
 cache namespace to restore. A forward rights/identity correction uses a new
 manifest path.
+
+Private-relay rollback restores a recorded compatible Worker version or
+redeploys an accepted source with `worker-proxy`. The isolated relay may remain
+healthy but unused; rollback must not rotate provider identity or expose public
+ingress.
 
 Canonical runbook:
 [docs/hosting-and-deployment.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md).
