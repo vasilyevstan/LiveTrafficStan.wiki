@@ -17,6 +17,7 @@ Browser
   ├─ bundled ICAO24/MMSI country-allocation tables
   ├─ selected route controller → direct ADSB.lol standing-data JSON
   ├─ selected photo controller → direct Planespotters hex endpoint
+  ├─ selected vessel photo → bundled exact-IMO immutable asset
   ├─ bounded volatile history + opt-in IndexedDB history/playback
   ├─ versioned preferences + explicit share-fragment startup state
   └─ generated shell-only Service Worker
@@ -116,6 +117,20 @@ Successful/no-photo JSON may remain in a 32-entry, one-hour current-tab cache.
 Image bytes and provider data are never rehosted or persisted by the
 application.
 
+Selected-vessel reference photos are a separate synchronous application-owned
+projection. The selected live vessel's existing `imo` must be a checksum-valid
+seven-digit value and exactly match the reviewed bundled manifest. The result
+is tagged by selected entity ID, exact IMO, and manifest version. No MMSI,
+name, callsign, destination, type, class, sister-ship, fuzzy, or image-similarity
+fallback exists. Missing, invalid, unmatched, historical, hover-only, and
+search-only vessels show no photo.
+
+The browser loads the matched image from
+`/vessel-photos/2026-09-26-v1/` only when the details card renders. Visible
+text preserves author, fixed Commons revision, selected license, modification
+notice, and the historical/not-live limitation. Wikimedia and Wikidata are
+review evidence, not runtime providers.
+
 ## Weather lifecycle
 
 The browser accepts only a root-relative same-origin weather endpoint. The
@@ -184,10 +199,10 @@ The build generates stable `/sw.js` from exact Vite output and worker policy.
 The normal shell contains root/index, hashed application assets, manifest,
 favicon, and versioned icons only, with a 4 MiB uncompressed budget.
 
-APIs, MQTT, OpenFreeMap resources, Photon, AWC, route/photo responses, static
-context datasets, and private history bypass the Service Worker. Root
-navigation is network-first; exact shell assets are cache-first; unrelated
-routes receive no cached HTML fallback.
+APIs, MQTT, OpenFreeMap resources, Photon, AWC, route/aircraft-photo responses,
+versioned vessel-photo assets, static context datasets, and private history
+bypass the Service Worker. Root navigation is network-first; exact shell
+assets are cache-first; unrelated routes receive no cached HTML fallback.
 
 First install does not claim or prompt. A waiting update activates only after
 **REFRESH APP**. Cached metadata tracks the actually active predecessor rather
@@ -223,8 +238,11 @@ policy to pass. V1.6.0 was rolled back to accepted V1.5.3 version
 V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 
 The plausible-route and client-only aircraft-photo flags are true in
-production. Vessel photos remain absent pending exact-IMO identity and
-rights-cleared evidence in #114.
+production. The five-file vessel-photo manifest is also live without a flag or
+runtime provider. Production source
+`86d8395c61c1348d3de8e11a9d7b36ad4f6271cc` was validated in run
+`36248212097` and deployed in run `36248272060` as Cloudflare version
+`d527f34f-29f8-446a-9499-bb0135c7d361`.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

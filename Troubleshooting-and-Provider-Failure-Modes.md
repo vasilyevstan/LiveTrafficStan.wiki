@@ -104,8 +104,31 @@ The browser calls Planespotters directly. A CORS failure, no-photo result,
 throttle, timeout, invalid response, or selection race remains local to the
 photo surface. Do not proxy/rehost the image or rewrite returned URLs. Current
 accepted image origins are exactly `cdn.planespotters.net` and
-`t.plnspttrs.net`; wildcard provider domains are rejected. Vessel photos
-require the separate exact-identity and licensing evidence in #114.
+`t.plnspttrs.net`; wildcard provider domains are rejected.
+
+## Vessel reference photo is missing or wrong
+
+Vessel photos are bundled static references, not a runtime provider:
+
+- only a selected live vessel is eligible;
+- its AIS-reported IMO must be a checksum-valid seven-digit value;
+- that exact IMO must exist in manifest version `2026-09-26-v1`;
+- invalid, missing, unmatched, historical, hover-only, and search-only states
+  intentionally show no image;
+- the UI never substitutes by MMSI, name, callsign, destination, vessel type,
+  class, sister ship, or visual similarity.
+
+For a missing expected image, inspect the exact IMO and request under
+`/vessel-photos/2026-09-26-v1/`. It must return the declared image MIME and
+`Cache-Control: public, max-age=31536000, immutable`. Run
+`npm run check:vessel-photos` to verify manifest, fixed source paths, rights,
+license notice, dimensions, bytes, SHA-256, historical immutability, and
+directory inventory.
+
+If identity or reuse rights become disputed, remove only that entry and asset
+under a new manifest version and deploy it. Do not edit an immutable published
+path in place and do not add a substitute hull. The checker permits a reduced
+manifest so a takedown is not blocked on finding a replacement.
 
 ## Aircraft is waiting or rate-limited
 
@@ -307,7 +330,9 @@ The deployment workflow requires exact current `main`, rebuilds and dry-runs
 the artifact, publishes one Worker/Static Assets version, and runs exact-bundle
 smoke. The rollback workflow requires current-main and target-source SHAs, an
 ancestor target, a recorded Cloudflare version ID, target artifact/flags, and
-the same smoke policy.
+the same smoke policy. Current smoke loads the vessel-photo manifest only when
+the rollback target contains it, so a legitimate pre-feature release remains
+restorable.
 
 Cloudflare can report success before every edge serves the new Static Assets or
 Worker release. Current smoke retries transient status responses and

@@ -34,6 +34,11 @@ server database, or persistent location tracking.
   after a 500 ms dwell and remains isolated from traffic scheduling.
 - Selected details with bundled request-free ICAO24 or MMSI country allocation
   and vessel speed in both km/h and knots.
+- Five bundled historical vessel reference photos for Finlandia, Victoria I,
+  Viking XPRS, Megastar, and MyStar. A photo appears only when the selected
+  live vessel reports the checksum-valid exact IMO in the reviewed manifest;
+  author, fixed Commons revision, license, modification, and historical-image
+  caveats remain visible.
 - Local current-aircraft and vessel search plus typed vessel filters.
 - Licensed selected-aircraft metadata, optional OurAirports context, optional
   Natural Earth port context, separate AIR/SEA clustering, and bounded
@@ -98,6 +103,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | METAR/SPECI | NOAA/NWS Aviation Weather Center | Same-origin proxy; generally U.S. public domain unless marked otherwise |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | Direct explicit browser request; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters | Direct browser request and unchanged provider-hosted image; enabled in production |
+| Selected-vessel reference photos | Reviewed Wikimedia Commons files | Bundled versioned derivatives; exact valid IMO only; file-specific CC BY-SA 3.0, CC BY-SA 4.0, or CC0 1.0 |
 
 LiveTrafficStan source is Apache-2.0. Distributed derivatives must preserve
 applicable [`NOTICE`](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/NOTICE)
@@ -109,39 +115,41 @@ and visible attribution.
 - [Product and V1.6.0 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
 - [Aircraft Plausible Routes](Aircraft-Plausible-Routes)
+- [Vessel Reference Photos](Vessel-Reference-Photos)
 - [Architecture](Architecture)
 - [Configuration](Configuration)
 - [Data Providers, Licensing, and Attribution](Data-Providers-Licensing-and-Attribution)
 - [Local Development and Testing](Local-Development-and-Testing)
 - [Troubleshooting and Provider Failure Modes](Troubleshooting-and-Provider-Failure-Modes)
+- [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
 Current V1.6.0 production:
 
 - deployed application source:
-  [`816c6e1`](https://github.com/vasilyevstan/LiveTrafficStan/commit/816c6e128a2a17f9430720784d8298eb45d0970f);
+  [`86d8395`](https://github.com/vasilyevstan/LiveTrafficStan/commit/86d8395c61c1348d3de8e11a9d7b36ad4f6271cc);
 - application-source validation:
-  [36244958711](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36244958711);
+  [36248212097](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248212097);
 - production deployment and smoke:
-  [36245204496](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36245204496);
+  [36248272060](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248272060);
 - Cloudflare version:
-  `624059ce-bbd1-4e70-ba1a-b13d89d01201`;
+  `d527f34f-29f8-446a-9499-bb0135c7d361`;
 - rollback to accepted V1.5.3 and smoke:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191);
 - restoration and matching smoke:
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
-- route feature and release PRs:
-  [#132](https://github.com/vasilyevstan/LiveTrafficStan/pull/132) and
-  [#133](https://github.com/vasilyevstan/LiveTrafficStan/pull/133).
+- vessel-photo feature and release PRs:
+  [#135](https://github.com/vasilyevstan/LiveTrafficStan/pull/135) and
+  [#136](https://github.com/vasilyevstan/LiveTrafficStan/pull/136).
 
 The public `X-LiveTrafficStan-Release` header identifies the running
 application source.
 
-Remaining explicit work is limited to reliable ADSB.lol access from shared
-Cloudflare egress in #11, airport-board authorization in #46, and
-exact-identity, rights-cleared vessel-photo authorization in #114. Issue #44
-was superseded by the truthfully labeled credential-free plausible-route
-scope.
+Remaining explicit work includes reliable ADSB.lol delivery through the
+private relay tracked in #11 and its Cloudflare permission blocker #130, plus
+airport-board authorization in #46. Issue #44 was superseded by the truthfully
+labeled credential-free plausible-route scope; #114 is delivered by the
+reviewed exact-IMO manifest.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

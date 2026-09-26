@@ -41,6 +41,8 @@ details lower left. At narrow widths:
 - selected details use a bounded bottom panel;
 - selected-aircraft details put the compact plausible-route action directly
   below the heading, and a selection change resets that panel to the top;
+- a matched selected-vessel photo sits directly below the ship heading and
+  scales within the panel without horizontal overflow;
 - there is no horizontal document overflow;
 - MapLibre/provider attribution remains visible.
 
@@ -60,6 +62,8 @@ details lower left. At narrow widths:
 - If a closing panel hides the origin, focus returns to its visible More
   summary.
 - Detail panels have labelled headings and explicit Close buttons.
+- Vessel-photo images have descriptive alt text, and their source and license
+  links remain ordinary keyboard-reachable links beside the image.
 - Route cooldown is conveyed with disabled-button state plus text and an
   absolute retry time; it never relies on color or starts an automatic retry.
 - History controls expose text labels, a range input, play/pause, speed, source
@@ -84,8 +88,9 @@ details lower left. At narrow widths:
 MapLibre's canvas is less accessible than ordinary DOM content. V1.6.0 adds
 semantic local aircraft/vessel discovery, airport context, weather results, and
 detail panels outside the canvas. Country allocation, dual vessel-speed units,
-historical mode, and update/offline status are also expressed in semantic DOM
-text. These controls do not change provider cadence.
+exact-IMO vessel-photo identity/rights text, historical mode, and
+update/offline status are also expressed in semantic DOM text. These controls
+do not change provider cadence.
 
 ## Motion integrity
 

@@ -70,6 +70,9 @@ directly from the browser.
 - MQTT reconnect start spacing: 15 seconds.
 - REST and metadata start gates: 5 minutes.
 - One connection and one requested vessel/topic union.
+- Vessel reference photos have no environment flag or provider endpoint.
+  Version `2026-09-26-v1` is a synchronous exact-IMO lookup over five bundled
+  files and never changes marine acquisition.
 
 ### Optional static context
 
@@ -136,8 +139,8 @@ it is not persisted, does not schedule a retry, and is cleared by a reload.
 
 `npm run build` emits the normal generated Service Worker. The 4 MiB-bounded
 shell contains only root/index, hashed build assets, manifest, favicon, and
-versioned icons. Live/provider/map/search/weather/route/photo/context/history
-responses are excluded.
+versioned icons. Live/provider/map/search/weather/route/aircraft-photo/context/
+history responses and versioned vessel-photo files are excluded.
 
 `npm run build:pwa-retire` emits the one-time no-registration retirement
 artifact. In the protected production workflow select `pwa-retirement` for the
@@ -162,7 +165,8 @@ fixed ADSB.lol standing-data origin directly from the browser. The deleted
 `FlightRouteQuota` declaration in `wrangler.jsonc` is lifecycle-only metadata
 for retiring the obsolete namespace; no runtime binding or class exists. The
 direct aircraft-photo flag is also true in production and never uses a Worker
-secret or proxy. Vessel-photo authorization is tracked separately in #114.
+secret or proxy. Vessel reference photos require no flag or secret and are
+served as versioned immutable Static Assets.
 
 ## Local commands
 
@@ -174,6 +178,7 @@ npm run typecheck
 npm test -- --run
 npm run check:aircraft-metadata
 npm run check:country-allocations
+npm run check:vessel-photos
 npm run check:airports
 npm run check:ports
 npm run build

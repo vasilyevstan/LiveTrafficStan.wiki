@@ -35,7 +35,9 @@ platform.
     callsign/type/registration and, after a 500 ms dwell, may load one direct
     exact-ICAO24 Planespotters photo; vessels show name/flag/AIS destination.
 11. Read request-free country allocation in selected details and vessel speed
-    in km/h and knots.
+    in km/h and knots. When a selected live vessel has one of the five reviewed
+    exact IMOs, inspect its bundled historical reference photo and visible
+    source/license/change caveat.
 12. For an eligible selected aircraft, explicitly choose **Find plausible
     route** directly below its heading to request one callsign-based
     ADSB.lol/VRS standing-data route. Treat a plausible result as context,
@@ -92,6 +94,10 @@ platform.
   details or a 500 ms fine-pointer dwell, with exact ICAO24 lookup, unchanged
   returned URLs, mandatory credit/source link, and no image-byte persistence or
   proxying.
+- Five bundled historical vessel reference photos selected only by valid exact
+  AIS IMO, with fixed Commons revisions, file-specific rights, visible
+  attribution/change notices, no runtime image provider, and no HISTORY or
+  fallback image.
 - Public Cloudflare Workers Free hosting with exact-main deployment smoke and
   protected prior-version rollback/restoration.
 - Configurable selected trails with deterministic memory bounds.
@@ -118,7 +124,8 @@ V1.6.0 does not include:
 - authoritative filed flight plans, date-specific schedules, diversion state,
   arrival/departure status, or operational intent; the displayed route is
   truthfully labeled **Plausible** standing-data context;
-- automatic vessel photos without an exact-IMO, rights-reviewed manifest;
+- broad, approximate, name/MMSI/fuzzy, sister-ship, class, or generic vessel
+  photos beyond the five-file exact-IMO reviewed manifest;
 - arrivals/departures boards without an authorized airport/time-window source;
 - inferred routes, operators, port calls, boards, weather forecasts, or global
   coverage;
@@ -134,7 +141,6 @@ Open external prerequisites are explicit:
 
 - [#11 reliable ADSB.lol production access](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
 - [#46 airport-board authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
-- [#114 vessel-photo authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/114)
 
 ## Data-integrity principles
 
@@ -158,16 +164,16 @@ Open external prerequisites are explicit:
 V1.6.0 is live at <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`816c6e1`](https://github.com/vasilyevstan/LiveTrafficStan/commit/816c6e128a2a17f9430720784d8298eb45d0970f);
+  [`86d8395`](https://github.com/vasilyevstan/LiveTrafficStan/commit/86d8395c61c1348d3de8e11a9d7b36ad4f6271cc);
 - application-source validation:
-  [36244958711](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36244958711);
+  [36248212097](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248212097);
 - deployment and smoke:
-  [36245204496](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36245204496);
+  [36248272060](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248272060);
 - Cloudflare version:
-  `624059ce-bbd1-4e70-ba1a-b13d89d01201`;
+  `d527f34f-29f8-446a-9499-bb0135c7d361`;
 - rollback/restoration proof:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
-- route feature and release PRs:
-  [#132](https://github.com/vasilyevstan/LiveTrafficStan/pull/132) and
-  [#133](https://github.com/vasilyevstan/LiveTrafficStan/pull/133).
+- vessel-photo feature and release PRs:
+  [#135](https://github.com/vasilyevstan/LiveTrafficStan/pull/135) and
+  [#136](https://github.com/vasilyevstan/LiveTrafficStan/pull/136).

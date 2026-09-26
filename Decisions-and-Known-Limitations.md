@@ -112,15 +112,25 @@ The checked-in aircraft-photo default remains false, but the protected
 production build enables the Planespotters direct-browser/no-proxy contract.
 Exact-origin CORS, unchanged provider thumbnail loading, visible credit/source
 linking, bounded tab-only JSON, and absence from persistent/cache storage are
-verified. Vessel photos require a separate exact-IMO, manually reviewed rights
-source or manifest in #114.
+verified.
+
+### Vessel photos use a reviewed exact-IMO bundle
+
+The initial vessel-photo scope contains five manually reviewed historical
+ferry images. Runtime lookup is synchronous from the selected live vessel's
+checksum-valid exact IMO and a versioned application-owned manifest. No MMSI,
+name, callsign, type, class, sister-ship, fuzzy, or generic fallback exists.
+Wikimedia Commons and Wikidata are curation evidence, not runtime providers.
+The photo, source revision, author, license, modification notice, and
+historical/not-live caveat remain together in selected details. Images bypass
+the Service Worker and use immutable same-origin paths.
 
 ### Evidence-backed external blockers
 
-Public Cloudflare deployment and aircraft photos are now proven. The remaining
-measurable blockers are reliable ADSB.lol access from shared Cloudflare egress
-in #11, airport boards in #46, and exact-identity rights-cleared vessel photos
-in #114.
+Public Cloudflare deployment, aircraft photos, plausible routes, and the
+five-file exact-IMO vessel-photo slice are proven. The remaining measurable
+blockers are reliable ADSB.lol access from shared Cloudflare egress in #11
+and airport boards in #46.
 
 ### Strict edge boundary and rollback
 
@@ -174,8 +184,8 @@ deleting preferences or IndexedDB history.
 - AWC coverage depends on reporting stations and the pinned airport projection.
 - Plausible standing-data routes are production-enabled but are not filed
   plans, schedules, diversions, or operational status.
-- Aircraft photos are production-enabled; vessel photos remain absent pending
-  #114.
+- Aircraft photos are production-enabled. Vessel photos cover five reviewed
+  exact-IMO ferries only; broad vessel and yacht photo coverage is not claimed.
 - No airport arrival/departure boards until #46 is satisfied.
 - Private history is device/origin-local only; there is no export, account,
   cloud backup, synchronization, or shared history.

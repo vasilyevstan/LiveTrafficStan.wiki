@@ -76,6 +76,24 @@ must not be presented as covered.
 - Guard: invalid, special-purpose, conflicting, ambiguous, or excluded rows
   produce no country label rather than a guess.
 
+### Vessel reference photos
+
+- Source: five manually reviewed Wikimedia Commons files linked through
+  exact-IMO Wikidata evidence and fixed Commons page revisions.
+- Rights: CC BY-SA 3.0 for Finlandia and Victoria I; CC BY-SA 4.0 for Viking
+  XPRS and Megastar; CC0 1.0 for MyStar.
+- Use: one historical reference image in selected live-vessel details after a
+  checksum-valid exact AIS IMO match.
+- Guard: no MMSI, name, callsign, type, class, sister-ship, fuzzy, or generic
+  fallback; no image in HISTORY, hover, or search results.
+- Delivery: five bundled 640-pixel-maximum derivatives under immutable
+  `/vessel-photos/2026-09-26-v1/` paths, totaling 781,436 bytes.
+- Attribution: visible author, fixed Commons source, license, change notice,
+  and historical/not-live caveat; file-specific records remain in the
+  repository `LICENSES.md`.
+- Runtime boundary: no Wikimedia, Wikidata, tracker, gallery, image API,
+  Worker proxy, storage, or Service Worker photo request.
+
 ## Selected-aircraft plausible routes: ADSB.lol standing data
 
 V1.6.0 can show callsign-based plausible origin/destination context for one
@@ -130,13 +148,8 @@ Official policy review confirmed that keyless public/free browser use does not
 require membership, email, provider contact, or prior written approval. Fresh
 exact-production-origin acceptance returned HTTP 200 and rendered the unchanged
 provider thumbnail directly. A Worker proxy remains unnecessary and
-prohibited. The separate exact-IMO vessel-photo source/manifest requirement is
-tracked in [#114](https://github.com/vasilyevstan/LiveTrafficStan/issues/114).
-Automatic vessel imagery remains unavailable until a source or manually
-reviewed manifest proves exact hull identity, preferably by IMO, and explicit
-reusable-image rights with author, source, license, license URL, retention, and
-takedown handling. MMSI/name fuzzy matches, sister ships, generic images,
-scraping, and undocumented APIs are not acceptable substitutes.
+prohibited. Vessel photos use the separate bundled exact-IMO boundary above;
+they do not call Planespotters or extend the aircraft-photo contract.
 
 ## Aviation weather
 
@@ -183,6 +196,8 @@ Distributed derivatives must preserve:
 - Photon/OSM search attribution;
 - Mictronics/ODC-By/DbCL notices;
 - country-allocation source notices;
+- file-specific Wikimedia Commons author, source, license, and modification
+  notices for bundled vessel photographs;
 - applicable NOAA/NWS/AWC attribution and source identification.
 
 See the repository
@@ -194,7 +209,6 @@ and canonical
 
 - Reliable ADSB.lol production access: [#11](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
 - Airport/time-window boards: [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
-- Vessel photos: [#114](https://github.com/vasilyevstan/LiveTrafficStan/issues/114)
 
 No callsign inference, scraping, visible-aircraft-generated board, or client-side
 secret is used as a workaround.

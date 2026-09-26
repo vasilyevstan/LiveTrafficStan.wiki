@@ -125,14 +125,20 @@ V1.5.0 was promoted through
 - [#44 Route production authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/44)
   is superseded by the narrower callsign-based plausible-route requirement; no
   authoritative schedule or filed-plan claim was made.
+- [#114 Exact-identity vessel photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/114)
+  delivered five rights-reviewed bundled ferry photos selected only by
+  checksum-valid exact AIS IMO, with fixed Commons revisions, visible
+  attribution, immutable assets, takedown support, and no runtime image
+  provider.
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `816c6e128a2a17f9430720784d8298eb45d0970f`,
-Cloudflare version `624059ce-bbd1-4e70-ba1a-b13d89d01201`. Deployment run
-`36245204496` passed exact-source validation and smoke. Route browser
-acceptance passed at desktop 1280x900, 390x844, and 390x568 with zero lookup on
-selection, exact activation counts, scroll reset, cooldown, cache retention,
-one map canvas, and no browser diagnostics. Rollback run
+application source `86d8395c61c1348d3de8e11a9d7b36ad4f6271cc`,
+Cloudflare version `d527f34f-29f8-446a-9499-bb0135c7d361`. Validation run
+`36248212097` and deployment run `36248272060` passed. Vessel-photo browser
+acceptance verified five exact matches, valid-unmatched and invalid omission,
+A-to-B-to-A identity safety, exact immutable asset headers, no external image
+provider requests, one MapLibre canvas, and responsive desktop/390-pixel
+layouts. Rollback run
 `36188474191` restored accepted V1.5.3, and restoration run `36188545228`
 returned production to V1.6.0 with exact smoke. Later
 documentation-only repository commits do not change that artifact; the public
@@ -146,8 +152,9 @@ release header identifies the running source.
   Cloudflare Worker egress.
 - [#46 Airport boards](https://github.com/vasilyevstan/LiveTrafficStan/issues/46):
   no provider/account/terms/budget/sample set is authorized.
-- [#114 Vessel photos](https://github.com/vasilyevstan/LiveTrafficStan/issues/114):
-  requires an exact-IMO rights-cleared provider or manually reviewed manifest.
+- [#130 Cloudflare private transport permissions](https://github.com/vasilyevstan/LiveTrafficStan/issues/130):
+  the relay is proven, but Tunnel/VPC bootstrap needs the protected token's
+  required Connectivity permissions.
 
 ## Roadmap principles
 

@@ -28,6 +28,7 @@ npm run typecheck
 npm test -- --run
 npm run check:aircraft-metadata
 npm run check:country-allocations
+npm run check:vessel-photos
 npm run check:airports
 npm run check:ports
 npm run build
@@ -39,17 +40,17 @@ git diff --check
 
 V1.6.0 current validation evidence:
 
-- 93 Vitest files passed.
-- 529 tests passed.
+- 97 Vitest files passed.
+- 567 tests passed.
 - Oxlint and strict TypeScript passed.
-- Aircraft metadata, country allocation, airport, and port integrity checks
-  passed.
+- Aircraft metadata, country allocation, vessel-photo, airport, and port
+  integrity checks passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
 - Exact released-`main` validation:
-  [run 36188141347](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188141347).
+  [run 36248212097](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248212097).
 - Exact production deployment and smoke:
-  [run 36188232329](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188232329).
+  [run 36248272060](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248272060).
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -114,6 +115,10 @@ Check at minimum:
   500 ms aircraft hover dwell, exact unchanged URL/credit/source-link behavior,
   bounded tab cache, race and failure isolation, HISTORY exclusion, exact
   thumbnail-origin allowlisting, and no persisted provider data;
+- exact-IMO vessel-photo acceptance: five matched hulls, valid-unmatched and
+  invalid omission, author/source/license/change caveats, A-to-B-to-A identity
+  safety, HISTORY/hover exclusion, exact static response headers, and no
+  Wikimedia/Wikidata/tracker request;
 - exact plausible-route E2E: selection made zero requests, **Find plausible
   route** made one fixed-origin request, cache reuse made no request, and
   **Refresh plausible route** made one deliberate fresh request;
@@ -136,6 +141,12 @@ Measured release examples:
   390x844, and 390x568. It observed zero requests on selection, one on
   activation, a second throttled request, cached-route retention, reachable
   attribution/action controls, one MapLibre canvas, and no browser diagnostic.
+- Release `86d8395c61c1348d3de8e11a9d7b36ad4f6271cc` rendered all five
+  exact-IMO vessel photos from production bytes, omitted valid-unmatched IMO
+  `8917601` and invalid IMO `8917602`, preserved correct A-to-B-to-A hull
+  identity, made no external photo-provider request, retained one MapLibre
+  canvas, and kept Close/source/license/map attribution reachable at 1280x900,
+  390x844, and 390x568.
 - Final production deployment, rollback, and restoration smoke all accepted
   the truthful ADSB.lol `429` aircraft degradation while verifying exact
   assets, release headers, weather, Digitraffic REST/MQTT, CSP, and Worker
@@ -175,6 +186,7 @@ Generated static data must be reproducible from pinned sources:
 ```bash
 npm run check:aircraft-metadata
 npm run check:country-allocations
+npm run check:vessel-photos
 npm run check:airports
 npm run check:ports
 ```

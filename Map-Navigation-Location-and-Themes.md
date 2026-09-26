@@ -152,6 +152,13 @@ ordinary MMSI. The lookup is bundled and creates no request, cache, loading
 state, or history field. Vessel details show reported speed in both km/h and
 knots; the underlying normalized value remains metric.
 
+When a selected live vessel reports one of the five reviewed checksum-valid
+IMOs, its historical reference photo appears directly below the ship heading.
+The image remains inside the bounded details panel, uses responsive dimensions,
+and keeps source and license links reachable on 390x844 and 390x568 layouts.
+Invalid, missing, unmatched, historical, hover-only, and search-only vessels
+show no real-photo substitute.
+
 ## Expected status during movement
 
 Marine traffic can refilter immediately from cached MQTT data. Aircraft may
