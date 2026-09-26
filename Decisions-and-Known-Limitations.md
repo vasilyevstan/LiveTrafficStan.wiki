@@ -56,8 +56,10 @@ mixed unrelated meanings.
 Fine-pointer hover summarizes already-loaded fields. Aircraft show
 callsign/type/registration fallback; vessels show name/flag/**AIS
 destination**, not an inferred complete route. The one deliberate exception is
-the production-enabled aircraft-photo path after a 500 ms dwell; it remains
-isolated from traffic schedulers and other enrichment.
+the production-enabled photo path after a 500 ms dwell: aircraft may make one
+exact-ICAO24 provider request, while an exact-IMO vessel loads one reviewed
+same-origin bundled image. Both remain isolated from traffic schedulers and
+other enrichment.
 
 Exact AIS types `Sailing vessel` and `Pleasure craft` receive distinct yacht
 silhouettes when known length is at least 8 m, reported speed is at least one
@@ -122,8 +124,10 @@ checksum-valid exact IMO and a versioned application-owned manifest. No MMSI,
 name, callsign, type, class, sister-ship, fuzzy, or generic fallback exists.
 Wikimedia Commons and Wikidata are curation evidence, not runtime providers.
 The photo, source revision, author, license, modification notice, and
-historical/not-live caveat remain together in selected details. Images bypass
-the Service Worker and use immutable same-origin paths.
+historical/not-live caveat remain together in selected details. A compact
+stable-hover presentation retains the exact source, rights, IMO, and
+historical-reference context. Images bypass the Service Worker and use
+immutable same-origin paths.
 
 ### Evidence-backed external blockers
 
@@ -185,7 +189,8 @@ deleting preferences or IndexedDB history.
 - Plausible standing-data routes are production-enabled but are not filed
   plans, schedules, diversions, or operational status.
 - Aircraft photos are production-enabled. Vessel photos cover five reviewed
-  exact-IMO ferries only; broad vessel and yacht photo coverage is not claimed.
+  exact-IMO ferries in selected details and stable fine-pointer hover only;
+  broad vessel and yacht photo coverage is not claimed.
 - No airport arrival/departure boards until #46 is satisfied.
 - Private history is device/origin-local only; there is no export, account,
   cloud backup, synchronization, or shared history.
@@ -205,7 +210,8 @@ Provider, deployment, map, and enrichment changes must preserve:
 - one-shot location privacy and explicit search disclosure;
 - one persistent MapLibre lifecycle;
 - complete property retention across incremental source updates;
-- truthful shape/altitude/motion separation and request-bounded photo hover;
+- truthful shape/altitude/motion separation and request-bounded, exact-identity
+  photo hover;
 - request-free country allocation and presentation-only dual vessel speed;
 - exact-first input handling and transient cluster identity;
 - compact task ownership, deterministic focus return, and reachable urgent/

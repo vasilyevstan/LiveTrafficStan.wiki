@@ -4,14 +4,14 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`86d8395`](https://github.com/vasilyevstan/LiveTrafficStan/commit/86d8395c61c1348d3de8e11a9d7b36ad4f6271cc)
+  [`d56f890`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d56f8900d25bd57338c459487df6b992edab62f4)
 - Exact-main validation:
-  [36248212097](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248212097)
+  [36265842006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265842006)
 - Deployment and smoke:
-  [36248272060](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248272060)
-- Cloudflare version: `d527f34f-29f8-446a-9499-bb0135c7d361`
+  [36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761)
+- Cloudflare version: `0c84f9de-8a5e-443c-9fc5-b539b7464fec`
 - Deployed `index.html` SHA-256:
-  `39f3b11bd4ccbc42fde2238a40c177f069d2aaaf360d73d2e8b3843150aadecd`
+  `f9999fd6abd43ff1f780796292eaa26a6a9ed0800747d1a33010a26ca880b7c8`
 - Build inputs: `application`, `worker-proxy`, aircraft photos `true`,
   plausible routes `true`
 
@@ -19,6 +19,19 @@ The public `X-LiveTrafficStan-Release` header returns the exact application
 source. Aircraft remains truthfully degraded when ADSB.lol throttles shared
 Cloudflare egress; that provider condition does not invalidate static assets,
 marine traffic, search, weather, routes, or photos.
+
+The first deployment attempt,
+[36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),
+uploaded version `a17be7e0-9340-49eb-8689-e8db4b63565c` but its immediate smoke
+reached an edge still serving the predecessor Worker release header. The
+correct `d56f890...` header appeared shortly afterward, and the exact-source
+canonical rerun above passed without a source change. #134 tracks adding a
+bounded retry for this Worker-header propagation race.
+
+Rendered production acceptance also verified the stable exact-IMO tooltip
+photo, fixed source/rights context, keyboard-focus preservation, popup
+interaction and Escape behavior, stale-marker cleanup, unmatched omission, one
+MapLibre canvas, and no external image-provider traffic.
 
 ## Release path
 

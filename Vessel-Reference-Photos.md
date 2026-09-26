@@ -3,14 +3,15 @@
 ## Status
 
 LiveTrafficStan production includes five bundled historical vessel reference
-photos. They are selected only from the live vessel's checksum-valid exact
-AIS-reported IMO and never through a runtime image search.
+photos in selected details and stable fine-pointer hover. They are selected
+only from the live vessel's checksum-valid exact AIS-reported IMO and never
+through a runtime image search.
 
 The released source is
-[`86d8395`](https://github.com/vasilyevstan/LiveTrafficStan/commit/86d8395c61c1348d3de8e11a9d7b36ad4f6271cc),
+[`d56f890`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d56f8900d25bd57338c459487df6b992edab62f4),
 deployed in
-[run 36248272060](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248272060)
-as Cloudflare version `d527f34f-29f8-446a-9499-bb0135c7d361`.
+[run 36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761)
+as Cloudflare version `0c84f9de-8a5e-443c-9fc5-b539b7464fec`.
 
 ## Reviewed set
 
@@ -40,17 +41,18 @@ valid. It then requires an exact manifest key. It never falls back to:
 
 The displayed identity is tagged with selected entity ID, exact IMO, and
 manifest version. Switching A to B to A therefore cannot reuse a photo from an
-older selection. Missing, invalid, unmatched, historical, hover-only, and
-search-only vessels show no image.
+older selection or hover. Missing, invalid, unmatched, historical, search-only,
+touch-only, marker-only, and sub-dwell vessels show no image.
 
 ## Runtime, privacy, and caching
 
 The browser loads a matched file from
-`/vessel-photos/2026-09-26-v1/` only when selected live-vessel details render.
-There is no runtime request to Wikimedia, Wikidata, MarineTraffic,
-VesselFinder, ShipSpotting, another gallery, an image API, or a
-LiveTrafficStan proxy. No coordinates, AIS payload, photo URL, or image bytes
-enter Web Storage, IndexedDB, KV, R2, or an application cache.
+`/vessel-photos/2026-09-26-v1/` only when selected live-vessel details render
+or a fine-pointer hover remains stable for 500 ms. There is no runtime request
+to Wikimedia, Wikidata, MarineTraffic, VesselFinder, ShipSpotting, another
+gallery, an image API, or a LiveTrafficStan proxy. No coordinates, AIS payload,
+photo URL, or image bytes enter Web Storage, IndexedDB, KV, R2, or an
+application cache.
 
 The files are excluded from the Service Worker shell and served with
 `Cache-Control: public, max-age=31536000, immutable`. Any source, rights,
@@ -74,6 +76,14 @@ The repository's Apache-2.0 license does not relicense the photographs. The
 four CC BY-SA derivatives remain under their listed source version. MyStar is
 CC0, but visible source credit is retained.
 
+After a stable fine-pointer hover, a compact map tooltip may show the same
+matched asset with author, fixed Commons revision, selected license, exact IMO,
+and historical-reference wording. MapLibre does not move keyboard focus into
+the popup automatically. Pointer or focus can traverse the whole popup; Escape
+dismisses it and returns focus to the map. Render-time exact-marker
+revalidation removes stale moved, clustered, expired, filtered, or
+identity-changed tooltips.
+
 ## Validation and release evidence
 
 `npm run check:vessel-photos` is network-free. It validates exact IMO values,
@@ -95,6 +105,13 @@ Production acceptance verified:
 - Close, source/license links, and map attribution remained reachable at
   1280x900, 390x844, and 390x568;
 - no browser exception or console error occurred.
+- stable tooltip hover made zero image request before 500 ms, then loaded the
+  exact Finlandia 640x472 JPEG with HTTP 200 and `image/jpeg`;
+- the tooltip preserved the fixed Commons revision, visible rights context,
+  keyboard focus, pointer/focus traversal, Escape dismissal, and stale-marker
+  cleanup;
+- unmatched Gabriella showed no photo, one MapLibre canvas remained, and no
+  external image-provider request or browser diagnostic occurred.
 
 ## Takedown and limits
 

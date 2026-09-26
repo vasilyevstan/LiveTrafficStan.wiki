@@ -130,15 +130,20 @@ V1.5.0 was promoted through
   checksum-valid exact AIS IMO, with fixed Commons revisions, visible
   attribution, immutable assets, takedown support, and no runtime image
   provider.
+- [#140 Exact-IMO vessel photos in hover](https://github.com/vasilyevstan/LiveTrafficStan/issues/140)
+  reused the 500 ms fine-pointer dwell for the same bundled exact-hull image,
+  preserved source/rights/history context, added focus-safe popup interaction
+  and stale-marker cleanup, and kept unmatched, touch-only, and sub-dwell
+  states photo-free.
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `86d8395c61c1348d3de8e11a9d7b36ad4f6271cc`,
-Cloudflare version `d527f34f-29f8-446a-9499-bb0135c7d361`. Validation run
-`36248212097` and deployment run `36248272060` passed. Vessel-photo browser
-acceptance verified five exact matches, valid-unmatched and invalid omission,
-A-to-B-to-A identity safety, exact immutable asset headers, no external image
-provider requests, one MapLibre canvas, and responsive desktop/390-pixel
-layouts. Rollback run
+application source `d56f8900d25bd57338c459487df6b992edab62f4`,
+Cloudflare version `0c84f9de-8a5e-443c-9fc5-b539b7464fec`. Validation run
+`36265842006` and deployment run `36266052761` passed. Vessel-photo browser
+acceptance covers five selected-detail exact matches plus stable-hover
+sub-dwell gating, fixed source/rights context, focus/pointer/Escape behavior,
+stale-marker cleanup, unmatched omission, no external image-provider requests,
+one MapLibre canvas, and responsive desktop/390-pixel layouts. Rollback run
 `36188474191` restored accepted V1.5.3, and restoration run `36188545228`
 returned production to V1.6.0 with exact smoke. Later
 documentation-only repository commits do not change that artifact; the public

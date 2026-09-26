@@ -41,16 +41,16 @@ git diff --check
 V1.6.0 current validation evidence:
 
 - 97 Vitest files passed.
-- 567 tests passed.
+- 569 tests passed.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, vessel-photo, airport, and port
   integrity checks passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
 - Exact released-`main` validation:
-  [run 36248212097](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248212097).
+  [run 36265842006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265842006).
 - Exact production deployment and smoke:
-  [run 36248272060](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248272060).
+  [run 36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761).
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -110,14 +110,16 @@ Check at minimum:
   hulls, stopped-only red dots, neutral selected halos, and no ordinary
   altitude/state circles;
 - fine-pointer aircraft/vessel hover summaries, safe provider text, popup
-  cleanup, and no traffic/provider scheduler change;
+  focus/pointer persistence, Escape dismissal, exact rendered-marker
+  revalidation, cleanup, and no traffic/provider scheduler change;
 - production-enabled photo acceptance: explicit selected-detail request or
   500 ms aircraft hover dwell, exact unchanged URL/credit/source-link behavior,
   bounded tab cache, race and failure isolation, HISTORY exclusion, exact
   thumbnail-origin allowlisting, and no persisted provider data;
 - exact-IMO vessel-photo acceptance: five matched hulls, valid-unmatched and
   invalid omission, author/source/license/change caveats, A-to-B-to-A identity
-  safety, HISTORY/hover exclusion, exact static response headers, and no
+  safety, selected-details and 500 ms stable-hover behavior, sub-dwell/
+  unmatched/HISTORY/touch omission, exact static response headers, and no
   Wikimedia/Wikidata/tracker request;
 - exact plausible-route E2E: selection made zero requests, **Find plausible
   route** made one fixed-origin request, cache reuse made no request, and
@@ -147,6 +149,13 @@ Measured release examples:
   identity, made no external photo-provider request, retained one MapLibre
   canvas, and kept Close/source/license/map attribution reachable at 1280x900,
   390x844, and 390x568.
+- Release `d56f8900d25bd57338c459487df6b992edab62f4` added exact-IMO vessel
+  photos to stable fine-pointer tooltips. Production acceptance observed zero
+  image request before 500 ms, then the exact Finlandia 640x472 JPEG with fixed
+  Commons revision and rights text; preserved keyboard focus and popup
+  pointer/focus traversal; dismissed with Escape back to the map; removed a
+  stale moved-marker popup; omitted unmatched Gabriella; retained one MapLibre
+  canvas; and made no external photo-provider request or browser diagnostic.
 - Final production deployment, rollback, and restoration smoke all accepted
   the truthful ADSB.lol `429` aircraft degradation while verifying exact
   assets, release headers, weather, Digitraffic REST/MQTT, CSP, and Worker

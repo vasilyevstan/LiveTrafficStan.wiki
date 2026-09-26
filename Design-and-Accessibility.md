@@ -80,8 +80,11 @@ details lower left. At narrow widths:
 - Fine-pointer hover is only a concise enhancement; click/touch details remain
   the complete accessible path.
 - Immediate hover summaries are request-free and use safe text insertion for
-  provider values; the separately disclosed aircraft photo may begin only
-  after the 500 ms fine-pointer dwell.
+  provider values; aircraft and exact-IMO vessel photos may appear only after
+  the 500 ms fine-pointer dwell.
+- Interactive photo popups do not steal focus when they open. Pointer and focus
+  are tracked across the complete popup, and Escape dismisses the popup and
+  returns focus to the map canvas.
 
 ## Semantic context beyond the canvas
 

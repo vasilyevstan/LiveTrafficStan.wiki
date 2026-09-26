@@ -118,17 +118,18 @@ Image bytes and provider data are never rehosted or persisted by the
 application.
 
 Selected-vessel reference photos are a separate synchronous application-owned
-projection. The selected live vessel's existing `imo` must be a checksum-valid
-seven-digit value and exactly match the reviewed bundled manifest. The result
-is tagged by selected entity ID, exact IMO, and manifest version. No MMSI,
-name, callsign, destination, type, class, sister-ship, fuzzy, or image-similarity
-fallback exists. Missing, invalid, unmatched, historical, hover-only, and
-search-only vessels show no photo.
+projection. The selected or stably hovered live vessel's existing `imo` must
+be a checksum-valid seven-digit value and exactly match the reviewed bundled
+manifest. The result is tagged by entity ID, exact IMO, and manifest version.
+No MMSI, name, callsign, destination, type, class, sister-ship, fuzzy, or
+image-similarity fallback exists. Missing, invalid, unmatched, historical,
+search-only, touch-only, marker-only, and sub-dwell states show no photo.
 
 The browser loads the matched image from
-`/vessel-photos/2026-09-26-v1/` only when the details card renders. Visible
-text preserves author, fixed Commons revision, selected license, modification
-notice, and the historical/not-live limitation. Wikimedia and Wikidata are
+`/vessel-photos/2026-09-26-v1/` only when the details card renders or a
+fine-pointer hover remains stable for 500 ms. Visible text preserves author,
+fixed Commons revision, selected license, modification notice where space
+permits, and the historical/not-live limitation. Wikimedia and Wikidata are
 review evidence, not runtime providers.
 
 ## Weather lifecycle
@@ -168,6 +169,12 @@ changes. After every style generation it reinstalls:
 - trails, visibility, ordering, selection, and interpolation frame.
 
 Generation guards stop stale style callbacks and late async work.
+
+Interactive photo hover popups disable MapLibre's automatic focus transfer,
+track pointer and focus across the complete popup container, close on Escape
+with focus returned to the canvas, and revalidate the exact rendered entity on
+map renders. A moved, clustered, expired, hidden, or identity-changed marker
+cannot leave a stale photo visible.
 
 The Operations and Location & Settings panels are application-owned DOM, not
 map state. Their native More disclosures are mutually exclusive, keep search
@@ -238,11 +245,11 @@ policy to pass. V1.6.0 was rolled back to accepted V1.5.3 version
 V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 
 The plausible-route and client-only aircraft-photo flags are true in
-production. The five-file vessel-photo manifest is also live without a flag or
-runtime provider. Production source
-`86d8395c61c1348d3de8e11a9d7b36ad4f6271cc` was validated in run
-`36248212097` and deployed in run `36248272060` as Cloudflare version
-`d527f34f-29f8-446a-9499-bb0135c7d361`.
+production. The five-file vessel-photo manifest and stable exact-IMO hover are
+also live without a runtime provider. Production source
+`d56f8900d25bd57338c459487df6b992edab62f4` was validated in run
+`36265842006` and deployed successfully in run `36266052761` as Cloudflare
+version `0c84f9de-8a5e-443c-9fc5-b539b7464fec`.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

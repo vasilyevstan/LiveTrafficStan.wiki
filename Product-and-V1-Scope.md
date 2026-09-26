@@ -33,7 +33,9 @@ platform.
    rendered and leaves the camera unchanged through live source updates.
 10. On a fine pointer, hover for a short summary. Aircraft show
     callsign/type/registration and, after a 500 ms dwell, may load one direct
-    exact-ICAO24 Planespotters photo; vessels show name/flag/AIS destination.
+    exact-ICAO24 Planespotters photo. Vessels show name/flag/AIS destination
+    and, after the same dwell, may load one bundled reference photo only for a
+    reviewed checksum-valid exact IMO.
 11. Read request-free country allocation in selected details and vessel speed
     in km/h and knots. When a selected live vessel has one of the five reviewed
     exact IMOs, inspect its bundled historical reference photo and visible
@@ -66,7 +68,8 @@ platform.
   vessel hulls, a neutral selected halo, and a small red stopped marker only
   for a valid reported speed below one knot.
 - Truthful fine-pointer hover summaries with safe text insertion; only the
-  bounded aircraft-photo dwell may add an enrichment request.
+  bounded aircraft-photo dwell or exact-IMO same-origin vessel-photo dwell may
+  add an image request.
 - Bundled offline ICAO24/MMSI country allocation in selected details.
 - Vessel speed in both km/h and knots.
 - Exact reported `Sailing vessel` and `Pleasure craft` yacht treatment with
@@ -96,8 +99,8 @@ platform.
   proxying.
 - Five bundled historical vessel reference photos selected only by valid exact
   AIS IMO, with fixed Commons revisions, file-specific rights, visible
-  attribution/change notices, no runtime image provider, and no HISTORY or
-  fallback image.
+  attribution/change notices in selected details and stable fine-pointer
+  tooltips, no runtime image provider, and no HISTORY or fallback image.
 - Public Cloudflare Workers Free hosting with exact-main deployment smoke and
   protected prior-version rollback/restoration.
 - Configurable selected trails with deterministic memory bounds.
@@ -164,16 +167,17 @@ Open external prerequisites are explicit:
 V1.6.0 is live at <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`86d8395`](https://github.com/vasilyevstan/LiveTrafficStan/commit/86d8395c61c1348d3de8e11a9d7b36ad4f6271cc);
+  [`d56f890`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d56f8900d25bd57338c459487df6b992edab62f4);
 - application-source validation:
-  [36248212097](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248212097);
+  [36265842006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265842006);
 - deployment and smoke:
-  [36248272060](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248272060);
+  [36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761);
 - Cloudflare version:
-  `d527f34f-29f8-446a-9499-bb0135c7d361`;
+  `0c84f9de-8a5e-443c-9fc5-b539b7464fec`;
 - rollback/restoration proof:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
-- vessel-photo feature and release PRs:
-  [#135](https://github.com/vasilyevstan/LiveTrafficStan/pull/135) and
-  [#136](https://github.com/vasilyevstan/LiveTrafficStan/pull/136).
+- vessel-tooltip feature, ancestry-sync, and release PRs:
+  [#141](https://github.com/vasilyevstan/LiveTrafficStan/pull/141),
+  [#143](https://github.com/vasilyevstan/LiveTrafficStan/pull/143), and
+  [#142](https://github.com/vasilyevstan/LiveTrafficStan/pull/142).

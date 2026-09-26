@@ -62,7 +62,8 @@ V1.6.0 does not use ordinary altitude/state circles around traffic.
 On a fine pointer, hover shows a short summary. Vessel text says **AIS
 destination**, not route. Hover must not start route, metadata, traffic
 provider, reconnect, or polling work. The isolated exception is aircraft photo
-loading after a 500 ms dwell when the production photo flag is enabled.
+loading after a 500 ms dwell when the production photo flag is enabled, or one
+same-origin bundled image when the hovered vessel has a reviewed exact IMO.
 
 ## Plausible route is unavailable or implausible
 
@@ -110,11 +111,12 @@ accepted image origins are exactly `cdn.planespotters.net` and
 
 Vessel photos are bundled static references, not a runtime provider:
 
-- only a selected live vessel is eligible;
+- a selected live vessel is eligible immediately, and a fine-pointer hover is
+  eligible only after remaining stable for 500 ms;
 - its AIS-reported IMO must be a checksum-valid seven-digit value;
 - that exact IMO must exist in manifest version `2026-09-26-v1`;
-- invalid, missing, unmatched, historical, hover-only, and search-only states
-  intentionally show no image;
+- invalid, missing, unmatched, historical, search-only, touch-only,
+  marker-only, and sub-dwell states intentionally show no image;
 - the UI never substitutes by MMSI, name, callsign, destination, vessel type,
   class, sister ship, or visual similarity.
 
@@ -336,9 +338,14 @@ restorable.
 
 Cloudflare can report success before every edge serves the new Static Assets or
 Worker release. Current smoke retries transient status responses and
-successful-but-stale bytes over one bounded 60-second schedule while retaining
-exact SHA-256 equality. It checks the release header through a locally rejected
-Worker request and still makes only one live aircraft-provider request.
+successful-but-stale static bytes over one bounded 60-second schedule while
+retaining exact SHA-256 equality. The Worker release-header check remains
+single-attempt, so an otherwise valid deployment can briefly fail if that edge
+still serves the predecessor Worker. Confirm that the public
+`X-LiveTrafficStan-Release` header has converged, then rerun the same exact
+source and inputs; do not change or bypass the release guard. #134 tracks the
+bounded Worker-header retry. Smoke still makes only one live
+aircraft-provider request.
 
 Do not place Cloudflare credentials in `VITE_*` variables, source, client
 assets, screenshots, logs, or Issue comments. If a rollback smoke fails after

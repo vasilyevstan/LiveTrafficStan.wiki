@@ -74,9 +74,16 @@ memory. Aircraft use callsign, provider-reported type, and
 registration/ICAO24 fallback. Vessels use name, MMSI-derived flag when known,
 and **AIS destination** rather than claiming a complete route. Immediate hover
 starts no route, metadata, traffic-provider, reconnect, or polling work. The
-only request-bounded exception is one exact-ICAO24 aircraft-photo lookup after
-a 500 ms fine-pointer dwell. All provider strings enter the DOM through text
-content.
+only request-bounded exceptions after a 500 ms fine-pointer dwell are one
+exact-ICAO24 aircraft-photo lookup or one same-origin bundled image for a
+reviewed checksum-valid exact-IMO vessel. All provider strings enter the DOM
+through text content.
+
+Photo popups disable automatic MapLibre focus transfer, remain reachable while
+pointer or focus traverses the full popup, close on Escape with focus returned
+to the canvas, and revalidate their exact rendered marker. Movement,
+clustering, expiry, filtering, or identity change removes a stale popup unless
+the user is actively interacting with it.
 
 Exact AIS types `Sailing vessel` and `Pleasure craft` use yacht silhouettes
 when known length is at least 8 m, reported speed is at least one knot,
@@ -156,8 +163,9 @@ When a selected live vessel reports one of the five reviewed checksum-valid
 IMOs, its historical reference photo appears directly below the ship heading.
 The image remains inside the bounded details panel, uses responsive dimensions,
 and keeps source and license links reachable on 390x844 and 390x568 layouts.
-Invalid, missing, unmatched, historical, hover-only, and search-only vessels
-show no real-photo substitute.
+The same image may appear in a compact stable fine-pointer tooltip. Invalid,
+missing, unmatched, historical, search-only, touch-only, marker-only, and
+sub-dwell states show no real-photo substitute.
 
 ## Expected status during movement
 

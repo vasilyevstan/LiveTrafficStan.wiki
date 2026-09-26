@@ -82,17 +82,19 @@ must not be presented as covered.
   exact-IMO Wikidata evidence and fixed Commons page revisions.
 - Rights: CC BY-SA 3.0 for Finlandia and Victoria I; CC BY-SA 4.0 for Viking
   XPRS and Megastar; CC0 1.0 for MyStar.
-- Use: one historical reference image in selected live-vessel details after a
-  checksum-valid exact AIS IMO match.
+- Use: one historical reference image in selected live-vessel details or after
+  a stable fine-pointer hover, only after a checksum-valid exact AIS IMO match.
 - Guard: no MMSI, name, callsign, type, class, sister-ship, fuzzy, or generic
-  fallback; no image in HISTORY, hover, or search results.
+  fallback; no image in HISTORY, search results, touch-only interaction, or
+  before the 500 ms hover dwell.
 - Delivery: five bundled 640-pixel-maximum derivatives under immutable
   `/vessel-photos/2026-09-26-v1/` paths, totaling 781,436 bytes.
 - Attribution: visible author, fixed Commons source, license, change notice,
   and historical/not-live caveat; file-specific records remain in the
   repository `LICENSES.md`.
-- Runtime boundary: no Wikimedia, Wikidata, tracker, gallery, image API,
-  Worker proxy, storage, or Service Worker photo request.
+- Runtime boundary: the selected-details or stable-hover image request is
+  same-origin only; there is no Wikimedia, Wikidata, tracker, gallery, image
+  API, Worker proxy, storage, or Service Worker photo request.
 
 ## Selected-aircraft plausible routes: ADSB.lol standing data
 

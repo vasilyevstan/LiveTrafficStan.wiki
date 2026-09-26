@@ -30,15 +30,17 @@ server database, or persistent location tracking.
   distinct vessel hulls, and small red dots only for valid reported speeds
   below one knot. Unknown speed is never presented as stopped.
 - Fine-pointer hover summaries: callsign/type/registration for aircraft and
-  name/flag/AIS destination for vessels. Aircraft photo lookup begins only
-  after a 500 ms dwell and remains isolated from traffic scheduling.
+  name/flag/AIS destination for vessels. After a 500 ms dwell, aircraft may
+  load one exact-ICAO24 provider photo and a reviewed exact-IMO vessel may load
+  its bundled same-origin reference photo. Both paths remain isolated from
+  traffic scheduling.
 - Selected details with bundled request-free ICAO24 or MMSI country allocation
   and vessel speed in both km/h and knots.
 - Five bundled historical vessel reference photos for Finlandia, Victoria I,
-  Viking XPRS, Megastar, and MyStar. A photo appears only when the selected
-  live vessel reports the checksum-valid exact IMO in the reviewed manifest;
-  author, fixed Commons revision, license, modification, and historical-image
-  caveats remain visible.
+  Viking XPRS, Megastar, and MyStar. A photo appears only when a selected live
+  vessel or stable fine-pointer hover reports the checksum-valid exact IMO in
+  the reviewed manifest; author, fixed Commons revision, license, modification,
+  and historical-image caveats remain visible.
 - Local current-aircraft and vessel search plus typed vessel filters.
 - Licensed selected-aircraft metadata, optional OurAirports context, optional
   Natural Earth port context, separate AIR/SEA clustering, and bounded
@@ -127,20 +129,23 @@ and visible attribution.
 Current V1.6.0 production:
 
 - deployed application source:
-  [`86d8395`](https://github.com/vasilyevstan/LiveTrafficStan/commit/86d8395c61c1348d3de8e11a9d7b36ad4f6271cc);
+  [`d56f890`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d56f8900d25bd57338c459487df6b992edab62f4);
 - application-source validation:
-  [36248212097](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248212097);
+  [36265842006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265842006);
 - production deployment and smoke:
-  [36248272060](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36248272060);
+  [36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761);
 - Cloudflare version:
-  `d527f34f-29f8-446a-9499-bb0135c7d361`;
+  `0c84f9de-8a5e-443c-9fc5-b539b7464fec`;
+- deployed `index.html` SHA-256:
+  `f9999fd6abd43ff1f780796292eaa26a6a9ed0800747d1a33010a26ca880b7c8`;
 - rollback to accepted V1.5.3 and smoke:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191);
 - restoration and matching smoke:
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
-- vessel-photo feature and release PRs:
-  [#135](https://github.com/vasilyevstan/LiveTrafficStan/pull/135) and
-  [#136](https://github.com/vasilyevstan/LiveTrafficStan/pull/136).
+- vessel-tooltip feature, ancestry-sync, and release PRs:
+  [#141](https://github.com/vasilyevstan/LiveTrafficStan/pull/141),
+  [#143](https://github.com/vasilyevstan/LiveTrafficStan/pull/143), and
+  [#142](https://github.com/vasilyevstan/LiveTrafficStan/pull/142).
 
 The public `X-LiveTrafficStan-Release` header identifies the running
 application source.
@@ -149,7 +154,8 @@ Remaining explicit work includes reliable ADSB.lol delivery through the
 private relay tracked in #11 and its Cloudflare permission blocker #130, plus
 airport-board authorization in #46. Issue #44 was superseded by the truthfully
 labeled credential-free plausible-route scope; #114 is delivered by the
-reviewed exact-IMO manifest.
+reviewed exact-IMO manifest, and #140 adds the same exact-hull reference to a
+stable fine-pointer tooltip without broadening coverage.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

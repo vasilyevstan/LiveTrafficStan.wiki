@@ -72,7 +72,8 @@ directly from the browser.
 - One connection and one requested vessel/topic union.
 - Vessel reference photos have no environment flag or provider endpoint.
   Version `2026-09-26-v1` is a synchronous exact-IMO lookup over five bundled
-  files and never changes marine acquisition.
+  files for selected details or the existing 500 ms stable fine-pointer hover;
+  it never changes marine acquisition.
 
 ### Optional static context
 
