@@ -92,21 +92,22 @@ airport status. Acquisition has no recurring poller.
 
 ### Plausible routes use direct standing data and local truth checks
 
-The route feature is enabled by default but requires an explicit selected-
-aircraft action. It uses one credential-free direct ADSB.lol/VRS standing-data
-request, validates exact normalized callsign and bounded airport geometry, and
-accepts only a route compatible with the aircraft's current position.
+The route feature is enabled by default. A newly selected eligible live
+aircraft starts one credential-free direct ADSB.lol/VRS standing-data request.
+Hover, HISTORY, and same-flight position updates remain passive. The response
+must have an exact normalized callsign and bounded airport geometry, and the
+route must be compatible with the aircraft's current position.
 Successful exact-identity results may be reused only in the bounded current-tab
 cache. Readable `Retry-After` guidance is honored up to five minutes;
 otherwise provider failure applies a 60-second local cooldown. Neither path
-schedules an automatic retry.
+schedules an automatic retry, including after the cooldown expires.
 
-The product puts the explicit action directly below the aircraft heading,
+The product puts a compact status/result directly below the aircraft heading,
 labels **Plausible origin** and **Plausible destination**, and disclaims stale
-or wrong data, filed-plan, schedule, date-specific occurrence, diversion, and
-operational meaning. The removed aviationstack key, Worker route, global
-attempt quota, and Durable Object are not restored. #44 is superseded by this
-narrower scope.
+or wrong data and filed-plan meaning. Manual refresh or retry remains available
+when allowed. The removed aviationstack key, Worker route, global attempt
+quota, and Durable Object are not restored. #44 is superseded by this narrower
+scope.
 
 ### Aircraft photos use the direct browser boundary
 

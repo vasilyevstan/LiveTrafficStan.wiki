@@ -85,28 +85,30 @@ special-purpose, conflicting, invalid, and excluded rows produce no detail
 instead of a guessed country. Opening details creates no request or persistent
 record.
 
-Plausible route lookup is enabled by default but remains explicit-action only.
-**Find plausible route** makes one credential-free browser GET to the fixed
-ADSB.lol/VRS standing-data origin. The selected aircraft must have a
-normalizable airline callsign, six-character ICAO24, and finite current
-position. The provider callsign and airport/coordinate schema are validated,
-then every consecutive great-circle segment is checked locally; the aircraft
-must be within the larger of 50 NM or 20 percent of segment length.
+Plausible route lookup is enabled by default. Selecting a new eligible live
+aircraft makes one credential-free browser GET to the fixed ADSB.lol/VRS
+standing-data origin. Hover and HISTORY remain passive. The selected aircraft
+must have a normalizable airline callsign, six-character ICAO24, and finite
+current position. The provider callsign and airport/coordinate schema are
+validated, then every consecutive great-circle segment is checked locally; the
+aircraft must be within the larger of 50 NM or 20 percent of segment length.
 
 Successful exact-identity routes may remain in a 32-entry, six-hour
-current-tab cache. Explicit refresh bypasses and replaces that entry.
+current-tab cache. Same-flight position updates do not repeat the automatic
+request; manual **Refresh** bypasses and replaces the cached entry.
 Unavailable, malformed, incomplete, implausible, throttled, aborted, and
 expired results are not cached. Routes never enter Web Storage, IndexedDB,
 history, the Service Worker, Worker cache, KV, R2, or a Durable Object. The UI
-places the action directly below the selected-aircraft heading, resets the
-details scroll position when selection changes, labels the origin and
-destination **Plausible**, and never presents the result as a filed plan,
-schedule, date-specific occurrence, diversion, or operational status.
+places the compact status or result directly below the selected-aircraft
+heading, resets the details scroll position when selection changes, labels the
+origin and destination **Plausible**, and never presents the result as a filed
+plan, schedule, date-specific occurrence, diversion, or operational status.
 
 Readable provider `Retry-After` seconds or HTTP dates establish a
 provider-wide current-controller cooldown capped at five minutes. Other
 provider failures use a 60-second fallback. Cached results remain visible, but
-the action is disabled until the deadline; no timer or automatic retry exists.
+manual retry or refresh is disabled until the deadline; no timer or automatic
+retry exists.
 
 Selected-aircraft photos deliberately bypass the Worker. Production enables
 the client feature while the checked-in default remains false. An explicit
@@ -251,11 +253,12 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 
 The plausible-route and client-only aircraft-photo flags are true in
 production. The five-file vessel-photo manifest and stable exact-IMO hover are
-also live without a runtime provider. Production source
-`1f9a2fd322f141fe761d3bf00113e1ab60526e6c` was validated in run
-`36268497210` and deployed successfully in run `36268576908` as Cloudflare
-version `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37` with
-`aircraft_delivery=oci-private-relay`.
+also live without a runtime provider. Application source
+`3370dfe3f1cc2614feff894643ed865978ec7edc` was validated in run
+`36299844911` and deployed successfully in run `36299895010` as Cloudflare
+version `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c` with
+`aircraft_delivery=oci-private-relay`. The compatible relay remains at
+`1f9a2fd322f141fe761d3bf00113e1ab60526e6c`.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

@@ -7,14 +7,16 @@ feature is intentionally described as **plausible**, not authoritative.
 ## How to use it
 
 1. Select a live aircraft.
-2. Use **Find plausible route** directly below the aircraft heading.
+2. The app checks one plausible route automatically when the selected aircraft
+   has an eligible identity.
 3. Read **Plausible origin** and **Plausible destination** only as standing-data
    context checked against the aircraft's current position.
-4. Use **Refresh plausible route** only when a fresh lookup is needed.
+4. Use **Refresh** only when a fresh lookup is needed.
 
-Selecting an aircraft, reopening details, map movement, hover, polling, theme
-changes, and history playback do not start a route request. Changing selection
-resets the details panel to the top so the action is immediately discoverable.
+Hover, HISTORY, map movement, same-flight position updates, and theme changes
+do not start a route request. Reopening a cached exact flight shows its route
+without a request. Changing selection resets the details panel to the top so
+the compact route status or result is immediately visible.
 
 ## What the result means
 
@@ -41,8 +43,10 @@ response to 32 KiB.
 
 Only one route request is active. A readable numeric or HTTP-date
 `Retry-After` is honored up to five minutes. Other provider failures use a
-60-second fallback cooldown. While cooling down, the action is disabled and
-shows an absolute retry time. No timer starts an automatic retry.
+60-second fallback cooldown. While cooling down, manual retry or refresh is
+disabled and the card shows an absolute retry time. No timer starts an
+automatic retry, including when the deadline elapses while the aircraft stays
+selected.
 
 Successful exact-identity results may remain in a 32-entry, six-hour
 current-tab cache. A cached result stays visible during cooldown, but refresh
@@ -64,25 +68,29 @@ repository applies CC0 1.0.
 
 ## Release evidence
 
-The discoverability and cooldown change was delivered through:
+Automatic lookup and the compact card were delivered through Issue
+[#155](https://github.com/vasilyevstan/LiveTrafficStan/issues/155), feature PR
+[#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156), ancestry PR
+[#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and release
+PR [#158](https://github.com/vasilyevstan/LiveTrafficStan/pull/158).
 
-- feature PR [#132](https://github.com/vasilyevstan/LiveTrafficStan/pull/132);
-- release PR [#133](https://github.com/vasilyevstan/LiveTrafficStan/pull/133);
-- production source
-  [`816c6e128a2a17f9430720784d8298eb45d0970f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/816c6e128a2a17f9430720784d8298eb45d0970f);
-- exact-main validation run
-  [36244958711](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36244958711);
-- successful production deployment and smoke run
-  [36245204496](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36245204496);
-- Cloudflare version `624059ce-bbd1-4e70-ba1a-b13d89d01201`.
+- Production source:
+  [`3370dfe`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3370dfe3f1cc2614feff894643ed865978ec7edc)
+- Exact-main validation:
+  [36299844911](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299844911)
+- Deployment and smoke:
+  [36299895010](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299895010)
+- Cloudflare version: `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c`
+- Deployed `index.html` SHA-256:
+  `79cf1da10b42fccef71d5523f4076612c489912fc4a64967f8bead555e745574`
 
-Rendered production acceptance at desktop 1280x900, 390x844, and 390x568
-verified one MapLibre canvas, no horizontal overflow, action placement before
-telemetry, zero request on selection, one request on activation, selection
-scroll reset, bounded cooldown, cached-route retention, reachable attribution,
-and no browser exception or console error.
+Rendered production acceptance selected live `BTI877`, observed exactly one
+route request, rendered TLL to BCN, and observed no additional route request
+after an aircraft polling refresh. A second live `FIN7DE` selection rendered
+HEL to TLL. The card retained its short caveat and both attributions with one
+MapLibre canvas and zero horizontal overflow at desktop and 390x844.
 
-The live-aircraft position path remains separately affected by shared
-Cloudflare egress throttling and is tracked in
-[#11](https://github.com/vasilyevstan/LiveTrafficStan/issues/11) and
-[#130](https://github.com/vasilyevstan/LiveTrafficStan/issues/130).
+The original explicit-action/cooldown release remains historically recorded in
+[#131](https://github.com/vasilyevstan/LiveTrafficStan/issues/131), PRs
+[#132](https://github.com/vasilyevstan/LiveTrafficStan/pull/132) and
+[#133](https://github.com/vasilyevstan/LiveTrafficStan/pull/133).

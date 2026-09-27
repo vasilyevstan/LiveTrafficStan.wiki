@@ -106,19 +106,24 @@ V1.5.0 was promoted through
 ## Delivered in V1.6.0
 
 - Credential-free selected-aircraft **Plausible route** through direct
-  ADSB.lol/VRS standing data: explicit action only, exact normalized callsign,
-  local great-circle plausibility, six-hour bounded tab cache, and visible
-  non-authoritative wording/attribution.
+  ADSB.lol/VRS standing data: one request on a newly selected eligible live
+  aircraft, passive hover/HISTORY/same-flight position updates, exact
+  normalized callsign, local great-circle plausibility, six-hour bounded tab
+  cache, and visible non-authoritative wording/attribution.
 - Removed the aviationstack key, Worker endpoint, global attempt quota, and
   runtime Durable Object. The remaining deleted-state tombstone only retires
   the obsolete Cloudflare namespace.
-- Rendered browser acceptance verified no selection-time route request, one
-  explicit request, plausible HEL-to-TRD presentation, disclaimer/attribution,
-  and one explicit refresh request.
+- Rendered browser acceptance verified one selection-time route request, no
+  repeat after an aircraft refresh, plausible TLL-to-BCN and HEL-to-TLL
+  presentation, compact disclaimer/attribution, and responsive layout.
 - [#131 Plausible-route discoverability](https://github.com/vasilyevstan/LiveTrafficStan/issues/131)
   moved the action below the selected-aircraft heading, reset details scrolling
   on selection, clarified plausible labels/caveats, and added bounded
   `Retry-After`/fallback cooldown without automatic retry.
+- [#155 Automatic plausible routes](https://github.com/vasilyevstan/LiveTrafficStan/issues/155)
+  starts one route lookup for a newly selected eligible live aircraft, keeps
+  hover/HISTORY/same-flight position updates passive, and replaces the verbose
+  explicit-action card with a compact result plus manual refresh/retry.
 - Cloudflare exact-byte smoke now retries successful-but-stale assets within a
   bounded 60-second propagation window and rebuilds rollback targets with the
   original environment-variable presence.
@@ -137,13 +142,14 @@ V1.5.0 was promoted through
   states photo-free.
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`,
-Cloudflare version `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37`. Validation run
-`36268497210` and deployment run `36268576908` passed with
-`oci-private-relay`. Rendered acceptance proved exact-release private aircraft
-responses, bounded local admission recovery, four real aircraft, one MapLibre
-canvas, responsive desktop/mobile layouts, and select-first/hover-second photo
-synchronization with one request. Rollback run
+application source `3370dfe3f1cc2614feff894643ed865978ec7edc`,
+Cloudflare version `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c`. Validation run
+`36299844911` and deployment run `36299895010` passed with
+`oci-private-relay`. Rendered route acceptance proved one request on live
+selection, no repeat after polling, compact TLL-to-BCN and HEL-to-TLL results,
+one MapLibre canvas, and responsive desktop/mobile layouts. The compatible
+relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`.
+Rollback run
 `36188474191` restored accepted V1.5.3, and restoration run `36188545228`
 returned production to V1.6.0 with exact smoke. Later
 documentation-only repository commits do not change that artifact; the public

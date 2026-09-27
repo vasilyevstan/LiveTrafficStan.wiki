@@ -121,10 +121,10 @@ Check at minimum:
   safety, selected-details and 500 ms stable-hover behavior, sub-dwell/
   unmatched/HISTORY/touch omission, exact static response headers, and no
   Wikimedia/Wikidata/tracker request;
-- exact plausible-route E2E: selection made zero requests, **Find plausible
-  route** made one fixed-origin request, cache reuse made no request, and
-  **Refresh plausible route** made one deliberate fresh request;
-- route-discoverability acceptance: action before telemetry, 517 px to 0
+- exact plausible-route E2E: a new eligible selection made one fixed-origin
+  request, same-flight position updates made no additional request, cache reuse
+  made no request, and manual **Refresh** made one deliberate fresh request;
+- route-selection acceptance: compact status/result before telemetry,
   selection scroll reset, numeric/HTTP-date `Retry-After`, provider-wide
   cooldown, cached result during cooldown, and no automatic retry;
 - desktop, 390x844, and 390x568 collapsed/expanded layout bounds;
@@ -133,11 +133,16 @@ Check at minimum:
 
 Measured release examples:
 
-- Exact plausible-route acceptance selected `FIN949`, made no request until
-  the explicit action, fetched only
-  `https://vrs-standing-data.adsb.lol/routes/FI/FIN949.json`, rendered HEL to
-  TRD as **Plausible** with both attributions and the non-authoritative
-  disclaimer, and made exactly one additional request on refresh.
+- Current production source `3370dfe3f1cc2614feff894643ed865978ec7edc`
+  selected live `BTI877`, fetched only
+  `https://vrs-standing-data.adsb.lol/routes/BT/BTI877.json`, rendered TLL to
+  BCN, and made no second route request after an aircraft polling refresh.
+  Selecting live `FIN7DE` rendered HEL to TLL. Desktop and 390x844 retained
+  one MapLibre canvas, zero horizontal overflow, the short caveat, and both
+  attributions.
+- The prior explicit-action release selected `FIN949`, fetched
+  `https://vrs-standing-data.adsb.lol/routes/FI/FIN949.json` after the action,
+  rendered HEL to TRD, and made exactly one additional request on refresh.
 - Release `816c6e128a2a17f9430720784d8298eb45d0970f` repeated the deterministic
   route check against deployed production assets at desktop 1280x900,
   390x844, and 390x568. It observed zero requests on selection, one on

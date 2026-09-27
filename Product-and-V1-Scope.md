@@ -40,12 +40,12 @@ platform.
     in km/h and knots. When a selected live vessel has one of the five reviewed
     exact IMOs, inspect its bundled historical reference photo and visible
     source/license/change caveat.
-12. For an eligible selected aircraft, explicitly choose **Find plausible
-    route** directly below its heading to request one callsign-based
-    ADSB.lol/VRS standing-data route. Treat a plausible result as context,
-    never as a filed plan, schedule, date-specific departure/arrival,
-    diversion, or operational status. If the provider fails, wait until the
-    displayed cooldown ends; the app does not retry automatically.
+12. Select an eligible live aircraft to request one callsign-based ADSB.lol/VRS
+    standing-data route and show the compact result directly below its heading.
+    Treat a plausible result as context, never as a filed plan, schedule,
+    date-specific departure/arrival, diversion, or operational status. If the
+    provider fails, wait until the displayed cooldown ends; the app does not
+    retry automatically.
 13. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
 14. Optionally enable private local history, enter a frozen historical range,
@@ -89,12 +89,13 @@ platform.
   rules and exact-SHA deployment workflow. Aircraft production uses a fixed
   private VPC Service/Tunnel/OCI relay with no public ingress or shared-egress
   fallback.
-- A default-enabled, explicit-action plausible-route path using direct
-  credential-free ADSB.lol/VRS standing data, exact normalized callsign
-  identity, local great-circle plausibility, a 32 KiB response cap, and a
-  bounded successful-route current-tab cache. The prominent selected-details
-  action and cached result respect provider `Retry-After` or a bounded local
-  fallback cooldown.
+- A default-enabled plausible-route path that makes one direct credential-free
+  ADSB.lol/VRS standing-data request for a newly selected eligible live
+  aircraft. Exact normalized callsign identity, local great-circle
+  plausibility, a 32 KiB response cap, and a bounded successful-route
+  current-tab cache remain enforced. Hover, HISTORY, and same-flight position
+  updates stay passive; manual refresh/retry respects provider `Retry-After` or
+  a bounded local fallback cooldown.
 - Production-enabled direct Planespotters aircraft photos through selected
   details or a 500 ms fine-pointer dwell, with exact ICAO24 lookup, unchanged
   returned URLs, mandatory credit/source link, and no image-byte persistence or
@@ -169,14 +170,16 @@ The remaining external prerequisite is explicit:
 V1.6.0 is live at <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`1f9a2fd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1f9a2fd322f141fe761d3bf00113e1ab60526e6c);
+  [`3370dfe`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3370dfe3f1cc2614feff894643ed865978ec7edc);
 - application-source validation:
-  [36268497210](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268497210);
+  [36299844911](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299844911);
 - deployment and smoke:
-  [36268576908](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268576908);
+  [36299895010](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299895010);
 - Cloudflare version:
-  `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37`;
+  `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c`;
 - aircraft delivery: `oci-private-relay`;
+- compatible relay release:
+  `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`;
 - rollback/restoration proof:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
@@ -184,3 +187,7 @@ V1.6.0 is live at <https://livetrafficstan.syntal.workers.dev>.
   [#149](https://github.com/vasilyevstan/LiveTrafficStan/pull/149),
   [#151](https://github.com/vasilyevstan/LiveTrafficStan/pull/151), and
   [#150](https://github.com/vasilyevstan/LiveTrafficStan/pull/150).
+- automatic-route feature, ancestry-sync, and release PRs:
+  [#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156),
+  [#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and
+  [#158](https://github.com/vasilyevstan/LiveTrafficStan/pull/158).

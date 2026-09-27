@@ -4,14 +4,14 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`1f9a2fd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1f9a2fd322f141fe761d3bf00113e1ab60526e6c)
+  [`3370dfe`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3370dfe3f1cc2614feff894643ed865978ec7edc)
 - Exact-main validation:
-  [36268497210](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268497210)
+  [36299844911](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299844911)
 - Deployment and smoke:
-  [36268576908](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268576908)
-- Cloudflare version: `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37`
+  [36299895010](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299895010)
+- Cloudflare version: `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c`
 - Deployed `index.html` SHA-256:
-  `18d70a60fc56c9aae86bb704ea9745cc3094658b06890702c5e5b86a96214117`
+  `79cf1da10b42fccef71d5523f4076612c489912fc4a64967f8bead555e745574`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`
 - Relay release: `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
@@ -19,13 +19,18 @@
   `76540a21291878b44e7f92ceecb37d03a366c0c7`
 
 The public `X-LiveTrafficStan-Release` header returns the exact application
-source. Private-relay smoke returned real aircraft JSON. Rendered acceptance
-then observed exact-release `200` responses, a bounded local
-`503 Retry-After: 19` recovering to `200`, four real aircraft, one MapLibre
-canvas, and responsive 1280x900/390x844 layouts. A 70-second canary measured
-0.2374% combined relay/cloudflared CPU, approximately 65 MB combined service
-memory, zero restarts, zero swap, no OOM evidence, and approximately 460 MB
-available memory.
+source. Private-relay smoke returned real aircraft JSON. Current rendered
+acceptance selected live `BTI877`, made exactly one automatic route request,
+rendered TLL to BCN, and made no second route request after an aircraft polling
+refresh. A live `FIN7DE` selection rendered HEL to TLL. One MapLibre canvas and
+zero horizontal overflow remained at desktop and 390x844.
+
+The relay remains at compatible release
+`1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. Its accepted evidence includes a
+bounded local `503 Retry-After: 19` recovering to `200`, and a 70-second canary
+with 0.2374% combined relay/cloudflared CPU, approximately 65 MB combined
+service memory, zero restarts, zero swap, no OOM evidence, and approximately
+460 MB available memory.
 
 The first deployment attempt,
 [36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),

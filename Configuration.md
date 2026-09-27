@@ -52,7 +52,8 @@ directly from the browser.
   production deployment. Selected details use an explicit action; fine-pointer
   hover uses a 500 ms dwell. Both retain the eight-second deadline, 32 KiB
   response cap, and 32-entry/one-hour tab cache.
-- Plausible route lookup is enabled by default; explicit action only,
+- Plausible route lookup is enabled by default; one request for each newly
+  selected eligible live aircraft, no repeat on same-flight position updates,
   ten-second client deadline, 32 KiB response cap, local great-circle
   plausibility validation, 32-entry/six-hour success cache, 60-second failure
   cooldown, and five-minute maximum accepted `Retry-After`.

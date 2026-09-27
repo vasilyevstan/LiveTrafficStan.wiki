@@ -67,10 +67,10 @@ same-origin bundled image when the hovered vessel has a reviewed exact IMO.
 
 ## Plausible route is unavailable or implausible
 
-The route feature is enabled in production but explicit-action only:
+The route feature is enabled in production:
 
-- selection alone must not make a request;
-- the user must activate **Find plausible route**;
+- a newly selected eligible live aircraft starts one request;
+- hover, HISTORY, and same-flight position updates must not make a request;
 - the aircraft needs a normalizable airline callsign, six-character ICAO24,
   and finite current position;
 - the browser makes one credential-free request to the fixed ADSB.lol/VRS
@@ -80,15 +80,15 @@ The route feature is enabled in production but explicit-action only:
   the larger of 50 NM or 20 percent of segment length;
 - successful exact-identity results may be reused in the current tab for six
   hours;
-- **Refresh plausible route** intentionally makes one new request.
+- manual **Refresh** intentionally makes one new request.
 
 Not found, incomplete, implausible, throttled, oversized, malformed, timeout,
 and cancellation states remain local to the route section and are not cached.
 A readable `Retry-After` is capped at five minutes. Other provider failures
-use a 60-second fallback. During either interval the action says
-**Try again later**, shows the retry time, and remains disabled; waiting never
-starts a request automatically. A previously cached exact-identity result may
-remain visible while its refresh action is disabled.
+use a 60-second fallback. During either interval the action says **Retry
+later**, shows the retry time, and remains disabled; waiting never starts a
+request automatically. A previously cached exact-identity result may remain
+visible while its refresh action is disabled.
 
 A successful **Plausible** result may still be stale or wrong. It is
 standing-data context, not a filed flight plan, date-specific schedule,

@@ -65,13 +65,12 @@ server database, or persistent location tracking.
   explicit updates and two-generation handover, and truthfully distinguishes
   retained HISTORY from unavailable live traffic and uncached basemap tiles.
 - A production-enabled selected-aircraft **Plausible route**: no
-  selection-time request, a prominent action directly below the aircraft
-  heading, one direct ADSB.lol/VRS standing-data request after
-  **Find plausible route**, exact normalized callsign validation, local
-  geographic plausibility, and a bounded six-hour current-tab success cache.
-  Provider `Retry-After` or a bounded local cooldown disables immediate retry
-  without scheduling one. The result is explicitly not a filed flight plan,
-  schedule, date-specific departure/arrival, diversion, or operational status.
+  hover/HISTORY request, one direct ADSB.lol/VRS standing-data request when a
+  new eligible live aircraft is selected, exact normalized callsign
+  validation, local geographic plausibility, and a bounded six-hour current-tab
+  success cache. Same-flight position updates stay passive. Provider
+  `Retry-After` or a bounded local cooldown disables manual retry without
+  scheduling one. The compact result is explicitly not a filed flight plan.
 - Production-enabled rights-bounded Planespotters aircraft photos through the
   selected-details action or 500 ms fine-pointer dwell: exact ICAO24 lookup,
   direct unchanged provider image, visible photographer credit/source link,
@@ -106,7 +105,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Airports | OurAirports | Pinned public-domain large/medium projection |
 | Ports | Natural Earth | Pinned public-domain generalized projection |
 | METAR/SPECI | NOAA/NWS Aviation Weather Center | Same-origin proxy; generally U.S. public domain unless marked otherwise |
-| Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | Direct explicit browser request; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
+| Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters | Direct browser request and unchanged provider-hosted image; enabled in production |
 | Selected-vessel reference photos | Reviewed Wikimedia Commons files | Bundled versioned derivatives; exact valid IMO only; file-specific CC BY-SA 3.0, CC BY-SA 4.0, or CC0 1.0 |
 
@@ -132,17 +131,21 @@ and visible attribution.
 Current V1.6.0 production:
 
 - deployed application source:
-  [`1f9a2fd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1f9a2fd322f141fe761d3bf00113e1ab60526e6c);
+  [`3370dfe`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3370dfe3f1cc2614feff894643ed865978ec7edc);
 - application-source validation:
-  [36268497210](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268497210);
+  [36299844911](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299844911);
 - production deployment and smoke:
-  [36268576908](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36268576908);
+  [36299895010](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299895010);
 - Cloudflare version:
-  `2a8af0fb-fab5-42ce-a37b-5ea2053c3c37`;
+  `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c`;
 - deployed `index.html` SHA-256:
-  `18d70a60fc56c9aae86bb704ea9745cc3094658b06890702c5e5b86a96214117`;
+  `79cf1da10b42fccef71d5523f4076612c489912fc4a64967f8bead555e745574`;
 - build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`;
+- route feature, ancestry-sync, and release PRs:
+  [#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156),
+  [#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and
+  [#158](https://github.com/vasilyevstan/LiveTrafficStan/pull/158);
 - private transport bootstrap:
   [36267393879](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36267393879);
 - private-relay feature, ancestry-sync, and release PRs:
@@ -153,9 +156,14 @@ Current V1.6.0 production:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191);
 - restoration and matching smoke:
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
-- rendered acceptance: exact-release `200 application/json`, a bounded local
-  `503 Retry-After: 19` followed by `200`, four real aircraft rendered,
-  one MapLibre canvas, and no horizontal overflow at 1280x900 or 390x844;
+- rendered route acceptance: selecting live `BTI877` made exactly one route
+  request and rendered TLL to BCN; a later aircraft refresh made no second
+  route request; selecting live `FIN7DE` rendered HEL to TLL; one MapLibre
+  canvas and zero horizontal overflow remained at 1280 and 390x844;
+- aircraft transport acceptance remains the exact-release
+  `200 application/json` response and private relay behavior recorded for relay
+  source
+  `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`;
 - selected-aircraft photo acceptance: selection made zero photo requests,
   stable hover made exactly one, and the same exact source appeared in the
   already-open details panel without another request.
@@ -167,7 +175,8 @@ Reliable ADSB.lol delivery through the private relay in #11 and the Cloudflare
 permission blocker #130 are delivered. Remaining explicit external work
 includes airport-board authorization in #46. Issue #44 was superseded by the
 truthfully labeled credential-free plausible-route scope; #114 and #140 are
-delivered by the reviewed exact-IMO details/hover manifest.
+delivered by the reviewed exact-IMO details/hover manifest; #155 delivered
+automatic selected-aircraft route lookup and the compact result card.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

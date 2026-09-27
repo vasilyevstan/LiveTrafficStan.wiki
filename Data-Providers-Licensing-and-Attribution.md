@@ -13,7 +13,7 @@ data retain their own terms and attribution.
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
-| Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | Explicit direct browser request; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
+| Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
 
 V1.6 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
@@ -105,11 +105,11 @@ must not be presented as covered.
 ## Selected-aircraft plausible routes: ADSB.lol standing data
 
 V1.6.0 can show callsign-based plausible origin/destination context for one
-selected live aircraft. Selection alone makes no route request. **Find
-plausible route** sends one direct credential-free GET to the fixed
-`https://vrs-standing-data.adsb.lol` origin, omits credentials, rejects
-redirects, disables browser caching for the request, enforces a ten-second
-deadline, and caps the response at 32 KiB.
+selected live aircraft. A newly selected eligible identity sends one direct
+credential-free GET to the fixed `https://vrs-standing-data.adsb.lol` origin.
+Hover, HISTORY, and same-flight position updates send none. The request omits
+credentials, rejects redirects, disables browser caching, enforces a
+ten-second deadline, and caps the response at 32 KiB.
 
 ADSB.lol public data is identified as ODbL 1.0. The underlying
 [VRS Standing Data](https://github.com/vradarserver/standing-data) repository
@@ -120,15 +120,15 @@ airport fields, coordinates, and route length. It accepts a route only when
 the aircraft's current position is compatible with at least one consecutive
 great-circle airport segment within the larger of 50 NM or 20 percent of
 segment length. Successful routes may remain only in a 32-entry, six-hour
-current-tab cache; **Refresh plausible route** deliberately makes one new
-request. Failed, incomplete, implausible, throttled, malformed, aborted, and
-expired results are not cached or persisted.
+current-tab cache; manual **Refresh** deliberately makes one new request.
+Failed, incomplete, implausible, throttled, malformed, aborted, and expired
+results are not cached or persisted.
 
-The action appears immediately below the selected-aircraft heading. Results
-use **Plausible origin**, **Plausible destination**, and
-**Standing-data file last modified**. A readable provider `Retry-After` is
-honored up to five minutes; other failures apply a 60-second local cooldown.
-The action is disabled during that interval and no retry is automatic.
+The compact status or result appears immediately below the selected-aircraft
+heading. Results use **Plausible origin**, **Plausible destination**, and
+optional **Standing data age**. A readable provider `Retry-After` is honored
+up to five minutes; other failures apply a 60-second local cooldown. Manual
+retry or refresh is disabled during that interval and no retry is automatic.
 
 This is standing-data context that may be stale or wrong, not a filed flight
 plan, date-specific schedule, diversion state, arrival/departure status, or
