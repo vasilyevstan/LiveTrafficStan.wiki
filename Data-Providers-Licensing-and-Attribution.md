@@ -13,6 +13,7 @@ data retain their own terms and attribution.
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
+| Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled snapshot; visible CelesTrak attribution; positions modeled locally with SGP4 |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
 
@@ -172,6 +173,30 @@ The application does not claim:
 - that an airport without an observation has no weather;
 - that a weather station result is an airport operations status.
 
+## Modeled orbital objects: CelesTrak
+
+Production uses only the fixed CelesTrak `visual` GP/OMM and matching SATCAT
+JSON feeds. GP/OMM supplies propagation elements; SATCAT supplies exact public
+catalog type. LiveTrafficStan never infers payload, rocket body, debris, or
+unknown from a name or orbit.
+
+Browsers do not contact CelesTrak. One protected two-hour scheduler validates
+and joins both complete feeds, then atomically publishes a versioned
+same-origin snapshot. The browser uses pinned `satellite.js` 7.1.0 SGP4 to
+model positions. No viewport, Home, geolocation, selection, cookie, or browser
+credential is sent to the provider.
+
+CelesTrak publishes a public nonprofit orbital-data service but does not
+publish a conventional formal license covering every downstream caching and
+redistribution question. The selected basis is fixed, noncommercial,
+minimum-necessary, attributed, value-added use with exact provenance. A
+provider-policy change that prohibits this model stops acquisition rather than
+adding a fallback.
+
+Visible wording must distinguish modeled orbital elements from live telemetry,
+observations, optical visibility, powered ascent, reentry, impact,
+conjunction, and hazard claims.
+
 ## Data handling and retention
 
 - Live traffic remains in bounded memory for current display.
@@ -206,7 +231,9 @@ Distributed derivatives must preserve:
 - country-allocation source notices;
 - file-specific Wikimedia Commons author, source, license, and modification
   notices for bundled vessel photographs;
-- applicable NOAA/NWS/AWC attribution and source identification.
+- applicable NOAA/NWS/AWC attribution and source identification;
+- CelesTrak GP/OMM and SATCAT attribution with retrieval identity;
+- the bundled `satellite.js` 7.1.0 MIT software notice.
 
 See the repository
 [`NOTICE`](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/NOTICE)

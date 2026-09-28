@@ -4,16 +4,22 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`3370dfe`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3370dfe3f1cc2614feff894643ed865978ec7edc)
-- Exact-main validation:
-  [36299844911](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299844911)
-- Deployment and smoke:
-  [36299895010](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299895010)
-- Cloudflare version: `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c`
+  [`46cb200`](https://github.com/vasilyevstan/LiveTrafficStan/commit/46cb2007bc0cc27d1905fab32db6149a91d17576)
+- Final restoration deployment and smoke:
+  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592)
+- Cloudflare version: `0138d581-2162-491a-bcb5-619a97cf31fb`
 - Deployed `index.html` SHA-256:
-  `79cf1da10b42fccef71d5523f4076612c489912fc4a64967f8bead555e745574`
+  `396705e26670808d157f5405d636103887d80c053609140719a72c43bcad3f64`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
-  plausible routes `true`
+  plausible routes `true`, orbital catalog `true`
+- Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
+- Orbital Cron: `17 */2 * * *`
+- Activation catalog: schema `1`, 156 records, digest
+  `2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b`
+- First eligible Cron observation: the trigger was installed at
+  `2026-09-28T21:46:41Z`; public checks from `22:19:30Z` through `22:31:54Z`
+  remained on the exact validated bootstrap, so no successful KV publication
+  is claimed for that window
 - Relay release: `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
 - Retained relay rollback release:
   `76540a21291878b44e7f92ceecb37d03a366c0c7`
@@ -31,6 +37,13 @@ bounded local `503 Retry-After: 19` recovering to `200`, and a 70-second canary
 with 0.2374% combined relay/cloudflared CPU, approximately 65 MB combined
 service memory, zero restarts, zero swap, no OOM evidence, and approximately
 460 MB available memory.
+
+Fresh-profile orbital acceptance made zero startup catalog requests, one
+same-origin request after enable, no browser CelesTrak request, retained one
+MapLibre canvas, preserved exact selection through style changes, displayed
+156 whole-world objects while aircraft and ships paused, passed the 390x844
+58vh layout and real touch camera check, and reported no orbital runtime
+exception or main-thread task over 50 ms.
 
 The first deployment attempt,
 [36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),
@@ -84,7 +97,10 @@ The protected production workflow:
 - binds the exact VPC Service and never falls back to shared egress;
 - verifies exact index and worker bytes, release headers, static security/cache
   policy, aircraft status semantics, weather, Digitraffic REST/MQTT, PWA, and
-  every manifest vessel-photo byte/MIME/cache header.
+  every manifest vessel-photo byte/MIME/cache header;
+- when orbital is enabled, resolves one exact KV namespace, attaches one named
+  SQLite coordinator and Cron, validates the bootstrap, and smokes the fixed
+  catalog route without contacting CelesTrak from the browser request.
 
 Cloudflare credentials exist only in the protected `production` environment.
 No secret is copied into client assets or documentation.
@@ -103,6 +119,18 @@ Historical proof:
   [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191);
 - restoration to V1.6.0:
   [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
+
+Orbital compatibility proof:
+
+- pre-orbital target rollback, Cron removal, target `404`, and smoke:
+  [36488117751](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488117751);
+- exact-current-main restoration of KV/coordinator/Cron/catalog and smoke:
+  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592).
+
+The pre-orbital rollback rebuilds exact target source/assets with an
+unreachable live coordinator export because Cloudflare cannot directly
+activate a version that would orphan the provisioned SQLite class. It adds no
+orbital binding or Cron and preserves the namespace for restoration.
 
 Versioned vessel photos add no database, migration, provider credential, or
 cache namespace to restore. A forward rights/identity correction uses a new

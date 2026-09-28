@@ -32,6 +32,13 @@ Worker route or credential. `VITE_AIRCRAFT_PHOTO_ENABLED` likewise contains no
 credential and adds no proxy; enabled photo evaluation requests Planespotters
 directly from the browser.
 
+The orbital browser route is fixed at `/api/orbits/catalog` and has no
+environment override. Production-only Worker variable
+`ORBITAL_CATALOG_ENABLED=true` enables the dedicated KV binding, named SQLite
+coordinator, same-origin route, and Cron `17 */2 * * *`. It is not accepted
+from an HTTP request and is separate from the user preference: ORBITS still
+starts off until explicitly enabled or shared with `orbits=1`.
+
 ## Checked-in operational defaults
 
 ### Viewport
@@ -182,6 +189,11 @@ Private mode is current production. The relay secret is installed only as a
 Worker secret and is never a `VITE_*` value. Missing binding/secret or VPC
 failure is explicit aircraft unavailability with no shared-egress fallback.
 
+Current production also records orbital KV namespace
+`59178d55418247c4bab473b52a5dc07d`. The namespace ID is a non-secret resource
+identifier; Cloudflare account credentials remain only in the protected
+`production` environment.
+
 ## Local commands
 
 ```bash
@@ -193,9 +205,20 @@ npm test -- --run
 npm run check:aircraft-metadata
 npm run check:country-allocations
 npm run check:vessel-photos
+npm run check:orbital-catalog
 npm run check:airports
 npm run check:ports
 npm run build
 npm run build:pwa-retire
 npm run check:deploy
 ```
+
+For local rendered testing of the real same-origin bootstrap route:
+
+```bash
+npm run build
+npx wrangler dev --local --var ORBITAL_CATALOG_ENABLED:true
+```
+
+Ordinary `npm run dev` does not emulate production KV, the coordinator, or
+Cron, and the browser never contacts CelesTrak directly.

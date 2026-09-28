@@ -142,6 +142,10 @@ V1.6.0 does not include:
 - cached live/provider responses or an offline OpenFreeMap basemap;
 - a claim that retained historical observations are live while offline;
 - a general application backend or open forward proxy;
+- live satellite telemetry, powered ascent, operational reentry, impact,
+  conjunction, hazard, illumination, or naked-eye visibility prediction;
+- a full active/debris orbital catalog or globe projection in the current
+  Mercator orbital release;
 - a claim that public providers offer an availability SLA.
 
 The remaining external prerequisite is explicit:
@@ -161,28 +165,31 @@ The remaining external prerequisite is explicit:
   global coverage claim.
 - Never turn camera, theme, clustering, filtering, or static layers into an
   additional traffic scheduler.
+- Keep modeled orbital objects separate from observed aircraft/vessel traffic
+  and label element-based time, source, and limitations explicitly.
 - Keep cluster IDs transient and outside application entity state.
 - Preserve exact source, license, attribution, and immutable version decisions
   for every bundled dataset.
 
-## Released version
+## Released production
 
-V1.6.0 is live at <https://livetrafficstan.syntal.workers.dev>.
+The V1.6.0 product plus the later modeled-orbital activation is live at
+<https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`3370dfe`](https://github.com/vasilyevstan/LiveTrafficStan/commit/3370dfe3f1cc2614feff894643ed865978ec7edc);
-- application-source validation:
-  [36299844911](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299844911);
-- deployment and smoke:
-  [36299895010](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36299895010);
+  [`46cb200`](https://github.com/vasilyevstan/LiveTrafficStan/commit/46cb2007bc0cc27d1905fab32db6149a91d17576);
+- final restoration deployment and smoke:
+  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
 - Cloudflare version:
-  `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c`;
+  `0138d581-2162-491a-bcb5-619a97cf31fb`;
 - aircraft delivery: `oci-private-relay`;
+- orbital catalog: enabled, KV namespace
+  `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;
 - compatible relay release:
   `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`;
 - rollback/restoration proof:
-  [36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
-  [36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228);
+  [36488117751](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488117751) and
+  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
 - private-relay feature, ancestry-sync, and release PRs:
   [#149](https://github.com/vasilyevstan/LiveTrafficStan/pull/149),
   [#151](https://github.com/vasilyevstan/LiveTrafficStan/pull/151), and

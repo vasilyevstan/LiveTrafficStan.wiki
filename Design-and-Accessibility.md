@@ -95,6 +95,14 @@ exact-IMO vessel-photo identity/rights text, historical mode, and
 update/offline status are also expressed in semantic DOM text. These controls
 do not change provider cadence.
 
+The later ORBITS layer follows the same rule. A bounded keyboard-accessible
+result list and selected details expose name, NORAD ID, exact catalog type,
+modeled time/coordinates, element epoch, snapshot identity, crossing time, and
+limitations outside the canvas. One-second modeled position changes are not
+announced through an ARIA live region. The default-off layer, status text, and
+selected track never remove the remaining mobile drag area or hide map/source
+attribution.
+
 ## Motion integrity
 
 Unclustered interpolation improves readability but stops at the newest observed

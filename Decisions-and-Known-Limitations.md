@@ -198,6 +198,11 @@ deleting preferences or IndexedDB history.
   remain explicit and affect aircraft only; there is no shared-egress fallback.
 - Digitraffic is regionally focused and sends one global MQTT stream.
 - A view needing more than a 100 km enclosing query pauses live context.
+- ORBITS is modeled from a bounded CelesTrak element snapshot, not live
+  telemetry or an optical-visibility, launch, reentry, impact, conjunction, or
+  hazard service. The layer starts off and has no full active/debris catalog.
+- The current map remains Mercator. Optional projection-aware globe work is
+  separate in #163 and must not weaken aircraft/marine viewport truthfulness.
 - Photon sees explicitly submitted search text and normal network metadata.
 - Static aircraft metadata may be missing, ambiguous, or older than live data.
 - Airports and ports are contextual subsets, not operational truth.
@@ -233,6 +238,10 @@ Provider, deployment, map, and enrichment changes must preserve:
 - compact task ownership, deterministic focus return, and reachable urgent/
   HISTORY actions;
 - a genuinely touchable map at supported mobile sizes;
+- fixed shared orbital acquisition that receives no browser camera, Home,
+  geolocation, selection, or theme state;
+- orbital models, selection, track, status, and time kept outside traffic
+  observations, trails, freshness, clusters, history, metadata, and photos;
 - bounded resource use and no exposed secrets.
 
 Canonical detail:

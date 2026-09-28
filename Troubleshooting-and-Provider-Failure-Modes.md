@@ -326,6 +326,43 @@ and 390x568 a map strip must remain touchable.
 If the panels cover the full map, record viewport size, panel bounds, and the
 attempted touch coordinates as a regression.
 
+## ORBITS is missing, stale, paused, or empty
+
+ORBITS starts off. Use **Operations -> More -> Layers** or open:
+
+<https://livetrafficstan.syntal.workers.dev/#v=1&orbits=1>
+
+The browser must request only `/api/orbits/catalog`. Any browser request to
+`celestrak.org` is a defect.
+
+Interpret the catalog response:
+
+- `404`: the deployed Worker flag is off and the Cron should also be absent;
+- `200` plus `X-LiveTrafficStan-Orbital-Source: bootstrap`: the exact-release
+  complete bootstrap is serving;
+- `200` plus `X-LiveTrafficStan-Orbital-Source: kv`: a complete scheduled
+  snapshot is serving;
+- `503`: neither KV nor bootstrap passed strict validation.
+
+The ETag must be `W/"<snapshot-sha256>"` and its digest must match both the
+payload and orbital digest header. Cloudflare may change content encoding, so
+the semantic validator is intentionally weak.
+
+UI states remain distinct: Loading, Refreshing, Stale, Offline, Unavailable,
+Clock invalid, hidden-page pause, HISTORY pause, invalid footprint, and a
+complete catalog with no currently valid propagated position. Do not treat any
+of these as an empty-sky success.
+
+If a scheduled refresh fails, retain the previous complete KV snapshot or
+bootstrap. Check Cron `17 */2 * * *`, KV namespace
+`59178d55418247c4bab473b52a5dc07d`, both orbital bindings, and aggregate
+status/byte/count/digest evidence. Do not print provider payloads, repeatedly
+trigger acquisition, delete the namespace, change groups, or add a fallback.
+
+Rollback to a pre-orbital target must use the protected workflow so the Cron
+is removed while the Durable Object namespace remains preserved through the
+compatibility export.
+
 ## Production deployment or rollback failed
 
 Production is live at <https://livetrafficstan.syntal.workers.dev> on Workers

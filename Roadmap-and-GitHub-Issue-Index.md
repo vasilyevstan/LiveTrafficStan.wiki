@@ -142,18 +142,37 @@ V1.5.0 was promoted through
   states photo-free.
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `3370dfe3f1cc2614feff894643ed865978ec7edc`,
-Cloudflare version `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c`. Validation run
-`36299844911` and deployment run `36299895010` passed with
-`oci-private-relay`. Rendered route acceptance proved one request on live
-selection, no repeat after polling, compact TLL-to-BCN and HEL-to-TLL results,
-one MapLibre canvas, and responsive desktop/mobile layouts. The compatible
-relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`.
-Rollback run
-`36188474191` restored accepted V1.5.3, and restoration run `36188545228`
-returned production to V1.6.0 with exact smoke. Later
-documentation-only repository commits do not change that artifact; the public
-release header identifies the running source.
+application source `46cb2007bc0cc27d1905fab32db6149a91d17576`,
+Cloudflare version `0138d581-2162-491a-bcb5-619a97cf31fb`. Final restoration
+run `36488245592` passed with `oci-private-relay`, photos, plausible routes,
+orbital KV/coordinator, and Cron enabled. The compatible relay remains at
+`1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. The public release header
+identifies the running source.
+
+## Delivered modeled orbital tracking
+
+- [#162 Orbital objects and visible-map crossings](https://github.com/vasilyevstan/LiveTrafficStan/issues/162):
+  the Mercator production map now has a default-off bounded CelesTrak layer,
+  local SGP4 propagation, current subpoints, next-90-minute local crossings,
+  selected predicted track, exact SATCAT type, truthful clock/stale/offline
+  states, protected two-hour snapshot scheduling, and no browser CelesTrak
+  request.
+- Infrastructure/map/release PRs include
+  [#164](https://github.com/vasilyevstan/LiveTrafficStan/pull/164),
+  [#165](https://github.com/vasilyevstan/LiveTrafficStan/pull/165),
+  [#171](https://github.com/vasilyevstan/LiveTrafficStan/pull/171), and
+  [#173](https://github.com/vasilyevstan/LiveTrafficStan/pull/173).
+- Production rollback run `36488117751` proved the namespace-preserving
+  pre-orbital compatibility path and Cron removal; restoration run
+  `36488245592` restored current `main`.
+- The restored trigger was installed at `2026-09-28T21:46:41Z`; public checks
+  of the first eligible `22:17Z` schedule through `22:31:54Z` remained on the
+  exact validated bootstrap.
+- The Issue remains open only for physical iOS Safari, Android Chrome,
+  supported-device drag-FPS, and the first successful scheduled KV
+  publication.
+- [#163 Optional globe projection](https://github.com/vasilyevstan/LiveTrafficStan/issues/163)
+  remains a separate dependent workstream; Mercator remains the default.
 
 ## Delivered private aircraft recovery
 

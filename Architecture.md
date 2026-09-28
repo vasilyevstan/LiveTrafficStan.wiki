@@ -18,6 +18,7 @@ Browser
   ├─ selected route controller → direct ADSB.lol standing-data JSON
   ├─ selected photo controller → direct Planespotters hex endpoint
   ├─ selected vessel photo → bundled exact-IMO immutable asset
+  ├─ ORBITS controller → same-origin complete catalog → dedicated SGP4 worker
   ├─ bounded volatile history + opt-in IndexedDB history/playback
   ├─ versioned preferences + explicit share-fragment startup state
   └─ generated shell-only Service Worker
@@ -27,6 +28,8 @@ Vite development middleware or Cloudflare Worker
   │    └─ Workers VPC Service → private Tunnel → OCI loopback relay
   │         └─ fixed ADSB.lol upstream
   ├─ exact validated METAR route → fixed AWC upstream
+  ├─ fixed orbital catalog reader → Workers KV or exact-release bootstrap
+  ├─ protected two-hour Cron → SQLite coordinator → fixed CelesTrak feeds
   └─ static assets fallback
 ```
 
@@ -227,6 +230,30 @@ not an offline basemap. Reconnect retries the configured style in the same map.
 The retirement build unregisters and deletes only LiveTrafficStan shell caches,
 preserving preferences, history settings, unrelated caches, and IndexedDB.
 
+## Orbital boundary
+
+Orbital objects are not traffic entities. They have separate catalog,
+propagation, prediction, selection, details, and failure state. They never
+enter aircraft/vessel clustering, trails, freshness, history, metadata, or
+photos.
+
+The protected scheduler admits at most one provider start every two hours
+through one named SQLite Durable Object. Only the fixed CelesTrak `visual`
+GP/OMM and matching SATCAT URLs are permitted. A complete validated join is
+published through one final KV write; browser requests can only read KV or the
+validated exact-release bootstrap.
+
+The browser creates one dedicated module worker after explicit ORBITS enable.
+It anchors time to the same-origin response clock, propagates current subpoints
+at most once per second, predicts bounded local-view crossings, and cancels
+obsolete snapshot/view/selection revisions. Camera changes never fetch a
+catalog or restart the scheduler.
+
+Persistent GeoJSON orbital points, selected highlight, and predicted track are
+installed through the existing one-map style lifecycle. They survive valid
+style rehydration without recreating MapLibre. Traffic picking keeps priority;
+orbital selection never moves the camera.
+
 ## Deployment boundary
 
 `worker/index.ts` dispatches only the exact aircraft and weather paths before
@@ -254,10 +281,12 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The five-file vessel-photo manifest and stable exact-IMO hover are
 also live without a runtime provider. Application source
-`3370dfe3f1cc2614feff894643ed865978ec7edc` was validated in run
-`36299844911` and deployed successfully in run `36299895010` as Cloudflare
-version `0cbc0b5d-2e7b-49f0-b649-a2d22ac3a83c` with
-`aircraft_delivery=oci-private-relay`. The compatible relay remains at
+`46cb2007bc0cc27d1905fab32db6149a91d17576` was restored successfully in run
+`36488245592` as Cloudflare version
+`0138d581-2162-491a-bcb5-619a97cf31fb` with
+`aircraft_delivery=oci-private-relay`, orbital KV namespace
+`59178d55418247c4bab473b52a5dc07d`, and Cron `17 */2 * * *`. The compatible
+relay remains at
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`.
 
 Canonical detail:

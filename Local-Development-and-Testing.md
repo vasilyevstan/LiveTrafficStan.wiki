@@ -133,7 +133,15 @@ Check at minimum:
 
 Measured release examples:
 
-- Current production source `3370dfe3f1cc2614feff894643ed865978ec7edc`
+- Orbital production source
+  `46cb2007bc0cc27d1905fab32db6149a91d17576` made zero catalog requests before
+  enable, exactly one same-origin request after enable, and zero browser
+  CelesTrak requests. It retained one canvas through selection, Dark style,
+  hide/show, whole-world view, and real CDP touch movement; listed 156
+  whole-world modeled objects while aircraft and ships paused; and recorded no
+  runtime exception or main-thread task over 50 ms.
+- The earlier automatic-route release source
+  `3370dfe3f1cc2614feff894643ed865978ec7edc`
   selected live `BTI877`, fetched only
   `https://vrs-standing-data.adsb.lol/routes/BT/BTI877.json`, rendered TLL to
   BCN, and made no second route request after an aircraft polling refresh.
@@ -213,6 +221,7 @@ Generated static data must be reproducible from pinned sources:
 npm run check:aircraft-metadata
 npm run check:country-allocations
 npm run check:vessel-photos
+npm run check:orbital-catalog
 npm run check:airports
 npm run check:ports
 ```
@@ -221,8 +230,22 @@ Do not manually edit generated projections to make a test pass. Update the
 pinned source/transform with license, version, hash, size, and attribution
 evidence.
 
+For the same-origin orbital bootstrap:
+
+```bash
+npm run build
+npx wrangler dev --local --var ORBITAL_CATALOG_ENABLED:true
+```
+
+Verify zero request before explicit enable, one fixed route request after
+enable, no CelesTrak browser request, one module worker, one MapLibre canvas,
+truthful whole-world/invalid/local crossing behavior, exact SATCAT type, and
+style/HISTORY/cancellation safety. Physical iOS/Android and supported-device
+drag-FPS evidence cannot be replaced by emulation.
+
 ## Canonical references
 
 - [docs/development-and-testing.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md)
 - [docs/hosting-and-deployment.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md)
+- [docs/orbital-tracking.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-tracking.md)
 - [GitHub Actions](https://github.com/vasilyevstan/LiveTrafficStan/actions)

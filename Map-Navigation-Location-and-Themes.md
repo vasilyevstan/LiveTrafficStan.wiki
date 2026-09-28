@@ -170,6 +170,31 @@ The same image may appear in a compact stable fine-pointer tooltip. Invalid,
 missing, unmatched, historical, search-only, touch-only, marker-only, and
 sub-dwell states show no real-photo substitute.
 
+## Modeled orbital layer
+
+ORBITS is a default-off secondary layer under **Operations -> More -> Layers**.
+It keeps its own selected NORAD ID, status, crossing results, and predicted
+track outside live traffic.
+
+For a safe local view, results distinguish modeled objects currently over the
+map from the first predicted sub-satellite ground-track crossing in the next
+90 minutes. A selected object receives one bounded 15-minute track. At
+whole-world view, all valid current subpoints are already in view, so the UI
+does not manufacture a useful future-crossing rank.
+
+Aircraft and ships still obey the unchanged 100 km traffic query limit.
+Zooming out can therefore show **Aircraft and ships paused** while orbital
+objects remain modeled. Invalid or world-spanning local geometry suppresses
+crossing calculation without hiding otherwise valid current orbital points.
+
+Traffic and traffic clusters keep click/touch priority. Orbital selection does
+not move the camera. Theme changes, settled camera movement, resize, and
+ordinary propagation ticks retain selection; hiding ORBITS, HISTORY, committed
+navigation, expiry, or another mutually exclusive selection clears it.
+
+The optional globe remains separate. Current production uses the same single
+Mercator MapLibre instance from whole-world to street-level zoom.
+
 ## Expected status during movement
 
 Marine traffic can refilter immediately from cached MQTT data. Aircraft may
