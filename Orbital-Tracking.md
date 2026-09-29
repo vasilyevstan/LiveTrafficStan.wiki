@@ -4,19 +4,22 @@
 
 LiveTrafficStan production includes a default-off **ORBITS** layer:
 
-<https://livetrafficstan.syntal.workers.dev/#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=94c1d35b#v=1&orbits=1>
 
 It models a bounded 156-object CelesTrak `visual` catalog containing payloads,
 cataloged rocket bodies, debris, and unknown objects. These are propagated
 positions from orbital elements, not live telemetry or observations.
 
-Current activation identity:
+Current application identity:
 
 - application source:
-  [`46cb200`](https://github.com/vasilyevstan/LiveTrafficStan/commit/46cb2007bc0cc27d1905fab32db6149a91d17576);
-- final restoration deployment:
-  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
-- Cloudflare version: `0138d581-2162-491a-bcb5-619a97cf31fb`;
+  [`94c1d35`](https://github.com/vasilyevstan/LiveTrafficStan/commit/94c1d35b3687cd26b4d0445005eaf38edfbf7964);
+- visibility release deployment:
+  [36554328684](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36554328684);
+- Cloudflare version: `50b2a0a0-b09d-4e7d-8851-61c0817c07cc`;
+- client asset: `assets/index-BmhBmsdh.js`;
+- deployed `index.html` SHA-256:
+  `8355a66f740f01d99fc1df83057df4b6f29d913ced9c84d8907f412058e24f62`;
 - KV namespace: `59178d55418247c4bab473b52a5dc07d`;
 - Cron: `17 */2 * * *`;
 - schema: `1`;
@@ -26,6 +29,13 @@ Current activation identity:
 - activation retrieval time: `2026-09-28T18:45:06.958Z`;
 - stable weak validator:
   `W/"2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b"`.
+
+The deployment completed and the orbital route/browser behavior passed exact
+release checks. Its aggregate smoke ended red only because the independent
+private aircraft relay returned `502 Aircraft upstream unavailable`; the
+recurrence is isolated in
+[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174). No orbital
+rollback was required.
 
 The restoration installed its triggers at `2026-09-28T21:46:41Z`, before the
 first eligible `22:17Z` schedule. Public observations from `22:19:30Z` through
@@ -55,6 +65,13 @@ operational status, powered ascent, reentry, impact, conjunction, or hazard.
 
 ORBITS appears under **Operations -> More -> Layers** and starts off unless a
 remembered preference or `orbits=1` share fragment enables it.
+
+After enable, the collapsed Operations panel remains explicit even when no
+modeled point is currently overhead. A local example is
+**ORBITS · 0 IN VIEW · 1 PASS ≤90M**. **VIEW** opens the existing More
+disclosure and moves keyboard focus to the first modeled-object result, or
+back to the ORBITS toggle when no result exists. It does not fetch again,
+select an object, or move the camera.
 
 The control distinguishes:
 
@@ -110,10 +127,15 @@ Fresh-profile production acceptance proved:
 - one same-origin catalog request after enable;
 - zero browser CelesTrak requests;
 - one unchanged MapLibre canvas;
+- the collapsed default view visibly reported
+  **ORBITS · 0 IN VIEW · 1 PASS ≤90M**;
+- **VIEW** opened More and focused COSMOS 2550 / NORAD 48865;
 - exact A-to-B-to-A selection with no stale details;
 - selection retained through Dark style rehydration without a refetch;
-- 156 modeled objects at whole-world view while aircraft and ships paused;
-- 390x844 controls within the 58vh disclosure budget with attribution visible;
+- 156 visibly rendered modeled points at whole-world zoom `0` while aircraft
+  and ships paused;
+- 390x844 and 390x568 controls within the 58vh disclosure budget, without
+  horizontal overflow and with attribution visible;
 - real CDP touch input changed the camera;
 - no runtime exception and no main-thread task over 50 ms.
 

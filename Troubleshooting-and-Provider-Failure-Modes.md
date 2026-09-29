@@ -330,7 +330,20 @@ attempted touch coordinates as a regression.
 
 ORBITS starts off. Use **Operations -> More -> Layers** or open:
 
-<https://livetrafficstan.syntal.workers.dev/#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=94c1d35b#v=1&orbits=1>
+
+An enabled local view can truthfully show no current marker because no modeled
+sub-satellite point is overhead. Check the always-visible summary before
+treating that as a failure. For example,
+**ORBITS · 0 IN VIEW · 1 PASS ≤90M** means acquisition and propagation worked
+and one ground track is predicted to cross the view. **VIEW** opens the
+existing More disclosure and focuses the first result without another request
+or camera movement.
+
+To verify the complete bounded catalog visually, use the explicit whole-world
+camera:
+
+<https://livetrafficstan.syntal.workers.dev/?release=94c1d35b#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 The browser must request only `/api/orbits/catalog`. Any browser request to
 `celestrak.org` is a defect.

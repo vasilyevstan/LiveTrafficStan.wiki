@@ -27,16 +27,22 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`46cb200`](https://github.com/vasilyevstan/LiveTrafficStan/commit/46cb2007bc0cc27d1905fab32db6149a91d17576);
+  [`94c1d35`](https://github.com/vasilyevstan/LiveTrafficStan/commit/94c1d35b3687cd26b4d0445005eaf38edfbf7964);
 - Cloudflare version:
-  `0138d581-2162-491a-bcb5-619a97cf31fb`;
+  `50b2a0a0-b09d-4e7d-8851-61c0817c07cc`;
 - deployed `index.html` SHA-256:
-  `396705e26670808d157f5405d636103887d80c053609140719a72c43bcad3f64`;
-- final restoration run:
-  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592).
+  `8355a66f740f01d99fc1df83057df4b6f29d913ced9c84d8907f412058e24f62`;
+- orbital visibility deployment:
+  [36554328684](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36554328684).
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
+
+The current deployment's orbital endpoint and fresh-profile browser
+acceptance passed. Aggregate smoke ended red only at the independent private
+aircraft relay, which returned a truthful 502 and is tracked in
+[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174). Marine,
+orbital, weather, search, and static context remain independently available.
 
 ## Aircraft private relay
 

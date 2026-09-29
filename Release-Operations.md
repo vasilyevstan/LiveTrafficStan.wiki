@@ -4,12 +4,13 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`46cb200`](https://github.com/vasilyevstan/LiveTrafficStan/commit/46cb2007bc0cc27d1905fab32db6149a91d17576)
-- Final restoration deployment and smoke:
-  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592)
-- Cloudflare version: `0138d581-2162-491a-bcb5-619a97cf31fb`
+  [`94c1d35`](https://github.com/vasilyevstan/LiveTrafficStan/commit/94c1d35b3687cd26b4d0445005eaf38edfbf7964)
+- Orbital visibility deployment:
+  [36554328684](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36554328684)
+- Cloudflare version: `50b2a0a0-b09d-4e7d-8851-61c0817c07cc`
+- Client asset: `assets/index-BmhBmsdh.js`
 - Deployed `index.html` SHA-256:
-  `396705e26670808d157f5405d636103887d80c053609140719a72c43bcad3f64`
+  `8355a66f740f01d99fc1df83057df4b6f29d913ced9c84d8907f412058e24f62`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -38,12 +39,19 @@ with 0.2374% combined relay/cloudflared CPU, approximately 65 MB combined
 service memory, zero restarts, zero swap, no OOM evidence, and approximately
 460 MB available memory.
 
-Fresh-profile orbital acceptance made zero startup catalog requests, one
-same-origin request after enable, no browser CelesTrak request, retained one
-MapLibre canvas, preserved exact selection through style changes, displayed
-156 whole-world objects while aircraft and ships paused, passed the 390x844
-58vh layout and real touch camera check, and reported no orbital runtime
-exception or main-thread task over 50 ms.
+Fresh-profile orbital acceptance made one same-origin request after direct
+enable, no browser CelesTrak request, retained one MapLibre canvas, visibly
+reported **0 IN VIEW · 1 PASS ≤90M**, focused COSMOS 2550 after **VIEW**,
+displayed 156 whole-world points while aircraft and ships paused, passed both
+390x844 and 390x568 58vh layouts with attribution visible, and reported no
+orbital runtime exception.
+
+The current deployment completed, but aggregate smoke ended red only because
+the independent private aircraft relay returned `502 Aircraft upstream
+unavailable`. The same recurrence remains isolated in
+[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174). The
+exact-release orbital endpoint, client asset, and rendered acceptance passed,
+so no orbital rollback was performed.
 
 The first deployment attempt,
 [36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),

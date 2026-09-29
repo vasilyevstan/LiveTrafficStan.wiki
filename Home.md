@@ -29,7 +29,10 @@ persistent location tracking.
 - A default-off ORBITS layer that models a bounded 156-object CelesTrak
   payload/rocket-body/debris catalog locally with SGP4, including current
   subpoints, next-90-minute local-view crossings, and one selected predicted
-  track. It is explicitly not live telemetry or an optical-visibility claim.
+  track. Its enabled-state count/pass summary stays visible while More is
+  closed, and **VIEW** focuses the first modeled-object result without moving
+  the camera. It is explicitly not live telemetry or an optical-visibility
+  claim.
 - Coordinate navigation, explicit-submit Photon named-place search, and
   privacy-safe one-shot browser location.
 - Auto, Light, and Dark themes on one persistent MapLibre instance.
@@ -138,13 +141,14 @@ and visible attribution.
 Current production, including orbital activation:
 
 - deployed application source:
-  [`46cb200`](https://github.com/vasilyevstan/LiveTrafficStan/commit/46cb2007bc0cc27d1905fab32db6149a91d17576);
-- final restoration deployment and smoke:
-  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
+  [`94c1d35`](https://github.com/vasilyevstan/LiveTrafficStan/commit/94c1d35b3687cd26b4d0445005eaf38edfbf7964);
+- orbital visibility deployment:
+  [36554328684](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36554328684);
 - Cloudflare version:
-  `0138d581-2162-491a-bcb5-619a97cf31fb`;
+  `50b2a0a0-b09d-4e7d-8851-61c0817c07cc`;
+- client asset: `assets/index-BmhBmsdh.js`;
 - deployed `index.html` SHA-256:
-  `396705e26670808d157f5405d636103887d80c053609140719a72c43bcad3f64`;
+  `8355a66f740f01d99fc1df83057df4b6f29d913ced9c84d8907f412058e24f62`;
 - build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
@@ -160,6 +164,10 @@ Current production, including orbital activation:
   [#165](https://github.com/vasilyevstan/LiveTrafficStan/pull/165),
   [#171](https://github.com/vasilyevstan/LiveTrafficStan/pull/171), and
   [#173](https://github.com/vasilyevstan/LiveTrafficStan/pull/173);
+- orbital visibility fix, ancestry sync, and release PRs:
+  [#178](https://github.com/vasilyevstan/LiveTrafficStan/pull/178),
+  [#179](https://github.com/vasilyevstan/LiveTrafficStan/pull/179), and
+  [#180](https://github.com/vasilyevstan/LiveTrafficStan/pull/180);
 - route feature, ancestry-sync, and release PRs:
   [#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156),
   [#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and
@@ -175,8 +183,15 @@ Current production, including orbital activation:
 - exact-current-main restoration and matching smoke:
   [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
 - fresh-profile orbital acceptance: zero startup request, one same-origin
-  enable request, zero browser CelesTrak requests, one canvas, 156 world-view
-  objects, style/selection/touch continuity, and no runtime exception;
+  enable request, zero browser CelesTrak requests, one canvas, a visible
+  zero-in-view/next-pass summary, focus transfer from **VIEW** to COSMOS 2550,
+  156 visibly rendered world-view points, 390x844 and 390x568 layout
+  acceptance, and no orbital runtime exception;
+- deployment smoke for the current release ended red only because the
+  independent private aircraft relay returned 502; the recurrence is tracked
+  separately in
+  [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174), while
+  the exact-release orbital endpoint and browser acceptance passed;
 - rendered route acceptance: selecting live `BTI877` made exactly one route
   request and rendered TLL to BCN; a later aircraft refresh made no second
   route request; selecting live `FIN7DE` rendered HEL to TLL; one MapLibre
@@ -197,9 +212,9 @@ permission blocker #130 are delivered. Remaining explicit external work
 includes airport-board authorization in #46. Issue #44 was superseded by the
 truthfully labeled credential-free plausible-route scope; #114 and #140 are
 delivered by the reviewed exact-IMO details/hover manifest; #155 delivered
-automatic selected-aircraft route lookup and the compact result card. #162 is
-production-active but remains open for physical iOS/Android/FPS evidence and
-final release documentation; optional globe projection is separate in #163.
+automatic selected-aircraft route lookup and the compact result card. #162 is production-active but remains open for first successful scheduled KV
+publication plus physical iOS/Android/FPS evidence; optional globe projection
+is separate in #163.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).
