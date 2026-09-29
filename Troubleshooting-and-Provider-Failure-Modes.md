@@ -148,9 +148,12 @@ Current production uses `oci-private-relay`: the same-origin Worker validates
 the exact point path, adds its protected relay credential, and sends the
 request through the fixed VPC Service, private Tunnel, and loopback OCI relay.
 
-- `503` plus numeric `Retry-After` is relay admission or persisted backoff.
-  That request did not reach ADSB.lol; the existing scheduler waits and retries
-  without reporting an empty sky.
+- `503` plus numeric `Retry-After` and
+  `X-LiveTrafficStan-Relay-Status: admission` is relay-local admission or
+  persisted backoff. That request did not reach ADSB.lol; the existing
+  scheduler waits without reporting an empty sky.
+- an unmarked `503` is the provider's response and is not treated as local
+  admission.
 - `401` means the Worker and relay secrets do not match.
 - `502` means VPC/Tunnel/upstream connection, redirect, or body-limit failure.
 - `504` means the bounded upstream deadline expired.
@@ -452,13 +455,18 @@ restorable.
 Cloudflare can report success before every edge serves the new Static Assets or
 Worker release. Current smoke retries transient status responses and
 successful-but-stale static bytes over one bounded 60-second schedule while
-retaining exact SHA-256 equality. The Worker release-header check remains
-single-attempt, so an otherwise valid deployment can briefly fail if that edge
-still serves the predecessor Worker. Confirm that the public
-`X-LiveTrafficStan-Release` header has converged, then rerun the same exact
-source and inputs; do not change or bypass the release guard. #134 tracks the
-bounded Worker-header retry. Smoke still makes only one live
-aircraft-provider request.
+retaining exact SHA-256 equality. It applies the same
+0/1/2/4/8/15/30-second schedule to a Worker release probe only when the
+response already has exact rejected-route status, `no-store`, no CORS, and a
+different valid lowercase 40-hex release SHA. Missing/malformed headers,
+redirects, status, cache, and CORS failures remain immediate failures.
+
+For `oci-private-relay`, smoke then retries only marked local admission with
+numeric 1-30 second guidance, exact release, `no-store`, and no CORS. It is
+bounded to twelve attempts, 330 seconds of guided sleep, and nine minutes end
+to end; unmarked provider `503`, provider `429`, authentication, VPC, redirect,
+body, and deadline failures fail activation. Production source `18082a1e...`
+proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 
 Do not place Cloudflare credentials in `VITE_*` variables, source, client
 assets, screenshots, logs, or Issue comments. If a rollback smoke fails after

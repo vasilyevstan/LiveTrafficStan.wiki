@@ -20,9 +20,11 @@ persistent location tracking.
   truthful and affect aircraft only.
 - Live Fintraffic Digitraffic vessels initialized by REST and updated through
   one MQTT connection.
-- Distinct `Sailing vessel` and `Pleasure craft` silhouettes for reported
-  Class A yachts at least 8 m long, moving at least one knot, and no more than
-  120 seconds old. Many smaller Class B yachts remain outside Digitraffic
+- Nine distinct map-scale vessel silhouettes for the existing truthful AIS
+  presentation classes: generic, cargo, tanker, passenger, fishing, exact
+  type-52 tug/service, sailing, pleasure, and high-speed. Sailing and pleasure
+  overrides still require the existing length, motion, freshness, and filter
+  eligibility; many smaller Class B yachts remain outside Digitraffic
   coverage.
 - Full-canvas traffic scope following settled pan, zoom, rotation, pitch,
   Center, and resize, with a truthful 100 km eligibility boundary.
@@ -37,6 +39,10 @@ persistent location tracking.
   Hubble and ISS identities additionally receive reviewed NASA-sourced purpose
   text and one bounded, validated same-origin photograph; every other object
   retains an explicit no-purpose/no-image fallback.
+- Orbital `PAY`, `R/B`, `DEB`, and `UNK` classes use satellite, spent-stage,
+  fragment, and unknown-object symbols instead of color-only dots. Exact
+  SATCAT type remains the sole classifier; the artwork does not claim the
+  exact physical shape of an object.
 - Coordinate navigation, explicit-submit Photon named-place search, and
   privacy-safe one-shot browser location.
 - Auto, Light, and Dark themes on one persistent MapLibre instance.
@@ -150,17 +156,20 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production, including orbital activation:
+Current production, including distinct map symbols and fail-closed smoke
+hardening:
 
 - deployed application source:
-  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309);
-- canonical orbital-enrichment deployment and smoke:
-  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051);
+  [`18082a1e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8);
+- exact merged-`main` validation:
+  [36641143297](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36641143297);
+- canonical deployment and smoke:
+  [36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309);
 - Cloudflare version:
-  `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`;
-- client asset: `assets/index-Cl87tlUV.js`;
+  `fea1642f-8b45-4801-89ae-d2a9dca554a6`;
+- client asset: `assets/index-8clesHre.js`;
 - deployed `index.html` SHA-256:
-  `140921b505e2043ded16a4ebb09c11a30c4a5f7b8f4d4b8f55120c5bb7f9b97d`;
+  `8f7da07d43d096de68adde373597d3f337ff46ec07557e429977cfa114bc16b1`;
 - build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
@@ -199,6 +208,15 @@ Current production, including orbital activation:
   [#212](https://github.com/vasilyevstan/LiveTrafficStan/pull/212),
   [#213](https://github.com/vasilyevstan/LiveTrafficStan/pull/213), and
   [#214](https://github.com/vasilyevstan/LiveTrafficStan/pull/214);
+- distinct vessel/orbital symbol feature, ancestry sync, and release PRs:
+  [#218](https://github.com/vasilyevstan/LiveTrafficStan/pull/218),
+  [#219](https://github.com/vasilyevstan/LiveTrafficStan/pull/219), and
+  [#220](https://github.com/vasilyevstan/LiveTrafficStan/pull/220);
+- fail-closed propagation/admission smoke feature, ancestry sync, and release
+  PRs:
+  [#222](https://github.com/vasilyevstan/LiveTrafficStan/pull/222),
+  [#223](https://github.com/vasilyevstan/LiveTrafficStan/pull/223), and
+  [#224](https://github.com/vasilyevstan/LiveTrafficStan/pull/224);
 - route feature, ancestry-sync, and release PRs:
   [#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156),
   [#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and
@@ -230,14 +248,27 @@ Current production, including orbital activation:
   before selection, exactly one same-origin validated fetch each for Hubble
   and ISS, reused one ISS Blob URL in details and tooltip, retained truthful
   fallback for an exact rocket body, and made no NASA browser request;
+- production symbol acceptance retained one MapLibre canvas through
+  Light-to-Dark restoration and responsive resize. The live Helsinki view
+  rendered 11 vessels across generic, cargo, tanker, and passenger source
+  classes while all nine generated vessel images remained installed. Whole-
+  world ORBITS rendered 156 modeled source features through a symbol layer
+  with all four orbital images installed, one same-origin catalog request,
+  zero browser CelesTrak requests, visible attribution, touch drag, and bounded
+  390x844/390x568 controls;
+- the matching relay release is
+  `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
+  `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained as rollback. A direct
+  production proof returned real aircraft JSON, then marked local
+  `503 Retry-After: 20` with
+  `X-LiveTrafficStan-Relay-Status: admission`, then real JSON after the
+  advised wait;
 - rendered route acceptance: selecting live `BTI877` made exactly one route
   request and rendered TLL to BCN; a later aircraft refresh made no second
   route request; selecting live `FIN7DE` rendered HEL to TLL; one MapLibre
   canvas and zero horizontal overflow remained at 1280 and 390x844;
-- aircraft transport acceptance remains the exact-release
-  `200 application/json` response and private relay behavior recorded for relay
-  source
-  `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`;
+- aircraft transport acceptance remains an exact-release
+  `200 application/json` response after any bounded marked local admission;
 - selected-aircraft photo acceptance: selection made zero photo requests,
   stable hover made exactly one, and the same exact source appeared in the
   already-open details panel without another request.
@@ -247,7 +278,8 @@ application source.
 
 Reliable ADSB.lol delivery through the private relay in #11 and the Cloudflare
 permission blocker #130 are delivered; the recurrent guest/network recovery in
-#174 is closed. Remaining explicit external work
+#174, Worker propagation retry in #134, relay admission smoke starvation in
+#221, and symbol redesign in #210 are closed. Remaining explicit external work
 includes airport-board authorization in #46. Issue #44 was superseded by the
 truthfully labeled credential-free plausible-route scope; #114 and #140 are
 delivered by the reviewed exact-IMO details/hover manifest; #155 delivered

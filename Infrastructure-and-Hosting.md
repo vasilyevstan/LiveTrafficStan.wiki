@@ -27,19 +27,21 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309);
+  [`18082a1e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8);
 - Cloudflare version:
-  `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`;
+  `fea1642f-8b45-4801-89ae-d2a9dca554a6`;
 - deployed `index.html` SHA-256:
-  `140921b505e2043ded16a4ebb09c11a30c4a5f7b8f4d4b8f55120c5bb7f9b97d`;
-- canonical orbital-enrichment deployment:
-  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051).
+  `8f7da07d43d096de68adde373597d3f337ff46ec07557e429977cfa114bc16b1`;
+- canonical production deployment:
+  [36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309).
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
 The current deployment, full smoke, and fresh-profile browser acceptance
-passed. The first exact-source deployment run `36627068064` had already
+passed. Relay source `18082a1e...` is active with `1f9a2fd...` retained as the
+rollback target. The first exact-source orbital-enrichment deployment run
+`36627068064` had already
 published healthy application, orbital, weather, and enrichment assets but
 found the recurrent aircraft-only relay `502`. A supported OCI diagnostic
 reboot restored the unchanged VPC/Tunnel path to real aircraft JSON; no
@@ -61,6 +63,21 @@ headers are not forwarded.
 Aircraft transport is independent from marine, orbital, weather, search, and
 static context. A relay or upstream failure therefore produces a truthful
 aircraft error without removing the other layers.
+
+Only a relay-local rejected admission carries
+`X-LiveTrafficStan-Relay-Status: admission`. The relay strips any provider
+copy, the Worker forwards only the reviewed marker, and production smoke
+retries only a marked exact-release `503` with numeric 1-30 second
+`Retry-After`, `no-store`, and no CORS. It allows at most twelve attempts,
+330 seconds of admission sleep, and nine minutes end to end; redirects,
+provider `503`, provider `429`, and malformed policy fail immediately.
+
+The exact relay deployment used the checked `deploy-release.sh`, verified all
+four immutable file hashes, preserved the secret and admission state, switched
+`current` to `18082a1e...`, retained `1f9a2fd...` as `previous`, and returned
+exact loopback health with an active and enabled systemd service. A bounded
+public proof then returned real aircraft JSON, marked local
+`503 Retry-After: 20`, and real JSON after the advised wait.
 
 ## Shared orbital snapshot
 

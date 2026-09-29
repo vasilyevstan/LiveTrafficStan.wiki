@@ -189,14 +189,22 @@ override an explicit move.
 The application creates one MapLibre instance and uses `setStyle()` for theme
 changes. After every style generation it reinstalls:
 
-- theme-keyed traffic images;
+- theme-keyed aircraft and nine-class vessel images;
 - aircraft and vessel sources/layers;
 - optional cluster layers;
 - ports, airports, and weather;
-- orbital points, selected track, selection, and current tooltip context;
+- four theme-keyed orbital class images plus orbital points, selected track,
+  selection, and current tooltip context;
 - trails, visibility, ordering, selection, and interpolation frame.
 
 Generation guards stop stale style callbacks and late async work.
+
+Vessel features carry only an application-owned render image ID derived from
+the existing normalized AIS taxonomy and exact reviewed type overrides.
+Orbital features carry only the image ID selected by exact SATCAT `PAY`,
+`R/B`, `DEB`, or `UNK`. Theme rehydration updates the same bounded image IDs
+instead of adding a second image set, rebuilding a source, or recreating the
+map.
 
 Interactive photo hover popups disable MapLibre's automatic focus transfer,
 track pointer and focus across the complete popup container, close on Escape
@@ -286,6 +294,11 @@ Persistent GeoJSON orbital points, selected highlight, and predicted track are
 installed through the existing one-map style lifecycle. They survive valid
 style rehydration without recreating MapLibre. Traffic picking keeps priority;
 orbital selection never moves the camera.
+
+Current orbital points use a persistent symbol layer with generated payload,
+rocket-body, debris, and unknown-object images. The selected highlight remains
+a separate neutral circle and the predicted track remains a separate line, so
+class artwork does not alter selection or prediction semantics.
 
 ## Deployment boundary
 

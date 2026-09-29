@@ -4,7 +4,7 @@
 
 LiveTrafficStan production includes a default-off **ORBITS** layer:
 
-<https://livetrafficstan.syntal.workers.dev/?release=96d67b6d#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=18082a1e#v=1&orbits=1>
 
 It models a bounded 156-object CelesTrak `visual` catalog containing payloads,
 cataloged rocket bodies, debris, and unknown objects. These are propagated
@@ -13,13 +13,15 @@ positions from orbital elements, not live telemetry or observations.
 Current application identity:
 
 - application source:
-  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309);
-- canonical orbital-enrichment deployment:
-  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051);
-- Cloudflare version: `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`;
-- client asset: `assets/index-Cl87tlUV.js`;
+  [`18082a1e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8);
+- exact merged-`main` validation:
+  [36641143297](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36641143297);
+- canonical deployment:
+  [36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309);
+- Cloudflare version: `fea1642f-8b45-4801-89ae-d2a9dca554a6`;
+- client asset: `assets/index-8clesHre.js`;
 - deployed `index.html` SHA-256:
-  `140921b505e2043ded16a4ebb09c11a30c4a5f7b8f4d4b8f55120c5bb7f9b97d`;
+  `8f7da07d43d096de68adde373597d3f337ff46ec07557e429977cfa114bc16b1`;
 - KV namespace: `59178d55418247c4bab473b52a5dc07d`;
 - Cron: `17 */2 * * *`;
 - schema: `1`;
@@ -58,6 +60,9 @@ successful scheduled KV publication remains open in
 
 - **Payload**, **Rocket body**, **Debris**, and **Unknown** come only from
   CelesTrak SATCAT `OBJECT_TYPE`.
+- The four classes use satellite, spent-stage, fragment, and unknown-object
+  symbols rather than color-only dots. The generated profiles communicate
+  catalog class only, not an exact spacecraft shape.
 - Current latitude, longitude, altitude, and velocity are modeled locally with
   pinned `satellite.js` 7.1.0 SGP4.
 - A local view can list objects currently over the map and the first modeled
@@ -185,6 +190,9 @@ Fresh-profile production acceptance proved:
 - **VIEW** focus on the current first result without another request,
   selection, or camera movement;
 - one unchanged MapLibre canvas;
+- one symbol layer driven by the feature `markerIcon`, all four orbital images
+  installed in both themes, 156 whole-world source features, and recognizable
+  payload/rocket-body profiles rather than circles;
 - a live desktop status of `LIVE / 4 aircraft / 33 ships shown`, with all four
   aircraft visibly rendered alongside the modeled layer;
 - current time-dependent summaries such as
@@ -217,7 +225,16 @@ Fresh-profile production acceptance proved:
   299.86 px with an 844 px layout / 517 px visual viewport;
 - compact expanded attribution without duplicate custom OpenFreeMap or
   CelesTrak entries;
-- no runtime exception and no main-thread task over 50 ms.
+- no runtime exception and no four-times-throttled 60-second orbital-idle task
+  over 50 ms.
+
+This evidence was repeated against production source `18082a1e...` at both
+390x844 and 390x568. Each run made one same-origin catalog request, contacted
+no browser CelesTrak endpoint, retained one canvas through A-to-B-to-A
+selection, Dark style restoration, hide/show, and touch movement, and kept
+attribution visible. The exact production route still served the complete
+schema-v1 156-record bootstrap with digest
+`f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`.
 
 Rollback run
 [36488117751](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488117751)

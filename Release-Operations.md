@@ -4,13 +4,15 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309)
-- Canonical orbital-enrichment deployment:
-  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051)
-- Cloudflare version: `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`
-- Client asset: `assets/index-Cl87tlUV.js`
+  [`18082a1e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8)
+- Exact merged-`main` validation:
+  [36641143297](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36641143297)
+- Canonical deployment:
+  [36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309)
+- Cloudflare version: `fea1642f-8b45-4801-89ae-d2a9dca554a6`
+- Client asset: `assets/index-8clesHre.js`
 - Deployed `index.html` SHA-256:
-  `140921b505e2043ded16a4ebb09c11a30c4a5f7b8f4d4b8f55120c5bb7f9b97d`
+  `8f7da07d43d096de68adde373597d3f337ff46ec07557e429977cfa114bc16b1`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -27,9 +29,9 @@
   with a stable project identity, independent coordinator schema, reviewed
   `v2` coordinator, and the current bootstrap; the first successful KV
   publication remains open in #162
-- Relay release: `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
+- Relay release: `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`
 - Retained relay rollback release:
-  `76540a21291878b44e7f92ceecb37d03a366c0c7`
+  `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
 
 The public `X-LiveTrafficStan-Release` header returns the exact application
 source. Private-relay smoke returned real aircraft JSON. Current rendered
@@ -38,9 +40,9 @@ rendered TLL to BCN, and made no second route request after an aircraft polling
 refresh. A live `FIN7DE` selection rendered HEL to TLL. One MapLibre canvas and
 zero horizontal overflow remained at desktop and 390x844.
 
-The relay remains at compatible release
-`1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. Its accepted evidence includes a
-bounded local `503 Retry-After: 19` recovering to `200`, and a 70-second canary
+The relay now matches the exact application source. Its accepted evidence
+includes a marked local `503 Retry-After: 20` recovering to real
+`200 application/json`, and the earlier 70-second canary
 with 0.2374% combined relay/cloudflared CPU, approximately 65 MB combined
 service memory, zero restarts, zero swap, no OOM evidence, and approximately
 460 MB available memory.
@@ -54,6 +56,15 @@ reached the topmost final result at 390x844, 390x568, and a 315x517-class view.
 A separate 844 px layout / 517 px visual viewport run kept the stack at
 299.859375 px against the 299.86 px budget. Task labels remained unclipped,
 attribution remained visible, and no browser diagnostic occurred.
+
+The symbol release additionally proved all nine generated vessel image IDs
+installed on the production map; a live Helsinki view rendered 11 vessels
+across four present source classes. Whole-world ORBITS used one symbol layer
+with all four exact-SATCAT class image IDs, 156 source features, recognizable
+payload/rocket-body profiles, one same-origin catalog request, zero browser
+CelesTrak requests, one canvas, touch movement, and bounded 390x844/390x568
+layouts. The four-times-throttled 60-second orbital idle interval had no task
+over 50 ms.
 
 Cache-disabled orbital-enrichment acceptance used real current Hubble, ISS,
 and NORAD `733` features. It observed zero image requests before selection,
@@ -77,13 +88,14 @@ probes recovered to real ADSB JSON at `20:38:04Z`. No rollback was needed.
 The canonical exact-source rerun above passed full smoke and release recording
 without code, credential, route, provider, firewall, cache, or privacy change.
 
-The first deployment attempt,
+The earlier deployment attempt,
 [36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),
 uploaded version `a17be7e0-9340-49eb-8689-e8db4b63565c` but its immediate smoke
 reached an edge still serving the predecessor Worker release header. The
-correct `d56f890...` header appeared shortly afterward, and the exact-source
-canonical rerun above passed without a source change. #134 tracks adding a
-bounded retry for this Worker-header propagation race.
+correct `d56f890...` header appeared shortly afterward. Source `18082a1e...`
+now deploys the bounded retry: only an otherwise accepted stale canonical SHA
+is retried on the 0/1/2/4/8/15/30-second schedule; malformed or contradictory
+policy still fails immediately. #134 is delivered.
 
 Rendered production acceptance also verified the stable exact-IMO tooltip
 photo, fixed source/rights context, keyboard-focus preservation, popup
@@ -130,6 +142,11 @@ The protected production workflow:
 - verifies exact index and worker bytes, release headers, static security/cache
   policy, aircraft status semantics, weather, Digitraffic REST/MQTT, PWA, and
   every manifest vessel-photo byte/MIME/cache header;
+- retries only an otherwise valid stale Worker release header within the
+  bounded 60-second propagation schedule;
+- for `oci-private-relay`, retries only marked local admission for at most
+  twelve attempts, 330 seconds of guided sleep, and nine minutes end to end,
+  while still requiring eventual real aircraft JSON;
 - validates the orbital-enrichment manifest, co-located rights notice,
   immutable inventory, image dimensions/bytes/SHA-256, and Static Asset
   headers without contacting NASA;

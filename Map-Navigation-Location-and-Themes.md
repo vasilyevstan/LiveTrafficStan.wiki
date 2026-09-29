@@ -61,8 +61,9 @@ ordinary traffic in large state circles:
   families;
 - five theme-aware aircraft colors communicate low, medium, high, cruise, or
   unknown altitude;
-- long-hull and sailing/pleasure/high-speed vessel silhouettes remain
-  visually distinct from aircraft;
+- nine existing vessel render classes use distinct map-scale silhouettes:
+  generic, cargo, tanker, passenger, fishing, exact AIS type-52 tug/service,
+  sailing, pleasure, and high-speed;
 - a small red dot appears only when the provider reports a finite
   non-negative speed below one knot (`1.852 km/h`);
 - unknown, invalid, or negative speed is never labelled stopped;
@@ -87,6 +88,12 @@ purpose and a photograph only when exact selected details have already loaded
 and validated that immutable image into a session Blob URL. Hover never starts
 the orbital catalog, NASA, or image request and never substitutes a generic
 satellite or rocket image.
+
+Orbital points are symbol images rather than circles. Exact SATCAT `PAY`,
+`R/B`, `DEB`, and `UNK` types select satellite, spent-stage, fragment, and
+unknown-object profiles. Shape supplements the existing type colors without
+claiming an exact craft silhouette. All four bounded images are reinstalled
+idempotently during theme/style restoration on the same MapLibre instance.
 
 Photo popups disable automatic MapLibre focus transfer, remain reachable while
 pointer or focus traverses the full popup, close on Escape with focus returned
@@ -218,7 +225,7 @@ crossings, selected track, catalog freshness, provider state, or camera.
 
 The explicit whole-world share view is:
 
-<https://livetrafficstan.syntal.workers.dev/?release=96d67b6d#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=18082a1e#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital

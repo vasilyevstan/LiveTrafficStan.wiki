@@ -42,17 +42,17 @@ git diff --check
 
 V1.6.0 current validation evidence:
 
-- 115 Vitest files passed.
-- 682 tests passed.
+- 116 Vitest files passed.
+- 694 tests passed.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, vessel-photo, airport, and port
   integrity checks passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
-- Exact orbital-enrichment merged-`main` validation:
-  [run 36626910897](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36626910897).
+- Exact current merged-`main` validation:
+  [run 36641143297](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36641143297).
 - Exact production deployment and smoke:
-  [run 36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051).
+  [run 36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309).
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -148,6 +148,23 @@ Check at minimum:
 
 Measured release examples:
 
+- Current production source
+  `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8` passed exact deployment run
+  `36642794309` as Cloudflare version
+  `fea1642f-8b45-4801-89ae-d2a9dca554a6`. Public symbol acceptance found one
+  MapLibre canvas, all nine vessel image IDs, 11 live Helsinki vessels across
+  generic/cargo/tanker/passenger source classes, all four orbital image IDs,
+  156 whole-world orbital source features, one same-origin catalog request,
+  zero browser CelesTrak requests, A-to-B-to-A selection, theme restoration,
+  touch movement, visible attribution, and no horizontal overflow at 390x844
+  or 390x568. A four-times-throttled 60-second orbital idle interval had zero
+  tasks over 50 ms.
+- The matching relay returned real aircraft JSON, then exact-release
+  `503 Retry-After: 20` with
+  `X-LiveTrafficStan-Relay-Status: admission`, then real JSON after the
+  advised wait. The canonical smoke therefore preserves eventual real
+  `200 application/json` while avoiding starvation by an ordinary polling
+  client.
 - Orbital-enrichment production source
   `96d67b6da3e395be79acff27b47ad6dee34de309` used real current Hubble,
   ISS, and NORAD `733` map features with browser HTTP caching disabled. It made
