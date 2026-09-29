@@ -41,10 +41,12 @@ service memory, zero restarts, zero swap, no OOM evidence, and approximately
 
 Fresh-profile orbital acceptance made one same-origin request after direct
 enable, no browser CelesTrak request, retained one MapLibre canvas, visibly
-reported **0 IN VIEW · 1 PASS ≤90M**, focused COSMOS 2550 after **VIEW**,
-displayed 156 whole-world points while aircraft and ships paused, passed both
-390x844 and 390x568 58vh layouts with attribution visible, and reported no
-orbital runtime exception.
+reported **0 IN VIEW · 0 PASSES ≤90M** after the earlier crossing had passed,
+focused the ORBITS toggle after **VIEW** because the current result list was
+empty, displayed 156 whole-world points while aircraft and ships paused,
+passed both 390x844 and 390x568 58vh layouts with attribution visible, and
+reported no orbital runtime exception. Deterministic tests and the clean local
+production build separately proved the one-pass/COSMOS result-focus branch.
 
 The current deployment completed, but aggregate smoke ended red only because
 the independent private aircraft relay returned `502 Aircraft upstream

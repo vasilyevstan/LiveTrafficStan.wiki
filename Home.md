@@ -184,9 +184,11 @@ Current production, including orbital activation:
   [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
 - fresh-profile orbital acceptance: zero startup request, one same-origin
   enable request, zero browser CelesTrak requests, one canvas, a visible
-  zero-in-view/next-pass summary, focus transfer from **VIEW** to COSMOS 2550,
-  156 visibly rendered world-view points, 390x844 and 390x568 layout
-  acceptance, and no orbital runtime exception;
+  `0 IN VIEW · 0 PASSES ≤90M` current production summary, fallback focus from
+  **VIEW** to the ORBITS toggle, 156 visibly rendered world-view points,
+  390x844 and 390x568 layout acceptance, and no orbital runtime exception;
+- deterministic tests and the clean local production build separately proved
+  the one-pass branch and focus transfer from **VIEW** to COSMOS 2550;
 - deployment smoke for the current release ended red only because the
   independent private aircraft relay returned 502; the recurrence is tracked
   separately in

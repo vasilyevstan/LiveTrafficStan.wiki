@@ -127,9 +127,13 @@ Fresh-profile production acceptance proved:
 - one same-origin catalog request after enable;
 - zero browser CelesTrak requests;
 - one unchanged MapLibre canvas;
-- the collapsed default view visibly reported
-  **ORBITS · 0 IN VIEW · 1 PASS ≤90M**;
-- **VIEW** opened More and focused COSMOS 2550 / NORAD 48865;
+- the isolated post-release Tallinn view visibly reported
+  **ORBITS · 0 IN VIEW · 0 PASSES ≤90M** after the earlier crossing had
+  passed;
+- **VIEW** opened More and focused the ORBITS toggle because the current result
+  list was empty;
+- deterministic tests and the clean local production build separately covered
+  **0 IN VIEW · 1 PASS ≤90M** and focus on COSMOS 2550 / NORAD 48865;
 - exact A-to-B-to-A selection with no stale details;
 - selection retained through Dark style rehydration without a refetch;
 - 156 visibly rendered modeled points at whole-world zoom `0` while aircraft
