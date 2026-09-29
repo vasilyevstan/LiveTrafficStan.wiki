@@ -4,19 +4,20 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f)
-- Compact-controls deployment:
-  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842)
-- Cloudflare version: `98147f84-68c6-49c0-84a3-bc7dc1481897`
-- Client asset: `assets/index-Bm-WP8Xp.js`
+  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3)
+- Real-mobile Operations deployment:
+  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493)
+- Cloudflare version: `49c704b3-47ec-47b4-b30b-9483dbd35564`
+- Client asset: `assets/index-On-Ohfl9.js`
 - Deployed `index.html` SHA-256:
-  `dc2f367f02764016570915cc3706494c7c0a6dbb0f1891800720a2994ba75e74`
+  `2f8f4204640c6f2a05cd316cbf175fd95733ea41dfea5f89ce79e6060f4bdd82`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
 - Orbital Cron: `17 */2 * * *`
-- Activation catalog: schema `1`, 156 records, digest
-  `2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b`
+- Current bootstrap: schema `1`, 156 records, retrieval
+  `2026-09-29T18:52:12.000Z`, digest
+  `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`
 - First eligible Cron observation: the trigger was installed at
   `2026-09-28T21:46:41Z`; public checks from `22:19:30Z` through `22:31:54Z`
   remained on the exact validated bootstrap, so no successful KV publication
@@ -39,16 +40,15 @@ with 0.2374% combined relay/cloudflared CPU, approximately 65 MB combined
 service memory, zero restarts, zero swap, no OOM evidence, and approximately
 460 MB available memory.
 
-Fresh-profile compact-control acceptance found exactly one primary ORBITS
-toggle, matching Operations and upper-left summaries, one same-origin catalog
-request, zero browser CelesTrak requests, focus-safe **VIEW**, and one
-MapLibre canvas. A deterministic 24-object fixture produced all 20 bounded
-results. Operations More was the sole scroll owner; touch, wheel, Page Down,
-and 38 Tab steps reached the final result at both 390x844 and 390x568. The
-stacks stayed within exact 58vh bounds, attribution remained visible and
-deduplicated, and no browser diagnostic occurred. The compact unavailable
-route and aircraft-photo cards retained the required standing-data,
-provider/privacy, cache, and rights wording.
+Fresh-profile production acceptance found exactly one primary ORBITS toggle,
+matching Operations and upper-left summaries, one same-origin catalog request,
+zero browser CelesTrak requests, focus-safe **VIEW**, and one MapLibre canvas.
+A deterministic 24-object fixture produced all 20 bounded results. Operations
+More was the sole scroll owner; touch, wheel, Page Down, and 25 Tab steps
+reached the topmost final result at 390x844, 390x568, and a 315x517-class view.
+A separate 844 px layout / 517 px visual viewport run kept the stack at
+299.859375 px against the 299.86 px budget. Task labels remained unclipped,
+attribution remained visible, and no browser diagnostic occurred.
 
 The first compact-controls deployment run
 [36598727844](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598727844)

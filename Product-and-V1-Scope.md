@@ -179,11 +179,11 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f);
-- compact-controls deployment and smoke:
-  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842);
+  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3);
+- real-mobile Operations deployment and smoke:
+  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493);
 - Cloudflare version:
-  `98147f84-68c6-49c0-84a3-bc7dc1481897`;
+  `49c704b3-47ec-47b4-b30b-9483dbd35564`;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;
@@ -208,3 +208,7 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
   [#195](https://github.com/vasilyevstan/LiveTrafficStan/pull/195),
   [#196](https://github.com/vasilyevstan/LiveTrafficStan/pull/196), and
   [#197](https://github.com/vasilyevstan/LiveTrafficStan/pull/197).
+- real-mobile Operations correction, ancestry-sync, and release PRs:
+  [#204](https://github.com/vasilyevstan/LiveTrafficStan/pull/204),
+  [#205](https://github.com/vasilyevstan/LiveTrafficStan/pull/205), and
+  [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).

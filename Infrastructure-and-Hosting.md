@@ -27,23 +27,20 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f);
+  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3);
 - Cloudflare version:
-  `98147f84-68c6-49c0-84a3-bc7dc1481897`;
+  `49c704b3-47ec-47b4-b30b-9483dbd35564`;
 - deployed `index.html` SHA-256:
-  `dc2f367f02764016570915cc3706494c7c0a6dbb0f1891800720a2994ba75e74`;
-- compact-controls deployment:
-  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842).
+  `2f8f4204640c6f2a05cd316cbf175fd95733ea41dfea5f89ce79e6060f4bdd82`;
+- real-mobile Operations deployment:
+  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493).
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
 The current deployment, full smoke, and fresh-profile browser acceptance
-passed. A first exact-source attempt exposed the recurrent OCI guest/network
-outage as aircraft HTTP `502`; the existing VPC/Tunnel path recovered after a
-supported diagnostic reboot and the canonical exact-source rerun passed.
-Marine, orbital, weather, search, and static context remained independently
-available throughout.
+passed. The existing VPC/Tunnel path returned real aircraft JSON, while marine,
+orbital, weather, search, and static context remained independently available.
 
 ## Aircraft private relay
 

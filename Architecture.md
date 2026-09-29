@@ -187,10 +187,13 @@ The Operations and Location & Settings panels are application-owned DOM, not
 map state. Their native More disclosures are mutually exclusive, keep search
 state mounted, leave active HISTORY controls and one urgent recovery action
 reachable, and return focus to a visible owner when disclosed content closes.
-Each disclosure body is its only vertical scroll owner. Result lists,
-including the bounded orbital list, expand inside that body rather than
-creating nested overflow; the labelled focusable region supports touch, wheel,
-Page Down, and Tab navigation within the shared 58vh budget.
+Operations separates secondary work into session-only Layers, Find, Context,
+Orbits, and Sources views. Each disclosure body is its only vertical scroll
+owner. Result lists, including the bounded orbital list, expand inside that
+body rather than creating nested overflow; the labelled focusable region
+supports touch, wheel, Page Down, and Tab navigation within 58% of the current
+visual viewport. The task selector scrolls away so it cannot cover the final
+result on a short screen.
 
 The duplicate traffic legend is intentionally absent. Application-owned text
 in filters, status summaries, tooltips, and selected details continues to

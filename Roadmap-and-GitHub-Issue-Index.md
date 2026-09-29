@@ -143,20 +143,25 @@ V1.5.0 was promoted through
 - [#194 Compact copy and mobile orbital reachability](https://github.com/vasilyevstan/LiveTrafficStan/issues/194)
   removed the duplicate traffic legend, shortened control/detail/provider
   copy, made Operations More the single scroll owner for all 20 bounded orbital
-  results, and deduplicated compact map attribution. Feature, ancestry, and
-  release PRs are
+  results, and deduplicated compact map attribution. A real-device report then
+  reopened the issue because layout-viewport emulation missed mobile browser
+  chrome and a sticky selector could cover the final result. The correction
+  follows the visual viewport, adds session-only task views, and verifies the
+  topmost result by hit testing. Original feature, ancestry, and release PRs are
   [#195](https://github.com/vasilyevstan/LiveTrafficStan/pull/195),
   [#196](https://github.com/vasilyevstan/LiveTrafficStan/pull/196), and
-  [#197](https://github.com/vasilyevstan/LiveTrafficStan/pull/197).
+  [#197](https://github.com/vasilyevstan/LiveTrafficStan/pull/197); corrective
+  PRs are [#204](https://github.com/vasilyevstan/LiveTrafficStan/pull/204),
+  [#205](https://github.com/vasilyevstan/LiveTrafficStan/pull/205), and
+  [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f`,
-Cloudflare version `98147f84-68c6-49c0-84a3-bc7dc1481897`. Compact-controls
-run `36599339842` passed with `oci-private-relay`, photos,
+application source `bb9829bd0bb59c819b936777fe4e2cdfe32239a3`,
+Cloudflare version `49c704b3-47ec-47b4-b30b-9483dbd35564`. Real-mobile
+Operations run `36619533493` passed with `oci-private-relay`, photos,
 plausible routes, orbital KV/coordinator, and Cron enabled. The compatible
-relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`; its recurrent
-guest/network path again recovered through the supported diagnostic reboot.
-The public release header identifies the running source.
+relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. The public
+release header identifies the running source.
 
 ## Delivered modeled orbital tracking
 

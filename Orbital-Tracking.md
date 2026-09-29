@@ -4,7 +4,7 @@
 
 LiveTrafficStan production includes a default-off **ORBITS** layer:
 
-<https://livetrafficstan.syntal.workers.dev/?release=ddc414e#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=bb9829bd#v=1&orbits=1>
 
 It models a bounded 156-object CelesTrak `visual` catalog containing payloads,
 cataloged rocket bodies, debris, and unknown objects. These are propagated
@@ -13,22 +13,22 @@ positions from orbital elements, not live telemetry or observations.
 Current application identity:
 
 - application source:
-  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f);
-- compact-controls deployment:
-  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842);
-- Cloudflare version: `98147f84-68c6-49c0-84a3-bc7dc1481897`;
-- client asset: `assets/index-Bm-WP8Xp.js`;
+  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3);
+- real-mobile Operations deployment:
+  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493);
+- Cloudflare version: `49c704b3-47ec-47b4-b30b-9483dbd35564`;
+- client asset: `assets/index-On-Ohfl9.js`;
 - deployed `index.html` SHA-256:
-  `dc2f367f02764016570915cc3706494c7c0a6dbb0f1891800720a2994ba75e74`;
+  `2f8f4204640c6f2a05cd316cbf175fd95733ea41dfea5f89ce79e6060f4bdd82`;
 - KV namespace: `59178d55418247c4bab473b52a5dc07d`;
 - Cron: `17 */2 * * *`;
 - schema: `1`;
 - activation record count: `156`;
-- activation digest:
-  `2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b`;
-- activation retrieval time: `2026-09-28T18:45:06.958Z`;
+- current bootstrap digest:
+  `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`;
+- current bootstrap retrieval time: `2026-09-29T18:52:12.000Z`;
 - stable weak validator:
-  `W/"2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b"`.
+  `W/"f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d"`.
 
 The protected deployment and full smoke passed. The first exact-source attempt
 [36598727844](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598727844)
@@ -151,13 +151,14 @@ Fresh-profile production acceptance proved:
 - selection retained through Dark style rehydration without a refetch;
 - a measured 16 px separation between status and controls at 1024, 900, and
   761 CSS pixels;
-- 390x844 and 390x568 controls within the 58vh disclosure budget, without
-  horizontal overflow and with attribution visible;
+- 390x844, 390x568, and 315x517-class controls within the visual-viewport
+  disclosure budget, without horizontal overflow and with attribution visible;
 - all 20 bounded results in the one Operations More scroll region, with no
-  nested orbital-list overflow; touch, wheel, Page Down, and 38 Tab steps each
-  reached the final result;
+  nested orbital-list overflow; touch, wheel, Page Down, and 25 Tab steps each
+  reached the topmost final result;
 - exact stack measurements of 489.515625 px against 489.52 px at 390x844 and
-  329.4375 px against 329.44 px at 390x568;
+  329.4375 px against 329.44 px at 390x568, plus 299.859375 px against
+  299.86 px with an 844 px layout / 517 px visual viewport;
 - compact expanded attribution without duplicate custom OpenFreeMap or
   CelesTrak entries;
 - no runtime exception and no main-thread task over 50 ms.

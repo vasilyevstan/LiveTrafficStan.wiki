@@ -35,9 +35,14 @@ details lower left. At narrow widths:
 - the collapsed Operations and Location & Settings panels require no internal
   scrolling and each remains within 112 CSS px;
 - only one native More disclosure opens at a time;
-- the combined expanded stack is capped at 58% of viewport height;
+- the combined expanded stack is capped at 58% of the current visual viewport,
+  including browser-chrome and keyboard changes that differ from the layout
+  viewport;
 - each open More body is its single vertical scroll owner, with a visible thin
   scrollbar, stable gutter, touch panning, and no nested result-list scroll;
+- Operations More separates Layers, Find, Context, Orbits, and Sources into
+  session-only views, and its selector scrolls away instead of covering the
+  final result;
 - an unobscured map strip remains available for real touch drag;
 - 390x844 and 390x568 keep location, layers, search, filters, and source
   information reachable;
@@ -117,11 +122,12 @@ that duplicate clause from its ARIA live announcement. The default-off layer,
 status text, selected track, and action never remove the remaining mobile drag
 area or hide map/source attribution.
 
-Deterministic mobile acceptance renders the full 20-result detail cap at both
-390x844 and 390x568. The orbital list has no private height cap or overflow;
-the single outer Operations region reaches the final result by touch, wheel,
-Page Down, or sequential keyboard focus while retaining one map canvas and
-visible attribution.
+Deterministic mobile acceptance renders the full 20-result detail cap at
+390x844, 390x568, and a 315x517-class view. A separate 844 px layout / 517 px
+visual viewport check proves the live budget follows the visible area. The
+orbital list has no private height cap or overflow; the single outer Operations
+region reaches a topmost, unobscured final result by touch, wheel, Page Down,
+or sequential keyboard focus while retaining one map canvas and attribution.
 
 ## Motion integrity
 

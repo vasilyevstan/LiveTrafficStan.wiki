@@ -44,11 +44,13 @@ only one open at a time. Search remains mounted, active HISTORY controls stay
 outside both disclosures, and one urgent recovery action may be promoted
 without duplication.
 
-The combined expanded stack owns the 58vh budget. Each open More body is its
-single vertical scroll owner, and result lists expand within it rather than
-creating hidden nested scrolling. A thin visible scrollbar, stable gutter,
-touch panning, and labelled keyboard-focus region keep all bounded results
-reachable.
+Operations More separates Layers, Find, Context, Orbits, and Sources into
+session-only views while keeping inactive controlled content mounted. The
+combined expanded stack owns 58% of the current visual viewport, not only the
+layout viewport. Each open More body is its single vertical scroll owner, and
+result lists expand within it rather than creating hidden nested scrolling.
+The task selector is deliberately not sticky, so a short viewport cannot leave
+the final result present but covered.
 
 The duplicate traffic legend is intentionally omitted. Existing filters,
 status text, tooltips, selected details, silhouettes, and non-color labels

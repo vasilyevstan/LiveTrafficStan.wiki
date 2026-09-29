@@ -41,17 +41,17 @@ git diff --check
 
 V1.6.0 current validation evidence:
 
-- 111 Vitest files passed.
-- 666 tests passed.
+- 112 Vitest files passed.
+- 669 tests passed.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, vessel-photo, airport, and port
   integrity checks passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
-- Exact compact-controls merged-`main` validation:
-  [run 36598593975](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598593975).
+- Exact real-mobile Operations merged-`main` validation:
+  [run 36619407782](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619407782).
 - Exact production deployment and smoke:
-  [run 36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842).
+  [run 36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493).
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -134,7 +134,8 @@ Check at minimum:
 - route-selection acceptance: compact status/result before telemetry,
   selection scroll reset, numeric/HTTP-date `Retry-After`, provider-wide
   cooldown, cached result during cooldown, and no automatic retry;
-- desktop, 390x844, and 390x568 collapsed/expanded layout bounds;
+- desktop, 390x844, 390x568, and 315x517-class collapsed/expanded layout
+  bounds, plus an 844 px layout / 517 px visual viewport mismatch;
 - a real unobscured touch point below the bounded panel stack;
 - readable attribution and no application diagnostics.
 
@@ -157,16 +158,16 @@ Measured release examples:
   brand/control gap at 1024/900/761, and bounded 390x844/390x568 layouts.
   Protected deployment run `36589814477` and the post-restart exact smoke
   passed; the recurrent guest/network recovery is closed in #174.
-- Compact-controls source
-  `ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f` used a deterministic 24-object
-  crossing fixture to render all 20 bounded results at 390x844 and 390x568.
-  Operations More was the sole scroll owner; touch moved 1430 px, wheel moved
-  about 293 px, Page Down moved 253 px, and 38 Tab steps reached the final
-  result. The stacks measured 489.515625 px against 489.52 px and 329.4375 px
-  against 329.44 px. The deployed bundle retained one canvas, one catalog
+- Real-mobile Operations source
+  `bb9829bd0bb59c819b936777fe4e2cdfe32239a3` used a deterministic 24-object
+  crossing fixture to render all 20 bounded results at 390x844, 390x568, and a
+  315x517-class view. Operations More was the sole scroll owner; touch, wheel,
+  Page Down, and 25 Tab steps reached the topmost final result. The stacks
+  measured 489.515625 px against 489.52 px and 329.4375 px against 329.44 px.
+  A separate 844 px layout / 517 px visual viewport run measured 299.859375 px
+  against 299.86 px. The deployed bundle retained one canvas, one catalog
   request, zero browser CelesTrak requests, no horizontal overflow, and no
-  console/runtime error. Compact route and photo cards measured 96.46875 px
-  and 125.703125 px.
+  console/runtime error.
 - The earlier automatic-route release source
   `3370dfe3f1cc2614feff894643ed865978ec7edc`
   selected live `BTI877`, fetched only

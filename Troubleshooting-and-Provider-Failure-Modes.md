@@ -319,9 +319,10 @@ regression.
 
 At supported narrow sizes each collapsed task panel should remain within 112
 CSS px without internal scrolling. Only one More disclosure opens at a time;
-the combined expanded stack should occupy at most 58% of viewport height and
-scroll internally. Drag from a visibly unobscured point below it. At 390x844
-and 390x568 a map strip must remain touchable.
+the combined expanded stack should occupy at most 58% of the current visual
+viewport and scroll internally. Drag from a visibly unobscured point below it.
+At 390x844, 390x568, and a 315x517-class view a map strip must remain
+touchable.
 
 If the panels cover the full map, record viewport size, panel bounds, and the
 attempted touch coordinates as a regression.
@@ -334,21 +335,25 @@ final orbital result.
 
 If results appear clipped behind a second scroll area, inspect computed styles:
 
-- `.control-panel__more-body` must use `overflow-y: auto`, `touch-action:
-  pan-y`, and the shared 58vh budget;
+- `.app-shell` must expose `--app-visual-viewport-height` equal to
+  `window.visualViewport.height` when available;
+- `.control-panel__more-body` must fill the space below the summary and use
+  `overflow-y: auto` plus `touch-action: pan-y`;
 - `.orbital-results` must use `max-height: none` and `overflow: visible`;
-- no descendant of the More body should have both scroll overflow and
-  `scrollHeight > clientHeight`.
+- `.control-panel__tasks` must scroll away instead of remaining sticky above
+  the final result.
 
-A private orbital-list height cap is a regression. After an update, use
-**Refresh app** if an older application shell still serves the previous CSS.
+A private orbital-list height cap is a regression. A bounds-only assertion is
+also insufficient: hit-test the center of the final result with
+`document.elementFromPoint()` and confirm the result itself is topmost. After
+an update, use **Refresh app** if an older shell serves the previous CSS.
 
 ## ORBITS is missing, stale, paused, or empty
 
 ORBITS starts off. Use the primary **ORBITS** toggle beside **AIRCRAFT** and
 **SHIPS**, or open:
 
-<https://livetrafficstan.syntal.workers.dev/?release=ddc414e#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=bb9829bd#v=1&orbits=1>
 
 An enabled local view can truthfully show no current marker because no modeled
 sub-satellite point is overhead. Check the always-visible summary before
@@ -363,7 +368,7 @@ aircraft/marine `LIVE`, `PARTIAL`, or `OFFLINE` health.
 To verify the complete bounded catalog visually, use the explicit whole-world
 camera:
 
-<https://livetrafficstan.syntal.workers.dev/?release=ddc414e#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=bb9829bd#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 The browser must request only `/api/orbits/catalog`. Any browser request to
 `celestrak.org` is a defect.

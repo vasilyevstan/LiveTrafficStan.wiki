@@ -148,16 +148,20 @@ V1.6.0 uses two task-based surfaces:
   Auto/Light/Dark, and Trails visible;
 - secondary controls live under native **More** disclosures with shared
   ownership, so opening one closes the other;
+- Operations More separates Layers, Find, Context, Orbits, and Sources into
+  session-only views without remounting controlled content;
 - active HISTORY playback and one urgent recovery action remain outside closed
   disclosures;
 - typed search state survives disclosure switching.
 
-At desktop, 390x844, and 390x568, each collapsed panel needs no internal scroll
-and remains within 112 CSS px. The combined expanded stack is capped at 58% of
-viewport height. The open More body is the only vertical scroll owner; bounded
-result lists, including ORBITS, expand inside it instead of creating nested
-scroll areas. A real map strip remains unobscured for touch drag while
-controls and attribution stay reachable.
+At desktop, 390x844, 390x568, and a 315x517-class view, each collapsed panel
+needs no internal scroll and remains within 112 CSS px. The combined expanded
+stack is capped at 58% of the current visual viewport. The open More body is
+the only vertical scroll owner; bounded result lists, including ORBITS, expand
+inside it instead of creating nested scroll areas. The task selector scrolls
+away so the final result remains topmost and actionable. A real map strip
+remains unobscured for touch drag while controls and attribution stay
+reachable.
 
 Selected details derive country/allocation locally from the existing ICAO24 or
 ordinary MMSI. The lookup is bundled and creates no request, cache, loading
@@ -200,7 +204,7 @@ does not manufacture a useful future-crossing rank.
 
 The explicit whole-world share view is:
 
-<https://livetrafficstan.syntal.workers.dev/?release=ddc414e#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=bb9829bd#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital
