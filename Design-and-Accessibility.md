@@ -11,8 +11,8 @@ V1.6.0 retains the restrained radar-inspired interface:
 - small red dots only for valid below-one-knot stopped/slow reports;
 - a neutral selected-object halo that does not imply motion or altitude;
 - explicit Auto, Light, and Dark controls;
-- compact Operations and Location & Settings panels with secondary controls
-  behind More;
+- compact Operations and Location & Settings panels, with Center, Aircraft,
+  Ships, and Orbits directly reachable and secondary controls behind More;
 - readable source attribution in every theme;
 - unmistakable LIVE, HISTORY, OFFLINE, PAUSED, and fallback-map wording.
 
@@ -30,6 +30,8 @@ On desktop, identity/status sits upper left, controls upper right, and selected
 details lower left. At narrow widths:
 
 - panels use small margins and available width;
+- the desktop/medium brand panel and fixed controls retain a measured 16 px
+  horizontal gap at 1024, 900, and 761 CSS pixels;
 - the collapsed Operations and Location & Settings panels require no internal
   scrolling and each remains within 112 CSS px;
 - only one native More disclosure opens at a time;
@@ -100,10 +102,12 @@ result list and selected details expose name, NORAD ID, exact catalog type,
 modeled time/coordinates, element epoch, snapshot identity, crossing time, and
 limitations outside the canvas. One-second modeled position changes are not
 announced through an ARIA live region. When enabled, a compact summary remains
-visible outside the closed More disclosure, including truthful zero-in-view
-and next-pass counts. The user-activated **VIEW** button opens the disclosure
-and moves focus to the first modeled-object result or the ORBITS toggle; no
-automatic focus movement occurs as positions update. The default-off layer,
+visible below its primary toggle outside the closed More disclosure, including
+truthful zero-in-view and next-pass counts. The user-activated **VIEW** button
+opens the disclosure and moves focus to the first modeled-object result or the
+already-visible ORBITS toggle; no automatic focus movement occurs as positions
+update. The upper-left panel mirrors the compact state visually but excludes
+that duplicate clause from its ARIA live announcement. The default-off layer,
 status text, selected track, and action never remove the remaining mobile drag
 area or hide map/source attribution.
 

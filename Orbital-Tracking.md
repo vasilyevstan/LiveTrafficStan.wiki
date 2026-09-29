@@ -4,7 +4,7 @@
 
 LiveTrafficStan production includes a default-off **ORBITS** layer:
 
-<https://livetrafficstan.syntal.workers.dev/?release=94c1d35b#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=cea3a1f#v=1&orbits=1>
 
 It models a bounded 156-object CelesTrak `visual` catalog containing payloads,
 cataloged rocket bodies, debris, and unknown objects. These are propagated
@@ -13,13 +13,13 @@ positions from orbital elements, not live telemetry or observations.
 Current application identity:
 
 - application source:
-  [`94c1d35`](https://github.com/vasilyevstan/LiveTrafficStan/commit/94c1d35b3687cd26b4d0445005eaf38edfbf7964);
-- visibility release deployment:
-  [36554328684](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36554328684);
-- Cloudflare version: `50b2a0a0-b09d-4e7d-8851-61c0817c07cc`;
-- client asset: `assets/index-BmhBmsdh.js`;
+  [`cea3a1f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cea3a1f553266a0c4d21e90506904aed6f484887);
+- primary-control release deployment:
+  [36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477);
+- Cloudflare version: `2fe26151-d18e-4994-a147-887014d84af0`;
+- client asset: `assets/index-DZMYhfjJ.js`;
 - deployed `index.html` SHA-256:
-  `8355a66f740f01d99fc1df83057df4b6f29d913ced9c84d8907f412058e24f62`;
+  `3659dd113e455927925249031198690aae082216ae9e348ba45831bcd3f6d566`;
 - KV namespace: `59178d55418247c4bab473b52a5dc07d`;
 - Cron: `17 */2 * * *`;
 - schema: `1`;
@@ -30,12 +30,12 @@ Current application identity:
 - stable weak validator:
   `W/"2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b"`.
 
-The deployment completed and the orbital route/browser behavior passed exact
-release checks. Its aggregate smoke ended red only because the independent
-private aircraft relay returned `502 Aircraft upstream unavailable`; the
-recurrence is isolated in
-[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174). No orbital
-rollback was required.
+The protected deployment and full smoke passed. The first same-source attempt
+exposed the recurrent private-relay guest/network outage, but a supported OCI
+diagnostic reboot restored the unchanged VPC/Tunnel path; the canonical rerun,
+fresh rendered acceptance, controlled relay-service restart, and post-restart
+exact smoke all passed. The recovery is recorded and closed in
+[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174).
 
 The restoration installed its triggers at `2026-09-28T21:46:41Z`, before the
 first eligible `22:17Z` schedule. Public observations from `22:19:30Z` through
@@ -63,15 +63,24 @@ operational status, powered ascent, reentry, impact, conjunction, or hazard.
 
 ## User experience
 
-ORBITS appears under **Operations -> More -> Layers** and starts off unless a
-remembered preference or `orbits=1` share fragment enables it.
+ORBITS appears in the primary **Operations** row beside **AIRCRAFT** and
+**SHIPS**. It still starts off unless a remembered preference or `orbits=1`
+share fragment enables it. The detailed result list and attribution remain
+under **Operations -> More**.
 
 After enable, the collapsed Operations panel remains explicit even when no
 modeled point is currently overhead. A local example is
 **ORBITS · 0 IN VIEW · 1 PASS ≤90M**. **VIEW** opens the existing More
 disclosure and moves keyboard focus to the first modeled-object result, or
-back to the ORBITS toggle when no result exists. It does not fetch again,
-select an object, or move the camera.
+back to the already-visible ORBITS toggle when no result exists. It does not
+fetch again, select an object, or move the camera.
+
+On wider layouts the upper-left status panel mirrors the same compact ORBITS
+summary and labels an eligible enabled view **Visible traffic and orbital
+area**. `LIVE`, `PARTIAL`, and `OFFLINE` continue to describe only aircraft
+and marine providers. The mirrored orbital clause is visual context rather
+than a second ARIA live announcement. Compact mobile layouts keep provider
+detail text hidden while retaining the primary ORBITS toggle and summary.
 
 The control distinguishes:
 
@@ -126,21 +135,24 @@ Fresh-profile production acceptance proved:
 - zero catalog requests before explicit enable;
 - one same-origin catalog request after enable;
 - zero browser CelesTrak requests;
+- exactly one primary ORBITS toggle and no duplicate under **More**;
+- matching Operations and upper-left ORBITS summaries;
+- **VIEW** focus on the current first result without another request,
+  selection, or camera movement;
 - one unchanged MapLibre canvas;
-- the isolated post-release Tallinn view visibly reported
-  **ORBITS · 0 IN VIEW · 0 PASSES ≤90M** after the earlier crossing had
-  passed;
-- **VIEW** opened More and focused the ORBITS toggle because the current result
-  list was empty;
+- a live desktop status of `LIVE / 4 aircraft / 33 ships shown`, with all four
+  aircraft visibly rendered alongside the modeled layer;
+- current time-dependent summaries such as
+  **ORBITS · 0 IN VIEW · 3 PASSES ≤90M** at desktop and later lower pass
+  counts as the anchored time/view changed;
 - deterministic tests and the clean local production build separately covered
   **0 IN VIEW · 1 PASS ≤90M** and focus on COSMOS 2550 / NORAD 48865;
 - exact A-to-B-to-A selection with no stale details;
 - selection retained through Dark style rehydration without a refetch;
-- 156 visibly rendered modeled points at whole-world zoom `0` while aircraft
-  and ships paused;
+- a measured 16 px separation between status and controls at 1024, 900, and
+  761 CSS pixels;
 - 390x844 and 390x568 controls within the 58vh disclosure budget, without
   horizontal overflow and with attribution visible;
-- real CDP touch input changed the camera;
 - no runtime exception and no main-thread task over 50 ms.
 
 Rollback run

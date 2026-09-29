@@ -328,9 +328,10 @@ attempted touch coordinates as a regression.
 
 ## ORBITS is missing, stale, paused, or empty
 
-ORBITS starts off. Use **Operations -> More -> Layers** or open:
+ORBITS starts off. Use the primary **ORBITS** toggle beside **AIRCRAFT** and
+**SHIPS**, or open:
 
-<https://livetrafficstan.syntal.workers.dev/?release=94c1d35b#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=cea3a1f#v=1&orbits=1>
 
 An enabled local view can truthfully show no current marker because no modeled
 sub-satellite point is overhead. Check the always-visible summary before
@@ -338,12 +339,14 @@ treating that as a failure. For example,
 **ORBITS · 0 IN VIEW · 1 PASS ≤90M** means acquisition and propagation worked
 and one ground track is predicted to cross the view. **VIEW** opens the
 existing More disclosure and focuses the first result without another request
-or camera movement.
+or camera movement. At wider sizes the upper-left panel should mirror the same
+compact summary under **Visible traffic and orbital area** without changing
+aircraft/marine `LIVE`, `PARTIAL`, or `OFFLINE` health.
 
 To verify the complete bounded catalog visually, use the explicit whole-world
 camera:
 
-<https://livetrafficstan.syntal.workers.dev/?release=94c1d35b#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=cea3a1f#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 The browser must request only `/api/orbits/catalog`. Any browser request to
 `celestrak.org` is a defect.

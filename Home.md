@@ -29,10 +29,11 @@ persistent location tracking.
 - A default-off ORBITS layer that models a bounded 156-object CelesTrak
   payload/rocket-body/debris catalog locally with SGP4, including current
   subpoints, next-90-minute local-view crossings, and one selected predicted
-  track. Its enabled-state count/pass summary stays visible while More is
-  closed, and **VIEW** focuses the first modeled-object result without moving
-  the camera. It is explicitly not live telemetry or an optical-visibility
-  claim.
+  track. Its toggle is directly beside Aircraft and Ships; the enabled-state
+  count/pass summary stays visible while More is closed, and **VIEW** focuses
+  the first modeled-object result without moving the camera. The wider status
+  panel mirrors that state separately from live-traffic health. It is
+  explicitly not live telemetry or an optical-visibility claim.
 - Coordinate navigation, explicit-submit Photon named-place search, and
   privacy-safe one-shot browser location.
 - Auto, Light, and Dark themes on one persistent MapLibre instance.
@@ -141,14 +142,14 @@ and visible attribution.
 Current production, including orbital activation:
 
 - deployed application source:
-  [`94c1d35`](https://github.com/vasilyevstan/LiveTrafficStan/commit/94c1d35b3687cd26b4d0445005eaf38edfbf7964);
-- orbital visibility deployment:
-  [36554328684](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36554328684);
+  [`cea3a1f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cea3a1f553266a0c4d21e90506904aed6f484887);
+- primary ORBITS/status deployment:
+  [36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477);
 - Cloudflare version:
-  `50b2a0a0-b09d-4e7d-8851-61c0817c07cc`;
-- client asset: `assets/index-BmhBmsdh.js`;
+  `2fe26151-d18e-4994-a147-887014d84af0`;
+- client asset: `assets/index-DZMYhfjJ.js`;
 - deployed `index.html` SHA-256:
-  `8355a66f740f01d99fc1df83057df4b6f29d913ced9c84d8907f412058e24f62`;
+  `3659dd113e455927925249031198690aae082216ae9e348ba45831bcd3f6d566`;
 - build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
@@ -168,6 +169,10 @@ Current production, including orbital activation:
   [#178](https://github.com/vasilyevstan/LiveTrafficStan/pull/178),
   [#179](https://github.com/vasilyevstan/LiveTrafficStan/pull/179), and
   [#180](https://github.com/vasilyevstan/LiveTrafficStan/pull/180);
+- primary ORBITS/status feature, ancestry sync, and release PRs:
+  [#187](https://github.com/vasilyevstan/LiveTrafficStan/pull/187),
+  [#188](https://github.com/vasilyevstan/LiveTrafficStan/pull/188), and
+  [#189](https://github.com/vasilyevstan/LiveTrafficStan/pull/189);
 - route feature, ancestry-sync, and release PRs:
   [#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156),
   [#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and
@@ -182,18 +187,17 @@ Current production, including orbital activation:
   [36488117751](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488117751);
 - exact-current-main restoration and matching smoke:
   [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
-- fresh-profile orbital acceptance: zero startup request, one same-origin
-  enable request, zero browser CelesTrak requests, one canvas, a visible
-  `0 IN VIEW · 0 PASSES ≤90M` current production summary, fallback focus from
-  **VIEW** to the ORBITS toggle, 156 visibly rendered world-view points,
-  390x844 and 390x568 layout acceptance, and no orbital runtime exception;
+- fresh-profile primary-control acceptance: one ORBITS toggle beside Aircraft
+  and Ships, one same-origin enable request, zero browser CelesTrak requests,
+  matching Operations/status summaries, focus-safe **VIEW**, one canvas,
+  `LIVE / 4 aircraft / 33 ships shown`, four visible aircraft markers, a 16 px
+  medium-width panel gap, and 390x844/390x568 layout acceptance;
 - deterministic tests and the clean local production build separately proved
   the one-pass branch and focus transfer from **VIEW** to COSMOS 2550;
-- deployment smoke for the current release ended red only because the
-  independent private aircraft relay returned 502; the recurrence is tracked
-  separately in
-  [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174), while
-  the exact-release orbital endpoint and browser acceptance passed;
+- the first same-source deployment exposed the recurrent private-relay outage;
+  a diagnostic reboot restored real aircraft JSON, the canonical rerun passed,
+  and a controlled relay-service restart plus post-restart exact smoke closed
+  [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174);
 - rendered route acceptance: selecting live `BTI877` made exactly one route
   request and rendered TLL to BCN; a later aircraft refresh made no second
   route request; selecting live `FIN7DE` rendered HEL to TLL; one MapLibre
@@ -210,7 +214,8 @@ The public `X-LiveTrafficStan-Release` header identifies the running
 application source.
 
 Reliable ADSB.lol delivery through the private relay in #11 and the Cloudflare
-permission blocker #130 are delivered. Remaining explicit external work
+permission blocker #130 are delivered; the recurrent guest/network recovery in
+#174 is closed. Remaining explicit external work
 includes airport-board authorization in #46. Issue #44 was superseded by the
 truthfully labeled credential-free plausible-route scope; #114 and #140 are
 delivered by the reviewed exact-IMO details/hover manifest; #155 delivered

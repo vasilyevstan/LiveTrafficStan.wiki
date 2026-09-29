@@ -29,6 +29,7 @@ npm test -- --run
 npm run check:aircraft-metadata
 npm run check:country-allocations
 npm run check:vessel-photos
+npm run check:orbital-catalog
 npm run check:airports
 npm run check:ports
 npm run build
@@ -40,17 +41,17 @@ git diff --check
 
 V1.6.0 current validation evidence:
 
-- 97 Vitest files passed.
-- 569 tests passed.
+- 111 Vitest files passed.
+- 666 tests passed.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, vessel-photo, airport, and port
   integrity checks passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
-- Exact released-`main` validation:
-  [run 36265842006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265842006).
+- Exact primary-ORBITS release validation:
+  [run 36588520860](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36588520860).
 - Exact production deployment and smoke:
-  [run 36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761).
+  [run 36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477).
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -104,8 +105,11 @@ Check at minimum:
   interrupted install, unrelated caches, and retirement preservation;
 - pointer, wheel, double-click, keyboard, and real touch map movement;
 - compact mutually exclusive Operations / Location & Settings disclosures,
-  retained search state, active HISTORY/urgent-action promotion, and focus
-  return;
+  primary Center/Aircraft/Ships/Orbits controls, retained search state, active
+  HISTORY/urgent-action promotion, and focus return;
+- matching Operations/status ORBITS summaries without duplicate ARIA live
+  announcements, plus 16 px brand/control separation at 1024, 900, and 761
+  CSS pixels;
 - four aircraft silhouettes across five altitude colors, distinct vessel
   hulls, stopped-only red dots, neutral selected halos, and no ordinary
   altitude/state circles;
@@ -140,6 +144,16 @@ Measured release examples:
   hide/show, whole-world view, and real CDP touch movement; listed 156
   whole-world modeled objects while aircraft and ships paused; and recorded no
   runtime exception or main-thread task over 50 ms.
+- Primary ORBITS/status source
+  `cea3a1f553266a0c4d21e90506904aed6f484887` kept exactly one ORBITS toggle
+  beside Aircraft and Ships, made zero catalog requests before enable and one
+  same-origin request afterward, contacted no browser CelesTrak endpoint,
+  matched the compact Operations and upper-left summaries, and retained one
+  canvas through **VIEW** and responsive resizes. Production visibly showed
+  `LIVE / 4 aircraft / 33 ships shown` with four aircraft markers, a 16 px
+  brand/control gap at 1024/900/761, and bounded 390x844/390x568 layouts.
+  Protected deployment run `36589814477` and the post-restart exact smoke
+  passed; the recurrent guest/network recovery is closed in #174.
 - The earlier automatic-route release source
   `3370dfe3f1cc2614feff894643ed865978ec7edc`
   selected live `BTI877`, fetched only

@@ -4,13 +4,13 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`94c1d35`](https://github.com/vasilyevstan/LiveTrafficStan/commit/94c1d35b3687cd26b4d0445005eaf38edfbf7964)
-- Orbital visibility deployment:
-  [36554328684](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36554328684)
-- Cloudflare version: `50b2a0a0-b09d-4e7d-8851-61c0817c07cc`
-- Client asset: `assets/index-BmhBmsdh.js`
+  [`cea3a1f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cea3a1f553266a0c4d21e90506904aed6f484887)
+- Primary ORBITS/status deployment:
+  [36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477)
+- Cloudflare version: `2fe26151-d18e-4994-a147-887014d84af0`
+- Client asset: `assets/index-DZMYhfjJ.js`
 - Deployed `index.html` SHA-256:
-  `8355a66f740f01d99fc1df83057df4b6f29d913ced9c84d8907f412058e24f62`
+  `3659dd113e455927925249031198690aae082216ae9e348ba45831bcd3f6d566`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -39,21 +39,24 @@ with 0.2374% combined relay/cloudflared CPU, approximately 65 MB combined
 service memory, zero restarts, zero swap, no OOM evidence, and approximately
 460 MB available memory.
 
-Fresh-profile orbital acceptance made one same-origin request after direct
-enable, no browser CelesTrak request, retained one MapLibre canvas, visibly
-reported **0 IN VIEW · 0 PASSES ≤90M** after the earlier crossing had passed,
-focused the ORBITS toggle after **VIEW** because the current result list was
-empty, displayed 156 whole-world points while aircraft and ships paused,
-passed both 390x844 and 390x568 58vh layouts with attribution visible, and
-reported no orbital runtime exception. Deterministic tests and the clean local
-production build separately proved the one-pass/COSMOS result-focus branch.
+Fresh-profile orbital acceptance found exactly one primary ORBITS toggle,
+matching Operations and upper-left summaries, one same-origin catalog request,
+zero browser CelesTrak requests, focus-safe **VIEW**, one MapLibre canvas, and
+a measured 16 px brand/control gap at 1024, 900, and 761 CSS pixels. The
+desktop evidence visibly showed `LIVE / 4 aircraft / 33 ships shown` plus four
+rendered aircraft. Both 390x844 and 390x568 stayed within the 58vh control
+budget with no horizontal overflow. Pass counts varied truthfully with
+anchored time/view; deterministic tests retain the stable one-pass/COSMOS
+branch.
 
-The current deployment completed, but aggregate smoke ended red only because
-the independent private aircraft relay returned `502 Aircraft upstream
-unavailable`. The same recurrence remains isolated in
-[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174). The
-exact-release orbital endpoint, client asset, and rendered acceptance passed,
-so no orbital rollback was performed.
+The first same-source deployment run
+[36588659055](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36588659055)
+deployed successfully but exposed the recurrent private-relay VPC/guest outage
+through a post-deploy `502`. A diagnostic reboot restored the unchanged
+private path from `502` through bounded `503 Retry-After` to real `200` JSON.
+The canonical exact-source rerun above passed full smoke. A later controlled
+relay-service restart and another exact current-production smoke passed, so
+[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174) is closed.
 
 The first deployment attempt,
 [36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),

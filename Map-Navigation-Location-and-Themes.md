@@ -143,7 +143,7 @@ clear selection intentionally.
 
 V1.6.0 uses two task-based surfaces:
 
-- **Operations** keeps Center, Aircraft, and Ships visible;
+- **Operations** keeps Center, Aircraft, Ships, and Orbits visible;
 - **Location & Settings** keeps the one mounted location input,
   Auto/Light/Dark, and Trails visible;
 - secondary controls live under native **More** disclosures with shared
@@ -172,15 +172,23 @@ sub-dwell states show no real-photo substitute.
 
 ## Modeled orbital layer
 
-ORBITS is a default-off secondary layer under **Operations -> More -> Layers**.
-It keeps its own selected NORAD ID, status, crossing results, and predicted
-track outside live traffic.
+ORBITS is a default-off primary Operations toggle beside **AIRCRAFT** and
+**SHIPS**. Its detailed list and attribution remain under
+**Operations -> More**. It keeps its own selected NORAD ID, status, crossing
+results, and predicted track outside live traffic.
 
 When enabled, the collapsed Operations panel keeps a compact summary visible.
 A local view can report **ORBITS · 0 IN VIEW · 1 PASS ≤90M** even while the
 detailed list is closed. **VIEW** opens the existing disclosure and focuses
-the first modeled-object result without fetching again, selecting
-automatically, or moving the camera.
+the first modeled-object result, or the already-visible ORBITS toggle when no
+result exists, without fetching again, selecting automatically, or moving the
+camera.
+
+The wider upper-left status panel mirrors the compact summary and changes the
+eligible enabled subtitle to **Visible traffic and orbital area**. Traffic
+health remains aircraft/marine-only. The duplicate visual clause is excluded
+from the status panel's ARIA live announcement, and compact mobile layouts
+retain the primary toggle/summary while hiding the provider-detail row.
 
 For a safe local view, results distinguish modeled objects currently over the
 map from the first predicted sub-satellite ground-track crossing in the next
@@ -190,7 +198,7 @@ does not manufacture a useful future-crossing rank.
 
 The explicit whole-world share view is:
 
-<https://livetrafficstan.syntal.workers.dev/?release=94c1d35b#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=cea3a1f#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital
