@@ -30,20 +30,23 @@ Current application identity:
 - stable weak validator:
   `W/"f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d"`.
 
-The protected deployment and full smoke passed. The first exact-source attempt
+The protected deployment and full smoke passed. The earlier compact-controls
+release's first exact-source attempt
 [36598727844](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598727844)
 deployed the application but found the recurrent private-relay guest/network
 outage through aircraft HTTP `502`. A supported OCI diagnostic reboot restored
 the unchanged VPC/Tunnel path to real `200` JSON; the canonical rerun above
 passed deploy, smoke, and release recording without a source change.
 
-The restoration installed its triggers at `2026-09-28T21:46:41Z`, before the
-first eligible `22:17Z` schedule. Public observations from `22:19:30Z` through
-`22:31:54Z` continued to return
-`X-LiveTrafficStan-Orbital-Source: bootstrap` with the exact activation
-retrieval time and digest. No compatible KV publication is claimed for that
-window. The bootstrap kept the layer operational; the first successful
-scheduled KV publication remains open in
+Publication recovery source
+[`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
+deployed in
+[36616140867](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36616140867)
+with the stable project identity, independent coordinator schema, reviewed
+`v2` coordinator, and the current fresh bootstrap. The route still returned
+`X-LiveTrafficStan-Orbital-Source: bootstrap` for the real-mobile Operations
+release at `2026-09-29T19:30Z`; the first successful scheduled KV publication
+remains open in
 [#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162).
 
 ## What the layer means

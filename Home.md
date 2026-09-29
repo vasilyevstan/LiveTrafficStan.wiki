@@ -163,10 +163,13 @@ Current production, including orbital activation:
 - current bootstrap: schema `1`, 156 records, retrieval
   `2026-09-29T18:52:12.000Z`, digest
   `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`;
-- first eligible Cron observation: triggers installed at
-  `2026-09-28T21:46:41Z`; public checks through `22:31:54Z` remained on the
-  exact validated bootstrap, so the first successful KV publication stays
-  open in #162;
+- publication recovery: source
+  [`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
+  deployed in
+  [36616140867](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36616140867)
+  with a stable project identity, independent coordinator schema, reviewed
+  `v2` coordinator, and the current bootstrap; the first successful KV
+  publication stays open in #162;
 - orbital feature, infrastructure, hardening, and release PRs:
   [#164](https://github.com/vasilyevstan/LiveTrafficStan/pull/164),
   [#165](https://github.com/vasilyevstan/LiveTrafficStan/pull/165),

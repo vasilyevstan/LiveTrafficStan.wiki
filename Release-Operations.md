@@ -18,10 +18,13 @@
 - Current bootstrap: schema `1`, 156 records, retrieval
   `2026-09-29T18:52:12.000Z`, digest
   `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`
-- First eligible Cron observation: the trigger was installed at
-  `2026-09-28T21:46:41Z`; public checks from `22:19:30Z` through `22:31:54Z`
-  remained on the exact validated bootstrap, so no successful KV publication
-  is claimed for that window
+- Publication recovery: source
+  [`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
+  deployed in
+  [36616140867](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36616140867)
+  with a stable project identity, independent coordinator schema, reviewed
+  `v2` coordinator, and the current bootstrap; the first successful KV
+  publication remains open in #162
 - Relay release: `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
 - Retained relay rollback release:
   `76540a21291878b44e7f92ceecb37d03a366c0c7`
