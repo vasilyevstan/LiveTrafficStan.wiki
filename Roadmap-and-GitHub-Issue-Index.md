@@ -142,12 +142,13 @@ V1.5.0 was promoted through
   states photo-free.
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `46cb2007bc0cc27d1905fab32db6149a91d17576`,
-Cloudflare version `0138d581-2162-491a-bcb5-619a97cf31fb`. Final restoration
-run `36488245592` passed with `oci-private-relay`, photos, plausible routes,
-orbital KV/coordinator, and Cron enabled. The compatible relay remains at
-`1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. The public release header
-identifies the running source.
+application source `cea3a1f553266a0c4d21e90506904aed6f484887`,
+Cloudflare version `2fe26151-d18e-4994-a147-887014d84af0`. Primary
+ORBITS/status run `36589814477` passed with `oci-private-relay`, photos,
+plausible routes, orbital KV/coordinator, and Cron enabled. The compatible
+relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`; its recurrent
+guest/network recovery and controlled restart evidence closed #174. The
+public release header identifies the running source.
 
 ## Delivered modeled orbital tracking
 
@@ -162,6 +163,12 @@ identifies the running source.
   [#165](https://github.com/vasilyevstan/LiveTrafficStan/pull/165),
   [#171](https://github.com/vasilyevstan/LiveTrafficStan/pull/171), and
   [#173](https://github.com/vasilyevstan/LiveTrafficStan/pull/173).
+- The primary ORBITS/status presentation shipped through
+  [#187](https://github.com/vasilyevstan/LiveTrafficStan/pull/187),
+  [#188](https://github.com/vasilyevstan/LiveTrafficStan/pull/188), and
+  [#189](https://github.com/vasilyevstan/LiveTrafficStan/pull/189), with one
+  primary toggle, matching Operations/status summaries, focus-safe **VIEW**,
+  medium-width separation, and bounded mobile controls.
 - Production rollback run `36488117751` proved the namespace-preserving
   pre-orbital compatibility path and Cron removal; restoration run
   `36488245592` restored current `main`.
