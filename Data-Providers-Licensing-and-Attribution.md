@@ -14,6 +14,7 @@ data retain their own terms and attribution.
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled snapshot; visible CelesTrak attribution; positions modeled locally with SGP4 |
+| Selected Hubble/ISS purpose and images | NASA mission pages and Image and Video Library | Exact-NORAD reviewed manifest; two bundled immutable photographs; visible source, credit, usage policy, and no-endorsement caveat |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
 
@@ -197,6 +198,42 @@ Visible wording must distinguish modeled orbital elements from live telemetry,
 observations, optical visibility, powered ascent, reentry, impact,
 conjunction, and hazard claims.
 
+## Selected orbital purpose and images: reviewed NASA context
+
+Manifest `2026-09-29-v1` covers only two exact current catalog identities:
+
+- Hubble, NORAD `20580`, current identity `HST` / `1990-037B` / `PAY`;
+- International Space Station, NORAD `25544`, current identity
+  `ISS (ZARYA)` / `1998-067A` / `PAY`.
+
+The purpose summaries are short paraphrases of NASA Science's **About Hubble**
+and NASA's **Space Station Research and Technology** pages. The photographs
+are exact byte copies of reviewed NASA Image and Video Library small JPEG
+alternates `s125e011615` and `s132e012212`; no crop, resize, retouching,
+recompression, or metadata change was made.
+
+NASA's Images and Media Usage Guidelines state that NASA content generally is
+not subject to copyright in the United States and may be used for educational
+or informational web pages. Credit is requested. Use must not imply NASA
+endorsement, and NASA insignia and logotypes remain protected. The images are
+therefore outside LiveTrafficStan's Apache-2.0 source grant, use visible
+**Photo: NASA** credit, link to the exact source and policy, and include a
+co-located notice.
+
+Purpose and image matching is exact and fail-closed. Current NORAD ID, object
+name, international designator, and SATCAT type must all match the reviewed
+record. The application does not infer mission, operator, payload purpose, or
+rocket-stage purpose from name, launch family, orbit, group, or neighboring
+records. Rocket bodies, debris, and every unreviewed payload remain explicitly
+unavailable; no generic image is substituted.
+
+Purpose is request-free. Images are immutable same-origin assets requested
+only on exact selection, outside the PWA shell. Before display, the browser
+requires exact `200`, media type, byte count, and SHA-256, then creates a
+session Blob URL shared by details and later tooltips. No startup, hover,
+camera, propagation, or NASA runtime request exists. Failed validation remains
+terminal for the running tab and does not create an automatic retry loop.
+
 ## Data handling and retention
 
 - Live traffic remains in bounded memory for current display.
@@ -210,7 +247,8 @@ conjunction, and hazard claims.
   covered.
 - Durable retention is bounded to 1/6/24 hours, 100,000 records, and 32 MiB
   logical size; the first reached limit prunes oldest receipt-time rows.
-- METAR, static metadata/context, country allocation, routes, photos,
+- METAR, static metadata/context, country allocation, routes, traffic photos,
+  orbital enrichment,
   destination/ETA enrichment, interpolation frames, browser location, and
   search results are excluded from history.
 - No service worker caches live provider, search, tile, weather, route, or

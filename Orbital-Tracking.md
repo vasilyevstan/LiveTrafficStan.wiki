@@ -4,7 +4,7 @@
 
 LiveTrafficStan production includes a default-off **ORBITS** layer:
 
-<https://livetrafficstan.syntal.workers.dev/?release=bb9829bd#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=96d67b6d#v=1&orbits=1>
 
 It models a bounded 156-object CelesTrak `visual` catalog containing payloads,
 cataloged rocket bodies, debris, and unknown objects. These are propagated
@@ -13,13 +13,13 @@ positions from orbital elements, not live telemetry or observations.
 Current application identity:
 
 - application source:
-  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3);
-- real-mobile Operations deployment:
-  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493);
-- Cloudflare version: `49c704b3-47ec-47b4-b30b-9483dbd35564`;
-- client asset: `assets/index-On-Ohfl9.js`;
+  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309);
+- canonical orbital-enrichment deployment:
+  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051);
+- Cloudflare version: `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`;
+- client asset: `assets/index-Cl87tlUV.js`;
 - deployed `index.html` SHA-256:
-  `2f8f4204640c6f2a05cd316cbf175fd95733ea41dfea5f89ce79e6060f4bdd82`;
+  `140921b505e2043ded16a4ebb09c11a30c4a5f7b8f4d4b8f55120c5bb7f9b97d`;
 - KV namespace: `59178d55418247c4bab473b52a5dc07d`;
 - Cron: `17 */2 * * *`;
 - schema: `1`;
@@ -29,14 +29,19 @@ Current application identity:
 - current bootstrap retrieval time: `2026-09-29T18:52:12.000Z`;
 - stable weak validator:
   `W/"f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d"`.
+- enrichment manifest: `2026-09-29-v1`, two exact-NORAD records, two
+  immutable NASA JPEGs, `95,457` total bytes.
 
-The protected deployment and full smoke passed. The earlier compact-controls
-release's first exact-source attempt
-[36598727844](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598727844)
-deployed the application but found the recurrent private-relay guest/network
-outage through aircraft HTTP `502`. A supported OCI diagnostic reboot restored
-the unchanged VPC/Tunnel path to real `200` JSON; the canonical rerun above
-passed deploy, smoke, and release recording without a source change.
+The protected deployment and full smoke passed. The first exact-source
+orbital-enrichment deployment
+[36627068064](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627068064)
+successfully deployed version `7b1233c9-3461-440b-ac5f-1d30b02c0525`; the
+application, orbital route, and enrichment assets were healthy, but smoke
+found the recurrent private-relay guest/network outage through aircraft HTTP
+`502`. A supported OCI diagnostic reboot moved the unchanged instance through
+`STOPPING`, `STARTING`, and `RUNNING`. Bounded probes recovered to real ADSB
+JSON, and the canonical rerun above passed without an application rollback,
+provider change, privacy change, or source change.
 
 Publication recovery source
 [`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
@@ -44,9 +49,9 @@ deployed in
 [36616140867](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36616140867)
 with the stable project identity, independent coordinator schema, reviewed
 `v2` coordinator, and the current fresh bootstrap. The route still returned
-`X-LiveTrafficStan-Orbital-Source: bootstrap` for the real-mobile Operations
-release at `2026-09-29T19:30Z`; the first successful scheduled KV publication
-remains open in
+`X-LiveTrafficStan-Orbital-Source: bootstrap` at
+`2026-09-29T20:31:40.271Z`, after the next `20:17Z` schedule; the first
+successful scheduled KV publication remains open in
 [#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162).
 
 ## What the layer means
@@ -63,6 +68,43 @@ remains open in
 
 A ground-track crossing does not prove illumination, naked-eye visibility,
 operational status, powered ascent, reentry, impact, conjunction, or hazard.
+
+## Reviewed purpose and image context
+
+Manifest `2026-09-29-v1` adds authoritative selected-object context for
+exactly two reviewed catalog identities:
+
+| NORAD ID | Required current identity | Purpose | Image |
+| --- | --- | --- | --- |
+| `20580` | `HST`, `1990-037B`, `PAY` | Space-based astronomical observatory | NASA photograph `s125e011615`, 437x640 |
+| `25544` | `ISS (ZARYA)`, `1998-067A`, `PAY` | Crewed microgravity science laboratory | NASA photograph `s132e012212`, 640x425 |
+
+The lookup requires the canonical NORAD ID, current CelesTrak name,
+international designator, and exact SATCAT type. It is additionally fenced by
+the current feature ID, catalog snapshot digest, and manifest version. A
+rename, redesignation, type change, missing record, duplicate, or stale
+selection fails closed.
+
+Purpose is a short paraphrase of the cited NASA mission source. It is never
+inferred from object name, owner, launch family, orbit, catalog group, or
+neighboring records. Every rocket body, debris record, and other unreviewed
+payload shows an explicit purpose/image-unavailable fallback; the app never
+substitutes a generic rocket, satellite, mission, or stock image.
+
+The two photographs are byte-for-byte copies of reviewed NASA Image and Video
+Library JPEG alternates under immutable same-origin paths. The UI keeps
+**Photo: NASA**, the exact source link, usage-policy link, and no-endorsement
+caveat visible. NASA content is generally not subject to copyright in the
+United States, but NASA identifiers and insignia remain protected and are not
+used as LiveTrafficStan branding.
+
+Purpose labels require no request. An image is fetched only after exact
+selection, with credentials and referrer omitted, redirects rejected, a
+five-second deadline, exact media type/byte count, and SHA-256 validation.
+Only then does the application create a session Blob URL. Details and later
+tooltips share that validated URL; hover, theme, re-selection, and camera
+movement cannot request an image. Failure is terminal for the running tab, and
+obsolete work is aborted.
 
 ## User experience
 
@@ -148,6 +190,14 @@ Fresh-profile production acceptance proved:
 - current time-dependent summaries such as
   **ORBITS · 0 IN VIEW · 3 PASSES ≤90M** at desktop and later lower pass
   counts as the anchored time/view changed;
+- zero enrichment-image requests before selection;
+- exactly one uncached same-origin validated fetch each for Hubble and ISS;
+- one identical validated ISS Blob URL in selected details and its later
+  compact tooltip, with no hover, theme, or re-selection fetch;
+- Hubble and ISS purpose text fenced correctly through A-to-B-to-A selection;
+- NORAD `733`, an exact `R/B` record, retained the truthful no-purpose/no-image
+  fallback and made no image request;
+- a forced image failure remained terminal for the tab and did not retry;
 - deterministic tests and the clean local production build separately covered
   **0 IN VIEW · 1 PASS ≤90M** and focus on COSMOS 2550 / NORAD 48865;
 - exact A-to-B-to-A selection with no stale details;
@@ -156,6 +206,9 @@ Fresh-profile production acceptance proved:
   761 CSS pixels;
 - 390x844, 390x568, and 315x517-class controls within the visual-viewport
   disclosure budget, without horizontal overflow and with attribution visible;
+- selected ISS details measured 303.83 px high with a 159.98 px image at
+  390x844, and 115 px high with an 87.98 px image at 390x568; both reached the
+  exact scroll maximum while retaining source, rights, and map attribution;
 - all 20 bounded results in the one Operations More scroll region, with no
   nested orbital-list overflow; touch, wheel, Page Down, and 25 Tab steps each
   reached the topmost final result;
@@ -193,7 +246,14 @@ incompatible.
 The propagation dependency is `satellite.js` 7.1.0 under the MIT License. That
 software license does not replace or expand CelesTrak data rights.
 
+The two reviewed enrichment images follow NASA's Images and Media Usage
+Guidelines and remain outside the repository Apache-2.0 grant. The co-located
+asset notice records exact source IDs, URLs, retrieval hashes, dimensions,
+bytes, SHA-256 values, capture dates, modification status, requested credit,
+and the no-endorsement limitation.
+
 Canonical detail:
 
 - [docs/orbital-tracking.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-tracking.md)
 - [docs/orbital-data-source-evaluation.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-data-source-evaluation.md)
+- [docs/orbital-enrichment-source-evaluation.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-enrichment-source-evaluation.md)

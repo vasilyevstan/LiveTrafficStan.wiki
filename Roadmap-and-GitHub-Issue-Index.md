@@ -156,9 +156,9 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `bb9829bd0bb59c819b936777fe4e2cdfe32239a3`,
-Cloudflare version `49c704b3-47ec-47b4-b30b-9483dbd35564`. Real-mobile
-Operations run `36619533493` passed with `oci-private-relay`, photos,
+application source `96d67b6da3e395be79acff27b47ad6dee34de309`,
+Cloudflare version `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`. Canonical
+orbital-enrichment run `36627748051` passed with `oci-private-relay`, photos,
 plausible routes, orbital KV/coordinator, and Cron enabled. The compatible
 relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. The public
 release header identifies the running source.
@@ -186,13 +186,38 @@ release header identifies the running source.
   pre-orbital compatibility path and Cron removal; restoration run
   `36488245592` restored current `main`.
 - The restored trigger was installed at `2026-09-28T21:46:41Z`; public checks
-  of the first eligible `22:17Z` schedule through `22:31:54Z` remained on the
-  exact validated bootstrap.
+  through `2026-09-29T20:31:40.271Z`, after the next `20:17Z` schedule,
+  remained on the exact validated bootstrap.
 - The Issue remains open only for physical iOS Safari, Android Chrome,
   supported-device drag-FPS, and the first successful scheduled KV
   publication.
 - [#163 Optional globe projection](https://github.com/vasilyevstan/LiveTrafficStan/issues/163)
   remains a separate dependent workstream; Mercator remains the default.
+
+## Delivered orbital purpose and imagery
+
+- [#193 Authoritative orbital purpose and lawful imagery](https://github.com/vasilyevstan/LiveTrafficStan/issues/193)
+  delivered manifest `2026-09-29-v1` for exact current Hubble NORAD `20580`
+  and ISS NORAD `25544` identities. Selected details and compact tooltips now
+  expose reviewed NASA-sourced purpose, exact image source, credit, usage
+  policy, and no-endorsement context.
+- Two immutable NASA JPEGs are fetched only after exact selection and displayed
+  only after exact status, media type, byte count, and SHA-256 validation into
+  a session Blob URL. Hover, theme, re-selection, camera, and propagation do
+  not fetch, and terminal failures do not retry within the tab.
+- Rocket bodies, debris, and unreviewed payloads remain explicitly
+  unavailable. Purpose is never inferred from name, orbit, launch family,
+  owner, or neighboring records; no generic image is substituted.
+- Feature, ancestry-sync, and release PRs are
+  [#212](https://github.com/vasilyevstan/LiveTrafficStan/pull/212),
+  [#213](https://github.com/vasilyevstan/LiveTrafficStan/pull/213), and
+  [#214](https://github.com/vasilyevstan/LiveTrafficStan/pull/214).
+- Exact-main validation `36626910897`, canonical production deployment
+  `36627748051`, and cache-disabled desktop/mobile browser acceptance passed.
+- Distinct vessel/orbital category symbols remain separate in
+  [#210](https://github.com/vasilyevstan/LiveTrafficStan/issues/210), and
+  bounded catalog-expansion evaluation remains separate in
+  [#211](https://github.com/vasilyevstan/LiveTrafficStan/issues/211).
 
 ## Delivered private aircraft recovery
 

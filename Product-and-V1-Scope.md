@@ -46,15 +46,19 @@ platform.
     date-specific departure/arrival, diversion, or operational status. If the
     provider fails, wait until the displayed cooldown ends; the app does not
     retry automatically.
-13. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
+13. Optionally enable ORBITS, inspect modeled objects and crossings, and select
+    exact current Hubble or ISS identities for reviewed NASA-sourced purpose
+    and one validated same-origin photograph. Other objects remain explicitly
+    unenriched; imagery never implies live telemetry or optical visibility.
+14. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
-14. Optionally enable private local history, enter a frozen historical range,
+15. Optionally enable private local history, enter a frozen historical range,
     scrub or play it at 0.5×/1×/2×/4×, and return to live in one action.
-15. Choose Metric or aviation/nautical presentation and save allowlisted
+16. Choose Metric or aviation/nautical presentation and save allowlisted
     preferences without saving Home, search text, selection, or history.
-16. Explicitly create a rounded share fragment for the current camera and
+17. Explicitly create a rounded share fragment for the current camera and
     supported controls. Opening a link does not save it.
-17. Install the application shell. Offline startup never labels retained data
+18. Install the application shell. Offline startup never labels retained data
     live and never claims that external basemap tiles are cached.
 
 ## Included in V1.6.0
@@ -107,6 +111,14 @@ platform.
   AIS IMO, with fixed Commons revisions, file-specific rights, visible
   attribution/change notices in selected details and stable fine-pointer
   tooltips, no runtime image provider, and no HISTORY or fallback image.
+- A default-off 156-object modeled CelesTrak layer with exact SATCAT type,
+  current SGP4 subpoints, local next-90-minute crossings, selected predicted
+  track, compact status/result navigation, and one-map style continuity.
+- Reviewed purpose and imagery for exact current Hubble NORAD `20580` and ISS
+  NORAD `25544` identities only: compiled NASA-sourced purpose, two immutable
+  NASA photographs validated before session Blob display, visible
+  source/credit/rights context, no hover fetch, and truthful unavailable
+  fallback for all unreviewed objects.
 - Public Cloudflare Workers Free hosting with exact-main deployment smoke and
   protected prior-version rollback/restoration.
 - Configurable selected trails with deterministic memory bounds.
@@ -148,6 +160,8 @@ V1.6.0 does not include:
   conjunction, hazard, illumination, or naked-eye visibility prediction;
 - a full active/debris orbital catalog or globe projection in the current
   Mercator orbital release;
+- inferred or broad orbital purpose/image coverage beyond the two exact
+  current identities in the reviewed manifest;
 - a claim that public providers offer an availability SLA.
 
 The remaining external prerequisite is explicit:
@@ -179,11 +193,11 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3);
-- real-mobile Operations deployment and smoke:
-  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493);
+  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309);
+- canonical orbital-enrichment deployment and smoke:
+  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051);
 - Cloudflare version:
-  `49c704b3-47ec-47b4-b30b-9483dbd35564`;
+  `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;
@@ -212,3 +226,7 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
   [#204](https://github.com/vasilyevstan/LiveTrafficStan/pull/204),
   [#205](https://github.com/vasilyevstan/LiveTrafficStan/pull/205), and
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
+- exact-NORAD purpose/image feature, ancestry-sync, and release PRs:
+  [#212](https://github.com/vasilyevstan/LiveTrafficStan/pull/212),
+  [#213](https://github.com/vasilyevstan/LiveTrafficStan/pull/213), and
+  [#214](https://github.com/vasilyevstan/LiveTrafficStan/pull/214).

@@ -142,6 +142,29 @@ stable-hover presentation retains the exact source, rights, IMO, and
 historical-reference context. Images bypass the Service Worker and use
 immutable same-origin paths.
 
+### Orbital purpose and images use exact current catalog identity
+
+The first orbital-enrichment manifest deliberately covers only Hubble NORAD
+`20580` and ISS NORAD `25544`. Current NORAD ID, CelesTrak name,
+international designator, and SATCAT type must all match the reviewed record.
+Purpose is paraphrased only from the cited authoritative NASA mission source.
+The app never infers mission, operator, stage purpose, or imagery from a name,
+orbit, launch family, catalog group, or neighboring record.
+
+The two NASA photographs are immutable same-origin byte copies with exact
+source, policy, dimensions, bytes, hashes, credit, and no-endorsement context.
+Selection is the only event allowed to start an image fetch. A session loader
+validates exact response status, media type, byte count, and SHA-256 before
+creating one shared Blob URL. Tooltips can consume that fulfilled URL but
+cannot fetch. Failure remains terminal for the tab, and unreviewed payloads,
+rocket bodies, and debris receive an explicit unavailable result rather than a
+generic picture.
+
+This enrichment remains display-only selected-object context. It does not
+modify the orbital snapshot, SGP4 output, current points, crossings, track,
+selection identity, provider health, traffic freshness, camera, history, or
+PWA shell.
+
 ### Private relay preserves the Cloudflare failure boundary
 
 Shared Cloudflare Worker egress was not a reliable ADSB.lol transport and
@@ -213,6 +236,8 @@ deleting preferences or IndexedDB history.
 - ORBITS is modeled from a bounded CelesTrak element snapshot, not live
   telemetry or an optical-visibility, launch, reentry, impact, conjunction, or
   hazard service. The layer starts off and has no full active/debris catalog.
+  Reviewed purpose and real photographs cover only exact current Hubble and
+  ISS identities; every other object remains unenriched.
 - The current map remains Mercator. Optional projection-aware globe work is
   separate in #163 and must not weaken aircraft/marine viewport truthfulness.
 - Photon sees explicitly submitted search text and normal network metadata.
@@ -254,6 +279,9 @@ Provider, deployment, map, and enrichment changes must preserve:
   geolocation, selection, or theme state;
 - orbital models, selection, track, status, and time kept outside traffic
   observations, trails, freshness, clusters, history, metadata, and photos;
+- exact-NORAD orbital enrichment kept request-free until selection, bounded to
+  reviewed immutable same-origin bytes, and unavailable rather than inferred
+  whenever identity, rights, or validation does not match;
 - bounded resource use and no exposed secrets.
 
 Canonical detail:

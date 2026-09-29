@@ -30,6 +30,7 @@ npm run check:aircraft-metadata
 npm run check:country-allocations
 npm run check:vessel-photos
 npm run check:orbital-catalog
+npm run check:orbital-enrichment
 npm run check:airports
 npm run check:ports
 npm run build
@@ -41,17 +42,17 @@ git diff --check
 
 V1.6.0 current validation evidence:
 
-- 112 Vitest files passed.
-- 669 tests passed.
+- 115 Vitest files passed.
+- 682 tests passed.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, vessel-photo, airport, and port
   integrity checks passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
-- Exact real-mobile Operations merged-`main` validation:
-  [run 36619407782](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619407782).
+- Exact orbital-enrichment merged-`main` validation:
+  [run 36626910897](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36626910897).
 - Exact production deployment and smoke:
-  [run 36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493).
+  [run 36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051).
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -110,6 +111,12 @@ Check at minimum:
 - one vertical scroll owner per open More body, no nested orbital-list
   overflow, all 20 bounded results reachable by touch/wheel/Page Down/Tab, and
   no duplicate traffic legend;
+- exact Hubble/ISS enrichment identity, purpose, source, credit, rights,
+  descriptive alt text, and explicit unreviewed fallback;
+- zero orbital image request before selection, exactly one validated
+  same-origin request per reviewed asset, shared details/tooltip Blob URL, no
+  hover/theme/re-selection request, A-to-B-to-A fencing, terminal failure
+  without retry, and no NASA runtime request;
 - matching Operations/status ORBITS summaries without duplicate ARIA live
   announcements, plus 16 px brand/control separation at 1024, 900, and 761
   CSS pixels;
@@ -141,6 +148,18 @@ Check at minimum:
 
 Measured release examples:
 
+- Orbital-enrichment production source
+  `96d67b6da3e395be79acff27b47ad6dee34de309` used real current Hubble,
+  ISS, and NORAD `733` map features with browser HTTP caching disabled. It made
+  zero image requests before selection, exactly one uncached same-origin
+  `Fetch` for each reviewed JPEG, decoded 437x640 and 640x425 dimensions, and
+  reused the identical ISS Blob URL in details and tooltip. Hover, theme,
+  re-selection, and the unreviewed rocket-body fallback made no image request;
+  a forced terminal failure did not retry. One MapLibre canvas persisted with
+  zero NASA requests, same-origin failures, runtime exceptions, or console
+  errors. At 390x844 the details panel/image measured 303.83/159.98 px and
+  reached 931 px exact maximum scroll; at 390x568 they measured 115/87.98 px
+  and reached 1,048 px.
 - Orbital production source
   `46cb2007bc0cc27d1905fab32db6149a91d17576` made zero catalog requests before
   enable, exactly one same-origin request after enable, and zero browser
@@ -250,6 +269,7 @@ npm run check:aircraft-metadata
 npm run check:country-allocations
 npm run check:vessel-photos
 npm run check:orbital-catalog
+npm run check:orbital-enrichment
 npm run check:airports
 npm run check:ports
 ```
@@ -268,8 +288,12 @@ npx wrangler dev --local --var ORBITAL_CATALOG_ENABLED:true
 Verify zero request before explicit enable, one fixed route request after
 enable, no CelesTrak browser request, one module worker, one MapLibre canvas,
 truthful whole-world/invalid/local crossing behavior, exact SATCAT type, and
-style/HISTORY/cancellation safety. Physical iOS/Android and supported-device
-drag-FPS evidence cannot be replaced by emulation.
+style/HISTORY/cancellation safety. For enrichment, select exact current Hubble
+and ISS identities and one unreviewed rocket body; require one validated
+same-origin image request per reviewed asset, no hover or NASA request,
+shared Blob reuse, explicit fallback, and terminal-failure no-retry. Physical
+iOS/Android and supported-device drag-FPS evidence cannot be replaced by
+emulation.
 
 ## Canonical references
 

@@ -82,6 +82,12 @@ bounded provider-result cache: if details are already open for the exact same
 ICAO24, a hover result updates them without a second request; other identities,
 loading requests, and HISTORY remain isolated.
 
+Orbital hover remains request-free. Its compact tooltip may show reviewed
+purpose and a photograph only when exact selected details have already loaded
+and validated that immutable image into a session Blob URL. Hover never starts
+the orbital catalog, NASA, or image request and never substitutes a generic
+satellite or rocket image.
+
 Photo popups disable automatic MapLibre focus transfer, remain reachable while
 pointer or focus traverses the full popup, close on Escape with focus returned
 to the canvas, and revalidate their exact rendered marker. Movement,
@@ -202,9 +208,17 @@ map from the first predicted sub-satellite ground-track crossing in the next
 whole-world view, all valid current subpoints are already in view, so the UI
 does not manufacture a useful future-crossing rank.
 
+Selected Hubble NORAD `20580` and ISS NORAD `25544` details can additionally
+show a short reviewed NASA-sourced purpose, one validated same-origin NASA
+photograph, exact source, credit, usage policy, and no-endorsement caveat.
+Matching requires the current name, international designator, and SATCAT type
+as well as NORAD ID. Every other object shows explicit purpose/image
+unavailable text. Purpose and imagery never change modeled coordinates,
+crossings, selected track, catalog freshness, provider state, or camera.
+
 The explicit whole-world share view is:
 
-<https://livetrafficstan.syntal.workers.dev/?release=bb9829bd#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=96d67b6d#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital

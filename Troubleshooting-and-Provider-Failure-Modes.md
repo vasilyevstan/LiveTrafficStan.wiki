@@ -353,7 +353,7 @@ an update, use **Refresh app** if an older shell serves the previous CSS.
 ORBITS starts off. Use the primary **ORBITS** toggle beside **AIRCRAFT** and
 **SHIPS**, or open:
 
-<https://livetrafficstan.syntal.workers.dev/?release=bb9829bd#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=96d67b6d#v=1&orbits=1>
 
 An enabled local view can truthfully show no current marker because no modeled
 sub-satellite point is overhead. Check the always-visible summary before
@@ -368,7 +368,7 @@ aircraft/marine `LIVE`, `PARTIAL`, or `OFFLINE` health.
 To verify the complete bounded catalog visually, use the explicit whole-world
 camera:
 
-<https://livetrafficstan.syntal.workers.dev/?release=bb9829bd#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=96d67b6d#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 The browser must request only `/api/orbits/catalog`. Any browser request to
 `celestrak.org` is a defect.
@@ -400,6 +400,40 @@ trigger acquisition, delete the namespace, change groups, or add a fallback.
 Rollback to a pre-orbital target must use the protected workflow so the Cron
 is removed while the Durable Object namespace remains preserved through the
 compatibility export.
+
+## Orbital purpose or image is unavailable
+
+Purpose and real imagery are intentionally narrow. Manifest
+`2026-09-29-v1` recognizes only:
+
+- NORAD `20580` when the current identity is exactly
+  `HST` / `1990-037B` / `PAY`;
+- NORAD `25544` when the current identity is exactly
+  `ISS (ZARYA)` / `1998-067A` / `PAY`.
+
+Every rocket body, debris record, and other unreviewed payload must show the
+explicit unavailable fallback. Do not infer purpose from the object name,
+orbit, owner, launch family, or associated payload, and do not add a generic
+spacecraft image.
+
+For an expected Hubble or ISS image, inspect the exact immutable path under
+`/orbital-enrichment/2026-09-29-v1/`. It must return `200 image/jpeg` with
+`Cache-Control: public, max-age=31536000, immutable`, the manifest byte count,
+and the manifest SHA-256. The application deliberately initiates the request
+as `Fetch`, validates the complete response, and only then renders a `blob:`
+URL; an `Image`-initiated network row is not expected.
+
+No request occurs before exact selection. Hover can display only an image
+already validated by selected details. Any hover request, NASA request,
+theme-triggered request, or repeated request after re-selection is a defect.
+Redirect, timeout, media-type, size, digest, decode, or missing-asset failure
+remains terminal for that running tab and does not retry automatically.
+
+Run `npm run check:orbital-enrichment` to verify exact current CelesTrak
+identity, purpose/image provenance, co-located NASA notice, immutable
+inventory, dimensions, byte counts, and SHA-256. A rights or identity
+correction requires a new manifest/path or removal; never modify published
+immutable bytes or substitute another object.
 
 ## Production deployment or rollback failed
 

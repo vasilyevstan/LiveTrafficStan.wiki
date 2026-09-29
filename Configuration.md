@@ -39,6 +39,12 @@ coordinator, same-origin route, and Cron `17 */2 * * *`. It is not accepted
 from an HTTP request and is separate from the user preference: ORBITS still
 starts off until explicitly enabled or shared with `orbits=1`.
 
+Orbital enrichment has no environment flag, endpoint override, credential,
+Worker route, or provider scheduler. Manifest `2026-09-29-v1` and its two
+immutable same-origin image paths are compiled application inputs. Selection
+uses the orbital five-second timeout, and the manifest supplies the exact
+media type, byte count, dimensions, and SHA-256 required before Blob display.
+
 ## Checked-in operational defaults
 
 ### Viewport
@@ -107,6 +113,21 @@ starts off until explicitly enabled or shared with `orbits=1`.
 - Stale after 75 minutes; expired after 120 minutes.
 - No startup request and no recurring poller.
 
+### Orbital
+
+- Off by default; `orbits=1` is the explicit share-state opt-in.
+- Catalog endpoint: exact same-origin `/api/orbits/catalog`.
+- Maximum catalog response: 256 KiB and 256 records.
+- Catalog/image timeout: 5 seconds.
+- Same-origin catalog revalidation: 2 hours.
+- Stale after 6 hours; hard expiry after 24 hours.
+- Modeled-position cadence: at most once per second.
+- Crossing horizon/sample: 90 minutes / 30 seconds.
+- Result/track bounds: 20 detailed results; 15 minutes and 31 points.
+- Maximum accepted initial clock skew: 2 minutes.
+- Enrichment manifest limits: 16 records, 512 KiB per image, 1 MiB total;
+  current version contains two records and 95,457 image bytes.
+
 ## Browser storage
 
 `livetrafficstan.preferences.v1` is a validated versioned JSON record containing
@@ -114,7 +135,7 @@ only:
 
 - `auto|light|dark` theme preference;
 - metric or aviation/nautical presentation units;
-- aircraft, vessel, port, airport, cluster, and weather visibility;
+- aircraft, vessel, orbital, port, airport, cluster, and weather visibility;
 - structured vessel filters without search text;
 - selected-trail visibility and 5/15/30/60-minute duration.
 
@@ -133,10 +154,10 @@ Disable remove rows atomically; no user history is uploaded.
 
 The application does not persist browser Home/location, search text/results,
 selected objects, provider state, playback position, METAR, static metadata,
-country allocation, plausible routes, photo JSON/URLs/credit/image bytes, an
-automatic camera, or the open/closed state of either More disclosure. Typed
-search state survives disclosure switching only while the application remains
-mounted.
+country allocation, plausible routes, photo JSON/URLs/credit/image bytes,
+orbital catalog/enrichment/selection/Blob URLs, an automatic camera, or the
+open/closed state of either More disclosure. Typed search state survives
+disclosure switching only while the application remains mounted.
 
 Successful selected-aircraft plausible routes may remain only in the current
 tab's bounded memory cache. Successful/no-photo Planespotters JSON may
@@ -149,7 +170,8 @@ it is not persisted, does not schedule a retry, and is cleared by a reload.
 `npm run build` emits the normal generated Service Worker. The 4 MiB-bounded
 shell contains only root/index, hashed build assets, manifest, favicon, and
 versioned icons. Live/provider/map/search/weather/route/aircraft-photo/context/
-history responses and versioned vessel-photo files are excluded.
+history responses, versioned vessel-photo files, and orbital-enrichment images
+are excluded.
 
 `npm run build:pwa-retire` emits the one-time no-registration retirement
 artifact. In the protected production workflow select `pwa-retirement` for the
@@ -206,6 +228,7 @@ npm run check:aircraft-metadata
 npm run check:country-allocations
 npm run check:vessel-photos
 npm run check:orbital-catalog
+npm run check:orbital-enrichment
 npm run check:airports
 npm run check:ports
 npm run build

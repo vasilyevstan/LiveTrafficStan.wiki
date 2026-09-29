@@ -51,6 +51,8 @@ details lower left. At narrow widths:
   below the heading, and a selection change resets that panel to the top;
 - a matched selected-vessel photo sits directly below the ship heading and
   scales within the panel without horizontal overflow;
+- a reviewed selected-orbital photo stays inside the same bounded details
+  panel, with source and rights text reachable below it;
 - there is no horizontal document overflow;
 - MapLibre/provider attribution remains visible.
 
@@ -74,6 +76,10 @@ details lower left. At narrow widths:
 - Detail panels have labelled headings and explicit Close buttons.
 - Vessel-photo images have descriptive alt text, and their source and license
   links remain ordinary keyboard-reachable links beside the image.
+- Reviewed orbital images have object-specific alt text; purpose, source,
+  **Photo: NASA**, policy, and no-endorsement wording remain semantic text and
+  keyboard-reachable links. Unreviewed and failed states use explicit text
+  rather than an empty or generic image.
 - Route cooldown is conveyed with disabled-button state plus text and an
   absolute retry time; it never relies on color or starts an automatic retry.
 - History controls expose text labels, a range input, play/pause, speed, source
@@ -128,6 +134,15 @@ visual viewport check proves the live budget follows the visible area. The
 orbital list has no private height cap or overflow; the single outer Operations
 region reaches a topmost, unobscured final result by touch, wheel, Page Down,
 or sequential keyboard focus while retaining one map canvas and attribution.
+
+Selected Hubble and ISS details add compact purpose and image context without
+creating a second disclosure or nested scroll owner. The image is bounded
+inside the existing details panel: production measurements kept it near
+159.98 px high at 390x844 and 87.98 px at 390x568 while the panel reached its
+exact scroll maximum. A later fine-pointer tooltip can reuse only an
+already-validated session Blob URL, so orbital hover remains request-free.
+One-second modeled movement never re-announces or reloads the purpose/image
+surface.
 
 ## Motion integrity
 

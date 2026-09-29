@@ -4,13 +4,13 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3)
-- Real-mobile Operations deployment:
-  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493)
-- Cloudflare version: `49c704b3-47ec-47b4-b30b-9483dbd35564`
-- Client asset: `assets/index-On-Ohfl9.js`
+  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309)
+- Canonical orbital-enrichment deployment:
+  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051)
+- Cloudflare version: `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`
+- Client asset: `assets/index-Cl87tlUV.js`
 - Deployed `index.html` SHA-256:
-  `2f8f4204640c6f2a05cd316cbf175fd95733ea41dfea5f89ce79e6060f4bdd82`
+  `140921b505e2043ded16a4ebb09c11a30c4a5f7b8f4d4b8f55120c5bb7f9b97d`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -18,6 +18,8 @@
 - Current bootstrap: schema `1`, 156 records, retrieval
   `2026-09-29T18:52:12.000Z`, digest
   `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`
+- Orbital enrichment: manifest `2026-09-29-v1`, two exact-NORAD records,
+  two immutable NASA JPEGs, `95,457` total bytes
 - Publication recovery: source
   [`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
   deployed in
@@ -53,15 +55,27 @@ A separate 844 px layout / 517 px visual viewport run kept the stack at
 299.859375 px against the 299.86 px budget. Task labels remained unclipped,
 attribution remained visible, and no browser diagnostic occurred.
 
-The first compact-controls deployment run
-[36598727844](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598727844)
-deployed Cloudflare version `d09b3caf-9d1f-4364-bf58-0e2c70c69cd2` but exposed
-the recurrent private-relay VPC/guest outage through post-deploy aircraft
-HTTP `502`. A supported OCI diagnostic reboot moved the instance through
-`STOPPING`, `STARTING`, and `RUNNING`; bounded probes then recovered to real
-`200 application/json`. No rollback was needed because the application,
-Worker release, and orbital route were healthy. The canonical exact-source
-rerun above passed full smoke and release recording.
+Cache-disabled orbital-enrichment acceptance used real current Hubble, ISS,
+and NORAD `733` features. It observed zero image requests before selection,
+exactly one uncached same-origin validated fetch for each reviewed JPEG, exact
+decoded dimensions, and one identical ISS Blob URL in selected details and
+the later tooltip. Hover, theme, re-selection, and the unreviewed rocket-body
+fallback made no image request. A forced terminal image failure did not retry.
+One MapLibre canvas, source/rights text, and responsive details remained
+intact, with zero NASA requests, same-origin failures, runtime exceptions, or
+console errors.
+
+The first orbital-enrichment deployment run
+[36627068064](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627068064)
+deployed exact source `96d67b6d` as Cloudflare version
+`7b1233c9-3461-440b-ac5f-1d30b02c0525`. Application assets, orbital catalog,
+and enrichment bytes were healthy, but post-deploy aircraft smoke exposed the
+recurrent private-relay VPC/guest outage through HTTP `502`. A supported OCI
+diagnostic reboot moved the instance through `STOPPING` from `20:35:14Z`,
+`STARTING` at `20:35:57Z`, and `RUNNING` at `20:36:28Z`; bounded production
+probes recovered to real ADSB JSON at `20:38:04Z`. No rollback was needed.
+The canonical exact-source rerun above passed full smoke and release recording
+without code, credential, route, provider, firewall, cache, or privacy change.
 
 The first deployment attempt,
 [36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),
@@ -116,6 +130,9 @@ The protected production workflow:
 - verifies exact index and worker bytes, release headers, static security/cache
   policy, aircraft status semantics, weather, Digitraffic REST/MQTT, PWA, and
   every manifest vessel-photo byte/MIME/cache header;
+- validates the orbital-enrichment manifest, co-located rights notice,
+  immutable inventory, image dimensions/bytes/SHA-256, and Static Asset
+  headers without contacting NASA;
 - when orbital is enabled, resolves one exact KV namespace, attaches one named
   SQLite coordinator and Cron, validates the bootstrap, and smokes the fixed
   catalog route without contacting CelesTrak from the browser request.
@@ -150,9 +167,10 @@ unreachable live coordinator export because Cloudflare cannot directly
 activate a version that would orphan the provisioned SQLite class. It adds no
 orbital binding or Cron and preserves the namespace for restoration.
 
-Versioned vessel photos add no database, migration, provider credential, or
-cache namespace to restore. A forward rights/identity correction uses a new
-manifest path.
+Versioned vessel photos and orbital-enrichment images add no database,
+migration, provider credential, or cache namespace to restore. A forward
+rights/identity correction uses a new manifest path; immutable published bytes
+are not edited in place.
 
 Private-relay rollback restores a recorded compatible Worker version or
 redeploys an accepted source with `worker-proxy`. The isolated relay may remain

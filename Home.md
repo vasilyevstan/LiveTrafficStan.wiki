@@ -33,7 +33,10 @@ persistent location tracking.
   count/pass summary stays visible while More is closed, and **VIEW** focuses
   the first modeled-object result without moving the camera. The wider status
   panel mirrors that state separately from live-traffic health. It is
-  explicitly not live telemetry or an optical-visibility claim.
+  explicitly not live telemetry or an optical-visibility claim. Exact current
+  Hubble and ISS identities additionally receive reviewed NASA-sourced purpose
+  text and one bounded, validated same-origin photograph; every other object
+  retains an explicit no-purpose/no-image fallback.
 - Coordinate navigation, explicit-submit Photon named-place search, and
   privacy-safe one-shot browser location.
 - Auto, Light, and Dark themes on one persistent MapLibre instance.
@@ -120,6 +123,8 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Airports | OurAirports | Pinned public-domain large/medium projection |
 | Ports | Natural Earth | Pinned public-domain generalized projection |
 | METAR/SPECI | NOAA/NWS Aviation Weather Center | Same-origin proxy; generally U.S. public domain unless marked otherwise |
+| Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled snapshot; visible CelesTrak attribution; positions modeled locally with SGP4 |
+| Selected Hubble/ISS context | NASA mission pages and Image and Video Library | Two-record exact-NORAD manifest; bundled immutable photographs; visible source, credit, rights, and no-endorsement caveat |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters | Direct browser request and unchanged provider-hosted image; enabled in production |
 | Selected-vessel reference photos | Reviewed Wikimedia Commons files | Bundled versioned derivatives; exact valid IMO only; file-specific CC BY-SA 3.0, CC BY-SA 4.0, or CC0 1.0 |
@@ -148,14 +153,14 @@ and visible attribution.
 Current production, including orbital activation:
 
 - deployed application source:
-  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3);
-- real-mobile Operations deployment and smoke:
-  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493);
+  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309);
+- canonical orbital-enrichment deployment and smoke:
+  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051);
 - Cloudflare version:
-  `49c704b3-47ec-47b4-b30b-9483dbd35564`;
-- client asset: `assets/index-On-Ohfl9.js`;
+  `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`;
+- client asset: `assets/index-Cl87tlUV.js`;
 - deployed `index.html` SHA-256:
-  `2f8f4204640c6f2a05cd316cbf175fd95733ea41dfea5f89ce79e6060f4bdd82`;
+  `140921b505e2043ded16a4ebb09c11a30c4a5f7b8f4d4b8f55120c5bb7f9b97d`;
 - build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
@@ -163,6 +168,9 @@ Current production, including orbital activation:
 - current bootstrap: schema `1`, 156 records, retrieval
   `2026-09-29T18:52:12.000Z`, digest
   `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`;
+- orbital enrichment: manifest `2026-09-29-v1`, exact reviewed NORAD
+  `20580`/HST and `25544`/ISS identities, two immutable NASA JPEGs totaling
+  `95,457` bytes;
 - publication recovery: source
   [`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
   deployed in
@@ -187,6 +195,10 @@ Current production, including orbital activation:
   [#195](https://github.com/vasilyevstan/LiveTrafficStan/pull/195),
   [#196](https://github.com/vasilyevstan/LiveTrafficStan/pull/196), and
   [#197](https://github.com/vasilyevstan/LiveTrafficStan/pull/197);
+- exact-NORAD purpose/image feature, ancestry sync, and release PRs:
+  [#212](https://github.com/vasilyevstan/LiveTrafficStan/pull/212),
+  [#213](https://github.com/vasilyevstan/LiveTrafficStan/pull/213), and
+  [#214](https://github.com/vasilyevstan/LiveTrafficStan/pull/214);
 - route feature, ancestry-sync, and release PRs:
   [#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156),
   [#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and
@@ -208,10 +220,16 @@ Current production, including orbital activation:
   medium-width panel gap, and 390x844/390x568 layout acceptance;
 - deterministic tests and the clean local production build separately proved
   the one-pass branch and focus transfer from **VIEW** to COSMOS 2550;
-- the first same-source deployment exposed the recurrent private-relay outage;
-  a diagnostic reboot restored real aircraft JSON, the canonical rerun passed,
-  and a controlled relay-service restart plus post-restart exact smoke closed
-  [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174);
+- the first orbital-enrichment deployment
+  [36627068064](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627068064)
+  deployed healthy application/orbital/enrichment assets but exposed the
+  recurrent aircraft-only private-relay `502`; a supported diagnostic reboot
+  restored real JSON and the exact-source canonical rerun passed without
+  rollback or provider/privacy change;
+- cache-disabled production acceptance made zero enrichment-image requests
+  before selection, exactly one same-origin validated fetch each for Hubble
+  and ISS, reused one ISS Blob URL in details and tooltip, retained truthful
+  fallback for an exact rocket body, and made no NASA browser request;
 - rendered route acceptance: selecting live `BTI877` made exactly one route
   request and rendered TLL to BCN; a later aircraft refresh made no second
   route request; selecting live `FIN7DE` rendered HEL to TLL; one MapLibre
@@ -233,7 +251,9 @@ permission blocker #130 are delivered; the recurrent guest/network recovery in
 includes airport-board authorization in #46. Issue #44 was superseded by the
 truthfully labeled credential-free plausible-route scope; #114 and #140 are
 delivered by the reviewed exact-IMO details/hover manifest; #155 delivered
-automatic selected-aircraft route lookup and the compact result card. #162 is production-active but remains open for first successful scheduled KV
+automatic selected-aircraft route lookup and the compact result card. #193
+delivered the reviewed orbital purpose/image slice. #162 is production-active
+but remains open for first successful scheduled KV
 publication plus physical iOS/Android/FPS evidence; optional globe projection
 is separate in #163.
 

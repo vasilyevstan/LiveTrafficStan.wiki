@@ -27,20 +27,24 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`bb9829bd`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bb9829bd0bb59c819b936777fe4e2cdfe32239a3);
+  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309);
 - Cloudflare version:
-  `49c704b3-47ec-47b4-b30b-9483dbd35564`;
+  `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`;
 - deployed `index.html` SHA-256:
-  `2f8f4204640c6f2a05cd316cbf175fd95733ea41dfea5f89ce79e6060f4bdd82`;
-- real-mobile Operations deployment:
-  [36619533493](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36619533493).
+  `140921b505e2043ded16a4ebb09c11a30c4a5f7b8f4d4b8f55120c5bb7f9b97d`;
+- canonical orbital-enrichment deployment:
+  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051).
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
 The current deployment, full smoke, and fresh-profile browser acceptance
-passed. The existing VPC/Tunnel path returned real aircraft JSON, while marine,
-orbital, weather, search, and static context remained independently available.
+passed. The first exact-source deployment run `36627068064` had already
+published healthy application, orbital, weather, and enrichment assets but
+found the recurrent aircraft-only relay `502`. A supported OCI diagnostic
+reboot restored the unchanged VPC/Tunnel path to real aircraft JSON; no
+application rollback, provider swap, secret change, or privacy change was
+needed.
 
 ## Aircraft private relay
 
@@ -81,11 +85,11 @@ Current production configuration:
 - snapshot key: `orbital:catalog:v1`;
 - Durable Object class: `OrbitalCatalogCoordinator`;
 - catalog endpoint: `GET /api/orbits/catalog`;
-- activation catalog: schema `1`, 156 records, retrieval time
-  `2026-09-28T18:45:06.958Z`, digest
-  `2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b`;
+- current bootstrap catalog: schema `1`, 156 records, retrieval time
+  `2026-09-29T18:52:12.000Z`, digest
+  `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`;
 - semantic validator:
-  `W/"2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b"`.
+  `W/"f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d"`.
 
 The updater admits at most one ordinary start every two hours, performs no
 immediate retry loop, preserves the last complete snapshot on failure, and
@@ -97,18 +101,40 @@ The bundled snapshot is a deterministic release bootstrap. It is served only
 when compatible KV data is unavailable; browser requests never trigger an
 upstream refresh.
 
-The final restoration installed its triggers at `2026-09-28T21:46:41Z`.
-Public observations of the first eligible `22:17Z` schedule, from
-`22:19:30Z` through `22:31:54Z`, remained on the exact validated bootstrap.
-No compatible KV publication is claimed for that bounded window, and that
-public evidence alone cannot distinguish delayed delivery from a failed
-refresh. The feature remained available while
+At `2026-09-29T20:31:40.271Z`, approximately 14 minutes after the next
+`20:17Z` schedule, the public endpoint still served the complete validated
+bootstrap above. No compatible KV publication is claimed, and that public
+evidence alone cannot distinguish delayed delivery from a failed refresh. The
+feature remains available while
 [#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162) retained
 the first successful scheduled KV publication as an open criterion.
 
 The expected schedule uses roughly twelve coordinator requests and at most
 twelve successful KV writes per day, within the included Cloudflare
 allowances. The feature does not enable a paid fallback.
+
+## Orbital enrichment static assets
+
+Purpose context is compiled from manifest `2026-09-29-v1`; it adds no Worker,
+KV, Durable Object, Cron, provider request, or retained state. The only two
+images are immutable Static Assets:
+
+- `/orbital-enrichment/2026-09-29-v1/norad-20580.jpg` — 46,716 bytes,
+  SHA-256 `adcf73f7e244cfa5f2053b4e0e61d5399278b9f1832d030f3fda618d40cee78e`;
+- `/orbital-enrichment/2026-09-29-v1/norad-25544.jpg` — 48,741 bytes,
+  SHA-256 `19b0fc48542f8c543f01a85aced18aadb2bbc162ac8144741d22dd066a2a40f6`.
+
+They remain outside the PWA shell. Selection fetches the exact same-origin
+path through the bounded browser loader; only bytes that pass exact status,
+media-type, length, and digest checks become session Blob URLs. Browser hover
+and `/api/orbits/catalog` cannot initiate an image fetch, and the runtime never
+contacts NASA unless the user follows an ordinary source or policy link.
+
+Rollback is application-byte-exact. No enrichment database, namespace,
+trigger, credential, provider endpoint, or migration survives independently
+of the selected application source. Rights or identity correction uses a new
+manifest/path or removes the reviewed record; immutable published bytes are
+not edited in place.
 
 ## Deployment and rollback
 

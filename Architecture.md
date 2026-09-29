@@ -19,6 +19,7 @@ Browser
   ├─ selected photo controller → direct Planespotters hex endpoint
   ├─ selected vessel photo → bundled exact-IMO immutable asset
   ├─ ORBITS controller → same-origin complete catalog → dedicated SGP4 worker
+  ├─ exact-NORAD orbital enrichment manifest → validated session Blob URLs
   ├─ bounded volatile history + opt-in IndexedDB history/playback
   ├─ versioned preferences + explicit share-fragment startup state
   └─ generated shell-only Service Worker
@@ -139,6 +140,25 @@ fixed Commons revision, selected license, modification notice where space
 permits, and the historical/not-live limitation. Wikimedia and Wikidata are
 review evidence, not runtime providers.
 
+Orbital purpose and imagery use another isolated application-owned projection.
+Manifest `2026-09-29-v1` contains only Hubble NORAD `20580` and ISS NORAD
+`25544`. A result requires exact current NORAD ID, object name, international
+designator, and SATCAT type, then remains tagged by feature ID, catalog digest,
+manifest version, and selection revision. Purpose is compiled text supported
+by the cited NASA mission page; it cannot affect orbital propagation,
+crossings, catalog state, provider health, traffic, history, or camera state.
+
+An orbital image request starts only when exact selected details need the
+reviewed immutable same-origin path. One session-scoped loader omits
+credentials and referrer, rejects redirects, applies a five-second deadline,
+streams under the exact byte count, verifies media type, final byte count, and
+SHA-256, and creates a Blob URL only after complete validation. Concurrent
+callers share one promise. Fulfilled URLs are reused by details and tooltips;
+tooltips receive only already-validated path-to-Blob mappings and therefore
+cannot fetch. Obsolete work is aborted, failures remain terminal for that tab,
+and Blob URLs are revoked during invalidation or teardown. Unreviewed objects
+remain explicitly unavailable instead of receiving generic imagery.
+
 ## Weather lifecycle
 
 The browser accepts only a root-relative same-origin weather endpoint. The
@@ -173,6 +193,7 @@ changes. After every style generation it reinstalls:
 - aircraft and vessel sources/layers;
 - optional cluster layers;
 - ports, airports, and weather;
+- orbital points, selected track, selection, and current tooltip context;
 - trails, visibility, ordering, selection, and interpolation frame.
 
 Generation guards stop stale style callbacks and late async work.
