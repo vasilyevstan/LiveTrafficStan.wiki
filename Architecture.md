@@ -115,8 +115,8 @@ retry exists.
 
 Selected-aircraft photos deliberately bypass the Worker. Production enables
 the client feature while the checked-in default remains false. An explicit
-**Load aircraft photo** action or a 500 ms fine-pointer hover dwell makes one
-direct browser request using the six-character ICAO24. Only the exact
+**Load photo** action or a 500 ms fine-pointer hover dwell makes one direct
+browser request using the six-character ICAO24. Only the exact
 Planespotters API, `cdn.planespotters.net`, `t.plnspttrs.net`, and photo-page
 origins are accepted; URLs remain unchanged, the image loads from the provider
 CDN, and visible photographer credit links to the source page.
@@ -187,6 +187,15 @@ The Operations and Location & Settings panels are application-owned DOM, not
 map state. Their native More disclosures are mutually exclusive, keep search
 state mounted, leave active HISTORY controls and one urgent recovery action
 reachable, and return focus to a visible owner when disclosed content closes.
+Each disclosure body is its only vertical scroll owner. Result lists,
+including the bounded orbital list, expand inside that body rather than
+creating nested overflow; the labelled focusable region supports touch, wheel,
+Page Down, and Tab navigation within the shared 58vh budget.
+
+The duplicate traffic legend is intentionally absent. Application-owned text
+in filters, status summaries, tooltips, and selected details continues to
+convey altitude, movement, vessel type, and limitations without relying on
+color alone.
 
 ## Preferences, history, and playback
 

@@ -59,13 +59,17 @@ persistent location tracking.
 - Exact-first marker selection plus a touch-only unique-marker fallback.
 - Selected traffic retains its marker, neutral halo, details, trail, and exact
   camera through incremental source updates and theme changes.
-- Two compact task panels: **Operations** for Center, traffic layers, recovery,
-  discovery, context, provenance, and the traffic legend; **Location &
-  Settings** for the one mounted location input, theme, trails, browser
-  location, history, preferences, sharing, reset, and app state.
+- Two compact task panels: **Operations** for Center, Aircraft, Ships, Orbits,
+  recovery, discovery, context, and provenance; **Location & Settings** for
+  the one mounted location input, theme, trails, browser location, history,
+  preferences, sharing, reset, and app state.
 - Mutually exclusive native **More** disclosures, active HISTORY controls and
   urgent recovery outside collapsed content, deterministic focus return, and a
   touchable map strip at both 390x844 and 390x568.
+- One vertical scroll owner per open More disclosure. Orbital results expand
+  inside Operations rather than creating a hidden nested scroll area, and the
+  duplicate traffic legend is intentionally omitted in favor of existing
+  non-color labels in controls, status, tooltips, and selected details.
 - Configurable selected trails and default-off private origin-local IndexedDB
   history with bounded retention, playback, scrub, speed, and Return to Live.
 - Versioned preferences and explicit rounded share links that never
@@ -142,14 +146,14 @@ and visible attribution.
 Current production, including orbital activation:
 
 - deployed application source:
-  [`cea3a1f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cea3a1f553266a0c4d21e90506904aed6f484887);
-- primary ORBITS/status deployment:
-  [36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477);
+  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f);
+- compact-controls deployment and smoke:
+  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842);
 - Cloudflare version:
-  `2fe26151-d18e-4994-a147-887014d84af0`;
-- client asset: `assets/index-DZMYhfjJ.js`;
+  `98147f84-68c6-49c0-84a3-bc7dc1481897`;
+- client asset: `assets/index-Bm-WP8Xp.js`;
 - deployed `index.html` SHA-256:
-  `3659dd113e455927925249031198690aae082216ae9e348ba45831bcd3f6d566`;
+  `dc2f367f02764016570915cc3706494c7c0a6dbb0f1891800720a2994ba75e74`;
 - build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
@@ -173,6 +177,10 @@ Current production, including orbital activation:
   [#187](https://github.com/vasilyevstan/LiveTrafficStan/pull/187),
   [#188](https://github.com/vasilyevstan/LiveTrafficStan/pull/188), and
   [#189](https://github.com/vasilyevstan/LiveTrafficStan/pull/189);
+- compact controls, ancestry sync, and release PRs:
+  [#195](https://github.com/vasilyevstan/LiveTrafficStan/pull/195),
+  [#196](https://github.com/vasilyevstan/LiveTrafficStan/pull/196), and
+  [#197](https://github.com/vasilyevstan/LiveTrafficStan/pull/197);
 - route feature, ancestry-sync, and release PRs:
   [#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156),
   [#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and

@@ -4,13 +4,13 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`cea3a1f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cea3a1f553266a0c4d21e90506904aed6f484887)
-- Primary ORBITS/status deployment:
-  [36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477)
-- Cloudflare version: `2fe26151-d18e-4994-a147-887014d84af0`
-- Client asset: `assets/index-DZMYhfjJ.js`
+  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f)
+- Compact-controls deployment:
+  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842)
+- Cloudflare version: `98147f84-68c6-49c0-84a3-bc7dc1481897`
+- Client asset: `assets/index-Bm-WP8Xp.js`
 - Deployed `index.html` SHA-256:
-  `3659dd113e455927925249031198690aae082216ae9e348ba45831bcd3f6d566`
+  `dc2f367f02764016570915cc3706494c7c0a6dbb0f1891800720a2994ba75e74`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -39,24 +39,26 @@ with 0.2374% combined relay/cloudflared CPU, approximately 65 MB combined
 service memory, zero restarts, zero swap, no OOM evidence, and approximately
 460 MB available memory.
 
-Fresh-profile orbital acceptance found exactly one primary ORBITS toggle,
-matching Operations and upper-left summaries, one same-origin catalog request,
-zero browser CelesTrak requests, focus-safe **VIEW**, one MapLibre canvas, and
-a measured 16 px brand/control gap at 1024, 900, and 761 CSS pixels. The
-desktop evidence visibly showed `LIVE / 4 aircraft / 33 ships shown` plus four
-rendered aircraft. Both 390x844 and 390x568 stayed within the 58vh control
-budget with no horizontal overflow. Pass counts varied truthfully with
-anchored time/view; deterministic tests retain the stable one-pass/COSMOS
-branch.
+Fresh-profile compact-control acceptance found exactly one primary ORBITS
+toggle, matching Operations and upper-left summaries, one same-origin catalog
+request, zero browser CelesTrak requests, focus-safe **VIEW**, and one
+MapLibre canvas. A deterministic 24-object fixture produced all 20 bounded
+results. Operations More was the sole scroll owner; touch, wheel, Page Down,
+and 38 Tab steps reached the final result at both 390x844 and 390x568. The
+stacks stayed within exact 58vh bounds, attribution remained visible and
+deduplicated, and no browser diagnostic occurred. The compact unavailable
+route and aircraft-photo cards retained the required standing-data,
+provider/privacy, cache, and rights wording.
 
-The first same-source deployment run
-[36588659055](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36588659055)
-deployed successfully but exposed the recurrent private-relay VPC/guest outage
-through a post-deploy `502`. A diagnostic reboot restored the unchanged
-private path from `502` through bounded `503 Retry-After` to real `200` JSON.
-The canonical exact-source rerun above passed full smoke. A later controlled
-relay-service restart and another exact current-production smoke passed, so
-[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174) is closed.
+The first compact-controls deployment run
+[36598727844](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598727844)
+deployed Cloudflare version `d09b3caf-9d1f-4364-bf58-0e2c70c69cd2` but exposed
+the recurrent private-relay VPC/guest outage through post-deploy aircraft
+HTTP `502`. A supported OCI diagnostic reboot moved the instance through
+`STOPPING`, `STARTING`, and `RUNNING`; bounded probes then recovered to real
+`200 application/json`. No rollback was needed because the application,
+Worker release, and orbital route were healthy. The canonical exact-source
+rerun above passed full smoke and release recording.
 
 The first deployment attempt,
 [36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),

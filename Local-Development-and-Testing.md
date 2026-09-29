@@ -48,10 +48,10 @@ V1.6.0 current validation evidence:
   integrity checks passed.
 - Normal and PWA-retirement builds passed.
 - Both Wrangler dry runs passed.
-- Exact primary-ORBITS release validation:
-  [run 36588520860](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36588520860).
+- Exact compact-controls merged-`main` validation:
+  [run 36598593975](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598593975).
 - Exact production deployment and smoke:
-  [run 36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477).
+  [run 36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842).
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -107,6 +107,9 @@ Check at minimum:
 - compact mutually exclusive Operations / Location & Settings disclosures,
   primary Center/Aircraft/Ships/Orbits controls, retained search state, active
   HISTORY/urgent-action promotion, and focus return;
+- one vertical scroll owner per open More body, no nested orbital-list
+  overflow, all 20 bounded results reachable by touch/wheel/Page Down/Tab, and
+  no duplicate traffic legend;
 - matching Operations/status ORBITS summaries without duplicate ARIA live
   announcements, plus 16 px brand/control separation at 1024, 900, and 761
   CSS pixels;
@@ -154,6 +157,16 @@ Measured release examples:
   brand/control gap at 1024/900/761, and bounded 390x844/390x568 layouts.
   Protected deployment run `36589814477` and the post-restart exact smoke
   passed; the recurrent guest/network recovery is closed in #174.
+- Compact-controls source
+  `ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f` used a deterministic 24-object
+  crossing fixture to render all 20 bounded results at 390x844 and 390x568.
+  Operations More was the sole scroll owner; touch moved 1430 px, wheel moved
+  about 293 px, Page Down moved 253 px, and 38 Tab steps reached the final
+  result. The stacks measured 489.515625 px against 489.52 px and 329.4375 px
+  against 329.44 px. The deployed bundle retained one canvas, one catalog
+  request, zero browser CelesTrak requests, no horizontal overflow, and no
+  console/runtime error. Compact route and photo cards measured 96.46875 px
+  and 125.703125 px.
 - The earlier automatic-route release source
   `3370dfe3f1cc2614feff894643ed865978ec7edc`
   selected live `BTI877`, fetched only

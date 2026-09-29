@@ -35,8 +35,9 @@ details lower left. At narrow widths:
 - the collapsed Operations and Location & Settings panels require no internal
   scrolling and each remains within 112 CSS px;
 - only one native More disclosure opens at a time;
-- the combined expanded stack is capped at 58% of viewport height and scrolls
-  internally;
+- the combined expanded stack is capped at 58% of viewport height;
+- each open More body is its single vertical scroll owner, with a visible thin
+  scrollbar, stable gutter, touch panning, and no nested result-list scroll;
 - an unobscured map strip remains available for real touch drag;
 - 390x844 and 390x568 keep location, layers, search, filters, and source
   information reachable;
@@ -56,6 +57,8 @@ details lower left. At narrow widths:
 - Loading, waiting, stale, empty, unavailable, and paused states have distinct
   wording.
 - Search and bounded context lists are keyboard reachable.
+- Open More bodies are labelled focusable scroll regions; touch, wheel, Page
+  Down, and Tab can reach every bounded orbital result.
 - Native More summaries support keyboard activation and remove closed
   descendants from the tab order.
 - Search input and request state remain mounted while feedback/results are
@@ -75,6 +78,9 @@ details lower left. At narrow widths:
 - Preference/share/install/update actions use ordinary reachable controls and
   never depend on color alone.
 - Focus and contrast remain visible in every theme.
+- The duplicate traffic legend is intentionally omitted; filters, status,
+  tooltips, selected details, silhouettes, and non-color text retain the
+  necessary semantics.
 - Reduced motion disables pulsing status and animated cluster expansion.
 - Missing values are omitted rather than replaced with misleading text.
 - Wide views show explicit zoom/tilt guidance.
@@ -110,6 +116,12 @@ update. The upper-left panel mirrors the compact state visually but excludes
 that duplicate clause from its ARIA live announcement. The default-off layer,
 status text, selected track, and action never remove the remaining mobile drag
 area or hide map/source attribution.
+
+Deterministic mobile acceptance renders the full 20-result detail cap at both
+390x844 and 390x568. The orbital list has no private height cap or overflow;
+the single outer Operations region reaches the final result by touch, wheel,
+Page Down, or sequential keyboard focus while retaining one map canvas and
+visible attribution.
 
 ## Motion integrity
 

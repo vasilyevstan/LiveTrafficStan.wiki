@@ -142,7 +142,7 @@ by this narrower, truthfully labeled scope.
 
 The checked-in feature default is false, while the protected production build
 enables the exact-ICAO24 Planespotters path. No request occurs on selection or
-in HISTORY. A selected-details **Load aircraft photo** action or a 500 ms
+in HISTORY. A selected-details **Load photo** action or a 500 ms
 fine-pointer hover dwell calls the provider directly. The browser accepts only
 the exact API, `cdn.planespotters.net`, `t.plnspttrs.net`, and photo-page
 origins, keeps returned URLs unchanged, loads the image from the provider CDN,

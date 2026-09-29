@@ -154,8 +154,10 @@ V1.6.0 uses two task-based surfaces:
 
 At desktop, 390x844, and 390x568, each collapsed panel needs no internal scroll
 and remains within 112 CSS px. The combined expanded stack is capped at 58% of
-viewport height and scrolls internally. A real map strip remains unobscured for
-touch drag while controls and attribution stay reachable.
+viewport height. The open More body is the only vertical scroll owner; bounded
+result lists, including ORBITS, expand inside it instead of creating nested
+scroll areas. A real map strip remains unobscured for touch drag while
+controls and attribution stay reachable.
 
 Selected details derive country/allocation locally from the existing ICAO24 or
 ordinary MMSI. The lookup is bundled and creates no request, cache, loading
@@ -198,7 +200,7 @@ does not manufacture a useful future-crossing rank.
 
 The explicit whole-world share view is:
 
-<https://livetrafficstan.syntal.workers.dev/?release=cea3a1f#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=ddc414e#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital
@@ -212,6 +214,11 @@ navigation, expiry, or another mutually exclusive selection clears it.
 
 The optional globe remains separate. Current production uses the same single
 Mercator MapLibre instance from whole-world to street-level zoom.
+
+Expanded MapLibre attribution keeps the required OpenFreeMap/OpenMapTiles/
+OpenStreetMap and provider terms while avoiding duplicate custom OpenFreeMap
+or CelesTrak entries. The compact orbital entry remains
+**Orbits CelesTrak · SGP4 · not live**.
 
 ## Expected status during movement
 

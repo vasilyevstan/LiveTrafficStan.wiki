@@ -140,15 +140,23 @@ V1.5.0 was promoted through
   preserved source/rights/history context, added focus-safe popup interaction
   and stale-marker cleanup, and kept unmatched, touch-only, and sub-dwell
   states photo-free.
+- [#194 Compact copy and mobile orbital reachability](https://github.com/vasilyevstan/LiveTrafficStan/issues/194)
+  removed the duplicate traffic legend, shortened control/detail/provider
+  copy, made Operations More the single scroll owner for all 20 bounded orbital
+  results, and deduplicated compact map attribution. Feature, ancestry, and
+  release PRs are
+  [#195](https://github.com/vasilyevstan/LiveTrafficStan/pull/195),
+  [#196](https://github.com/vasilyevstan/LiveTrafficStan/pull/196), and
+  [#197](https://github.com/vasilyevstan/LiveTrafficStan/pull/197).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `cea3a1f553266a0c4d21e90506904aed6f484887`,
-Cloudflare version `2fe26151-d18e-4994-a147-887014d84af0`. Primary
-ORBITS/status run `36589814477` passed with `oci-private-relay`, photos,
+application source `ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f`,
+Cloudflare version `98147f84-68c6-49c0-84a3-bc7dc1481897`. Compact-controls
+run `36599339842` passed with `oci-private-relay`, photos,
 plausible routes, orbital KV/coordinator, and Cron enabled. The compatible
 relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`; its recurrent
-guest/network recovery and controlled restart evidence closed #174. The
-public release header identifies the running source.
+guest/network path again recovered through the supported diagnostic reboot.
+The public release header identifies the running source.
 
 ## Delivered modeled orbital tracking
 

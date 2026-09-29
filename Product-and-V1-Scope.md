@@ -22,8 +22,8 @@ platform.
 5. If the enclosing query would exceed 100 km, traffic and observations pause
    truthfully until the view becomes eligible.
 6. Use **Center** to return to session Home.
-7. Use compact **Operations** for Center, Aircraft, Ships, recovery, discovery,
-   contextual layers, provenance, and the traffic legend.
+7. Use compact **Operations** for Center, Aircraft, Ships, Orbits, recovery,
+   discovery, contextual layers, and provenance.
 8. Use compact **Location & Settings** for the single location field,
    Auto/Light/Dark, Trails, browser location, history, preferences, sharing,
    reset, and application state. Opening either **More** closes the other
@@ -78,8 +78,10 @@ platform.
 - Property-safe incremental MapLibre source updates that preserve selected
   markers, halos, identity, details, trails, and exact camera state.
 - Operations and Location & Settings panels with native mutually exclusive
-  disclosures, bounded mobile obstruction, urgent-action promotion, and
-  deterministic focus return.
+  disclosures, one vertical scroll owner per open body, bounded mobile
+  obstruction, urgent-action promotion, and deterministic focus return. The
+  duplicate traffic legend is omitted while existing non-color labels retain
+  the same meaning.
 - Local aircraft and vessel discovery; typed vessel filters.
 - Selected-aircraft static metadata with identity conflict protection.
 - Optional pinned airport and generalized port context.
@@ -177,11 +179,11 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`cea3a1f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cea3a1f553266a0c4d21e90506904aed6f484887);
-- primary ORBITS/status deployment and smoke:
-  [36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477);
+  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f);
+- compact-controls deployment and smoke:
+  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842);
 - Cloudflare version:
-  `2fe26151-d18e-4994-a147-887014d84af0`;
+  `98147f84-68c6-49c0-84a3-bc7dc1481897`;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;
@@ -202,3 +204,7 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
   [#187](https://github.com/vasilyevstan/LiveTrafficStan/pull/187),
   [#188](https://github.com/vasilyevstan/LiveTrafficStan/pull/188), and
   [#189](https://github.com/vasilyevstan/LiveTrafficStan/pull/189).
+- compact-controls feature, ancestry-sync, and release PRs:
+  [#195](https://github.com/vasilyevstan/LiveTrafficStan/pull/195),
+  [#196](https://github.com/vasilyevstan/LiveTrafficStan/pull/196), and
+  [#197](https://github.com/vasilyevstan/LiveTrafficStan/pull/197).

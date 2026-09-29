@@ -27,25 +27,23 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`cea3a1f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cea3a1f553266a0c4d21e90506904aed6f484887);
+  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f);
 - Cloudflare version:
-  `2fe26151-d18e-4994-a147-887014d84af0`;
+  `98147f84-68c6-49c0-84a3-bc7dc1481897`;
 - deployed `index.html` SHA-256:
-  `3659dd113e455927925249031198690aae082216ae9e348ba45831bcd3f6d566`;
-- primary ORBITS/status deployment:
-  [36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477).
+  `dc2f367f02764016570915cc3706494c7c0a6dbb0f1891800720a2994ba75e74`;
+- compact-controls deployment:
+  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842).
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
 The current deployment, full smoke, and fresh-profile browser acceptance
-passed. A first same-source attempt exposed the recurrent OCI guest/network
-outage; the existing VPC/Tunnel path recovered after a diagnostic reboot, and
-a controlled relay-service restart plus post-restart exact smoke also passed.
-The incident is closed in
-[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174). Marine,
-orbital, weather, search, and static context remained independently available
-throughout.
+passed. A first exact-source attempt exposed the recurrent OCI guest/network
+outage as aircraft HTTP `502`; the existing VPC/Tunnel path recovered after a
+supported diagnostic reboot and the canonical exact-source rerun passed.
+Marine, orbital, weather, search, and static context remained independently
+available throughout.
 
 ## Aircraft private relay
 

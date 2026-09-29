@@ -38,11 +38,21 @@ ordinary updates and style rehydration.
 ### Controls are compact task-based disclosures
 
 Operations and Location & Settings are separate compact surfaces. Center,
-Aircraft, Ships, the location field, Auto/Light/Dark, and Trails stay
+Aircraft, Ships, Orbits, the location field, Auto/Light/Dark, and Trails stay
 immediately available; secondary controls use two native More disclosures with
 only one open at a time. Search remains mounted, active HISTORY controls stay
 outside both disclosures, and one urgent recovery action may be promoted
 without duplication.
+
+The combined expanded stack owns the 58vh budget. Each open More body is its
+single vertical scroll owner, and result lists expand within it rather than
+creating hidden nested scrolling. A thin visible scrollbar, stable gutter,
+touch panning, and labelled keyboard-focus region keep all bounded results
+reachable.
+
+The duplicate traffic legend is intentionally omitted. Existing filters,
+status text, tooltips, selected details, silhouettes, and non-color labels
+retain the same altitude, movement, and vessel-type meaning.
 
 ### Traffic state uses bounded shape, altitude color, and a stopped dot
 

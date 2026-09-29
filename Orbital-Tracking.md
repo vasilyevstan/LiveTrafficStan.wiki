@@ -4,7 +4,7 @@
 
 LiveTrafficStan production includes a default-off **ORBITS** layer:
 
-<https://livetrafficstan.syntal.workers.dev/?release=cea3a1f#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=ddc414e#v=1&orbits=1>
 
 It models a bounded 156-object CelesTrak `visual` catalog containing payloads,
 cataloged rocket bodies, debris, and unknown objects. These are propagated
@@ -13,13 +13,13 @@ positions from orbital elements, not live telemetry or observations.
 Current application identity:
 
 - application source:
-  [`cea3a1f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cea3a1f553266a0c4d21e90506904aed6f484887);
-- primary-control release deployment:
-  [36589814477](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36589814477);
-- Cloudflare version: `2fe26151-d18e-4994-a147-887014d84af0`;
-- client asset: `assets/index-DZMYhfjJ.js`;
+  [`ddc414e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/ddc414e26dd8dacb5a9d4e1f528ccec44dc0bf4f);
+- compact-controls deployment:
+  [36599339842](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36599339842);
+- Cloudflare version: `98147f84-68c6-49c0-84a3-bc7dc1481897`;
+- client asset: `assets/index-Bm-WP8Xp.js`;
 - deployed `index.html` SHA-256:
-  `3659dd113e455927925249031198690aae082216ae9e348ba45831bcd3f6d566`;
+  `dc2f367f02764016570915cc3706494c7c0a6dbb0f1891800720a2994ba75e74`;
 - KV namespace: `59178d55418247c4bab473b52a5dc07d`;
 - Cron: `17 */2 * * *`;
 - schema: `1`;
@@ -30,12 +30,12 @@ Current application identity:
 - stable weak validator:
   `W/"2cbe00a3285c7bdfd80fe07661b6a14b48279d0629e44c026c6306bb20453d5b"`.
 
-The protected deployment and full smoke passed. The first same-source attempt
-exposed the recurrent private-relay guest/network outage, but a supported OCI
-diagnostic reboot restored the unchanged VPC/Tunnel path; the canonical rerun,
-fresh rendered acceptance, controlled relay-service restart, and post-restart
-exact smoke all passed. The recovery is recorded and closed in
-[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174).
+The protected deployment and full smoke passed. The first exact-source attempt
+[36598727844](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36598727844)
+deployed the application but found the recurrent private-relay guest/network
+outage through aircraft HTTP `502`. A supported OCI diagnostic reboot restored
+the unchanged VPC/Tunnel path to real `200` JSON; the canonical rerun above
+passed deploy, smoke, and release recording without a source change.
 
 The restoration installed its triggers at `2026-09-28T21:46:41Z`, before the
 first eligible `22:17Z` schedule. Public observations from `22:19:30Z` through
@@ -153,6 +153,13 @@ Fresh-profile production acceptance proved:
   761 CSS pixels;
 - 390x844 and 390x568 controls within the 58vh disclosure budget, without
   horizontal overflow and with attribution visible;
+- all 20 bounded results in the one Operations More scroll region, with no
+  nested orbital-list overflow; touch, wheel, Page Down, and 38 Tab steps each
+  reached the final result;
+- exact stack measurements of 489.515625 px against 489.52 px at 390x844 and
+  329.4375 px against 329.44 px at 390x568;
+- compact expanded attribution without duplicate custom OpenFreeMap or
+  CelesTrak entries;
 - no runtime exception and no main-thread task over 50 ms.
 
 Rollback run
