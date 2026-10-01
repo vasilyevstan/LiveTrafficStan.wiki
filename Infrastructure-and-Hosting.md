@@ -222,8 +222,8 @@ The smaller-marker release is exact source
 `9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63`, merged through #253 and deployed
 by run `36908605830`, successful attempt 2, as version
 `d83f68ae-907e-4b2d-a086-00b4fde00372`. Attempt 1 again isolated the unchanged
-private-relay guest/network `502`; the exact release and all non-aircraft
-surfaces were healthy. The supported diagnostic reboot moved through
+private-relay guest/network `502`; the exact release, deployment checks, and
+Static Assets were healthy. The supported diagnostic reboot moved through
 `STOPPING -> STARTING -> RUNNING`; bounded probes reached real exact-release
 aircraft JSON, and the same authorized source and inputs passed complete smoke
 on attempt 2. Public Chrome then proved every vessel class at
