@@ -45,12 +45,13 @@ outside both disclosures, and one urgent recovery action may be promoted
 without duplication.
 
 Operations More separates Layers, Find, Context, Orbits, and Sources into
-session-only views while keeping inactive controlled content mounted. The
-combined expanded stack owns 58% of the current visual viewport, not only the
-layout viewport. Each open More body is its single vertical scroll owner, and
-result lists expand within it rather than creating hidden nested scrolling.
-The task selector is deliberately not sticky, so a short viewport cannot leave
-the final result present but covered.
+session-only views while keeping inactive controlled content mounted. Orbits
+contains separate Nearby and complete Catalog views without another
+disclosure. The combined expanded stack owns 58% of the current visual
+viewport, not only the layout viewport. Each open More body is its single
+vertical scroll owner, and result lists/pages expand within it rather than
+creating hidden nested scrolling. The task selector is deliberately not
+sticky, so a short viewport cannot leave the final result present but covered.
 
 The duplicate traffic legend is intentionally omitted. Existing filters,
 status text, tooltips, selected details, silhouettes, and non-color labels
@@ -59,11 +60,13 @@ retain the same altitude, movement, and vessel-type meaning.
 ### Traffic state uses bounded shape, altitude color, and a stopped dot
 
 Aircraft shape communicates only a bounded provider-reported family, while
-five theme-aware colors communicate altitude bands. Vessel hulls remain
-visually distinct. A small red dot is reserved for a finite non-negative speed
-below one knot; unknown speed stays neutral. Selection uses a neutral halo.
-This replaces ordinary altitude/state circles that obscured the marker and
-mixed unrelated meanings.
+five theme-aware colors communicate altitude bands. Nine vessel hull classes
+remain visually distinct and source-truthful. At 26 CSS px / DPR 1 they are
+held to measured maximum pairwise IoU `0.74813`, minimum normalized symmetric
+difference `0.25187`, and a 5 CSS px minimum identity feature. A small red dot
+is reserved for a finite non-negative speed below one knot; unknown speed stays
+neutral. Selection uses a neutral halo. This replaces ordinary altitude/state
+circles that obscured the marker and mixed unrelated meanings.
 
 Fine-pointer hover summarizes already-loaded fields. Aircraft show
 callsign/type/registration fallback; vessels show name/flag/**AIS
@@ -89,6 +92,44 @@ details. The exact one-knot motion boundary remains `1.852 km/h`.
 
 Aircraft and vessel search and vessel filters operate on current normalized
 traffic. Airport and port context are static. None adds provider polling.
+
+Orbital Catalog discovery likewise operates on the complete validated
+same-origin snapshot. A maximum 64-character name/NORAD/designator query,
+exact type/source-group filters, deterministic exact/prefix/substring ranking,
+and 20-row paging are local only. Query text never changes map eligibility;
+exact filters may coalesce one latest prediction request but do not fetch,
+reset cadence, or recreate aircraft/marine/orbital providers.
+
+### Curated orbital publication keeps old clients fresh atomically
+
+The protected scheduler acquires only the fixed ordered `visual`, `stations`,
+`weather`, `gnss`, and `science` GP/SATCAT pairs. It derives an exact public
+schema-1 visual snapshot before cross-group winner substitution and the
+canonical public schema-2 curated snapshot from the same already-fetched
+validated inputs. Both are members of one private publication-version-1
+bundle written once to `orbital:catalog:v2:curated-v1`.
+
+The literal `/api/orbits/catalog` route defaults to the newest valid schema 1.
+Only the fixed vendor `Accept` receives schema 2. Public representations keep
+distinct ETags/conditional `304`s, `Vary: Accept`, and cross-representation
+`200`; the internal envelope is never exposed. The retained v1 KV key and
+immutable visual/curated assets remain read-only candidates. This preserves
+predecessor tabs and rollback assets without a second provider request or
+second/non-atomic KV write.
+
+### Orbital density is a local display policy
+
+Every safe current modeled position remains in one persistent GeoJSON source.
+The exact raw settled zoom selects the first 192 matching positions below zoom
+2, first 384 from zoom 2 through below 4, and all matching positions through
+512 at zoom 4 or above, ordered only by schema-2 `displayOrder`. Rounded camera
+state remains for sharing/privacy only.
+
+One exact safe selection may remain as a textual selected exception while map
+display is available. It does not falsify matching SHOWN/MODELED/IN MAP
+counts, and rank-hidden objects cannot be picked. Without a settled raw zoom,
+map display is unavailable and no SHOWN claim is made. Search, camera, theme,
+style, and ordinary visibility changes do not refetch the catalog.
 
 ### Clusters are transient map state
 
@@ -191,8 +232,11 @@ blocker is airport boards in #46.
 Cloudflare Worker routes are fixed, input validated, response bounded, and not
 general forwarders. Deployment requires exact current `main`, protected
 credentials, serialized production execution, and post-deploy smoke. Rollback
-uses the same protected production lock, exact version/source inputs, current
-smoke policy, and a required restoration operation.
+uses the same protected production lock, exact version/source inputs, and a
+required restoration operation. Current smoke feature-detects the checked-out
+target: dual schema1/schema2, schema2-only, schema1-only, and orbital-disabled
+targets are validated against their own exports and contract without weakening
+exact-SHA protection or imposing current negotiation on older releases.
 
 ### Private history is explicit, local, and bounded
 
@@ -233,11 +277,13 @@ deleting preferences or IndexedDB history.
   remain explicit and affect aircraft only; there is no shared-egress fallback.
 - Digitraffic is regionally focused and sends one global MQTT stream.
 - A view needing more than a 100 km enclosing query pauses live context.
-- ORBITS is modeled from a bounded CelesTrak element snapshot, not live
-  telemetry or an optical-visibility, launch, reentry, impact, conjunction, or
-  hazard service. The layer starts off and has no full active/debris catalog.
-  Reviewed purpose and real photographs cover only exact current Hubble and
-  ISS identities; every other object remains unenriched.
+- ORBITS is modeled from the bounded five-group CelesTrak curated snapshot,
+  not live telemetry or an optical-visibility, launch, reentry, impact,
+  conjunction, or hazard service. The layer starts off and is not a full
+  active/debris catalog. Reviewed purpose and real photographs cover only
+  exact current Hubble and ISS identities; every other object remains
+  unenriched. Broader purpose/image expansion remains separately reviewed and
+  cannot infer from group, name, or orbit.
 - The current map remains Mercator. Optional projection-aware globe work is
   separate in #163 and must not weaken aircraft/marine viewport truthfulness.
 - Photon sees explicitly submitted search text and normal network metadata.
@@ -256,6 +302,9 @@ deleting preferences or IndexedDB history.
   provider output as current.
 - Share links are explicit snapshots, not continuously synchronized sessions.
 - The main MapLibre bundle is intentionally substantial; MQTT is split.
+- Production acceptance used real Chrome 154 with DPR, touch,
+  visual-viewport, and CPU emulation. Physical iOS Safari and Android Chrome
+  were unavailable and are not claimed as passed.
 
 ## Change policy
 
@@ -275,8 +324,12 @@ Provider, deployment, map, and enrichment changes must preserve:
 - compact task ownership, deterministic focus return, and reachable urgent/
   HISTORY actions;
 - a genuinely touchable map at supported mobile sizes;
-- fixed shared orbital acquisition that receives no browser camera, Home,
-  geolocation, selection, or theme state;
+- fixed five-group orbital acquisition that receives no browser camera, Home,
+  geolocation, selection, search, filter, or theme state;
+- literal same-route schema compatibility, one atomic dual-representation
+  publication write, retained rollback candidates, and target-aware smoke;
+- complete local discovery, raw settled zoom tiers, truthful same-revision
+  counts, selected-exception wording, and one persistent orbital source;
 - orbital models, selection, track, status, and time kept outside traffic
   observations, trails, freshness, clusters, history, metadata, and photos;
 - exact-NORAD orbital enrichment kept request-free until selection, bounded to

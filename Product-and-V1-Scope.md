@@ -46,10 +46,13 @@ platform.
     date-specific departure/arrival, diversion, or operational status. If the
     provider fails, wait until the displayed cooldown ends; the app does not
     retry automatically.
-13. Optionally enable ORBITS, inspect modeled objects and crossings, and select
-    exact current Hubble or ISS identities for reviewed NASA-sourced purpose
-    and one validated same-origin photograph. Other objects remain explicitly
-    unenriched; imagery never implies live telemetry or optical visibility.
+13. Optionally enable ORBITS, inspect deterministic raw-zoom tiers, switch
+    between Nearby and complete Catalog views, search or filter the complete
+    local snapshot, and select a safe object without moving the camera. Exact
+    current Hubble or ISS identities retain the separately reviewed
+    NASA-sourced purpose and one validated same-origin photograph. Other
+    objects remain explicitly unenriched; imagery never implies live telemetry
+    or optical visibility.
 14. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
 15. Optionally enable private local history, enter a frozen historical range,
@@ -111,9 +114,13 @@ platform.
   AIS IMO, with fixed Commons revisions, file-specific rights, visible
   attribution/change notices in selected details and stable fine-pointer
   tooltips, no runtime image provider, and no HISTORY or fallback image.
-- A default-off 156-object modeled CelesTrak layer with exact SATCAT type,
-  current SGP4 subpoints, local next-90-minute crossings, selected predicted
-  track, compact status/result navigation, and one-map style continuity.
+- A default-off curated CelesTrak layer over fixed `visual`, `stations`,
+  `weather`, `gnss`, and `science` groups. The immutable schema-2 bootstrap
+  contains 462 objects (`369 PAY`, `91 R/B`, `2 DEB`). It provides exact
+  SATCAT type, current SGP4 subpoints, local next-90-minute crossings,
+  selected predicted track, 192/384/all raw-zoom display tiers, complete local
+  search/exact filters/20-row paging, selected exceptions, truthful counts,
+  and one-map/one-worker style continuity.
 - Reviewed purpose and imagery for exact current Hubble NORAD `20580` and ISS
   NORAD `25544` identities only: compiled NASA-sourced purpose, two immutable
   NASA photographs validated before session Blob display, visible
@@ -162,6 +169,9 @@ V1.6.0 does not include:
   Mercator orbital release;
 - inferred or broad orbital purpose/image coverage beyond the two exact
   current identities in the reviewed manifest;
+- a physical iOS Safari or Android Chrome acceptance claim for the curated
+  orbital release; the available Chrome DPR/touch evidence is explicitly
+  emulation, not a physical-device pass;
 - a claim that public providers offer an availability SLA.
 
 The remaining external prerequisite is explicit:
@@ -193,19 +203,44 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`96d67b6d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/96d67b6da3e395be79acff27b47ad6dee34de309);
-- canonical orbital-enrichment deployment and smoke:
-  [36627748051](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627748051);
-- Cloudflare version:
-  `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`;
+  [`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d);
+- protected deployment and smoke:
+  [36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617);
+- initial Cloudflare version:
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;
-- compatible relay release:
-  `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`;
-- rollback/restoration proof:
-  [36488117751](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488117751) and
-  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
+- immutable schema-2 bootstrap:
+  `curated-2026-09-30-v1`, 462 records, 239,460 bytes, canonical digest
+  `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`,
+  file SHA-256
+  `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`;
+- catalog compatibility: the literal `/api/orbits/catalog` route defaults to
+  the newest valid schema 1 and serves schema 2 only for the exact fixed vendor
+  `Accept`; representation-specific ETags/304s, `Vary: Accept`,
+  cross-representation `200`, one atomic same-refresh bundle, retained v1
+  KV/assets, and zero browser CelesTrak requests are preserved;
+- current aircraft relay release:
+  `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
+  `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for relay rollback;
+- coordinated vessel-symbol and curated-orbital PRs:
+  [#231](https://github.com/vasilyevstan/LiveTrafficStan/pull/231),
+  [#232](https://github.com/vasilyevstan/LiveTrafficStan/pull/232),
+  [#233](https://github.com/vasilyevstan/LiveTrafficStan/pull/233),
+  [#234](https://github.com/vasilyevstan/LiveTrafficStan/pull/234), and
+  [#235](https://github.com/vasilyevstan/LiveTrafficStan/pull/235);
+- final admitted publication:
+  retrieval `2026-10-01T02:17:32.034Z`; schema 2 from `kv`, 462 records
+  (`369 PAY`, `91 R/B`, `2 DEB`), digest
+  `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;
+  same-refresh schema 1 from `kv`, 156 records, digest
+  `018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`;
+  verifier checks passed at `2026-10-01T02:25:11.854Z`;
+- schema-1 rollback and schema-2 restoration:
+  runs `36807920596` / `36808295755`, activated/restored versions
+  `2891a8b4-8111-4d7c-be93-1d355ebdf289` /
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`;
 - private-relay feature, ancestry-sync, and release PRs:
   [#149](https://github.com/vasilyevstan/LiveTrafficStan/pull/149),
   [#151](https://github.com/vasilyevstan/LiveTrafficStan/pull/151), and

@@ -25,20 +25,22 @@ persistent location tracking.
   type-52 tug/service, sailing, pleasure, and high-speed. Sailing and pleasure
   overrides still require the existing length, motion, freshness, and filter
   eligibility; many smaller Class B yachts remain outside Digitraffic
-  coverage.
+  coverage. Deterministic 26 CSS px / DPR 1 morphology checks measured maximum
+  pairwise IoU `0.74813`, minimum normalized symmetric difference `0.25187`,
+  and a 5 CSS px minimum identity-feature thickness.
 - Full-canvas traffic scope following settled pan, zoom, rotation, pitch,
   Center, and resize, with a truthful 100 km eligibility boundary.
-- A default-off ORBITS layer that models a bounded 156-object CelesTrak
-  payload/rocket-body/debris catalog locally with SGP4, including current
-  subpoints, next-90-minute local-view crossings, and one selected predicted
-  track. Its toggle is directly beside Aircraft and Ships; the enabled-state
-  count/pass summary stays visible while More is closed, and **VIEW** focuses
-  the first modeled-object result without moving the camera. The wider status
-  panel mirrors that state separately from live-traffic health. It is
-  explicitly not live telemetry or an optical-visibility claim. Exact current
-  Hubble and ISS identities additionally receive reviewed NASA-sourced purpose
-  text and one bounded, validated same-origin photograph; every other object
-  retains an explicit no-purpose/no-image fallback.
+- A default-off ORBITS layer over the curated CelesTrak `visual`, `stations`,
+  `weather`, `gnss`, and `science` groups. The immutable schema-2 bootstrap
+  contains 462 records: 369 payloads, 91 rocket bodies, and 2 debris objects.
+  Current safe positions are modeled locally with SGP4. Raw settled zoom
+  selects stable `displayOrder` tiers of 192 below zoom 2, 384 from zoom 2
+  through below zoom 4, and all matching safe positions from zoom 4, with one
+  explicit selected exception. **VIEW** opens the existing Operations More
+  disclosure; separate Nearby and complete Catalog views add local exact
+  search, type/source-group filters, truthful counts, and 20-row paging without
+  another request or camera move. The layer remains explicitly modeled data,
+  not live telemetry or optical visibility.
 - Orbital `PAY`, `R/B`, `DEB`, and `UNK` classes use satellite, spent-stage,
   fragment, and unknown-object symbols instead of color-only dots. Exact
   SATCAT type remains the sole classifier; the artwork does not claim the
@@ -160,134 +162,82 @@ Current production, including distinct map symbols and fail-closed smoke
 hardening:
 
 - deployed application source:
-  [`18082a1e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8);
-- exact merged-`main` validation:
-  [36641143297](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36641143297);
-- canonical deployment and smoke:
-  [36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309);
-- Cloudflare version:
-  `fea1642f-8b45-4801-89ae-d2a9dca554a6`;
-- client asset: `assets/index-8clesHre.js`;
-- deployed `index.html` SHA-256:
-  `8f7da07d43d096de68adde373597d3f337ff46ec07557e429977cfa114bc16b1`;
-- build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
-  plausible routes `true`, orbital catalog `true`;
+  [`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d);
+- protected deployment and smoke:
+  [36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617);
+- initial Cloudflare version:
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`;
+- release PRs:
+  [#231](https://github.com/vasilyevstan/LiveTrafficStan/pull/231) vessel
+  symbols,
+  [#232](https://github.com/vasilyevstan/LiveTrafficStan/pull/232) source
+  contract,
+  [#233](https://github.com/vasilyevstan/LiveTrafficStan/pull/233) discovery,
+  [#234](https://github.com/vasilyevstan/LiveTrafficStan/pull/234) ancestry,
+  and [#235](https://github.com/vasilyevstan/LiveTrafficStan/pull/235)
+  release;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
-- current bootstrap: schema `1`, 156 records, retrieval
-  `2026-09-29T18:52:12.000Z`, digest
-  `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`;
-- orbital enrichment: manifest `2026-09-29-v1`, exact reviewed NORAD
-  `20580`/HST and `25544`/ISS identities, two immutable NASA JPEGs totaling
-  `95,457` bytes;
-- publication recovery: source
-  [`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
-  deployed in
-  [36616140867](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36616140867)
-  with a stable project identity, independent coordinator schema, reviewed
-  `v2` coordinator, and the current bootstrap; the first successful KV
-  publication stays open in #162;
-- orbital feature, infrastructure, hardening, and release PRs:
-  [#164](https://github.com/vasilyevstan/LiveTrafficStan/pull/164),
-  [#165](https://github.com/vasilyevstan/LiveTrafficStan/pull/165),
-  [#171](https://github.com/vasilyevstan/LiveTrafficStan/pull/171), and
-  [#173](https://github.com/vasilyevstan/LiveTrafficStan/pull/173);
-- orbital visibility fix, ancestry sync, and release PRs:
-  [#178](https://github.com/vasilyevstan/LiveTrafficStan/pull/178),
-  [#179](https://github.com/vasilyevstan/LiveTrafficStan/pull/179), and
-  [#180](https://github.com/vasilyevstan/LiveTrafficStan/pull/180);
-- primary ORBITS/status feature, ancestry sync, and release PRs:
-  [#187](https://github.com/vasilyevstan/LiveTrafficStan/pull/187),
-  [#188](https://github.com/vasilyevstan/LiveTrafficStan/pull/188), and
-  [#189](https://github.com/vasilyevstan/LiveTrafficStan/pull/189);
-- compact controls, ancestry sync, and release PRs:
-  [#195](https://github.com/vasilyevstan/LiveTrafficStan/pull/195),
-  [#196](https://github.com/vasilyevstan/LiveTrafficStan/pull/196), and
-  [#197](https://github.com/vasilyevstan/LiveTrafficStan/pull/197);
-- exact-NORAD purpose/image feature, ancestry sync, and release PRs:
-  [#212](https://github.com/vasilyevstan/LiveTrafficStan/pull/212),
-  [#213](https://github.com/vasilyevstan/LiveTrafficStan/pull/213), and
-  [#214](https://github.com/vasilyevstan/LiveTrafficStan/pull/214);
-- distinct vessel/orbital symbol feature, ancestry sync, and release PRs:
-  [#218](https://github.com/vasilyevstan/LiveTrafficStan/pull/218),
-  [#219](https://github.com/vasilyevstan/LiveTrafficStan/pull/219), and
-  [#220](https://github.com/vasilyevstan/LiveTrafficStan/pull/220);
-- fail-closed propagation/admission smoke feature, ancestry sync, and release
-  PRs:
-  [#222](https://github.com/vasilyevstan/LiveTrafficStan/pull/222),
-  [#223](https://github.com/vasilyevstan/LiveTrafficStan/pull/223), and
-  [#224](https://github.com/vasilyevstan/LiveTrafficStan/pull/224);
-- route feature, ancestry-sync, and release PRs:
-  [#156](https://github.com/vasilyevstan/LiveTrafficStan/pull/156),
-  [#157](https://github.com/vasilyevstan/LiveTrafficStan/pull/157), and
-  [#158](https://github.com/vasilyevstan/LiveTrafficStan/pull/158);
-- private transport bootstrap:
-  [36267393879](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36267393879);
-- private-relay feature, ancestry-sync, and release PRs:
-  [#149](https://github.com/vasilyevstan/LiveTrafficStan/pull/149),
-  [#151](https://github.com/vasilyevstan/LiveTrafficStan/pull/151), and
-  [#150](https://github.com/vasilyevstan/LiveTrafficStan/pull/150);
-- pre-orbital compatibility rollback and smoke:
-  [36488117751](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488117751);
-- exact-current-main restoration and matching smoke:
-  [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592);
-- fresh-profile primary-control acceptance: one ORBITS toggle beside Aircraft
-  and Ships, one same-origin enable request, zero browser CelesTrak requests,
-  matching Operations/status summaries, focus-safe **VIEW**, one canvas,
-  `LIVE / 4 aircraft / 33 ships shown`, four visible aircraft markers, a 16 px
-  medium-width panel gap, and 390x844/390x568 layout acceptance;
-- deterministic tests and the clean local production build separately proved
-  the one-pass branch and focus transfer from **VIEW** to COSMOS 2550;
-- the first orbital-enrichment deployment
-  [36627068064](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627068064)
-  deployed healthy application/orbital/enrichment assets but exposed the
-  recurrent aircraft-only private-relay `502`; a supported diagnostic reboot
-  restored real JSON and the exact-source canonical rerun passed without
-  rollback or provider/privacy change;
-- cache-disabled production acceptance made zero enrichment-image requests
-  before selection, exactly one same-origin validated fetch each for Hubble
-  and ISS, reused one ISS Blob URL in details and tooltip, retained truthful
-  fallback for an exact rocket body, and made no NASA browser request;
-- production symbol acceptance retained one MapLibre canvas through
-  Light-to-Dark restoration and responsive resize. The live Helsinki view
-  rendered 11 vessels across generic, cargo, tanker, and passenger source
-  classes while all nine generated vessel images remained installed. Whole-
-  world ORBITS rendered 156 modeled source features through a symbol layer
-  with all four orbital images installed, one same-origin catalog request,
-  zero browser CelesTrak requests, visible attribution, touch drag, and bounded
-  390x844/390x568 controls;
-- the matching relay release is
-  `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
-  `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained as rollback. A direct
-  production proof returned real aircraft JSON, then marked local
-  `503 Retry-After: 20` with
-  `X-LiveTrafficStan-Relay-Status: admission`, then real JSON after the
-  advised wait;
-- rendered route acceptance: selecting live `BTI877` made exactly one route
-  request and rendered TLL to BCN; a later aircraft refresh made no second
-  route request; selecting live `FIN7DE` rendered HEL to TLL; one MapLibre
-  canvas and zero horizontal overflow remained at 1280 and 390x844;
-- aircraft transport acceptance remains an exact-release
-  `200 application/json` response after any bounded marked local admission;
-- selected-aircraft photo acceptance: selection made zero photo requests,
-  stable hover made exactly one, and the same exact source appeared in the
-  already-open details panel without another request.
+- immutable schema-2 bootstrap:
+  `curated-2026-09-30-v1`, 462 records (`369 PAY`, `91 R/B`, `2 DEB`),
+  239,460 bytes, canonical digest
+  `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`,
+  file SHA-256
+  `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`;
+- literal catalog route: default/predecessor requests receive the newest valid
+  schema 1, while the exact fixed vendor `Accept` receives schema 2; each
+  representation has its own ETag and conditional `304`, responses use
+  `Vary: Accept`, the other representation's validator returns `200`, and the
+  internal same-refresh publication bundle is never exposed;
+- one successful scheduled refresh validates all five fixed source groups,
+  derives the exact visual schema-1 member before cross-group winner
+  substitution, and publishes both public representations through one final
+  write to the schema-2 KV key. The retained v1 KV key and immutable v1/v2
+  visual assets remain read-only rollback candidates;
+- exact-release Chrome 154 acceptance passed 27/27 checks: zero startup
+  catalog requests, one negotiated same-origin request after enable, zero
+  browser CelesTrak requests, 450 safe modeled positions shown as 192/384/450
+  across the three raw-zoom tiers, all 24 Catalog pages, selected-exception
+  NORAD `23802` without camera movement, unavailable-position NORAD `69123`,
+  style restoration, 390x844/390x568 reachability and trusted touch, one map,
+  one orbital worker, and independent aircraft/marine operation;
+- unchanged-tree 512-record performance: search p95 `1.9 ms` desktop /
+  `5.6 ms` at 4x CPU, filters `1.5 / 6.8 ms`, position tick `3.1 ms`,
+  prediction `478.7 ms`, latest acknowledgement `15.7 ms`, zero tasks over
+  50 ms, and a 602.74-second bounded soak.
+
+The first ordinary atomic publication was retrieved at
+`2026-10-01T02:17:32.034Z`. Schema 2 served from `kv` with 462 records
+(`369 PAY`, `91 R/B`, `2 DEB`) and digest/ETag identity
+`ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`.
+Same-refresh schema 1 served from `kv` with 156 records and digest/ETag
+identity
+`018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`.
+Both had their own conditional `304`, distinct ETags, cross-representation
+conditional `200`, exact visual-population agreement, `Vary: Accept`, and no
+exposed internal envelope. All verifier checks passed at
+`2026-10-01T02:25:11.854Z`. The weak ETags were respectively
+`W/"ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443"`
+and
+`W/"018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5"`.
+The `00:17` schedule correctly returned `not-due` just before the prior gate
+opened at `2026-10-01T00:17:35.578Z`; the ordinary `02:17` schedule published
+without manual refresh or browser/on-demand provider work.
+
+The protected rollback/restoration record is:
+
+- protected schema-1 rollback run `36807920596`, activated version
+  `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
+- schema-2 restoration run `36808295755`, restored version
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`.
 
 The public `X-LiveTrafficStan-Release` header identifies the running
-application source.
-
-Reliable ADSB.lol delivery through the private relay in #11 and the Cloudflare
-permission blocker #130 are delivered; the recurrent guest/network recovery in
-#174, Worker propagation retry in #134, relay admission smoke starvation in
-#221, and symbol redesign in #210 are closed. Remaining explicit external work
-includes airport-board authorization in #46. Issue #44 was superseded by the
-truthfully labeled credential-free plausible-route scope; #114 and #140 are
-delivered by the reviewed exact-IMO details/hover manifest; #155 delivered
-automatic selected-aircraft route lookup and the compact result card. #193
-delivered the reviewed orbital purpose/image slice. #162 is production-active
-but remains open for first successful scheduled KV
-publication plus physical iOS/Android/FPS evidence; optional globe projection
-is separate in #163.
+application source. Broader orbital purpose/image coverage remains separately
+tracked and must stay exact-identity reviewed; the application does not infer
+purpose, mission, operator, or imagery. Physical iOS Safari and Android Chrome
+were unavailable for this release evidence and are not claimed. Airport-board
+authorization remains explicitly blocked in
+[#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46).
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

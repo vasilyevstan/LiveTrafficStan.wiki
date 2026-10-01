@@ -27,26 +27,23 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`18082a1e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8);
-- Cloudflare version:
-  `fea1642f-8b45-4801-89ae-d2a9dca554a6`;
-- deployed `index.html` SHA-256:
-  `8f7da07d43d096de68adde373597d3f337ff46ec07557e429977cfa114bc16b1`;
+  [`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d);
 - canonical production deployment:
-  [36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309).
+  [36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617);
+- initial Cloudflare version:
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`;
+- Workers KV namespace:
+  `59178d55418247c4bab473b52a5dc07d`.
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-The current deployment, full smoke, and fresh-profile browser acceptance
-passed. Relay source `18082a1e...` is active with `1f9a2fd...` retained as the
-rollback target. The first exact-source orbital-enrichment deployment run
-`36627068064` had already
-published healthy application, orbital, weather, and enrichment assets but
-found the recurrent aircraft-only relay `502`. A supported OCI diagnostic
-reboot restored the unchanged VPC/Tunnel path to real aircraft JSON; no
-application rollback, provider swap, secret change, or privacy change was
-needed.
+The deployment, full smoke, and exact-release Chrome 154 acceptance passed.
+The browser observed one MapLibre canvas, one orbital worker, zero startup
+catalog requests, exactly one negotiated same-origin schema-2 request after
+enable, zero browser CelesTrak requests, and independent aircraft/marine
+operation. The matching aircraft relay remains source `18082a1e...` with
+`1f9a2fd...` retained as its relay rollback target.
 
 ## Aircraft private relay
 
@@ -82,15 +79,17 @@ public proof then returned real aircraft JSON, marked local
 ## Shared orbital snapshot
 
 Browsers never contact CelesTrak. One protected production scheduler refreshes
-the bounded `visual` catalog through fixed GP and SATCAT URLs:
+the fixed ordered `visual`, `stations`, `weather`, `gnss`, and `science`
+groups through matching GP and SATCAT URLs:
 
 ```text
 Cloudflare Cron
   -> SQLite Durable Object cadence coordinator
-  -> fixed CelesTrak GP and SATCAT requests
-  -> complete validated schema-v1 snapshot
-  -> one Workers KV publication
-  -> GET /api/orbits/catalog
+  -> ten fixed sequential CelesTrak GP/SATCAT requests
+  -> complete validated schema-2 union
+  -> exact pre-substitution schema-1 visual snapshot
+  -> one internal bundle / one final Workers KV write
+  -> GET /api/orbits/catalog with fixed representation negotiation
   -> browser propagation worker
 ```
 
@@ -99,32 +98,66 @@ Current production configuration:
 - Cron: `17 */2 * * *`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`;
-- snapshot key: `orbital:catalog:v1`;
+- schema-2 publication key: `orbital:catalog:v2:curated-v1`;
+- retained read-only schema-1 key: `orbital:catalog:v1`;
 - Durable Object class: `OrbitalCatalogCoordinator`;
 - catalog endpoint: `GET /api/orbits/catalog`;
-- current bootstrap catalog: schema `1`, 156 records, retrieval time
-  `2026-09-29T18:52:12.000Z`, digest
-  `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`;
-- semantic validator:
-  `W/"f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d"`.
+- schema-2 catalog ID/source contract: `celestrak-curated-v1` / `2`;
+- immutable bootstrap:
+  `/orbital-data/curated-2026-09-30-v1/catalog.json`, 462 records
+  (`369 PAY`, `91 R/B`, `2 DEB`), 239,460 bytes, canonical digest
+  `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`,
+  file SHA-256
+  `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`;
+- fixed schema-2 media type:
+  `application/vnd.livetrafficstan.orbital-catalog+json;version=2`.
 
-The updater admits at most one ordinary start every two hours, performs no
-immediate retry loop, preserves the last complete snapshot on failure, and
-never logs provider payloads or coordinate-bearing URLs. It sends no viewport,
-Home, geolocation, selection, cookie, authorization, or incoming browser
-header to CelesTrak.
+The updater admits at most one ordinary start every two hours. Each group must
+join completely before union; identity/type conflicts and equal-epoch
+propagation conflicts fail the entire refresh. The exact visual schema-1 member
+is derived from the already-fetched validated visual pair before a newer
+cross-group propagation winner can replace its fields. One successful refresh
+writes the internal publication bundle once or publishes neither public
+representation. The retained v1 key and immutable v1/v2 visual assets are
+never reset.
 
-The bundled snapshot is a deterministic release bootstrap. It is served only
-when compatible KV data is unavailable; browser requests never trigger an
-upstream refresh.
+The literal route defaults to the newest valid schema-1 candidate among the
+bundle, retained v1 KV, and immutable v1/v2 assets. Only the exact fixed vendor
+`Accept` selects schema 2. Public bodies remain their existing schemas; the
+internal envelope is never exposed. Each representation has a distinct weak
+digest ETag and conditional `304`, responses carry `Vary: Accept`, and the
+other representation's validator returns `200`. Equal newest retrieval times
+with different digests fail closed.
 
-At `2026-09-29T20:31:40.271Z`, approximately 14 minutes after the next
-`20:17Z` schedule, the public endpoint still served the complete validated
-bootstrap above. No compatible KV publication is claimed, and that public
-evidence alone cannot distinguish delayed delivery from a failed refresh. The
-feature remains available while
-[#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162) retained
-the first successful scheduled KV publication as an open criterion.
+Browser reads never trigger upstream work. The updater performs no immediate
+retry loop, preserves the last complete bundle on failure, never logs provider
+payloads, and sends no viewport, Home, geolocation, selection, cookie,
+authorization, or incoming browser header to CelesTrak.
+
+Immediate release proof served fresh default schema 1 from retained KV and
+negotiated schema 2 from the immutable bootstrap. The first ordinary atomic
+bundle publication was retrieved at `2026-10-01T02:17:32.034Z`:
+
+- schema 2: source `kv`, 462 records (`369 PAY`, `91 R/B`, `2 DEB`), digest
+  `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`,
+  weak ETag
+  `W/"ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443"`;
+- same-refresh schema 1: source `kv`, 156 records, digest
+  `018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`,
+  weak ETag
+  `W/"018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5"`.
+
+Both public responses had the same retrieval instant, their own conditional
+`304`, distinct ETags, cross-representation conditional `200`,
+`Vary: Accept`, and an exact schema-1 visual-population match. The internal
+bundle remained hidden. All publication verifier checks passed at
+`2026-10-01T02:25:11.854Z`.
+
+The `00:17` scheduled invocation arrived just before the prior two-hour gate
+opened at `2026-10-01T00:17:35.578Z` and truthfully returned `not-due`. The
+ordinary `02:17` invocation produced the atomic publication. No manual refresh
+and no browser/on-demand provider request was used; the ordinary scheduler
+alone initiated acquisition.
 
 The expected schedule uses roughly twelve coordinator requests and at most
 twelve successful KV writes per day, within the included Cloudflare
@@ -165,6 +198,13 @@ The production workflow records:
 - full production smoke;
 - the previous releasable identity.
 
+The coordinated curated-catalog release is exact source
+`538edd25afa49f62c13e93745b322099f662791d`, deployed by run
+`36788698617` as initial version
+`83b98933-a609-405e-b07c-3e4f4ded46e8`. PRs #231 through #235 delivered the
+vessel symbols, source contract, browser discovery, ancestry synchronization,
+and release.
+
 Rollback also restores deployment-level trigger state. A pre-orbital target
 cannot directly orphan the provisioned SQLite Durable Object class. The
 rollback workflow therefore rebuilds that exact target source and assets with
@@ -187,6 +227,25 @@ The real proof is:
 During rollback, `/api/orbits/catalog` returned `404` and no orbital trigger or
 binding remained. Restoration recovered the catalog, KV, coordinator, Cron,
 aircraft relay, aircraft photos, and plausible routes.
+
+The schema-2 compatibility release repeats the forward/backward proof without
+deleting or rewriting either namespace:
+
+- predecessor source:
+  `f98252f8a22619c67006e4a7c231eebca430dae2`;
+- recorded predecessor version:
+  `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
+- rollback run / activated version:
+  `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
+- restoration run / restored version:
+  `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+Smoke feature-detects the checked-out target contract. Dual targets validate
+default schema 1 plus negotiated schema 2, `Vary: Accept`, distinct ETags,
+cross-representation behavior, and both validators. Schema-2-only and
+schema-1-only targets validate their own single default representation without
+statically dereferencing newer exports. Orbital-disabled targets require the
+target `404`. This keeps rollback bounded and avoids repeated provider work.
 
 ## Related pages
 

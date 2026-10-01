@@ -29,8 +29,8 @@ Vite development middleware or Cloudflare Worker
   │    └─ Workers VPC Service → private Tunnel → OCI loopback relay
   │         └─ fixed ADSB.lol upstream
   ├─ exact validated METAR route → fixed AWC upstream
-  ├─ fixed orbital catalog reader → Workers KV or exact-release bootstrap
-  ├─ protected two-hour Cron → SQLite coordinator → fixed CelesTrak feeds
+  ├─ fixed orbital catalog reader → default schema 1 / fixed-Accept schema 2
+  ├─ protected two-hour Cron → SQLite coordinator → five fixed CelesTrak groups
   └─ static assets fallback
 ```
 
@@ -76,9 +76,10 @@ deadlines.
 - Ports: one pinned generalized Natural Earth file.
 - Weather: airport-derived ICAO station IDs drive bounded AWC requests.
 
-The static map order is ports, airports, weather, then live traffic/trails.
-Picking is traffic/cluster first, then weather, airport, and port. Traffic,
-weather, airport, and port selection are mutually exclusive.
+The static map order is ports, airports, weather, modeled orbital points, then
+live traffic/trails. Picking is traffic/cluster first, orbital second, then
+weather, airport, and port. Traffic, orbital, weather, airport, and port
+selection are mutually exclusive.
 
 ## Selected-detail enrichment boundaries
 
@@ -201,6 +202,10 @@ Generation guards stop stale style callbacks and late async work.
 
 Vessel features carry only an application-owned render image ID derived from
 the existing normalized AIS taxonomy and exact reviewed type overrides.
+All nine source-truthful vessel silhouettes retain deterministic morphology at
+the minimum 26 CSS px / DPR 1 rendered size: maximum pairwise IoU `0.74813`,
+minimum normalized symmetric difference `0.25187`, and minimum identity-feature
+thickness 5 CSS px. These remain category symbols, not exact hull depictions.
 Orbital features carry only the image ID selected by exact SATCAT `PAY`,
 `R/B`, `DEB`, or `UNK`. Theme rehydration updates the same bounded image IDs
 instead of adding a second image set, rebuilding a source, or recreating the
@@ -217,9 +222,10 @@ map state. Their native More disclosures are mutually exclusive, keep search
 state mounted, leave active HISTORY controls and one urgent recovery action
 reachable, and return focus to a visible owner when disclosed content closes.
 Operations separates secondary work into session-only Layers, Find, Context,
-Orbits, and Sources views. Each disclosure body is its only vertical scroll
-owner. Result lists, including the bounded orbital list, expand inside that
-body rather than creating nested overflow; the labelled focusable region
+Orbits, and Sources views. Orbits contains separate Nearby and complete
+Catalog views without another disclosure. Each disclosure body is its only
+vertical scroll owner. Result lists and 20-row Catalog pages expand inside
+that body rather than creating nested overflow; the labelled focusable region
 supports touch, wheel, Page Down, and Tab navigation within 58% of the current
 visual viewport. The task selector scrolls away so it cannot cover the final
 result on a short screen.
@@ -279,26 +285,66 @@ enter aircraft/vessel clustering, trails, freshness, history, metadata, or
 photos.
 
 The protected scheduler admits at most one provider start every two hours
-through one named SQLite Durable Object. Only the fixed CelesTrak `visual`
-GP/OMM and matching SATCAT URLs are permitted. A complete validated join is
-published through one final KV write; browser requests can only read KV or the
-validated exact-release bootstrap.
+through one named SQLite Durable Object. It reads only the fixed ordered
+`visual`, `stations`, `weather`, `gnss`, and `science` GP/OMM and SATCAT URL
+pairs. Each group must join completely before the union. Newest valid OMM
+epoch wins across groups; identity/type conflict or equal-epoch propagation
+conflict rejects the complete refresh.
+
+The validated visual pair produces an exact public schema-1 snapshot before a
+newer cross-group winner can substitute its propagation fields. One internal
+publication-version-1 envelope stores that member beside the canonical public
+schema-2 snapshot and is written once to
+`orbital:catalog:v2:curated-v1`. The envelope is never served. The retained
+`orbital:catalog:v1` key and immutable v1/v2 visual assets remain read-only,
+and failed KV persistence leaves both prior public representations intact.
+
+The browser uses the literal `GET /api/orbits/catalog`. Requests without the
+exact fixed vendor media type receive the newest valid schema 1. The new
+client sends
+`Accept: application/vnd.livetrafficstan.orbital-catalog+json;version=2`.
+Both public representations carry distinct weak digest ETags, their own
+conditional `304`, and `Vary: Accept`; the other representation's validator
+returns `200`. Equal newest timestamps with differing digests fail closed.
+Browser requests never trigger CelesTrak work.
 
 The browser creates one dedicated module worker after explicit ORBITS enable.
 It anchors time to the same-origin response clock, propagates current subpoints
 at most once per second, predicts bounded local-view crossings, and cancels
-obsolete snapshot/view/selection revisions. Camera changes never fetch a
-catalog or restart the scheduler.
+obsolete snapshot/view/selection/filter revisions. Camera changes never fetch
+a catalog or restart the scheduler. One prediction remains in flight with only
+the latest desired request retained.
 
 Persistent GeoJSON orbital points, selected highlight, and predicted track are
 installed through the existing one-map style lifecycle. They survive valid
-style rehydration without recreating MapLibre. Traffic picking keeps priority;
+style rehydration without recreating MapLibre. The points source keeps every
+safe current modeled position. Exact type/source-group eligibility, raw
+settled zoom tiers, and selection are applied through the existing layer
+filter and selectable-ID set:
+
+- raw zoom below 2: first 192 matching safe positions;
+- raw zoom 2 through below 4: first 384;
+- raw zoom 4 and above: every matching safe position through the 512-record
+  contract cap;
+- one exact safe selected object outside the tier or filters: a labeled
+  selected exception only while map display is available.
+
+Tier order is stable schema-v2 `displayOrder`; rank-hidden objects cannot be
+picked. Before a settled raw zoom exists, no SHOWN or subset claim is made.
+Traffic picking keeps priority, orbital comes before static context, and
 orbital selection never moves the camera.
 
 Current orbital points use a persistent symbol layer with generated payload,
 rocket-body, debris, and unknown-object images. The selected highlight remains
 a separate neutral circle and the predicted track remains a separate line, so
 class artwork does not alter selection or prediction semantics.
+
+The immutable schema-2 bootstrap `curated-2026-09-30-v1` contains 462 records
+(`369 PAY`, `91 R/B`, `2 DEB`) from the fixed five groups. It is 239,460 bytes
+with canonical digest
+`5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`
+and file SHA-256
+`9716c21b171085c66f48f57396aec745917e7f30211dc48f4f94d3687d6159`.
 
 ## Deployment boundary
 
@@ -326,14 +372,25 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 
 The plausible-route and client-only aircraft-photo flags are true in
 production. The five-file vessel-photo manifest and stable exact-IMO hover are
-also live without a runtime provider. Application source
-`46cb2007bc0cc27d1905fab32db6149a91d17576` was restored successfully in run
-`36488245592` as Cloudflare version
-`0138d581-2162-491a-bcb5-619a97cf31fb` with
+also live without a runtime provider. Current application source
+`538edd25afa49f62c13e93745b322099f662791d` deployed through run
+`36788698617` as initial Cloudflare version
+`83b98933-a609-405e-b07c-3e4f4ded46e8`, with
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
-`59178d55418247c4bab473b52a5dc07d`, and Cron `17 */2 * * *`. The compatible
-relay remains at
-`1f9a2fd322f141fe761d3bf00113e1ab60526e6c`.
+`59178d55418247c4bab473b52a5dc07d`, and Cron `17 */2 * * *`.
+
+The curated compatibility rollback/restoration record is:
+`36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289` and
+`36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`. The ordinary atomic bundle was
+retrieved at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
+(`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest
+`ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;
+same-refresh schema 1 served 156 records from `kv` with digest
+`018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`.
+All representation and envelope checks passed at
+`2026-10-01T02:25:11.854Z`. The compatible aircraft relay remains at
+`18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
+`1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained as its rollback.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

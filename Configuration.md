@@ -116,14 +116,30 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 ### Orbital
 
 - Off by default; `orbits=1` is the explicit share-state opt-in.
-- Catalog endpoint: exact same-origin `/api/orbits/catalog`.
-- Maximum catalog response: 256 KiB and 256 records.
+- Catalog endpoint: literal same-origin `GET /api/orbits/catalog`; there is no
+  endpoint override, query version, or browser provider selector.
+- The current client sends the fixed, non-user-derived
+  `Accept: application/vnd.livetrafficstan.orbital-catalog+json;version=2`.
+  Default requests remain schema 1 for predecessor clients.
+- Public responses use representation-specific weak ETags, conditional `304`,
+  cross-representation `200`, and `Vary: Accept`.
+- Maximum browser catalog response: 512 KiB and 512 records.
+- Immutable schema-2 bootstrap:
+  `/orbital-data/curated-2026-09-30-v1/catalog.json`, 462 records
+  (`369 PAY`, `91 R/B`, `2 DEB`), 239,460 bytes.
+- Schema-2 KV key: `orbital:catalog:v2:curated-v1`; the value is one internal
+  publication-version-1 bundle containing public schema 2 plus the
+  same-refresh public schema-1 visual member.
+- Retained predecessor key: `orbital:catalog:v1`; it remains read-only.
 - Catalog/image timeout: 5 seconds.
 - Same-origin catalog revalidation: 2 hours.
 - Stale after 6 hours; hard expiry after 24 hours.
 - Modeled-position cadence: at most once per second.
+- Raw settled zoom tiers: below 2 = 192 matching safe positions, 2 through
+  below 4 = 384, and 4 or above = all matching safe positions through 512.
+- Catalog query/page limits: 64 characters and 20 rows.
 - Crossing horizon/sample: 90 minutes / 30 seconds.
-- Result/track bounds: 20 detailed results; 15 minutes and 31 points.
+- Nearby result/track bounds: 20 detailed rows; 15 minutes and 31 points.
 - Maximum accepted initial clock skew: 2 minutes.
 - Enrichment manifest limits: 16 records, 512 KiB per image, 1 MiB total;
   current version contains two records and 95,457 image bytes.
@@ -188,7 +204,10 @@ The checked-in workflow expects protected repository/environment values:
 
 These are deployment credentials, not `VITE_*` values. Never place them in
 client assets or commit them. They are configured only in the protected
-`production` environment. The live Workers Free origin is
+`production` environment. The relay token is written to a mode-600 temporary
+Wrangler secrets file, supplied atomically with the exact Worker deployment,
+and removed afterward; it is not mutated through a separate deployment step.
+The live Workers Free origin is
 <https://livetrafficstan.syntal.workers.dev>.
 
 Plausible routes require no secret, Worker variable, or runtime storage. The

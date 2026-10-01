@@ -4,106 +4,114 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`18082a1e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8)
-- Exact merged-`main` validation:
-  [36641143297](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36641143297)
-- Canonical deployment:
-  [36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309)
-- Cloudflare version: `fea1642f-8b45-4801-89ae-d2a9dca554a6`
-- Client asset: `assets/index-8clesHre.js`
-- Deployed `index.html` SHA-256:
-  `8f7da07d43d096de68adde373597d3f337ff46ec07557e429977cfa114bc16b1`
+  [`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d)
+- Canonical deployment and smoke:
+  [36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617)
+- Initial Cloudflare version:
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
 - Orbital Cron: `17 */2 * * *`
-- Current bootstrap: schema `1`, 156 records, retrieval
-  `2026-09-29T18:52:12.000Z`, digest
-  `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`
+- Schema-2 bootstrap: `curated-2026-09-30-v1`, 462 records
+  (`369 PAY`, `91 R/B`, `2 DEB`), 239,460 bytes, canonical digest
+  `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`,
+  file SHA-256
+  `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`
 - Orbital enrichment: manifest `2026-09-29-v1`, two exact-NORAD records,
   two immutable NASA JPEGs, `95,457` total bytes
-- Publication recovery: source
-  [`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
-  deployed in
-  [36616140867](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36616140867)
-  with a stable project identity, independent coordinator schema, reviewed
-  `v2` coordinator, and the current bootstrap; the first successful KV
-  publication remains open in #162
+- Coordinated delivery:
+  [#231](https://github.com/vasilyevstan/LiveTrafficStan/pull/231) vessel
+  symbols,
+  [#232](https://github.com/vasilyevstan/LiveTrafficStan/pull/232) source
+  contract,
+  [#233](https://github.com/vasilyevstan/LiveTrafficStan/pull/233) discovery,
+  [#234](https://github.com/vasilyevstan/LiveTrafficStan/pull/234) ancestry,
+  and [#235](https://github.com/vasilyevstan/LiveTrafficStan/pull/235)
+  release
 - Relay release: `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`
 - Retained relay rollback release:
   `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
 
 The public `X-LiveTrafficStan-Release` header returns the exact application
-source. Private-relay smoke returned real aircraft JSON. Current rendered
-acceptance selected live `BTI877`, made exactly one automatic route request,
-rendered TLL to BCN, and made no second route request after an aircraft polling
-refresh. A live `FIN7DE` selection rendered HEL to TLL. One MapLibre canvas and
-zero horizontal overflow remained at desktop and 390x844.
+source. The catalog remains the literal same-origin
+`GET /api/orbits/catalog`. Default/predecessor requests receive the newest
+valid schema 1. Only the exact fixed vendor `Accept` receives schema 2.
+Representation-specific weak ETags and conditional `304`s, `Vary: Accept`,
+cross-representation `200`, and absence of the internal envelope are release
+requirements.
 
-The relay now matches the exact application source. Its accepted evidence
-includes a marked local `503 Retry-After: 20` recovering to real
-`200 application/json`, and the earlier 70-second canary
-with 0.2374% combined relay/cloudflared CPU, approximately 65 MB combined
-service memory, zero restarts, zero swap, no OOM evidence, and approximately
-460 MB available memory.
+One successful scheduled refresh uses the already-fetched validated visual
+pair to derive the exact schema-1 member before cross-group substitution,
+stores it beside public schema 2 in one internal versioned bundle, and performs
+one final write to `orbital:catalog:v2:curated-v1`. The retained
+`orbital:catalog:v1` value and immutable v1/v2 visual bootstraps remain
+read-only. Browsers never contact CelesTrak and cannot initiate scheduled
+provider work.
 
-Fresh-profile production acceptance found exactly one primary ORBITS toggle,
-matching Operations and upper-left summaries, one same-origin catalog request,
-zero browser CelesTrak requests, focus-safe **VIEW**, and one MapLibre canvas.
-A deterministic 24-object fixture produced all 20 bounded results. Operations
-More was the sole scroll owner; touch, wheel, Page Down, and 25 Tab steps
-reached the topmost final result at 390x844, 390x568, and a 315x517-class view.
-A separate 844 px layout / 517 px visual viewport run kept the stack at
-299.859375 px against the 299.86 px budget. Task labels remained unclipped,
-attribution remained visible, and no browser diagnostic occurred.
+The nine vessel silhouettes remain source-truthful category symbols rather
+than exact hull depictions. At 26 CSS px / DPR 1, deterministic morphology
+measured maximum pairwise IoU `0.74813`, minimum normalized symmetric
+difference `0.25187`, and a 5 CSS px minimum identity feature. The duplicate
+Traffic legend remains intentionally absent.
 
-The symbol release additionally proved all nine generated vessel image IDs
-installed on the production map; a live Helsinki view rendered 11 vessels
-across four present source classes. Whole-world ORBITS used one symbol layer
-with all four exact-SATCAT class image IDs, 156 source features, recognizable
-payload/rocket-body profiles, one same-origin catalog request, zero browser
-CelesTrak requests, one canvas, touch movement, and bounded 390x844/390x568
-layouts. The four-times-throttled 60-second orbital idle interval had no task
-over 50 ms.
+Exact-release Chrome `154.0.8037.59` acceptance passed 27/27 checks:
 
-Cache-disabled orbital-enrichment acceptance used real current Hubble, ISS,
-and NORAD `733` features. It observed zero image requests before selection,
-exactly one uncached same-origin validated fetch for each reviewed JPEG, exact
-decoded dimensions, and one identical ISS Blob URL in selected details and
-the later tooltip. Hover, theme, re-selection, and the unreviewed rocket-body
-fallback made no image request. A forced terminal image failure did not retry.
-One MapLibre canvas, source/rights text, and responsive details remained
-intact, with zero NASA requests, same-origin failures, runtime exceptions, or
-console errors.
+- zero catalog requests before ORBITS enable, one negotiated same-origin
+  request after enable, and zero browser CelesTrak requests;
+- 450 safe modeled positions shown as 192 at raw zoom 1.5, 384 at zoom 3, and
+  all 450 at zoom 4.5;
+- complete 24-page Catalog discovery, exact name/NORAD/designator search,
+  exact type/group filters, unavailable NORAD `69123`, and rank-hidden NORAD
+  `23802` as a selected exception without camera movement;
+- Light-to-Dark style restoration with the complete source, shown-ID filter,
+  highlight, selection, one canvas, one orbital worker, and one catalog
+  request retained;
+- final-row, attribution, wheel, Page Down, Tab, and trusted-touch reachability
+  at 390x844 and 390x568 with no horizontal overflow;
+- independent aircraft and marine operation and no release-caused runtime,
+  console, critical HTTP, or network failure.
 
-The first orbital-enrichment deployment run
-[36627068064](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627068064)
-deployed exact source `96d67b6d` as Cloudflare version
-`7b1233c9-3461-440b-ac5f-1d30b02c0525`. Application assets, orbital catalog,
-and enrichment bytes were healthy, but post-deploy aircraft smoke exposed the
-recurrent private-relay VPC/guest outage through HTTP `502`. A supported OCI
-diagnostic reboot moved the instance through `STOPPING` from `20:35:14Z`,
-`STARTING` at `20:35:57Z`, and `RUNNING` at `20:36:28Z`; bounded production
-probes recovered to real ADSB JSON at `20:38:04Z`. No rollback was needed.
-The canonical exact-source rerun above passed full smoke and release recording
-without code, credential, route, provider, firewall, cache, or privacy change.
+The unchanged-tree 512-record benchmark measured search p95 `1.9 ms` desktop /
+`5.6 ms` at 4x CPU, filter p95 `1.5 / 6.8 ms`, position tick p95 `3.1 ms`,
+prediction p95 `478.7 ms`, latest replacement acknowledgement `15.7 ms`, and
+zero tasks over 50 ms. A 602.74-second bounded soak retained one canvas, one
+active orbital worker, one catalog request, and bounded heap/listener/timer
+counts.
 
-The earlier deployment attempt,
-[36265893317](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36265893317),
-uploaded version `a17be7e0-9340-49eb-8689-e8db4b63565c` but its immediate smoke
-reached an edge still serving the predecessor Worker release header. The
-correct `d56f890...` header appeared shortly afterward. Source `18082a1e...`
-now deploys the bounded retry: only an otherwise accepted stale canonical SHA
-is retried on the 0/1/2/4/8/15/30-second schedule; malformed or contradictory
-policy still fails immediately. #134 is delivered.
+Ordinary atomic publication:
 
-Rendered production acceptance also verified the stable exact-IMO tooltip
-photo, fixed source/rights context, keyboard-focus preservation, popup
-interaction and Escape behavior, stale-marker cleanup, unmatched omission, one
-MapLibre canvas, and no external image-provider traffic. Aircraft-photo
-acceptance selected the aircraft before hover, made zero selection/sub-dwell
-requests, then made exactly one photo request and updated both tooltip and the
-already-open details panel with the same exact source.
+- retrieval: `2026-10-01T02:17:32.034Z`;
+- schema 2: source `kv`, 462 records
+  (`369 PAY`, `91 R/B`, `2 DEB`), digest
+  `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`,
+  weak ETag
+  `W/"ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443"`;
+- same-refresh schema 1: source `kv`, 156 records, digest
+  `018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`,
+  weak ETag
+  `W/"018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5"`;
+- both representations: same retrieval, own conditional `304`, distinct
+  ETags, cross-representation conditional `200`, exact visual-population
+  match, `Vary: Accept`, and no internal-envelope exposure;
+- verifier completion: `2026-10-01T02:25:11.854Z`.
+
+The `00:17` scheduled invocation arrived before the prior gate opened at
+`2026-10-01T00:17:35.578Z` and correctly returned `not-due`; the ordinary
+`02:17` invocation published the bundle. No manual refresh and no
+browser/on-demand provider request was used.
+
+Release rollback/restoration record:
+
+- rollback run / activated version:
+  `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
+- restoration run / restored version:
+  `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+Physical iOS Safari and Android Chrome were unavailable in the release
+environment; Chrome DPR/touch/visual-viewport evidence is not a physical-device
+claim. Broader orbital purpose/image expansion remains separately tracked and
+must not infer mission, operator, purpose, or imagery.
 
 ## Release path
 
@@ -136,8 +144,9 @@ The protected production workflow:
   checks, build, and Wrangler dry run;
 - publishes one Worker/Static Assets version under the shared
   `production-deployment` concurrency lock;
-- installs the protected relay bearer value as a Worker secret only for
-  `oci-private-relay`;
+- supplies the protected relay bearer value through a mode-600 temporary
+  Wrangler `--secrets-file` in the same exact-source deployment only for
+  `oci-private-relay`, then removes that file in an `always()` cleanup;
 - binds the exact VPC Service and never falls back to shared egress;
 - verifies exact index and worker bytes, release headers, static security/cache
   policy, aircraft status semantics, weather, Digitraffic REST/MQTT, PWA, and
@@ -151,8 +160,14 @@ The protected production workflow:
   immutable inventory, image dimensions/bytes/SHA-256, and Static Asset
   headers without contacting NASA;
 - when orbital is enabled, resolves one exact KV namespace, attaches one named
-  SQLite coordinator and Cron, validates the bootstrap, and smokes the fixed
-  catalog route without contacting CelesTrak from the browser request.
+  SQLite coordinator and Cron, validates the immutable schema-2 bootstrap, and
+  smokes the literal catalog route without contacting CelesTrak from the
+  browser request;
+- for the current dual contract, verifies default schema 1, fixed-Accept
+  schema 2, `Vary: Accept`, distinct representation ETags/conditional `304`s,
+  cross-representation `200`, both target validators, no internal-envelope
+  exposure, and current KV schema-1 freshness whenever schema 2 is served from
+  KV.
 
 Cloudflare credentials exist only in the protected `production` environment.
 No secret is copied into client assets or documentation.
@@ -163,7 +178,21 @@ Rollback requires exact current-main and target-source SHAs, a recorded
 Cloudflare version, target artifact and feature flags, ancestor verification,
 and the same serialized production lock. The current smoke policy rebuilds the
 target and remains compatible with releases that predate the vessel-photo
-manifest.
+manifest or the current orbital negotiation contract.
+
+Orbital smoke feature-detects target capabilities without statically
+dereferencing unavailable exports:
+
+- dual-representation targets run default schema 1 plus negotiated schema 2,
+  `Vary: Accept`, distinct ETags/cross-representation behavior, and both
+  validators;
+- schema-2-only targets such as the pre-negotiation base validate their own
+  single default representation and validator;
+- schema-1-only targets validate their own single default representation;
+- orbital-disabled targets validate `404`.
+
+This allows one exact rollback attempt and one exact restoration attempt
+without retrying a legitimate older contract or adding provider load.
 
 Historical proof:
 
@@ -178,6 +207,25 @@ Orbital compatibility proof:
   [36488117751](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488117751);
 - exact-current-main restoration of KV/coordinator/Cron/catalog and smoke:
   [36488245592](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488245592).
+
+Curated dual-representation proof:
+
+- predecessor source:
+  `f98252f8a22619c67006e4a7c231eebca430dae2`;
+- recorded predecessor Cloudflare version:
+  `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
+- target-aware rollback run and activated version:
+  `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
+- exact current-release restoration run and version:
+  `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+Restoration must serve the retained schema-2 KV bundle immediately without
+another CelesTrak refresh. The admitted bundle was retrieved at
+`2026-10-01T02:17:32.034Z`: schema 2 contained 462 records
+(`369 PAY`, `91 R/B`, `2 DEB`) with digest
+`ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`,
+and same-refresh schema 1 contained 156 records with digest
+`018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`.
 
 The pre-orbital rollback rebuilds exact target source/assets with an
 unreachable live coordinator export because Cloudflare cannot directly

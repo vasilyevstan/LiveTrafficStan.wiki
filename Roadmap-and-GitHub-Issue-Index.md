@@ -156,12 +156,14 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `96d67b6da3e395be79acff27b47ad6dee34de309`,
-Cloudflare version `3d6c692e-1a29-4fa4-bbee-2ab5545d9d57`. Canonical
-orbital-enrichment run `36627748051` passed with `oci-private-relay`, photos,
+application source `538edd25afa49f62c13e93745b322099f662791d`.
+Protected run
+[36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617)
+produced initial Cloudflare version
+`83b98933-a609-405e-b07c-3e4f4ded46e8` with `oci-private-relay`, photos,
 plausible routes, orbital KV/coordinator, and Cron enabled. The compatible
 relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. The public
-release header identifies the running source.
+release header identifies the running application source.
 
 ## Delivered modeled orbital tracking
 
@@ -188,9 +190,11 @@ release header identifies the running source.
 - The restored trigger was installed at `2026-09-28T21:46:41Z`; public checks
   through `2026-09-29T20:31:40.271Z`, after the next `20:17Z` schedule,
   remained on the exact validated bootstrap.
-- The Issue remains open only for physical iOS Safari, Android Chrome,
-  supported-device drag-FPS, and the first successful scheduled KV
-  publication.
+- The curated schema-2 browser release is deployed. The final admitted KV
+  publication and schema-2 -> predecessor -> schema-2 rollback/restoration
+  record remain represented below by explicit placeholders. Physical iOS
+  Safari, Android Chrome, and supported-device drag-FPS evidence remain
+  unavailable and are not claimed.
 - [#163 Optional globe projection](https://github.com/vasilyevstan/LiveTrafficStan/issues/163)
   remains a separate dependent workstream; Mercator remains the default.
 
@@ -214,10 +218,63 @@ release header identifies the running source.
   [#214](https://github.com/vasilyevstan/LiveTrafficStan/pull/214).
 - Exact-main validation `36626910897`, canonical production deployment
   `36627748051`, and cache-disabled desktop/mobile browser acceptance passed.
-- Distinct vessel/orbital category symbols remain separate in
-  [#210](https://github.com/vasilyevstan/LiveTrafficStan/issues/210), and
-  bounded catalog-expansion evaluation remains separate in
-  [#211](https://github.com/vasilyevstan/LiveTrafficStan/issues/211).
+- Distinct vessel symbols and curated catalog discovery are delivered in the
+  coordinated release below. Broader purpose/image expansion remains a
+  separate exact-identity reviewed workstream; no mission or image inference
+  is permitted.
+
+## Delivered curated orbital discovery and vessel silhouettes
+
+- [#210 Distinct map symbols](https://github.com/vasilyevstan/LiveTrafficStan/issues/210)
+  delivered nine source-truthful AIS silhouettes: generic, cargo, tanker,
+  passenger, fishing, exact type-52 tug/service, sailing, pleasure, and
+  high-speed. Deterministic 26 CSS px / DPR 1 checks measured maximum pairwise
+  IoU `0.74813`, minimum normalized symmetric difference `0.25187`, and a
+  5 CSS px minimum identity feature. The duplicate Traffic legend remains
+  intentionally absent.
+- [#211 Curated orbital discovery](https://github.com/vasilyevstan/LiveTrafficStan/issues/211)
+  delivered fixed `visual`, `stations`, `weather`, `gnss`, and `science`
+  groups; immutable schema-2 bootstrap `curated-2026-09-30-v1`; 462 records
+  (`369 PAY`, `91 R/B`, `2 DEB`); 239,460 normalized bytes; canonical digest
+  `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`;
+  and file SHA-256
+  `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`.
+- The literal `/api/orbits/catalog` route defaults to the newest valid schema
+  1 and returns schema 2 only for the fixed vendor `Accept`. Distinct weak
+  ETags/conditional `304`s, `Vary: Accept`, cross-representation `200`, one
+  atomic same-refresh bundle, retained v1 KV/assets, one final KV write, and
+  zero browser CelesTrak requests preserve predecessor compatibility.
+- Raw settled zoom tiers are `<2`: 192, `2..<4`: 384, and `>=4`: all matching
+  safe positions up to 512. Complete local Catalog discovery supports exact
+  name/NORAD/designator query, exact type/group filters, deterministic ranking,
+  20-row paging, unavailable-position rows, selected exceptions, truthful
+  current/prediction counts, one MapLibre instance, one orbital worker, and
+  the existing Operations More body as the sole vertical scroll owner.
+- Production Chrome 154 acceptance passed 27/27 checks: zero startup catalog
+  requests, one negotiated same-origin request, modeled population 450 with
+  192/384/450 shown across the tiers, all 24 pages, selected-exception NORAD
+  `23802` without camera movement, unavailable NORAD `69123`, style
+  restoration, 390x844/390x568 reachability and trusted touch, and independent
+  aircraft/marine operation.
+- Unchanged-tree performance measured search p95 `1.9 ms` desktop / `5.6 ms`
+  at 4x CPU, filter p95 `1.5 / 6.8 ms`, position tick `3.1 ms`, prediction
+  `478.7 ms`, latest acknowledgement `15.7 ms`, zero tasks over 50 ms, and a
+  602.74-second bounded one-map/one-worker soak.
+- Delivery PRs:
+  [#231](https://github.com/vasilyevstan/LiveTrafficStan/pull/231),
+  [#232](https://github.com/vasilyevstan/LiveTrafficStan/pull/232),
+  [#233](https://github.com/vasilyevstan/LiveTrafficStan/pull/233),
+  [#234](https://github.com/vasilyevstan/LiveTrafficStan/pull/234), and
+  [#235](https://github.com/vasilyevstan/LiveTrafficStan/pull/235).
+- Final operational record:
+  ordinary retrieval `2026-10-01T02:17:32.034Z`; schema 2 from `kv`,
+  462 records (`369 PAY`, `91 R/B`, `2 DEB`), digest
+  `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;
+  same-refresh schema 1 from `kv`, 156 records, digest
+  `018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`;
+  verifier checks passed at `2026-10-01T02:25:11.854Z`;
+  rollback `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`,
+  restoration `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
 
 ## Delivered private aircraft recovery
 

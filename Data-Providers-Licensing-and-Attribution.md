@@ -176,16 +176,34 @@ The application does not claim:
 
 ## Modeled orbital objects: CelesTrak
 
-Production uses only the fixed CelesTrak `visual` GP/OMM and matching SATCAT
-JSON feeds. GP/OMM supplies propagation elements; SATCAT supplies exact public
-catalog type. LiveTrafficStan never infers payload, rocket body, debris, or
-unknown from a name or orbit.
+Production uses only the fixed ordered CelesTrak `visual`, `stations`,
+`weather`, `gnss`, and `science` GP/OMM and SATCAT JSON pairs. GP/OMM supplies
+propagation elements; SATCAT supplies exact public catalog type.
+LiveTrafficStan never infers payload, rocket body, debris, unknown, mission,
+operator, purpose, or imagery from a name, orbit, launch family, source group,
+or neighboring record.
 
-Browsers do not contact CelesTrak. One protected two-hour scheduler validates
-and joins both complete feeds, then atomically publishes a versioned
-same-origin snapshot. The browser uses pinned `satellite.js` 7.1.0 SGP4 to
-model positions. No viewport, Home, geolocation, selection, cookie, or browser
-credential is sent to the provider.
+The immutable schema-2 bootstrap contains 462 unique records (`369 PAY`,
+`91 R/B`, `2 DEB`) in 239,460 normalized bytes. Its canonical digest is
+`5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`;
+file SHA-256 is
+`9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`.
+Every group must validate and join completely before the strict NORAD-ID union
+is published. Identity/type conflict or equal-epoch propagation conflict
+rejects the complete refresh.
+
+Browsers do not contact or trigger CelesTrak. One protected two-hour scheduler
+builds the public schema-2 curated snapshot and an exact public schema-1 visual
+snapshot from the already-fetched validated visual pair, then writes both in
+one private atomic publication bundle. The literal same-origin
+`GET /api/orbits/catalog` defaults to schema 1 for predecessor clients; only
+the fixed
+`Accept: application/vnd.livetrafficstan.orbital-catalog+json;version=2`
+receives schema 2. Public bodies remain their own schemas, carry distinct
+ETags/conditional `304`s and `Vary: Accept`, and never expose the internal
+bundle. The browser uses pinned `satellite.js` 7.1.0 SGP4 to model positions.
+No viewport, Home, geolocation, selection, cookie, or browser credential is
+sent to the provider.
 
 CelesTrak publishes a public nonprofit orbital-data service but does not
 publish a conventional formal license covering every downstream caching and
@@ -197,6 +215,10 @@ adding a fallback.
 Visible wording must distinguish modeled orbital elements from live telemetry,
 observations, optical visibility, powered ascent, reentry, impact,
 conjunction, and hazard claims.
+
+The five source groups define bounded catalog membership, not purpose or
+operational status. Broader purpose/image expansion remains a separate
+exact-identity reviewed workstream.
 
 ## Selected orbital purpose and images: reviewed NASA context
 

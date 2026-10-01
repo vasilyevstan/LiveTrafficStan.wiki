@@ -70,6 +70,12 @@ ordinary traffic in large state circles:
 - the selected-object halo is neutral rather than another motion/altitude
   signal.
 
+At the minimum 26 CSS px / DPR 1 rendered size, deterministic pairwise
+morphology checks measured maximum IoU `0.74813`, minimum normalized symmetric
+difference `0.25187`, and a 5 CSS px minimum identity feature. These are
+source-truthful category symbols, not exact hull depictions. The duplicate
+Traffic legend remains intentionally absent.
+
 On fine pointers, hover shows a small summary from normalized data already in
 memory. Aircraft use callsign, provider-reported type, and
 registration/ICAO24 fallback. Vessels use name, MMSI-derived flag when known,
@@ -141,10 +147,11 @@ make no weather request.
 
 ## Selection and mobile interaction
 
-Traffic exact hits come first. A completed single-touch miss may use an 8
-CSS-pixel box only when exactly one currently eligible application ID remains.
-Clusters are handled separately; weather, airport, and port context follows
-traffic in deterministic order.
+Traffic and traffic-cluster exact hits come first. Orbital points come next;
+weather, airport, and port context follows in deterministic order. A completed
+single-touch traffic miss may use an 8 CSS-pixel box only when exactly one
+currently eligible application ID remains. Rank-hidden orbital objects are
+not eligible for picking.
 
 Selecting an eligible aircraft or vessel preserves its marker icon, scale,
 heading, selected halo, stale state, identity, details, and observed trail
@@ -162,7 +169,8 @@ V1.6.0 uses two task-based surfaces:
 - secondary controls live under native **More** disclosures with shared
   ownership, so opening one closes the other;
 - Operations More separates Layers, Find, Context, Orbits, and Sources into
-  session-only views without remounting controlled content;
+  session-only views without remounting controlled content; Orbits itself has
+  Nearby and Catalog views without another disclosure;
 - active HISTORY playback and one urgent recovery action remain outside closed
   disclosures;
 - typed search state survives disclosure switching.
@@ -170,11 +178,11 @@ V1.6.0 uses two task-based surfaces:
 At desktop, 390x844, 390x568, and a 315x517-class view, each collapsed panel
 needs no internal scroll and remains within 112 CSS px. The combined expanded
 stack is capped at 58% of the current visual viewport. The open More body is
-the only vertical scroll owner; bounded result lists, including ORBITS, expand
-inside it instead of creating nested scroll areas. The task selector scrolls
-away so the final result remains topmost and actionable. A real map strip
-remains unobscured for touch drag while controls and attribution stay
-reachable.
+the only vertical scroll owner; result lists, including unbounded
+`.orbital-results` and 20-row Catalog pages, expand inside it instead of
+creating nested scroll areas. The task selector scrolls away so the final
+result remains topmost and actionable. A real map strip remains unobscured for
+touch drag while controls and attribution stay reachable.
 
 Selected details derive country/allocation locally from the existing ICAO24 or
 ordinary MMSI. The lookup is bundled and creates no request, cache, loading
@@ -192,16 +200,17 @@ sub-dwell states show no real-photo substitute.
 ## Modeled orbital layer
 
 ORBITS is a default-off primary Operations toggle beside **AIRCRAFT** and
-**SHIPS**. Its detailed list and attribution remain under
-**Operations -> More**. It keeps its own selected NORAD ID, status, crossing
-results, and predicted track outside live traffic.
+**SHIPS**. Its Nearby/Catalog views and attribution remain under
+**Operations -> More -> Orbits**. It keeps catalog, modeled positions,
+selection, status, crossing results, and predicted track outside live traffic.
 
 When enabled, the collapsed Operations panel keeps a compact summary visible.
-A local view can report **ORBITS · 0 IN VIEW · 1 PASS ≤90M** even while the
-detailed list is closed. **VIEW** opens the existing disclosure and focuses
-the first modeled-object result, or the already-visible ORBITS toggle when no
-result exists, without fetching again, selecting automatically, or moving the
-camera.
+A world tier can report **ORBITS - 192 SHOWN / 450 MODELED** while a local
+state separately reports matching shown, in-map, pass, hidden, unavailable,
+and selected-exception counts. **VIEW** opens the existing disclosure and
+focuses the first relevant modeled-object result, or the already-visible
+ORBITS toggle when no result exists, without fetching again, selecting
+automatically, or moving the camera.
 
 The wider upper-left status panel mirrors the compact summary and changes the
 eligible enabled subtitle to **Visible traffic and orbital area**. Traffic
@@ -209,11 +218,35 @@ health remains aircraft/marine-only. The duplicate visual clause is excluded
 from the status panel's ARIA live announcement, and compact mobile layouts
 retain the primary toggle/summary while hiding the provider-detail row.
 
-For a safe local view, results distinguish modeled objects currently over the
-map from the first predicted sub-satellite ground-track crossing in the next
-90 minutes. A selected object receives one bounded 15-minute track. At
-whole-world view, all valid current subpoints are already in view, so the UI
-does not manufacture a useful future-crossing rank.
+All safe current positions remain in one persistent application-owned GeoJSON
+source. Exact type/source-group filters, raw settled zoom, and selection are
+local layer-filter/selectable-ID policy:
+
+- raw zoom below 2: at most 192 matching safe positions;
+- raw zoom 2 through below 4: at most 384;
+- raw zoom 4 and above: every matching safe position through 512;
+- one exact safe selection outside the tier or filters: a textual selected
+  exception while map display is available.
+
+The rounded camera remains only for sharing/privacy. Before a settled raw zoom
+exists, map display and SHOWN counts are unavailable. Stable schema-2
+`displayOrder` is the only tier rank.
+
+Nearby distinguishes current matching objects in the valid viewport from the
+first predicted sub-satellite ground-track crossing in the next 90 minutes. A
+selected object receives one bounded 15-minute track. Current
+catalog/modeled/footprint/shown counts come from one position revision and do
+not wait for prediction. Only the future-crossing count depends on prediction
+readiness.
+
+Catalog searches the complete validated snapshot by normalized name, canonical
+NORAD ID, or international designator. Exact type and source-group filters,
+deterministic exact/prefix/substring ranking, 20-row paging, truthful ranges,
+and Previous/Next remain local. Text query changes only the list; type/group
+filters also change local map eligibility and one coalesced prediction.
+Positionless records remain searchable as **Position unavailable**; an empty
+designator renders **Designator unavailable**. Selection never moves the
+camera.
 
 Selected Hubble NORAD `20580` and ISS NORAD `25544` details can additionally
 show a short reviewed NASA-sourced purpose, one validated same-origin NASA
@@ -223,9 +256,9 @@ as well as NORAD ID. Every other object shows explicit purpose/image
 unavailable text. Purpose and imagery never change modeled coordinates,
 crossings, selected track, catalog freshness, provider state, or camera.
 
-The explicit whole-world share view is:
+The explicit whole-world share view for this release is:
 
-<https://livetrafficstan.syntal.workers.dev/?release=18082a1e#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=538edd25#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital
@@ -233,8 +266,10 @@ objects remain modeled. Invalid or world-spanning local geometry suppresses
 crossing calculation without hiding otherwise valid current orbital points.
 
 Traffic and traffic clusters keep click/touch priority. Orbital selection does
-not move the camera. Theme changes, settled camera movement, resize, and
-ordinary propagation ticks retain selection; hiding ORBITS, HISTORY, committed
+not move the camera. Theme changes restore complete orbital source data, shown
+filters, four type images, visibility, selection/highlight, and track without
+fetching or rebuilding the map. Settled camera movement, resize, and ordinary
+propagation ticks retain selection; hiding ORBITS, HISTORY, committed
 navigation, expiry, or another mutually exclusive selection clears it.
 
 The optional globe remains separate. Current production uses the same single

@@ -1,255 +1,365 @@
 # Orbital Tracking
 
-## Current production status
+## Scope and current production
 
-LiveTrafficStan production includes a default-off **ORBITS** layer:
+Issue
+[#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162)
+established the default-off **ORBITS** layer. Issue
+[#211](https://github.com/vasilyevstan/LiveTrafficStan/issues/211)
+expands it to a curated multi-group catalog, deterministic zoom tiers,
+complete local discovery, predecessor-compatible schema negotiation, and
+measured 512-record performance.
 
-<https://livetrafficstan.syntal.workers.dev/?release=18082a1e#v=1&orbits=1>
+The current exact application release is
+[`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d),
+deployed by protected run
+[36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617)
+as initial Cloudflare version
+`83b98933-a609-405e-b07c-3e4f4ded46e8`. It uses KV namespace
+`59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
 
-It models a bounded 156-object CelesTrak `visual` catalog containing payloads,
-cataloged rocket bodies, debris, and unknown objects. These are propagated
-positions from orbital elements, not live telemetry or observations.
+Coordinated delivery used:
 
-Current application identity:
+- [#231](https://github.com/vasilyevstan/LiveTrafficStan/pull/231) for the
+  nine vessel silhouettes;
+- [#232](https://github.com/vasilyevstan/LiveTrafficStan/pull/232) for the
+  schema-2 source contract and compatibility bundle;
+- [#233](https://github.com/vasilyevstan/LiveTrafficStan/pull/233) for the
+  browser controller, worker, map, and discovery surface;
+- [#234](https://github.com/vasilyevstan/LiveTrafficStan/pull/234) for ancestry
+  synchronization;
+- [#235](https://github.com/vasilyevstan/LiveTrafficStan/pull/235) for release.
 
-- application source:
-  [`18082a1e`](https://github.com/vasilyevstan/LiveTrafficStan/commit/18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8);
-- exact merged-`main` validation:
-  [36641143297](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36641143297);
-- canonical deployment:
-  [36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309);
-- Cloudflare version: `fea1642f-8b45-4801-89ae-d2a9dca554a6`;
-- client asset: `assets/index-8clesHre.js`;
-- deployed `index.html` SHA-256:
-  `8f7da07d43d096de68adde373597d3f337ff46ec07557e429977cfa114bc16b1`;
-- KV namespace: `59178d55418247c4bab473b52a5dc07d`;
-- Cron: `17 */2 * * *`;
-- schema: `1`;
-- activation record count: `156`;
-- current bootstrap digest:
-  `f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`;
-- current bootstrap retrieval time: `2026-09-29T18:52:12.000Z`;
-- stable weak validator:
-  `W/"f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d"`.
-- enrichment manifest: `2026-09-29-v1`, two exact-NORAD records, two
-  immutable NASA JPEGs, `95,457` total bytes.
+Orbital objects remain modeled context, not traffic observations:
 
-The protected deployment and full smoke passed. The first exact-source
-orbital-enrichment deployment
-[36627068064](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36627068064)
-successfully deployed version `7b1233c9-3461-440b-ac5f-1d30b02c0525`; the
-application, orbital route, and enrichment assets were healthy, but smoke
-found the recurrent private-relay guest/network outage through aircraft HTTP
-`502`. A supported OCI diagnostic reboot moved the unchanged instance through
-`STOPPING`, `STARTING`, and `RUNNING`. Bounded probes recovered to real ADSB
-JSON, and the canonical rerun above passed without an application rollback,
-provider change, privacy change, or source change.
+- exact type comes only from CelesTrak SATCAT;
+- latitude, longitude, altitude, and velocity are propagated from GP/OMM
+  elements with pinned `satellite.js` 7.1.0 SGP4;
+- no point is live telemetry or an optical observation;
+- a ground-track crossing does not prove illumination or naked-eye visibility;
+- powered ascent, reentry, impact, conjunction, hazard, and operational status
+  are outside this feature.
 
-Publication recovery source
-[`7899c992`](https://github.com/vasilyevstan/LiveTrafficStan/commit/7899c99212f01bb56489033fc9cd442178df7ea0)
-deployed in
-[36616140867](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36616140867)
-with the stable project identity, independent coordinator schema, reviewed
-`v2` coordinator, and the current fresh bootstrap. The route still returned
-`X-LiveTrafficStan-Orbital-Source: bootstrap` at
-`2026-09-29T20:31:40.271Z`, after the next `20:17Z` schedule; the first
-successful scheduled KV publication remains open in
-[#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162).
+## Curated source contract
 
-## What the layer means
+Schema/source-contract 2 uses the fixed ordered CelesTrak groups:
 
-- **Payload**, **Rocket body**, **Debris**, and **Unknown** come only from
-  CelesTrak SATCAT `OBJECT_TYPE`.
-- The four classes use satellite, spent-stage, fragment, and unknown-object
-  symbols rather than color-only dots. The generated profiles communicate
-  catalog class only, not an exact spacecraft shape.
-- Current latitude, longitude, altitude, and velocity are modeled locally with
-  pinned `satellite.js` 7.1.0 SGP4.
-- A local view can list objects currently over the map and the first modeled
-  sub-satellite ground-track crossing in the next 90 minutes.
-- A selected object receives one bounded 15-minute predicted ground track.
-- A whole-world view lists all valid current modeled subpoints instead of
-  inventing a useful future-crossing rank.
+1. `visual`
+2. `stations`
+3. `weather`
+4. `gnss`
+5. `science`
 
-A ground-track crossing does not prove illumination, naked-eye visibility,
-operational status, powered ascent, reentry, impact, conjunction, or hazard.
+The immutable bootstrap
+`/orbital-data/curated-2026-09-30-v1/catalog.json` contains 462 unique records:
+
+- `369 PAY`;
+- `91 R/B`;
+- `2 DEB`;
+- 239,460 normalized bytes;
+- canonical digest
+  `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`;
+- file SHA-256
+  `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`.
+
+All five GP/SATCAT group pairs must validate independently before one strict
+NORAD-ID union is built. Identity and SATCAT type must agree across groups.
+Newest valid OMM epoch wins; an equal-epoch propagation conflict rejects the
+complete refresh. Public records stay numerically ordered by NORAD ID.
+`displayOrder` is derived only from reviewed group order plus numeric NORAD ID
+and is the sole rank used by map tiers.
+
+## Same-route predecessor compatibility
+
+The public route remains literally:
+
+```text
+GET /api/orbits/catalog
+```
+
+It has no endpoint override, query version, or browser-selected provider.
+
+- A default or predecessor request receives the newest valid public schema-1
+  visual snapshot.
+- The new client sends exactly:
+  `Accept: application/vnd.livetrafficstan.orbital-catalog+json;version=2`.
+- Only that fixed, non-user-derived media type receives public schema 2.
+- Both representations return `Vary: Accept`.
+- Each representation has its own weak digest ETag and conditional `304`.
+- Supplying the other representation's ETag returns `200`, never a false
+  cross-representation `304`.
+- The private publication envelope is never exposed.
+
+One admitted refresh performs the ten fixed sequential GP/SATCAT reads. The
+validated visual pair produces the exact public schema-1 member before a newer
+cross-group winner can replace its propagation fields. That member and the
+canonical public schema-2 snapshot are stored together in one internal
+publication-version-1 bundle and written once to
+`orbital:catalog:v2:curated-v1`. The internal bundle version is independent
+from both public schemas and coordinator state.
+
+The retained `orbital:catalog:v1` value is never rewritten. Immutable
+`/orbital-data/v1/visual-catalog.json` and
+`/orbital-data/v2/visual-catalog.json` remain read-only compatibility and
+rollback candidates. Default requests choose the newest valid schema-1
+candidate among the current bundle, retained v1 KV, and both immutable assets.
+Equal newest retrieval times with different digests fail closed. Failed KV
+publication leaves both previous public representations intact.
+
+Browser requests never start CelesTrak work. The protected Cron and named
+SQLite Durable Object own cadence, in-progress state, provider
+`Retry-After`, and terminal-block state. A scheduled event arriving seconds
+before the exact two-hour gate may truthfully return `not-due`; the next later
+event remains eligible.
+
+## User experience and truthful counts
+
+**ORBITS** remains a default-off primary Operations toggle beside
+**AIRCRAFT** and **SHIPS**. The collapsed panel keeps the primary summary and
+**VIEW** action visible. **VIEW** opens the existing Operations More
+disclosure and the Orbits task without creating another disclosure, fetching,
+selecting an object, or moving the camera.
+
+Orbits has separate **Nearby** and **Catalog** views:
+
+- **Nearby** lists current in-map objects first, then future crossings ordered
+  by first approximate crossing time, with at most 20 detailed rows and a
+  truthful total.
+- **Catalog** searches the complete validated snapshot, not only current map
+  positions.
+- Operations More remains the only vertical scroll owner.
+- `.orbital-results` stays unbounded with visible overflow; 20-row pages expand
+  inside the outer region.
+
+The state keeps these counts distinct:
+
+- `catalogCount`;
+- `acceptedCount`;
+- `modeledNowCount`;
+- `catalogMatchCount`;
+- `modeledMatchCount`;
+- `inFootprintCount`, or unavailable for unsafe geometry;
+- `shownInFootprintCount`;
+- `futureCrossingCount`;
+- `listedRowCount`.
+
+Current modeled, footprint, and shown counts come from one current safe-position
+revision and the current settled viewport. A pending prediction can delay only
+`futureCrossingCount`; it cannot suppress current footprint counts. Compact
+wording such as **ORBITS - 192 SHOWN / 450 MODELED** cannot report more shown
+than modeled or imply that every shown world-tier object is inside a smaller
+local footprint.
+
+Successful empty, text-filtered empty, exact-filtered empty, zoom-hidden,
+no-safe-position, map-unavailable, provider-unavailable, expired, offline, and
+HISTORY-paused states remain distinct.
+
+## Raw settled zoom tiers
+
+The complete persistent `orbital-modeled-points` GeoJSON source contains every
+safe current modeled position. The existing symbol-layer filter and matching
+selectable-ID set apply exact filters and raw settled zoom locally:
+
+- `map.getZoom() < 2`: at most 192 matching safe positions;
+- `2 <= map.getZoom() < 4`: at most 384;
+- `map.getZoom() >= 4`: all matching safe positions through the 512-record
+  contract cap.
+
+The rounded camera remains only for sharing and privacy. Tier boundaries use
+the exact settled raw zoom. Before one exists, map display/counts are
+unavailable; the app never substitutes zoom 0 or claims SHOWN.
+
+One exact safe selected object outside the current tier or exact filters stays
+rendered as **Selected exception** while map display is available. If the
+object matches the filters but falls outside the tier, it is one matching
+shown exception and reduces the actual hidden count. If it fails an exact
+filter, matching SHOWN/MODELED/IN MAP counts remain unchanged and the
+exception is reported separately. Rank-hidden objects cannot be picked.
+
+Selecting a discoverable object never moves or fits the camera. If no settled
+raw zoom exists, selected details state **Map display unavailable; no settled
+map zoom is available** before any subset or exception wording.
+
+## Complete local discovery
+
+Catalog query is limited to 64 characters and matches:
+
+- normalized object name;
+- canonical NORAD catalog ID;
+- international designator.
+
+Ranking is deterministic: exact, prefix, substring, `displayOrder`, normalized
+name, then numeric NORAD ID. There is no fuzzy matching, punctuation stripping,
+purpose/mission inference, search bias, network request, persistence, or URL
+state.
+
+Exact filters are:
+
+- type: All, Payload, Rocket body, Debris, Unknown;
+- source group: All, Visual, Stations, Weather, GNSS, Science.
+
+Text changes only the list. Type and source-group changes also alter local map
+eligibility and coalesce one latest prediction request, but never fetch,
+recreate provider controllers, reset cadence, or reconnect aircraft/marine.
+
+Catalog uses 20 rows per page with truthful ranges and Previous/Next. Keyboard
+focus is retained across paging, details Close returns to the originating row,
+and Escape/collapse returns to a visible owner. An object without a safe
+current position remains searchable as **Position unavailable** and cannot be
+selected. An empty source designator remains valid unavailable data and is
+rendered as **Designator unavailable**.
+
+## Worker and map lifecycle
+
+The browser creates one dedicated module worker only after explicit enable and
+complete schema-2 validation. It:
+
+- prepares SGP4 records once per accepted snapshot;
+- publishes valid current positions at most once per second;
+- keeps one prediction in flight plus only the latest desired
+  view/selection/filter request;
+- yields every eight objects so obsolete work can be replaced;
+- acknowledges latest prediction start and fences obsolete catalog, position,
+  prediction, and error messages;
+- terminates for layer-off, hidden page, HISTORY, hard expiry, or unmount.
+
+Camera, zoom, search, filters, selection, theme, style, ordinary hide/show,
+and responsive resize do not refetch the catalog or reset the two-hour
+boundary.
+
+The map keeps one MapLibre instance and three persistent GeoJSON sources:
+
+- complete safe current positions;
+- selected highlight;
+- selected predicted track.
+
+Theme/style replacement reinstalls complete data, shown-ID filters, visibility,
+all four type images, selection/highlight, track, and camera. Traffic and
+traffic clusters keep picking priority; orbital points come next; weather,
+airports, and ports follow. No DOM markers or second canvas are created.
 
 ## Reviewed purpose and image context
 
-Manifest `2026-09-29-v1` adds authoritative selected-object context for
-exactly two reviewed catalog identities:
+Manifest `2026-09-29-v1` remains deliberately narrow:
 
 | NORAD ID | Required current identity | Purpose | Image |
 | --- | --- | --- | --- |
-| `20580` | `HST`, `1990-037B`, `PAY` | Space-based astronomical observatory | NASA photograph `s125e011615`, 437x640 |
-| `25544` | `ISS (ZARYA)`, `1998-067A`, `PAY` | Crewed microgravity science laboratory | NASA photograph `s132e012212`, 640x425 |
+| `20580` | `HST`, `1990-037B`, `PAY` | Space-based astronomical observatory | NASA photograph `s125e011615` |
+| `25544` | `ISS (ZARYA)`, `1998-067A`, `PAY` | Crewed microgravity science laboratory | NASA photograph `s132e012212` |
 
-The lookup requires the canonical NORAD ID, current CelesTrak name,
-international designator, and exact SATCAT type. It is additionally fenced by
-the current feature ID, catalog snapshot digest, and manifest version. A
-rename, redesignation, type change, missing record, duplicate, or stale
-selection fails closed.
+Matching requires exact current NORAD ID, name, international designator, and
+SATCAT type, then remains fenced by feature ID, snapshot digest, manifest
+version, and selection revision. Purpose is a short paraphrase of the cited
+NASA mission source. The application never infers mission, operator, owner,
+payload purpose, stage purpose, or imagery from name, orbit, launch family,
+source group, or neighboring records.
 
-Purpose is a short paraphrase of the cited NASA mission source. It is never
-inferred from object name, owner, launch family, orbit, catalog group, or
-neighboring records. Every rocket body, debris record, and other unreviewed
-payload shows an explicit purpose/image-unavailable fallback; the app never
-substitutes a generic rocket, satellite, mission, or stock image.
+Purpose text is request-free. One immutable same-origin image is requested
+only after exact selection, with credentials/referrer omitted, redirects
+rejected, a five-second deadline, streamed byte caps, exact media type/length,
+and SHA-256 validation before a session Blob URL is created. A later tooltip
+may reuse that fulfilled URL but cannot fetch. Failure remains terminal for the
+tab. Every unreviewed object shows explicit purpose/image unavailable text; no
+generic spacecraft or rocket picture is substituted.
 
-The two photographs are byte-for-byte copies of reviewed NASA Image and Video
-Library JPEG alternates under immutable same-origin paths. The UI keeps
-**Photo: NASA**, the exact source link, usage-policy link, and no-endorsement
-caveat visible. NASA content is generally not subject to copyright in the
-United States, but NASA identifiers and insignia remain protected and are not
-used as LiveTrafficStan branding.
+Broader purpose/image expansion remains separately tracked and is not part of
+the curated catalog release.
 
-Purpose labels require no request. An image is fetched only after exact
-selection, with credentials and referrer omitted, redirects rejected, a
-five-second deadline, exact media type/byte count, and SHA-256 validation.
-Only then does the application create a session Blob URL. Details and later
-tooltips share that validated URL; hover, theme, re-selection, and camera
-movement cannot request an image. Failure is terminal for the running tab, and
-obsolete work is aborted.
+## Production acceptance and performance
 
-## User experience
+Fresh exact-release Chrome `154.0.8037.59` acceptance passed 27/27 checks:
 
-ORBITS appears in the primary **Operations** row beside **AIRCRAFT** and
-**SHIPS**. It still starts off unless a remembered preference or `orbits=1`
-share fragment enables it. The detailed result list and attribution remain
-under **Operations -> More**.
-
-After enable, the collapsed Operations panel remains explicit even when no
-modeled point is currently overhead. A local example is
-**ORBITS · 0 IN VIEW · 1 PASS ≤90M**. **VIEW** opens the existing More
-disclosure and moves keyboard focus to the first modeled-object result, or
-back to the already-visible ORBITS toggle when no result exists. It does not
-fetch again, select an object, or move the camera.
-
-On wider layouts the upper-left status panel mirrors the same compact ORBITS
-summary and labels an eligible enabled view **Visible traffic and orbital
-area**. `LIVE`, `PARTIAL`, and `OFFLINE` continue to describe only aircraft
-and marine providers. The mirrored orbital clause is visual context rather
-than a second ARIA live announcement. Compact mobile layouts keep provider
-detail text hidden while retaining the primary ORBITS toggle and summary.
-
-The control distinguishes:
-
-- disabled;
-- loading;
-- current modeled data;
-- refreshing while retaining a complete snapshot;
-- stale;
-- offline;
-- unavailable or expired;
-- invalid device clock;
-- page-hidden pause;
-- HISTORY pause;
-- a complete catalog with no currently valid propagated positions.
-
-Selection is separate from aircraft, vessels, weather, airports, and ports.
-Traffic keeps click/touch priority. Selecting an orbital object does not move
-or fit the camera. Hiding ORBITS, HISTORY, committed navigation, expiry, or a
-different mutually exclusive selection clears orbital details and track.
-
-At wide views, aircraft and ships may pause under their unchanged 100 km query
-limit while modeled orbital objects remain available.
-
-## Acquisition and privacy boundary
-
-Browsers never contact CelesTrak. The protected Cloudflare path is:
-
-```text
-Cron, at most once every two hours
-  -> one named SQLite Durable Object cadence coordinator
-  -> fixed CelesTrak visual GP/OMM JSON
-  -> fixed matching SATCAT JSON
-  -> strict complete join and validation
-  -> one atomic Workers KV snapshot
-  -> GET /api/orbits/catalog
-  -> dedicated browser SGP4 worker
-```
-
-No viewport, Home, geolocation, selected object, cookie, authorization, or
-arbitrary browser header reaches CelesTrak. Camera, theme, selection, details,
-and layer interactions cannot start provider work.
-
-Failed, partial, malformed, oversized, or mismatched refreshes never replace
-the last complete snapshot. Redirects, `403`, and `404` block further
-acquisition for operator review. `429` and readable `5xx Retry-After` guidance
-delay later scheduled work without immediate retry or provider fallback.
-
-## Browser and rollback evidence
-
-Fresh-profile production acceptance proved:
-
-- zero catalog requests before explicit enable;
-- one same-origin catalog request after enable;
+- zero catalog requests before ORBITS enable;
+- exactly one fixed negotiated same-origin request afterward;
 - zero browser CelesTrak requests;
-- exactly one primary ORBITS toggle and no duplicate under **More**;
-- matching Operations and upper-left ORBITS summaries;
-- **VIEW** focus on the current first result without another request,
-  selection, or camera movement;
-- one unchanged MapLibre canvas;
-- one symbol layer driven by the feature `markerIcon`, all four orbital images
-  installed in both themes, 156 whole-world source features, and recognizable
-  payload/rocket-body profiles rather than circles;
-- a live desktop status of `LIVE / 4 aircraft / 33 ships shown`, with all four
-  aircraft visibly rendered alongside the modeled layer;
-- current time-dependent summaries such as
-  **ORBITS · 0 IN VIEW · 3 PASSES ≤90M** at desktop and later lower pass
-  counts as the anchored time/view changed;
-- zero enrichment-image requests before selection;
-- exactly one uncached same-origin validated fetch each for Hubble and ISS;
-- one identical validated ISS Blob URL in selected details and its later
-  compact tooltip, with no hover, theme, or re-selection fetch;
-- Hubble and ISS purpose text fenced correctly through A-to-B-to-A selection;
-- NORAD `733`, an exact `R/B` record, retained the truthful no-purpose/no-image
-  fallback and made no image request;
-- a forced image failure remained terminal for the tab and did not retry;
-- deterministic tests and the clean local production build separately covered
-  **0 IN VIEW · 1 PASS ≤90M** and focus on COSMOS 2550 / NORAD 48865;
-- exact A-to-B-to-A selection with no stale details;
-- selection retained through Dark style rehydration without a refetch;
-- a measured 16 px separation between status and controls at 1024, 900, and
-  761 CSS pixels;
-- 390x844, 390x568, and 315x517-class controls within the visual-viewport
-  disclosure budget, without horizontal overflow and with attribution visible;
-- selected ISS details measured 303.83 px high with a 159.98 px image at
-  390x844, and 115 px high with an 87.98 px image at 390x568; both reached the
-  exact scroll maximum while retaining source, rights, and map attribution;
-- all 20 bounded results in the one Operations More scroll region, with no
-  nested orbital-list overflow; touch, wheel, Page Down, and 25 Tab steps each
-  reached the topmost final result;
-- exact stack measurements of 489.515625 px against 489.52 px at 390x844 and
-  329.4375 px against 329.44 px at 390x568, plus 299.859375 px against
-  299.86 px with an 844 px layout / 517 px visual viewport;
-- compact expanded attribution without duplicate custom OpenFreeMap or
-  CelesTrak entries;
-- no runtime exception and no four-times-throttled 60-second orbital-idle task
-  over 50 ms.
+- public schema/source contract 2, catalog `celestrak-curated-v1`, 462 records,
+  canonical bootstrap digest
+  `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`,
+  and no exposed internal envelope;
+- one MapLibre canvas and one active orbital worker;
+- 450 safe modeled positions: 192 shown at raw zoom 1.5, 384 at zoom 3, and
+  all 450 at zoom 4.5;
+- all 24 Catalog pages, exact name/NORAD/designator query, exact type/group
+  filters, and unavailable NORAD `69123`;
+- rank-hidden NORAD `23802` shown as one selected exception without camera
+  movement, with origin-row focus restored after Close;
+- Light-to-Dark style restoration preserving all 450 source features, 193
+  shown IDs, highlight, selection, and request count;
+- 390x844 and 390x568 final-row and attribution reachability by wheel,
+  Page Down, Tab, and trusted touch, with no horizontal overflow and a trusted
+  map drag;
+- independent aircraft, marine REST, and marine MQTT operation, followed by a
+  truthful traffic pause at the intentionally ineligible world view;
+- no runtime exception, console/log error, critical HTTP failure, or network
+  failure.
 
-This evidence was repeated against production source `18082a1e...` at both
-390x844 and 390x568. Each run made one same-origin catalog request, contacted
-no browser CelesTrak endpoint, retained one canvas through A-to-B-to-A
-selection, Dark style restoration, hide/show, and touch movement, and kept
-attribution visible. The exact production route still served the complete
-schema-v1 156-record bootstrap with digest
-`f6183329084286f4fbb5cdfcea16e827e751569e7d5919d9e8222eadf95f017d`.
+The unchanged-tree hard-cap benchmark used 512 records and 501 safe current
+positions:
 
-Rollback run
-[36488117751](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36488117751)
-rebuilt exact pre-orbital source
-`3370dfe3f1cc2614feff894643ed865978ec7edc` with an unreachable live
-coordinator export, no orbital binding, and no Cron. The catalog route returned
-`404` with the target release and full target smoke passed. Restoration run
-`36488245592` restored the retained namespace, coordinator binding, Cron,
-catalog route, and complete production smoke.
+- catalog preparation: 19.4 ms;
+- search p95: 1.9 ms desktop / 5.6 ms at 4x CPU;
+- filter p95: 1.5 ms desktop / 6.8 ms at 4x CPU;
+- one-second position tick p95: 3.1 ms;
+- complete 90-minute prediction p95: 478.7 ms;
+- latest-request acknowledgement p95: 15.7 ms;
+- main-thread tasks over 50 ms: zero;
+- bounded soak: 602.74 seconds with one canvas, one active orbital worker, one
+  request, and bounded post-GC heap/listener/timer counts.
 
-Physical iOS Safari, Android Chrome, and supported-device drag-FPS evidence
-remain explicit outstanding criteria in
-[#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162). Optional
-globe projection remains separate in
-[#163](https://github.com/vasilyevstan/LiveTrafficStan/issues/163).
+Physical iOS Safari and Android Chrome were unavailable in the validation
+environment. Chrome DPR/touch/visual-viewport/CPU evidence is real Chrome
+evidence, but it is not a physical-device pass.
+
+## Final publication and rollback record
+
+The first ordinary atomic bundle was retrieved at
+`2026-10-01T02:17:32.034Z`:
+
+- schema 2 served from `kv` with 462 records
+  (`369 PAY`, `91 R/B`, `2 DEB`), digest
+  `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`,
+  and weak ETag
+  `W/"ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443"`;
+- same-refresh schema 1 served from `kv` with 156 records, digest
+  `018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`,
+  and weak ETag
+  `W/"018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5"`.
+
+Both representations reported the same retrieval instant, returned their own
+conditional `304`, used distinct ETags, returned cross-representation
+conditional `200`, carried `Vary: Accept`, and matched the exact visual
+population. The private publication envelope remained hidden. All verifier
+checks passed at `2026-10-01T02:25:11.854Z`.
+
+The `00:17` scheduled invocation aligned just before the prior admission gate
+opened at `2026-10-01T00:17:35.578Z` and correctly returned `not-due`. The
+ordinary `02:17` schedule produced the bundle. No manual refresh and no
+browser/on-demand provider request was used.
+
+The earlier namespace-preserving pre-orbital rehearsal remains recorded in
+runs `36488117751` and `36488245592`. The curated release additionally uses
+target-contract-aware smoke:
+
+- dual targets validate default schema 1, negotiated schema 2,
+  `Vary: Accept`, distinct ETags, cross-representation behavior, and both
+  validators;
+- schema-2-only and schema-1-only targets validate their own default
+  representation without dereferencing unavailable newer exports;
+- orbital-disabled targets validate the target `404`.
+
+The final schema-2 -> predecessor -> schema-2 proof will fill:
+
+- rollback run / activated version:
+  `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
+- restoration run / restored version:
+  `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+The predecessor source is
+`f98252f8a22619c67006e4a7c231eebca430dae2`, recorded as Cloudflare version
+`2891a8b4-8111-4d7c-be93-1d355ebdf289`. Rollback and restoration preserve KV,
+the named coordinator, exact target Cron state, exact-SHA smoke, and production
+serialization. They do not trigger an extra provider refresh to recover the
+retained schema-2 bundle.
 
 ## Licensing and attribution
 
@@ -265,9 +375,8 @@ software license does not replace or expand CelesTrak data rights.
 
 The two reviewed enrichment images follow NASA's Images and Media Usage
 Guidelines and remain outside the repository Apache-2.0 grant. The co-located
-asset notice records exact source IDs, URLs, retrieval hashes, dimensions,
-bytes, SHA-256 values, capture dates, modification status, requested credit,
-and the no-endorsement limitation.
+notice records exact source IDs, URLs, hashes, dimensions, byte counts, capture
+dates, modification status, requested credit, and no-endorsement limitation.
 
 Canonical detail:
 

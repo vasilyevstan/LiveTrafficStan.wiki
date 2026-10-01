@@ -21,6 +21,14 @@ provider category; altitude color uses explicit bands; motion uses the shared
 one-knot threshold. Unknown values use generic or neutral presentation rather
 than inference.
 
+The nine vessel classes passed deterministic morphology checks at the minimum
+26 CSS px / DPR 1 rendered size: maximum pairwise IoU `0.74813`, minimum
+normalized symmetric difference `0.25187`, and a 5 CSS px minimum identity
+feature. They remain source-truthful category silhouettes rather than exact
+hull drawings. The duplicate Traffic legend remains intentionally absent
+because shape, filters, tooltips, details, and status already carry the
+semantics.
+
 Ports, airports, weather, clusters, and live traffic are visually distinct.
 Static points and weather never imitate live traffic markers.
 
@@ -41,7 +49,8 @@ details lower left. At narrow widths:
 - each open More body is its single vertical scroll owner, with a visible thin
   scrollbar, stable gutter, touch panning, and no nested result-list scroll;
 - Operations More separates Layers, Find, Context, Orbits, and Sources into
-  session-only views, and its selector scrolls away instead of covering the
+  session-only views; Orbits has separate Nearby and Catalog views without a
+  nested disclosure, and the selector scrolls away instead of covering the
   final result;
 - an unobscured map strip remains available for real touch drag;
 - 390x844 and 390x568 keep location, layers, search, filters, and source
@@ -63,9 +72,10 @@ details lower left. At narrow widths:
 - Provider state uses text as well as color.
 - Loading, waiting, stale, empty, unavailable, and paused states have distinct
   wording.
-- Search and bounded context lists are keyboard reachable.
+- Search and context lists are keyboard reachable. Complete orbital Catalog
+  results use truthful 20-row pages with Previous/Next and restored focus.
 - Open More bodies are labelled focusable scroll regions; touch, wheel, Page
-  Down, and Tab can reach every bounded orbital result.
+  Down, and Tab can reach every orbital result on the current page.
 - Native More summaries support keyboard activation and remove closed
   descendants from the tab order.
 - Search input and request state remain mounted while feedback/results are
@@ -94,6 +104,11 @@ details lower left. At narrow widths:
   necessary semantics.
 - Reduced motion disables pulsing status and animated cluster expansion.
 - Missing values are omitted rather than replaced with misleading text.
+- Positionless catalog objects say **Position unavailable** and empty source
+  designators say **Designator unavailable**.
+- Zoom-hidden, exact-filtered, selected-exception, and map-unavailable orbital
+  state is expressed in text, not color. Without a settled raw zoom, details
+  say map display is unavailable before any subset/exception claim.
 - Wide views show explicit zoom/tilt guidance.
 - Touch fallback never guesses among multiple objects.
 - Fine-pointer hover is only a concise enhancement; click/touch details remain
@@ -114,26 +129,34 @@ exact-IMO vessel-photo identity/rights text, historical mode, and
 update/offline status are also expressed in semantic DOM text. These controls
 do not change provider cadence.
 
-The production ORBITS layer follows the same rule. A bounded keyboard-accessible
-result list and selected details expose name, NORAD ID, exact catalog type,
-modeled time/coordinates, element epoch, snapshot identity, crossing time, and
-limitations outside the canvas. One-second modeled position changes are not
-announced through an ARIA live region. When enabled, a compact summary remains
-visible below its primary toggle outside the closed More disclosure, including
-truthful zero-in-view and next-pass counts. The user-activated **VIEW** button
-opens the disclosure and moves focus to the first modeled-object result or the
-already-visible ORBITS toggle; no automatic focus movement occurs as positions
-update. The upper-left panel mirrors the compact state visually but excludes
-that duplicate clause from its ARIA live announcement. The default-off layer,
-status text, selected track, and action never remove the remaining mobile drag
-area or hide map/source attribution.
+The production ORBITS layer follows the same rule. Nearby results, complete
+Catalog search/filter/paging, and selected details expose name, NORAD ID,
+international designator, exact catalog type, source groups, modeled
+time/coordinates, element epoch, snapshot identity, crossing time, map
+eligibility, and limitations outside the canvas. One-second modeled position
+changes are not announced through an ARIA live region.
 
-Deterministic mobile acceptance renders the full 20-result detail cap at
-390x844, 390x568, and a 315x517-class view. A separate 844 px layout / 517 px
-visual viewport check proves the live budget follows the visible area. The
-orbital list has no private height cap or overflow; the single outer Operations
-region reaches a topmost, unobscured final result by touch, wheel, Page Down,
-or sequential keyboard focus while retaining one map canvas and attribution.
+When enabled, a compact summary remains visible below its primary toggle
+outside the closed More disclosure. It distinguishes catalog, accepted,
+modeled, matching, in-footprint, shown-in-footprint, future-crossing, listed,
+zoom-hidden, unavailable, and selected-exception state without impossible
+phrases such as more SHOWN than MODELED or SHOWN with no settled map. The
+user-activated **VIEW** button opens the disclosure and moves focus to the
+first relevant row or the already-visible ORBITS toggle; no automatic focus
+movement occurs as positions update. Details Close restores the originating
+Catalog/Nearby row, Escape/collapse restores a visible owner, and selection
+never moves the camera.
+
+Deterministic responsive acceptance covers 1280x900, 390x844, 390x568,
+315x517, and an 844 px layout with `visualViewport.height=517`. The orbital
+list has no private height cap or overflow; the single outer Operations region
+reaches an unobscured final page/row and attribution by touch, wheel,
+Page Down, or sequential keyboard focus while retaining one canvas, one
+worker, and one contiguous draggable map area. Production Chrome 154 repeated
+the 390x844 and 390x568 checks with trusted touch and no horizontal overflow.
+Physical iOS Safari and Android Chrome were unavailable, so Chrome
+DPR/touch/visual-viewport emulation is not described as a physical-device
+pass.
 
 Selected Hubble and ISS details add compact purpose and image context without
 creating a second disclosure or nested scroll owner. The image is bounded

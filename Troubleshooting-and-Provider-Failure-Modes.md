@@ -53,6 +53,10 @@ V1.6.0 does not use ordinary altitude/state circles around traffic.
 
 - Aircraft altitude is encoded by one of five theme-aware colors.
 - Aircraft and vessels use distinct wing/hull silhouettes.
+- The nine vessel category silhouettes are intentionally bounded rather than
+  exact hull depictions; minimum-size checks require maximum pairwise IoU no
+  greater than the measured `0.74813`, minimum symmetric difference
+  `0.25187`, and a 5 CSS px identity feature.
 - A small red dot means the provider reported a finite non-negative speed below
   one knot.
 - Missing, invalid, or negative speed is unknown and must not receive the red
@@ -356,48 +360,74 @@ an update, use **Refresh app** if an older shell serves the previous CSS.
 ORBITS starts off. Use the primary **ORBITS** toggle beside **AIRCRAFT** and
 **SHIPS**, or open:
 
-<https://livetrafficstan.syntal.workers.dev/?release=96d67b6d#v=1&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=538edd25#v=1&orbits=1>
 
-An enabled local view can truthfully show no current marker because no modeled
-sub-satellite point is overhead. Check the always-visible summary before
-treating that as a failure. For example,
-**ORBITS · 0 IN VIEW · 1 PASS ≤90M** means acquisition and propagation worked
-and one ground track is predicted to cross the view. **VIEW** opens the
-existing More disclosure and focuses the first result without another request
-or camera movement. At wider sizes the upper-left panel should mirror the same
-compact summary under **Visible traffic and orbital area** without changing
-aircraft/marine `LIVE`, `PARTIAL`, or `OFFLINE` health.
+An enabled view can truthfully show fewer markers than the complete modeled
+population. Raw settled zoom below 2 shows at most 192 matching safe
+positions, zoom 2 through below 4 shows at most 384, and zoom 4 or above shows
+all matching safe positions through 512. A selected safe object may remain as
+one labeled selected exception. Before a settled raw zoom exists, map display
+is unavailable and the UI must not claim SHOWN.
 
-To verify the complete bounded catalog visually, use the explicit whole-world
-camera:
+Check the always-visible summary before treating an empty or reduced map as a
+failure. **ORBITS - 192 SHOWN / 450 MODELED** is a valid world-tier state.
+Local state separately reports in-map objects and future passes. A pending
+prediction may delay only the pass count; it cannot suppress current modeled,
+matching, footprint, or shown counts. **VIEW** opens the existing More
+disclosure and focuses the first relevant row without another request,
+automatic selection, or camera movement.
 
-<https://livetrafficstan.syntal.workers.dev/?release=96d67b6d#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+Catalog searches the complete validated snapshot even when an object has no
+safe current position. Use exact name, NORAD ID, or international designator;
+exact type/source-group filters; and Previous/Next across 20-row pages.
+**Position unavailable** and **Designator unavailable** are valid data states.
+No result after text/filtering, no safe position, zoom-hidden state,
+map-unavailable state, provider-unavailable state, expiry, and offline state
+must remain visibly distinct.
 
-The browser must request only `/api/orbits/catalog`. Any browser request to
+To verify the world tier visually, use the explicit camera:
+
+<https://livetrafficstan.syntal.workers.dev/?release=538edd25#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+
+The browser must make zero catalog requests before enable and one request to
+the literal `/api/orbits/catalog` route after enable with:
+
+```text
+Accept: application/vnd.livetrafficstan.orbital-catalog+json;version=2
+```
+
+Search, filters, paging, selection, camera/zoom, theme/style, hide/show, and
+HISTORY must not make another catalog request. Any browser request to
 `celestrak.org` is a defect.
 
 Interpret the catalog response:
 
 - `404`: the deployed Worker flag is off and the Cron should also be absent;
-- `200` plus `X-LiveTrafficStan-Orbital-Source: bootstrap`: the exact-release
-  complete bootstrap is serving;
-- `200` plus `X-LiveTrafficStan-Orbital-Source: kv`: a complete scheduled
+- negotiated `200` from `kv` or `bootstrap`: a complete schema-2 curated
   snapshot is serving;
-- `503`: neither KV nor bootstrap passed strict validation.
+- default `200`: the newest valid schema-1 visual representation is serving
+  for predecessor clients;
+- `503`: no valid candidate for the requested representation passed strict
+  validation.
 
-The ETag must be `W/"<snapshot-sha256>"` and its digest must match both the
-payload and orbital digest header. Cloudflare may change content encoding, so
-the semantic validator is intentionally weak.
+Responses must include `Vary: Accept`. Default schema 1 and negotiated schema
+2 use distinct weak digest ETags and their own conditional `304`. An ETag from
+the other representation must yield `200`. The body must be the requested
+public schema, never the private publication envelope.
 
 UI states remain distinct: Loading, Refreshing, Stale, Offline, Unavailable,
 Clock invalid, hidden-page pause, HISTORY pause, invalid footprint, and a
 complete catalog with no currently valid propagated position. Do not treat any
 of these as an empty-sky success.
 
-If a scheduled refresh fails, retain the previous complete KV snapshot or
-bootstrap. Check Cron `17 */2 * * *`, KV namespace
-`59178d55418247c4bab473b52a5dc07d`, both orbital bindings, and aggregate
-status/byte/count/digest evidence. Do not print provider payloads, repeatedly
+If a scheduled refresh fails, retain the previous complete bundle and
+immutable candidates. Check Cron `17 */2 * * *`, KV namespace
+`59178d55418247c4bab473b52a5dc07d`, schema-2 key
+`orbital:catalog:v2:curated-v1`, retained read-only
+`orbital:catalog:v1`, coordinator binding, and aggregate
+status/byte/count/digest evidence. One successful refresh performs one final
+KV write containing both public representations; it must not rewrite the v1
+key or fetch a second visual pair. Do not print provider payloads, repeatedly
 trigger acquisition, delete the namespace, change groups, or add a fallback.
 
 Rollback to a pre-orbital target must use the protected workflow so the Cron
@@ -448,9 +478,21 @@ The deployment workflow requires exact current `main`, rebuilds and dry-runs
 the artifact, publishes one Worker/Static Assets version, and runs exact-bundle
 smoke. The rollback workflow requires current-main and target-source SHAs, an
 ancestor target, a recorded Cloudflare version ID, target artifact/flags, and
-the same smoke policy. Current smoke loads the vessel-photo manifest only when
-the rollback target contains it, so a legitimate pre-feature release remains
-restorable.
+the same smoke policy.
+
+Rollback smoke feature-detects the checked-out target without statically
+dereferencing newer exports:
+
+- a dual-representation target validates default schema 1, negotiated schema
+  2, `Vary: Accept`, distinct ETags/cross-representation behavior, and both
+  target validators;
+- a schema-2-only or schema-1-only target validates its single default
+  representation with its own version and validator;
+- an orbital-disabled target validates `404`.
+
+The same compatibility principle loads the vessel-photo manifest only when the
+target contains it. A legitimate older release must therefore remain
+restorable without repeated retries or extra provider load.
 
 Cloudflare can report success before every edge serves the new Static Assets or
 Worker release. Current smoke retries transient status responses and
@@ -465,8 +507,25 @@ For `oci-private-relay`, smoke then retries only marked local admission with
 numeric 1-30 second guidance, exact release, `no-store`, and no CORS. It is
 bounded to twelve attempts, 330 seconds of guided sleep, and nine minutes end
 to end; unmarked provider `503`, provider `429`, authentication, VPC, redirect,
-body, and deadline failures fail activation. Production source `18082a1e...`
+body, and deadline failures fail activation. Aircraft-relay source `18082a1e...`
 proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
+
+Current curated release source is
+`538edd25afa49f62c13e93745b322099f662791d`, deployed by run
+`36788698617` as initial version
+`83b98933-a609-405e-b07c-3e4f4ded46e8`. Its ordinary bundle was retrieved
+at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
+(`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest
+`ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;
+same-refresh schema 1 served 156 records from `kv` with digest
+`018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`.
+All conditional, ETag, `Vary`, population-match, and envelope checks passed at
+`2026-10-01T02:25:11.854Z`. The `00:17` schedule returned `not-due` before
+the prior gate opened at `00:17:35.578`; no manual refresh or
+browser/on-demand provider request was used. The schema-2 -> predecessor ->
+schema-2 operational record is run `36807920596`, version
+`2891a8b4-8111-4d7c-be93-1d355ebdf289`, run `36808295755`, and version
+`83b98933-a609-405e-b07c-3e4f4ded46e8`.
 
 Do not place Cloudflare credentials in `VITE_*` variables, source, client
 assets, screenshots, logs, or Issue comments. If a rollback smoke fails after
@@ -476,6 +535,11 @@ set `VITE_AIRCRAFT_ENDPOINT`; pre-delivery-mode V1.5.3 requires the implicit
 source default for byte-identical reconstruction. Rerun only after the
 demonstrated condition is resolved, and never leave production on the older
 version merely to preserve evidence.
+
+The canonical deployment supplies the protected relay token atomically through
+a mode-600 temporary Wrangler `--secrets-file` and removes it in an `always()`
+cleanup. Do not restore a standalone `wrangler secret put`: it cannot mutate a
+secret while an older recorded Worker version is active after rollback.
 
 Canonical runbook:
 [docs/troubleshooting.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md).

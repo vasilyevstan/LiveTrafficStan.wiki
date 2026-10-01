@@ -42,17 +42,17 @@ git diff --check
 
 V1.6.0 current validation evidence:
 
-- 116 Vitest files passed.
-- 694 tests passed.
+- The exact combined #210/#211 feature tree
+  `b6cc3d3f02fdfdb5ff9a0e4158048e77b4507add` passed 740 tests.
 - Oxlint and strict TypeScript passed.
-- Aircraft metadata, country allocation, vessel-photo, airport, and port
-  integrity checks passed.
-- Normal and PWA-retirement builds passed.
-- Both Wrangler dry runs passed.
-- Exact current merged-`main` validation:
-  [run 36641143297](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36641143297).
-- Exact production deployment and smoke:
-  [run 36642794309](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36642794309).
+- Aircraft metadata, country allocation, vessel-photo, orbital-catalog,
+  orbital-enrichment, airport, and port integrity checks passed.
+- Production build and Wrangler deployment dry-run passed.
+- Exact production release
+  `538edd25afa49f62c13e93745b322099f662791d` deployed and passed smoke in
+  [run 36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617)
+  as initial Cloudflare version
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`.
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -109,8 +109,21 @@ Check at minimum:
   primary Center/Aircraft/Ships/Orbits controls, retained search state, active
   HISTORY/urgent-action promotion, and focus return;
 - one vertical scroll owner per open More body, no nested orbital-list
-  overflow, all 20 bounded results reachable by touch/wheel/Page Down/Tab, and
-  no duplicate traffic legend;
+  overflow, complete 20-row Catalog pages reachable by
+  touch/wheel/Page Down/Tab, focus restoration, and no duplicate traffic
+  legend;
+- schema-2 raw zoom boundaries at 1.999/2/3.999/4, stable `displayOrder`,
+  rank-hidden picking exclusion, matching and exact-filter-selected exceptions,
+  and unavailable map display before a settled raw zoom;
+- complete local name/NORAD/designator discovery, exact type/group filters,
+  deterministic ranking, all pages/ranges, unavailable positions, empty
+  designator wording, and zero request/camera movement from discovery;
+- same-revision catalog/modeled/matching/footprint/shown counts with stale
+  prediction unable to suppress current counts;
+- default schema 1, fixed-Accept schema 2, distinct ETags/`304`s,
+  cross-representation `200`, `Vary: Accept`, one atomic publication write,
+  and target-aware rollback smoke for schema1-only/schema2-only/dual/disabled
+  fixtures;
 - exact Hubble/ISS enrichment identity, purpose, source, credit, rights,
   descriptive alt text, and explicit unreviewed fallback;
 - zero orbital image request before selection, exactly one validated
@@ -149,16 +162,53 @@ Check at minimum:
 Measured release examples:
 
 - Current production source
-  `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8` passed exact deployment run
-  `36642794309` as Cloudflare version
-  `fea1642f-8b45-4801-89ae-d2a9dca554a6`. Public symbol acceptance found one
-  MapLibre canvas, all nine vessel image IDs, 11 live Helsinki vessels across
-  generic/cargo/tanker/passenger source classes, all four orbital image IDs,
-  156 whole-world orbital source features, one same-origin catalog request,
-  zero browser CelesTrak requests, A-to-B-to-A selection, theme restoration,
-  touch movement, visible attribution, and no horizontal overflow at 390x844
-  or 390x568. A four-times-throttled 60-second orbital idle interval had zero
-  tasks over 50 ms.
+  `538edd25afa49f62c13e93745b322099f662791d` passed exact deployment run
+  `36788698617` as initial Cloudflare version
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`. Chrome
+  `154.0.8037.59` acceptance passed 27/27 checks: zero startup catalog
+  requests, exactly one fixed negotiated same-origin request after enable,
+  zero browser CelesTrak requests, public schema/source contract 2 with no
+  exposed private envelope, one canvas, and one active orbital worker.
+  The live safe modeled population was 450: raw zoom 1.5 showed 192, zoom 3
+  showed 384, and zoom 4.5 showed all 450. All 24 Catalog pages, exact
+  query/filters, selected-exception NORAD `23802` without camera movement,
+  unavailable NORAD `69123`, origin-row focus restoration, style restoration,
+  trusted mobile touch, and aircraft/marine independence passed with no
+  release-caused runtime, console, critical HTTP, or network failure.
+- The unchanged-tree 512-record / 501-safe-position benchmark measured
+  preparation `19.4 ms`, search p95 `1.9 ms` desktop / `5.6 ms` at 4x CPU,
+  filter p95 `1.5 / 6.8 ms`, position tick p95 `3.1 ms`, complete prediction
+  p95 `478.7 ms`, latest-request acknowledgement `15.7 ms`, and zero tasks
+  over 50 ms. A 602.74-second soak retained one canvas, one active worker, one
+  request, and bounded heap/listener/timer counts.
+- The vessel fixture covered all nine source-truthful classes at
+  26/29/36/45 CSS px, DPR 1/2, both themes, multiple headings/states,
+  desktop/mobile layouts, picking, and style rehydration. At 26 CSS px /
+  DPR 1, maximum pairwise IoU was `0.74813`, minimum normalized symmetric
+  difference `0.25187`, and minimum identity-feature thickness 5 CSS px.
+- Ordinary publication verification passed at
+  `2026-10-01T02:25:11.854Z`: retrieval
+  `2026-10-01T02:17:32.034Z`; schema 2 from `kv`, 462 records
+  (`369 PAY`, `91 R/B`, `2 DEB`), digest
+  `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;
+  same-refresh schema 1 from `kv`, 156 records, digest
+  `018ee9ff6c9c161485f37f5a22cfaa5a6fdd2524a4ae7fc49a12947c4478e2e5`;
+  own `304`s, distinct ETags, cross-conditional `200`, visual-population
+  match, `Vary: Accept`, and hidden envelope all passed;
+  the `00:17` invocation correctly returned `not-due` before the prior gate
+  opened at `00:17:35.578`, and no manual refresh or browser/on-demand
+  provider request was used;
+- Operational values:
+  rollback `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`, and
+  restoration `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+- Physical iOS Safari and Android Chrome were unavailable. Chrome DPR, touch,
+  visual-viewport, and CPU evidence is not a physical-device pass.
+- The earlier source `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`
+  established the nine-symbol/orbital-type baseline and remains the current
+  aircraft relay release, not the current application release. Its application
+  acceptance found one MapLibre canvas, all nine vessel image IDs, all four
+  orbital image IDs, one same-origin catalog request, zero browser CelesTrak
+  requests, theme restoration, touch movement, and no horizontal overflow.
 - The matching relay returned real aircraft JSON, then exact-release
   `503 Retry-After: 20` with
   `X-LiveTrafficStan-Relay-Status: admission`, then real JSON after the
