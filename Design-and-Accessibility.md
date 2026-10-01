@@ -21,13 +21,15 @@ provider category; altitude color uses explicit bands; motion uses the shared
 one-knot threshold. Unknown values use generic or neutral presentation rather
 than inference.
 
-The nine vessel classes passed deterministic morphology checks at the minimum
-26 CSS px / DPR 1 rendered size: maximum pairwise IoU `0.74813`, minimum
-normalized symmetric difference `0.25187`, and a 5 CSS px minimum identity
-feature. They remain source-truthful category silhouettes rather than exact
-hull drawings. The duplicate Traffic legend remains intentionally absent
-because shape, filters, tooltips, details, and status already carry the
-semantics.
+The nine vessel classes pass deterministic morphology checks at the current
+minimum 22 CSS px / DPR 1 rendered size: maximum pairwise IoU `0.78`, minimum
+normalized symmetric difference `0.22`, three different broad-hull width
+bands, and three-pixel identity features. The earlier 26 CSS px release
+measured maximum IoU `0.74813`, minimum symmetric difference `0.25187`, and a
+five-pixel minimum identity feature. They remain source-truthful category
+silhouettes rather than exact hull drawings. The duplicate Traffic legend
+remains intentionally absent because shape, filters, tooltips, details, and
+status already carry the semantics.
 
 Ports, airports, weather, clusters, and live traffic are visually distinct.
 Static points and weather never imitate live traffic markers.

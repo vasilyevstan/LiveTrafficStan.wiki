@@ -203,9 +203,12 @@ Generation guards stop stale style callbacks and late async work.
 Vessel features carry only an application-owned render image ID derived from
 the existing normalized AIS taxonomy and exact reviewed type overrides.
 All nine source-truthful vessel silhouettes retain deterministic morphology at
-the minimum 26 CSS px / DPR 1 rendered size: maximum pairwise IoU `0.74813`,
-minimum normalized symmetric difference `0.25187`, and minimum identity-feature
-thickness 5 CSS px. These remain category symbols, not exact hull depictions.
+the current minimum 22 CSS px / DPR 1 rendered size. The gates remain maximum
+pairwise IoU `0.78`, minimum normalized symmetric difference `0.22`, three
+different longitudinal width bands for broad hulls, and three-pixel
+identity-bearing features. The earlier 26 CSS px release measured maximum IoU
+`0.74813`, minimum symmetric difference `0.25187`, and five-pixel minimum
+feature thickness. These remain category symbols, not exact hull depictions.
 Orbital features carry only the image ID selected by exact SATCAT `PAY`,
 `R/B`, `DEB`, or `UNK`. Theme rehydration updates the same bounded image IDs
 instead of adding a second image set, rebuilding a source, or recreating the
@@ -373,14 +376,15 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The five-file vessel-photo manifest and stable exact-IMO hover are
 also live without a runtime provider. Current application source
-`560a9bb409a92036996e391500ec36b1d7b0e728` deployed through run
-`36887715303`, successful attempt 2, as Cloudflare version
-`6b6043b8-3a14-49c0-8af3-b5843f8eb09f`, with
+`9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63` deployed through run
+`36908605830`, successful attempt 2, as Cloudflare version
+`d83f68ae-907e-4b2d-a086-00b4fde00372`, with
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, and Cron `17 */2 * * *`.
 
-The same single MapLibre lifecycle now renders maritime-blue vessel symbols
-with coarse cargo/passenger/tanker/tug line art, reports compact orbital
+The same single MapLibre lifecycle now renders roughly 22-37 CSS px
+maritime-blue vessel symbols with coarse cargo/passenger/tanker/tug line art,
+reports compact orbital
 rendered/pass counts, labels only exact reviewed Hubble and ISS identities in
 the existing orbital point layer, and uses 30 km initial/Home/Center framing.
 None of those presentation changes adds a provider, scheduler, source, layer
@@ -398,9 +402,9 @@ All representation and envelope checks passed at
 `2026-10-01T02:25:11.854Z`. The compatible aircraft relay remains at
 `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained as its rollback.
-The current application rollback target remains exact source
-`538edd25afa49f62c13e93745b322099f662791d` at recorded version
-`83b98933-a609-405e-b07c-3e4f4ded46e8`.
+The current application rollback target is the prior map-follow-up source
+`560a9bb409a92036996e391500ec36b1d7b0e728` at recorded version
+`6b6043b8-3a14-49c0-8af3-b5843f8eb09f`.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

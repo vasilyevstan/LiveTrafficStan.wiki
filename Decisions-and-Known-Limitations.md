@@ -61,12 +61,15 @@ retain the same altitude, movement, and vessel-type meaning.
 
 Aircraft shape communicates only a bounded provider-reported family, while
 five theme-aware colors communicate altitude bands. Nine vessel hull classes
-remain visually distinct and source-truthful. At 26 CSS px / DPR 1 they are
-held to measured maximum pairwise IoU `0.74813`, minimum normalized symmetric
-difference `0.25187`, and a 5 CSS px minimum identity feature. A small red dot
-is reserved for a finite non-negative speed below one knot; unknown speed stays
-neutral. Selection uses a neutral halo. This replaces ordinary altitude/state
-circles that obscured the marker and mixed unrelated meanings.
+remain visually distinct and source-truthful. At the current 22 CSS px / DPR 1
+floor they are held to maximum pairwise IoU `0.78`, minimum normalized
+symmetric difference `0.22`, three different broad-hull width bands, and
+three-pixel identity features. The earlier 26 CSS px release measured maximum
+IoU `0.74813`, minimum symmetric difference `0.25187`, and a five-pixel
+minimum identity feature. A small red dot is reserved for a finite
+non-negative speed below one knot; unknown speed stays neutral. Selection uses
+a neutral halo. This replaces ordinary altitude/state circles that obscured
+the marker and mixed unrelated meanings.
 
 Fine-pointer hover summarizes already-loaded fields. Aircraft show
 callsign/type/registration fallback; vessels show name/flag/**AIS

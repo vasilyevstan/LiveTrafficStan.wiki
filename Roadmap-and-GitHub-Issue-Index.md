@@ -156,13 +156,14 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `560a9bb409a92036996e391500ec36b1d7b0e728`.
+application source `9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63`.
 Protected run
-[36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+[36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
 successful attempt 2, produced Cloudflare version
-`6b6043b8-3a14-49c0-8af3-b5843f8eb09f` with `oci-private-relay`, photos,
+`d83f68ae-907e-4b2d-a086-00b4fde00372` with `oci-private-relay`, photos,
 plausible routes, orbital KV/coordinator, and Cron enabled. The compatible
-relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. The public
+relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
+`1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public
 release header identifies the running application source.
 
 ## Delivered modeled orbital tracking

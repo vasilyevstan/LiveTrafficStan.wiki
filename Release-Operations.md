@@ -4,12 +4,12 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`560a9bb4`](https://github.com/vasilyevstan/LiveTrafficStan/commit/560a9bb409a92036996e391500ec36b1d7b0e728)
+  [`9e1d8c23`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63)
 - Canonical deployment and smoke:
-  [36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+  [36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
   successful attempt 2
 - Cloudflare version:
-  `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`
+  `d83f68ae-907e-4b2d-a086-00b4fde00372`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -85,6 +85,18 @@ long task over 50 ms occurred.
 ![Production vessel symbols](https://github.com/user-attachments/assets/68548ff8-3f22-4fa8-931b-edc6106caff4)
 
 ![Production orbital mobile summary](https://github.com/user-attachments/assets/4fbe2001-338d-427a-95f8-b1397460dca9)
+
+The smaller-marker release through #251-#253 reduced only the vessel symbol
+multiplier from `1.04` to `0.86`. Public Chrome on exact source
+`9e1d8c23...` proved all nine unchanged classes at 22/24/30/37 CSS px across
+DPR 1/2, Light/Dark, headings, state overlays, desktop, and mobile. Every
+fixture marker remained pickable, one map/canvas/source/layer set persisted,
+attribution remained visible, and zero fixture-added protected requests or
+browser errors occurred.
+
+![Production vessel symbols at the reduced scale](https://github.com/user-attachments/assets/f9157cbf-e325-4d8d-bd45-573ae39db97e)
+
+![Production vessel symbols at 390x568](https://github.com/user-attachments/assets/d16a52c8-9b73-4215-8c5a-d88a3f9bae05)
 
 The unchanged-tree 512-record benchmark measured search p95 `1.9 ms` desktop /
 `5.6 ms` at 4x CPU, filter p95 `1.5 / 6.8 ms`, position tick p95 `3.1 ms`,

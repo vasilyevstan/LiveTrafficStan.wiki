@@ -42,17 +42,16 @@ git diff --check
 
 Current validation evidence:
 
-- The exact map follow-up source
-  `560a9bb409a92036996e391500ec36b1d7b0e728` passed 746 tests.
+- The exact smaller-marker release tree passed 746 tests.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, vessel-photo, orbital-catalog,
   orbital-enrichment, airport, and port integrity checks passed.
 - Production build and Wrangler deployment dry-run passed.
 - Exact production release
-  `560a9bb409a92036996e391500ec36b1d7b0e728` deployed and passed smoke in
-  [run 36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+  `9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63` deployed and passed smoke in
+  [run 36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
   successful attempt 2, as Cloudflare version
-  `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`.
+  `d83f68ae-907e-4b2d-a086-00b4fde00372`.
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -196,6 +195,12 @@ Measured release examples:
   long task over 50 ms. Initial desktop, desktop Center, and mobile Center
   matched the exact 30 km fit with zero zoom delta; one deterministic `34 NM`
   request served all states and six aircraft rendered.
+- The smaller-marker production pass repeated the vessel fixture at
+  22/24/30/37 CSS px on exact source `9e1d8c23...`. Every fixture marker
+  remained pickable, selected/stopped overlays remained independent, exact
+  Light -> Dark -> Light restoration retained one map/canvas/source/layer set,
+  attribution remained visible at 1280x900, 390x844, and 390x568, and the
+  fixture added zero protected requests or browser errors.
 - Ordinary publication verification passed at
   `2026-10-01T02:25:11.854Z`: retrieval
   `2026-10-01T02:17:32.034Z`; schema 2 from `kv`, 462 records

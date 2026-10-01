@@ -71,17 +71,20 @@ ordinary traffic in large state circles:
 - the selected-object halo is neutral rather than another motion/altitude
   signal.
 
-At the minimum 26 CSS px / DPR 1 rendered size, deterministic pairwise
-morphology checks measured maximum IoU `0.74813`, minimum normalized symmetric
-difference `0.25187`, and a 5 CSS px minimum identity feature. These are
-source-truthful category symbols, not exact hull depictions. The duplicate
-Traffic legend remains intentionally absent.
+At the current minimum 22 CSS px / DPR 1 rendered size, deterministic
+morphology checks still require maximum IoU `0.78`, minimum normalized
+symmetric difference `0.22`, three materially different longitudinal bands
+for broad hulls, and three-pixel identity features. The earlier 26 CSS px
+release measured maximum IoU `0.74813`, minimum symmetric difference
+`0.25187`, and a five-pixel minimum identity feature. These are source-truthful
+category symbols, not exact hull depictions. The duplicate Traffic legend
+remains intentionally absent.
 
 Cargo/container, passenger, tanker, and tug add coarse line art while keeping
 identity in the outer silhouette. The passenger/ferry has a broad forward
 section and continuous stern taper instead of the prior hourglass-like shape.
 
-![Production vessel symbol contact sheet](https://github.com/user-attachments/assets/68548ff8-3f22-4fa8-931b-edc6106caff4)
+![Production vessel symbols at the reduced scale](https://github.com/user-attachments/assets/f9157cbf-e325-4d8d-bd45-573ae39db97e)
 
 On fine pointers, hover shows a small summary from normalized data already in
 memory. Aircraft use callsign, provider-reported type, and

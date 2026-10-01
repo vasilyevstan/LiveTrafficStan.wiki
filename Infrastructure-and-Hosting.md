@@ -27,12 +27,12 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`560a9bb4`](https://github.com/vasilyevstan/LiveTrafficStan/commit/560a9bb409a92036996e391500ec36b1d7b0e728);
+  [`9e1d8c23`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63);
 - canonical production deployment:
-  [36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+  [36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
   successful attempt 2;
 - Cloudflare version:
-  `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`;
+  `d83f68ae-907e-4b2d-a086-00b4fde00372`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
@@ -217,6 +217,18 @@ healthy, and no Worker/relay source had changed. The supported diagnostic
 reboot produced `STOPPING -> STARTING -> RUNNING`; four bounded probes remained
 `502`, then real aircraft JSON returned. The exact same authorized deployment
 inputs passed build, deployment, complete smoke, and recording on attempt 2.
+
+The smaller-marker release is exact source
+`9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63`, merged through #253 and deployed
+by run `36908605830`, successful attempt 2, as version
+`d83f68ae-907e-4b2d-a086-00b4fde00372`. Attempt 1 again isolated the unchanged
+private-relay guest/network `502`; the exact release and all non-aircraft
+surfaces were healthy. The supported diagnostic reboot moved through
+`STOPPING -> STARTING -> RUNNING`; bounded probes reached real exact-release
+aircraft JSON, and the same authorized source and inputs passed complete smoke
+on attempt 2. Public Chrome then proved every vessel class at
+22/24/30/37 CSS px with one map lifecycle and zero fixture-added protected
+requests.
 
 Rollback also restores deployment-level trigger state. A pre-orbital target
 cannot directly orphan the provisioned SQLite Durable Object class. The

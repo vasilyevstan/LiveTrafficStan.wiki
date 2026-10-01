@@ -180,6 +180,15 @@ same authorized workflow inputs passed complete smoke on attempt 2 as version
 `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`. Do not roll back a healthy independent
 application release for this isolated known relay recurrence.
 
+The smaller-marker release repeated that independent failure mode. Run
+`36908605830`, attempt 1, deployed exact source `9e1d8c23...`, while only
+aircraft smoke returned `502`. Diagnostic reboot produced
+`STOPPING -> STARTING -> RUNNING`; four bounded probes remained `502`, one
+returned `504`, and the next returned real exact-release aircraft JSON.
+Attempt 2 passed unchanged as version
+`d83f68ae-907e-4b2d-a086-00b4fde00372`. Recover the relay independently; do
+not roll back unrelated healthy application changes.
+
 ## Marine data is empty or disconnected
 
 Digitraffic is regionally focused; empty output does not prove worldwide
@@ -524,9 +533,9 @@ proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
 `36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
-application is `560a9bb409a92036996e391500ec36b1d7b0e728`, deployed by run
-`36887715303` attempt 2 as version
-`6b6043b8-3a14-49c0-8af3-b5843f8eb09f`. The ordinary bundle was retrieved
+application is `9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63`, deployed by run
+`36908605830` attempt 2 as version
+`d83f68ae-907e-4b2d-a086-00b4fde00372`. The ordinary bundle was retrieved
 at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest
 `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;

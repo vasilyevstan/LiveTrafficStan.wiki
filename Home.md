@@ -164,15 +164,16 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production, including the October 1 map-visibility follow-ups:
+Current production, including the October 1 map-visibility follow-ups and
+smaller vessel markers:
 
 - deployed application source:
-  [`560a9bb4`](https://github.com/vasilyevstan/LiveTrafficStan/commit/560a9bb409a92036996e391500ec36b1d7b0e728);
+  [`9e1d8c23`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63);
 - protected deployment and smoke:
-  [36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+  [36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
   successful attempt 2;
 - Cloudflare version:
-  `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`;
+  `d83f68ae-907e-4b2d-a086-00b4fde00372`;
 - map follow-up PRs:
   [#242](https://github.com/vasilyevstan/LiveTrafficStan/pull/242) vessel
   artwork,
@@ -183,6 +184,11 @@ Current production, including the October 1 map-visibility follow-ups:
   [#245](https://github.com/vasilyevstan/LiveTrafficStan/pull/245) ancestry,
   and [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246)
   release;
+- smaller-marker PRs:
+  [#251](https://github.com/vasilyevstan/LiveTrafficStan/pull/251) feature,
+  [#252](https://github.com/vasilyevstan/LiveTrafficStan/pull/252) ancestry,
+  and [#253](https://github.com/vasilyevstan/LiveTrafficStan/pull/253)
+  release.
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
 - immutable schema-2 bootstrap:
