@@ -10,7 +10,8 @@ The settled visible MapLibre canvas is the traffic footprint:
 - normalized results are filtered to the actual unwrapped viewport polygon;
 - safe views requiring at most 100 km are eligible;
 - wider or unsafe views hide traffic/trails and pause providers;
-- **Center** returns to session Home without restoring a selectable radius.
+- initial load and **Center** frame session Home as a 30 km local view without
+  changing the provider contract.
 
 At exactly 100 km, ADSB.lol's integer transport unit requires 54 NM
 (100.008 km). Eligibility and display remain bounded to 100 km and the exact
@@ -63,7 +64,7 @@ ordinary traffic in large state circles:
   unknown altitude;
 - nine existing vessel render classes use distinct map-scale silhouettes:
   generic, cargo, tanker, passenger, fishing, exact AIS type-52 tug/service,
-  sailing, pleasure, and high-speed;
+  sailing, pleasure, and high-speed, all in a maritime-blue palette;
 - a small red dot appears only when the provider reports a finite
   non-negative speed below one knot (`1.852 km/h`);
 - unknown, invalid, or negative speed is never labelled stopped;
@@ -75,6 +76,12 @@ morphology checks measured maximum IoU `0.74813`, minimum normalized symmetric
 difference `0.25187`, and a 5 CSS px minimum identity feature. These are
 source-truthful category symbols, not exact hull depictions. The duplicate
 Traffic legend remains intentionally absent.
+
+Cargo/container, passenger, tanker, and tug add coarse line art while keeping
+identity in the outer silhouette. The passenger/ferry has a broad forward
+section and continuous stern taper instead of the prior hourglass-like shape.
+
+![Production vessel symbol contact sheet](https://github.com/user-attachments/assets/68548ff8-3f22-4fa8-931b-edc6106caff4)
 
 On fine pointers, hover shows a small summary from normalized data already in
 memory. Aircraft use callsign, provider-reported type, and
@@ -205,12 +212,13 @@ ORBITS is a default-off primary Operations toggle beside **AIRCRAFT** and
 selection, status, crossing results, and predicted track outside live traffic.
 
 When enabled, the collapsed Operations panel keeps a compact summary visible.
-A world tier can report **ORBITS - 192 SHOWN / 450 MODELED** while a local
+A world tier can report **ORBITS · 192 SHOWN · 0 PASSES ≤90M** while a local
 state separately reports matching shown, in-map, pass, hidden, unavailable,
-and selected-exception counts. **VIEW** opens the existing disclosure and
-focuses the first relevant modeled-object result, or the already-visible
-ORBITS toggle when no result exists, without fetching again, selecting
-automatically, or moving the camera.
+and selected-exception counts. A compatible map whose latest prediction is
+pending reports **PASSES UPDATING**, not zero. **VIEW** opens the existing
+disclosure and focuses the first relevant modeled-object result, or the
+already-visible ORBITS toggle when no result exists, without fetching again,
+selecting automatically, or moving the camera.
 
 The wider upper-left status panel mirrors the compact summary and changes the
 eligible enabled subtitle to **Visible traffic and orbital area**. Traffic
@@ -255,10 +263,14 @@ Matching requires the current name, international designator, and SATCAT type
 as well as NORAD ID. Every other object shows explicit purpose/image
 unavailable text. Purpose and imagery never change modeled coordinates,
 crossings, selected track, catalog freshness, provider state, or camera.
+The same exact reviewed identities receive larger `HUBBLE` and `ISS` labels in
+the existing orbital symbol layer when the active style exposes a usable font.
+
+![Production orbital map labels and compact counts](https://github.com/user-attachments/assets/7856dd36-aca9-4d25-981f-5d75bdfea302)
 
 The explicit whole-world share view for this release is:
 
-<https://livetrafficstan.syntal.workers.dev/?release=538edd25#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=560a9bb4#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital
@@ -274,6 +286,14 @@ navigation, expiry, or another mutually exclusive selection clears it.
 
 The optional globe remains separate. Current production uses the same single
 Mercator MapLibre instance from whole-world to street-level zoom.
+
+The released 30 km fit was measured exactly on desktop and 390x568 mobile:
+initial load and Center after manual movement had zero zoom delta from
+MapLibre's 30 km `cameraForBounds` result, differed from the former 20 km fit
+by `0.5849824063` zoom levels, and kept the full canvas below the unchanged
+100 km eligibility boundary.
+
+![Production 30 km Home framing](https://github.com/user-attachments/assets/be5394ed-daa5-4495-b6b4-1030e831f7e2)
 
 Expanded MapLibre attribution keeps the required OpenFreeMap/OpenMapTiles/
 OpenStreetMap and provider terms while avoiding duplicate custom OpenFreeMap

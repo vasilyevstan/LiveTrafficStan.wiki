@@ -156,11 +156,11 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `538edd25afa49f62c13e93745b322099f662791d`.
+application source `560a9bb409a92036996e391500ec36b1d7b0e728`.
 Protected run
-[36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617)
-produced initial Cloudflare version
-`83b98933-a609-405e-b07c-3e4f4ded46e8` with `oci-private-relay`, photos,
+[36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+successful attempt 2, produced Cloudflare version
+`6b6043b8-3a14-49c0-8af3-b5843f8eb09f` with `oci-private-relay`, photos,
 plausible routes, orbital KV/coordinator, and Cron enabled. The compatible
 relay remains at `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`. The public
 release header identifies the running application source.
@@ -275,6 +275,36 @@ release header identifies the running application source.
   verifier checks passed at `2026-10-01T02:25:11.854Z`;
   rollback `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`,
   restoration `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+## Delivered map visibility follow-ups
+
+- [#239 Orbital rendered/pass counts and featured labels](https://github.com/vasilyevstan/LiveTrafficStan/issues/239)
+  restores compact rendered-in-map and next-90-minute pass counts, keeps
+  pending prediction distinct from zero, and labels only exact reviewed Hubble
+  `20580` and ISS `25544` identities in the existing point layer.
+- [#240 Maritime-blue vessel artwork](https://github.com/vasilyevstan/LiveTrafficStan/issues/240)
+  changes vessel and cluster treatment to maritime blue, replaces the
+  hourglass-like passenger outline with a broad-forward ferry taper, and adds
+  coarse cargo/container, passenger, tanker, and tug line art while preserving
+  exact AIS classification.
+- [#241 Wider Home traffic framing](https://github.com/vasilyevstan/LiveTrafficStan/issues/241)
+  changes only initial/Home/Center framing from 20 km to 30 km while preserving
+  the full-canvas 100 km eligibility limit, exact filtering, whole-NM outward
+  transport rounding, cadence, and privacy.
+- Feature, ancestry, and release PRs:
+  [#242](https://github.com/vasilyevstan/LiveTrafficStan/pull/242),
+  [#243](https://github.com/vasilyevstan/LiveTrafficStan/pull/243),
+  [#244](https://github.com/vasilyevstan/LiveTrafficStan/pull/244),
+  [#245](https://github.com/vasilyevstan/LiveTrafficStan/pull/245), and
+  [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246).
+- Exact production Chrome `154.0.8037.59` evidence retained one canvas, passed
+  all eight vessel theme/DPR scenarios, reported
+  `ORBITS · 192 SHOWN · 0 PASSES ≤90M`, rendered exact `HUBBLE` and `ISS`
+  labels from 454 safe current positions, and matched the exact 30 km camera
+  fit on desktop and mobile with one bounded `34 NM` deterministic request.
+- The byte-exact rollback target remains source
+  `538edd25afa49f62c13e93745b322099f662791d`, version
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`.
 
 ## Delivered private aircraft recovery
 

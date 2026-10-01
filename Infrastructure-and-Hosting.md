@@ -27,11 +27,12 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d);
+  [`560a9bb4`](https://github.com/vasilyevstan/LiveTrafficStan/commit/560a9bb409a92036996e391500ec36b1d7b0e728);
 - canonical production deployment:
-  [36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617);
-- initial Cloudflare version:
-  `83b98933-a609-405e-b07c-3e4f4ded46e8`;
+  [36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+  successful attempt 2;
+- Cloudflare version:
+  `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
@@ -39,11 +40,12 @@ The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
 The deployment, full smoke, and exact-release Chrome 154 acceptance passed.
-The browser observed one MapLibre canvas, one orbital worker, zero startup
-catalog requests, exactly one negotiated same-origin schema-2 request after
-enable, zero browser CelesTrak requests, and independent aircraft/marine
-operation. The matching aircraft relay remains source `18082a1e...` with
-`1f9a2fd...` retained as its relay rollback target.
+The browser observed one MapLibre canvas, zero startup catalog requests,
+exactly one negotiated same-origin schema-2 request after enable, zero browser
+CelesTrak requests, compact rendered/pass counts, exact Hubble/ISS labels,
+maritime-blue vessel symbols, and exact 30 km Home/Center framing. The matching
+aircraft relay remains source `18082a1e...` with `1f9a2fd...` retained as its
+relay rollback target.
 
 ## Aircraft private relay
 
@@ -205,6 +207,17 @@ The coordinated curated-catalog release is exact source
 vessel symbols, source contract, browser discovery, ancestry synchronization,
 and release.
 
+The current map follow-up release is exact source
+`560a9bb409a92036996e391500ec36b1d7b0e728`, merged through #246 and deployed
+by run `36887715303`, successful attempt 2, as version
+`6b6043b8-3a14-49c0-8af3-b5843f8eb09f`. Attempt 1 published version
+`45cccadf-0456-4812-aed3-54286886a3c0` but smoke isolated the known OCI
+guest/network `502`: the new release header and non-aircraft surfaces were
+healthy, and no Worker/relay source had changed. The supported diagnostic
+reboot produced `STOPPING -> STARTING -> RUNNING`; four bounded probes remained
+`502`, then real aircraft JSON returned. The exact same authorized deployment
+inputs passed build, deployment, complete smoke, and recording on attempt 2.
+
 Rollback also restores deployment-level trigger state. A pre-orbital target
 cannot directly orphan the provisioned SQLite Durable Object class. The
 rollback workflow therefore rebuilds that exact target source and assets with
@@ -239,6 +252,10 @@ deleting or rewriting either namespace:
   `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
 - restoration run / restored version:
   `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+The byte-exact rollback target for the current map follow-up is source
+`538edd25afa49f62c13e93745b322099f662791d` and version
+`83b98933-a609-405e-b07c-3e4f4ded46e8`.
 
 Smoke feature-detects the checked-out target contract. Dual targets validate
 default schema 1 plus negotiated schema 2, `Vary: Accept`, distinct ETags,

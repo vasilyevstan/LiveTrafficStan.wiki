@@ -40,19 +40,19 @@ npm run check:deploy
 git diff --check
 ```
 
-V1.6.0 current validation evidence:
+Current validation evidence:
 
-- The exact combined #210/#211 feature tree
-  `b6cc3d3f02fdfdb5ff9a0e4158048e77b4507add` passed 740 tests.
+- The exact map follow-up source
+  `560a9bb409a92036996e391500ec36b1d7b0e728` passed 746 tests.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, vessel-photo, orbital-catalog,
   orbital-enrichment, airport, and port integrity checks passed.
 - Production build and Wrangler deployment dry-run passed.
 - Exact production release
-  `538edd25afa49f62c13e93745b322099f662791d` deployed and passed smoke in
-  [run 36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617)
-  as initial Cloudflare version
-  `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+  `560a9bb409a92036996e391500ec36b1d7b0e728` deployed and passed smoke in
+  [run 36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+  successful attempt 2, as Cloudflare version
+  `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`.
 - Prior-version rollback and current-version restoration:
   [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
   [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
@@ -161,7 +161,7 @@ Check at minimum:
 
 Measured release examples:
 
-- Current production source
+- The curated-catalog base source
   `538edd25afa49f62c13e93745b322099f662791d` passed exact deployment run
   `36788698617` as initial Cloudflare version
   `83b98933-a609-405e-b07c-3e4f4ded46e8`. Chrome
@@ -186,6 +186,16 @@ Measured release examples:
   desktop/mobile layouts, picking, and style rehydration. At 26 CSS px /
   DPR 1, maximum pairwise IoU was `0.74813`, minimum normalized symmetric
   difference `0.25187`, and minimum identity-feature thickness 5 CSS px.
+- Current production Chrome `154.0.8037.59` repeated all eight vessel
+  desktop/mobile theme/DPR scenarios against the deployed bundle, picked every
+  fixture marker, restored exact Light -> Dark -> Light image bytes, retained
+  one map/canvas/source/layer set, and added zero provider/search/catalog
+  requests. The world orbital view reported
+  `ORBITS · 192 SHOWN · 0 PASSES ≤90M`, exposed exactly the reviewed
+  `HUBBLE`/`ISS` labels, retained 454 safe current positions, and produced no
+  long task over 50 ms. Initial desktop, desktop Center, and mobile Center
+  matched the exact 30 km fit with zero zoom delta; one deterministic `34 NM`
+  request served all states and six aircraft rendered.
 - Ordinary publication verification passed at
   `2026-10-01T02:25:11.854Z`: retrieval
   `2026-10-01T02:17:32.034Z`; schema 2 from `kv`, 462 records
@@ -201,6 +211,9 @@ Measured release examples:
 - Operational values:
   rollback `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`, and
   restoration `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+- Current map follow-up rollback target:
+  source `538edd25afa49f62c13e93745b322099f662791d`, version
+  `83b98933-a609-405e-b07c-3e4f4ded46e8`.
 - Physical iOS Safari and Android Chrome were unavailable. Chrome DPR, touch,
   visual-viewport, and CPU evidence is not a physical-device pass.
 - The earlier source `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`

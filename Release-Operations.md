@@ -4,11 +4,12 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d)
+  [`560a9bb4`](https://github.com/vasilyevstan/LiveTrafficStan/commit/560a9bb409a92036996e391500ec36b1d7b0e728)
 - Canonical deployment and smoke:
-  [36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617)
-- Initial Cloudflare version:
-  `83b98933-a609-405e-b07c-3e4f4ded46e8`
+  [36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+  successful attempt 2
+- Cloudflare version:
+  `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -21,13 +22,14 @@
 - Orbital enrichment: manifest `2026-09-29-v1`, two exact-NORAD records,
   two immutable NASA JPEGs, `95,457` total bytes
 - Coordinated delivery:
-  [#231](https://github.com/vasilyevstan/LiveTrafficStan/pull/231) vessel
-  symbols,
-  [#232](https://github.com/vasilyevstan/LiveTrafficStan/pull/232) source
-  contract,
-  [#233](https://github.com/vasilyevstan/LiveTrafficStan/pull/233) discovery,
-  [#234](https://github.com/vasilyevstan/LiveTrafficStan/pull/234) ancestry,
-  and [#235](https://github.com/vasilyevstan/LiveTrafficStan/pull/235)
+  [#242](https://github.com/vasilyevstan/LiveTrafficStan/pull/242) vessel
+  artwork,
+  [#243](https://github.com/vasilyevstan/LiveTrafficStan/pull/243) orbital
+  counts/labels,
+  [#244](https://github.com/vasilyevstan/LiveTrafficStan/pull/244) Home
+  framing,
+  [#245](https://github.com/vasilyevstan/LiveTrafficStan/pull/245) ancestry,
+  and [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246)
   release
 - Relay release: `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`
 - Retained relay rollback release:
@@ -72,6 +74,18 @@ Exact-release Chrome `154.0.8037.59` acceptance passed 27/27 checks:
 - independent aircraft and marine operation and no release-caused runtime,
   console, critical HTTP, or network failure.
 
+The map follow-up production pass then proved all nine maritime-blue vessel
+classes at 26/29/36/45 CSS px, DPR 1/2, both themes and all marker states;
+`ORBITS · 192 SHOWN · 0 PASSES ≤90M` with exact `HUBBLE` and `ISS` labels;
+and exact 30 km initial/Home/Center framing on desktop and 390x568 mobile.
+One map canvas persisted, attribution remained visible, one deterministic
+`34 NM` request served all framing states, and no runtime/log/HTTP error or
+long task over 50 ms occurred.
+
+![Production vessel symbols](https://github.com/user-attachments/assets/68548ff8-3f22-4fa8-931b-edc6106caff4)
+
+![Production orbital mobile summary](https://github.com/user-attachments/assets/4fbe2001-338d-427a-95f8-b1397460dca9)
+
 The unchanged-tree 512-record benchmark measured search p95 `1.9 ms` desktop /
 `5.6 ms` at 4x CPU, filter p95 `1.5 / 6.8 ms`, position tick p95 `3.1 ms`,
 prediction p95 `478.7 ms`, latest replacement acknowledgement `15.7 ms`, and
@@ -107,6 +121,15 @@ Release rollback/restoration record:
   `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
 - restoration run / restored version:
   `36808295755` / `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+The current release retains that source/version as its byte-exact rollback
+target. Deployment attempt 1 published version
+`45cccadf-0456-4812-aed3-54286886a3c0` but failed smoke only on the unchanged
+OCI relay `502`. The supported diagnostic reboot produced
+`STOPPING -> STARTING -> RUNNING`, bounded probes recovered real aircraft JSON,
+and the exact same workflow run passed on attempt 2 as version
+`6b6043b8-3a14-49c0-8af3-b5843f8eb09f`; no application rollback or provider
+fallback was used.
 
 Physical iOS Safari and Android Chrome were unavailable in the release
 environment; Chrome DPR/touch/visual-viewport evidence is not a physical-device

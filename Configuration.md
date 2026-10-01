@@ -51,6 +51,7 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 
 - Settle delay: 350 ms.
 - Privacy rounding: three decimals.
+- Initial/Home/Center framing: 30 km.
 - Maximum eligible enclosing radius: 100 km.
 - Touch fallback: 8 CSS pixels after exact miss.
 
@@ -78,6 +79,8 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
   stopped/slow marker.
 - Missing, non-finite, or negative speed remains unknown and neutral.
 - Vessel details show the same normalized speed in km/h and knots.
+- Vessel symbols use a maritime-blue palette; cargo/container, passenger,
+  tanker, and tug use coarse line art without changing exact AIS mapping.
 
 ### Marine
 
@@ -139,10 +142,15 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
   below 4 = 384, and 4 or above = all matching safe positions through 512.
 - Catalog query/page limits: 64 characters and 20 rows.
 - Crossing horizon/sample: 90 minutes / 30 seconds.
+- Compact summary: rendered in-map count plus compatible next-90-minute pass
+  count; pending prediction reports `PASSES UPDATING`.
 - Nearby result/track bounds: 20 detailed rows; 15 minutes and 31 points.
 - Maximum accepted initial clock skew: 2 minutes.
 - Enrichment manifest limits: 16 records, 512 KiB per image, 1 MiB total;
   current version contains two records and 95,457 image bytes.
+- Exact reviewed Hubble `20580` and ISS `25544` identities may use larger
+  `HUBBLE`/`ISS` labels in the existing symbol layer when the active style has
+  a usable font.
 
 ## Browser storage
 

@@ -169,6 +169,17 @@ rotate infrastructure identity, or fall back to shared Cloudflare egress.
 Marine, map, search, weather, static context, history, routes, and aircraft
 photos remain independently usable.
 
+During map follow-up deployment run `36887715303`, attempt 1 published exact
+source `560a9bb409a92036996e391500ec36b1d7b0e728` as version
+`45cccadf-0456-4812-aed3-54286886a3c0`; the exact release header, Static
+Assets, orbital route, and non-aircraft behavior were healthy, while only the
+unchanged private aircraft path returned `502`. The supported
+`DIAGNOSTICREBOOT` produced `STOPPING -> STARTING -> RUNNING`. Four bounded
+public probes remained `502`, then real `200 application/json` returned. The
+same authorized workflow inputs passed complete smoke on attempt 2 as version
+`6b6043b8-3a14-49c0-8af3-b5843f8eb09f`. Do not roll back a healthy independent
+application release for this isolated known relay recurrence.
+
 ## Marine data is empty or disconnected
 
 Digitraffic is regionally focused; empty output does not prove worldwide
@@ -510,10 +521,12 @@ to end; unmarked provider `503`, provider `429`, authentication, VPC, redirect,
 body, and deadline failures fail activation. Aircraft-relay source `18082a1e...`
 proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 
-Current curated release source is
+The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
-`36788698617` as initial version
-`83b98933-a609-405e-b07c-3e4f4ded46e8`. Its ordinary bundle was retrieved
+`36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
+application is `560a9bb409a92036996e391500ec36b1d7b0e728`, deployed by run
+`36887715303` attempt 2 as version
+`6b6043b8-3a14-49c0-8af3-b5843f8eb09f`. The ordinary bundle was retrieved
 at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest
 `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;

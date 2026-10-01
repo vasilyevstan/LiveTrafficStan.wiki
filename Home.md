@@ -25,11 +25,14 @@ persistent location tracking.
   type-52 tug/service, sailing, pleasure, and high-speed. Sailing and pleasure
   overrides still require the existing length, motion, freshness, and filter
   eligibility; many smaller Class B yachts remain outside Digitraffic
-  coverage. Deterministic 26 CSS px / DPR 1 morphology checks measured maximum
-  pairwise IoU `0.74813`, minimum normalized symmetric difference `0.25187`,
-  and a 5 CSS px minimum identity-feature thickness.
+  coverage. The released palette is maritime blue; cargo/container, passenger,
+  tanker, and tug use coarse line art, and the passenger/ferry outline no
+  longer resembles an hourglass. Deterministic 26 CSS px / DPR 1 morphology
+  checks measured maximum pairwise IoU `0.74813`, minimum normalized symmetric
+  difference `0.25187`, and a 5 CSS px minimum identity-feature thickness.
 - Full-canvas traffic scope following settled pan, zoom, rotation, pitch,
-  Center, and resize, with a truthful 100 km eligibility boundary.
+  Center, and resize, with a 30 km initial/Home/Center framing and truthful
+  100 km eligibility boundary.
 - A default-off ORBITS layer over the curated CelesTrak `visual`, `stations`,
   `weather`, `gnss`, and `science` groups. The immutable schema-2 bootstrap
   contains 462 records: 369 payloads, 91 rocket bodies, and 2 debris objects.
@@ -39,8 +42,11 @@ persistent location tracking.
   explicit selected exception. **VIEW** opens the existing Operations More
   disclosure; separate Nearby and complete Catalog views add local exact
   search, type/source-group filters, truthful counts, and 20-row paging without
-  another request or camera move. The layer remains explicitly modeled data,
-  not live telemetry or optical visibility.
+  another request or camera move. The collapsed summary reports rendered
+  in-map objects plus next-90-minute passes, and says **PASSES UPDATING** while
+  a compatible prediction is pending. Exact reviewed Hubble and ISS identities
+  use larger `HUBBLE` and `ISS` labels in the existing point layer. The layer
+  remains explicitly modeled data, not live telemetry or optical visibility.
 - Orbital `PAY`, `R/B`, `DEB`, and `UNK` classes use satellite, spent-stage,
   fragment, and unknown-object symbols instead of color-only dots. Exact
   SATCAT type remains the sole classifier; the artwork does not claim the
@@ -158,23 +164,24 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production, including distinct map symbols and fail-closed smoke
-hardening:
+Current production, including the October 1 map-visibility follow-ups:
 
 - deployed application source:
-  [`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d);
+  [`560a9bb4`](https://github.com/vasilyevstan/LiveTrafficStan/commit/560a9bb409a92036996e391500ec36b1d7b0e728);
 - protected deployment and smoke:
-  [36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617);
-- initial Cloudflare version:
-  `83b98933-a609-405e-b07c-3e4f4ded46e8`;
-- release PRs:
-  [#231](https://github.com/vasilyevstan/LiveTrafficStan/pull/231) vessel
-  symbols,
-  [#232](https://github.com/vasilyevstan/LiveTrafficStan/pull/232) source
-  contract,
-  [#233](https://github.com/vasilyevstan/LiveTrafficStan/pull/233) discovery,
-  [#234](https://github.com/vasilyevstan/LiveTrafficStan/pull/234) ancestry,
-  and [#235](https://github.com/vasilyevstan/LiveTrafficStan/pull/235)
+  [36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+  successful attempt 2;
+- Cloudflare version:
+  `6b6043b8-3a14-49c0-8af3-b5843f8eb09f`;
+- map follow-up PRs:
+  [#242](https://github.com/vasilyevstan/LiveTrafficStan/pull/242) vessel
+  artwork,
+  [#243](https://github.com/vasilyevstan/LiveTrafficStan/pull/243) orbital
+  counts and labels,
+  [#244](https://github.com/vasilyevstan/LiveTrafficStan/pull/244) 30 km
+  framing,
+  [#245](https://github.com/vasilyevstan/LiveTrafficStan/pull/245) ancestry,
+  and [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246)
   release;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
@@ -206,6 +213,22 @@ hardening:
   prediction `478.7 ms`, latest acknowledgement `15.7 ms`, zero tasks over
   50 ms, and a 602.74-second bounded soak.
 
+Exact production Chrome `154.0.8037.59` follow-up acceptance retained one
+MapLibre canvas and reported `ORBITS · 192 SHOWN · 0 PASSES ≤90M` in the
+measured world view. The 454 safe current orbital features contained exactly
+two reviewed labels, `HUBBLE` and `ISS`; the browser made one same-origin
+catalog request only after enable, zero CelesTrak requests, no theme-change
+refetch, and no long task over 50 ms. Initial desktop, desktop Center, and
+mobile Center matched the exact 30 km camera fit with zero zoom delta; the
+complete canvases remained 71.63 km and 76.34 km from Home, one deterministic
+`34 NM` request served all states, and six aircraft rendered.
+
+![Production maritime-blue vessel symbols](https://github.com/user-attachments/assets/68548ff8-3f22-4fa8-931b-edc6106caff4)
+
+![Production orbital world view with ISS and Hubble labels](https://github.com/user-attachments/assets/7856dd36-aca9-4d25-981f-5d75bdfea302)
+
+![Production 30 km Home framing](https://github.com/user-attachments/assets/be5394ed-daa5-4495-b6b4-1030e831f7e2)
+
 The first ordinary atomic publication was retrieved at
 `2026-10-01T02:17:32.034Z`. Schema 2 served from `kv` with 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) and digest/ETag identity
@@ -230,6 +253,10 @@ The protected rollback/restoration record is:
   `2891a8b4-8111-4d7c-be93-1d355ebdf289`;
 - schema-2 restoration run `36808295755`, restored version
   `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+The current map follow-up can be rolled back byte-exactly to source
+`538edd25afa49f62c13e93745b322099f662791d` and recorded version
+`83b98933-a609-405e-b07c-3e4f4ded46e8`.
 
 The public `X-LiveTrafficStan-Release` header identifies the running
 application source. Broader orbital purpose/image coverage remains separately

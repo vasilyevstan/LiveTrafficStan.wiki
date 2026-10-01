@@ -9,13 +9,17 @@ established the default-off **ORBITS** layer. Issue
 expands it to a curated multi-group catalog, deterministic zoom tiers,
 complete local discovery, predecessor-compatible schema negotiation, and
 measured 512-record performance.
+Issue
+[#239](https://github.com/vasilyevstan/LiveTrafficStan/issues/239)
+restores compact rendered/pass counts and makes exact reviewed Hubble and ISS
+objects recognizable on the map.
 
 The current exact application release is
-[`538edd25`](https://github.com/vasilyevstan/LiveTrafficStan/commit/538edd25afa49f62c13e93745b322099f662791d),
+[`560a9bb4`](https://github.com/vasilyevstan/LiveTrafficStan/commit/560a9bb409a92036996e391500ec36b1d7b0e728),
 deployed by protected run
-[36788698617](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36788698617)
-as initial Cloudflare version
-`83b98933-a609-405e-b07c-3e4f4ded46e8`. It uses KV namespace
+[36887715303](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36887715303),
+successful attempt 2, as Cloudflare version
+`6b6043b8-3a14-49c0-8af3-b5843f8eb09f`. It uses KV namespace
 `59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
 
 Coordinated delivery used:
@@ -29,6 +33,10 @@ Coordinated delivery used:
 - [#234](https://github.com/vasilyevstan/LiveTrafficStan/pull/234) for ancestry
   synchronization;
 - [#235](https://github.com/vasilyevstan/LiveTrafficStan/pull/235) for release.
+- [#243](https://github.com/vasilyevstan/LiveTrafficStan/pull/243) for compact
+  rendered/pass counts and exact ISS/Hubble map labels;
+- [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246) for the
+  checked map follow-up release.
 
 Orbital objects remain modeled context, not traffic observations:
 
@@ -146,9 +154,10 @@ The state keeps these counts distinct:
 Current modeled, footprint, and shown counts come from one current safe-position
 revision and the current settled viewport. A pending prediction can delay only
 `futureCrossingCount`; it cannot suppress current footprint counts. Compact
-wording such as **ORBITS - 192 SHOWN / 450 MODELED** cannot report more shown
-than modeled or imply that every shown world-tier object is inside a smaller
-local footprint.
+wording such as **ORBITS · 192 SHOWN · 0 PASSES ≤90M** uses the actual
+rendered in-footprint population and the compatible next-90-minute crossing
+count. Pending prediction reports **PASSES UPDATING** and cannot suppress
+current shown/in-map counts.
 
 Successful empty, text-filtered empty, exact-filtered empty, zoom-hidden,
 no-safe-position, map-unavailable, provider-unavailable, expired, offline, and
@@ -254,6 +263,10 @@ NASA mission source. The application never infers mission, operator, owner,
 payload purpose, stage purpose, or imagery from name, orbit, launch family,
 source group, or neighboring records.
 
+Those same exact reviewed identities may receive larger `HUBBLE` and `ISS`
+labels in the existing orbital point layer. A usable active style font is
+required; identity mismatch fails closed to the ordinary exact-SATCAT symbol.
+
 Purpose text is request-free. One immutable same-origin image is requested
 only after exact selection, with credentials/referrer omitted, redirects
 rejected, a five-second deadline, streamed byte caps, exact media type/length,
@@ -310,6 +323,21 @@ Physical iOS Safari and Android Chrome were unavailable in the validation
 environment. Chrome DPR/touch/visual-viewport/CPU evidence is real Chrome
 evidence, but it is not a physical-device pass.
 
+The exact map follow-up release repeated production acceptance in Chrome
+`154.0.8037.59`. The measured world view reported
+`ORBITS · 192 SHOWN · 0 PASSES ≤90M`; the persistent source held 454 safe
+current positions and exactly two featured properties, `HUBBLE`/NORAD `20580`
+and `ISS`/NORAD `25544`. The active `Noto Sans Regular` stack rendered both
+labels. One catalog request occurred only after enable, zero browser CelesTrak
+requests and zero theme-change catalog requests occurred, one canvas
+persisted, 390x568 controls measured 329.4375 px against the 329.44 px budget,
+attribution remained visible, and no runtime/log/HTTP error or long task over
+50 ms occurred.
+
+![Production orbital world view](https://github.com/user-attachments/assets/7856dd36-aca9-4d25-981f-5d75bdfea302)
+
+![Production orbital mobile summary](https://github.com/user-attachments/assets/4fbe2001-338d-427a-95f8-b1397460dca9)
+
 ## Final publication and rollback record
 
 The first ordinary atomic bundle was retrieved at
@@ -360,6 +388,10 @@ The predecessor source is
 the named coordinator, exact target Cron state, exact-SHA smoke, and production
 serialization. They do not trigger an extra provider refresh to recover the
 retained schema-2 bundle.
+
+The current map follow-up rollback target is the prior accepted application
+source `538edd25afa49f62c13e93745b322099f662791d` at recorded Cloudflare version
+`83b98933-a609-405e-b07c-3e4f4ded46e8`.
 
 ## Licensing and attribution
 
