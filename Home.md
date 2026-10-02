@@ -241,6 +241,14 @@ bootstrap source, retrieval/publication times, 11,125-record population,
 150-record sample, digest, and weak ETag. That unchanged generation is the
 expected pre-boundary result.
 
+The first eligible ordinary `22:17Z` Cron then published the replacement
+without a manual scheduler or provider invocation. The first strictly
+post-`22:18Z` observation, requested at `22:19:00.327863Z`, returned
+`source=kv` for exact release `bba0bf4f...`: GP retrieval
+`22:18:01.730Z`, SATCAT retrieval/publication `22:18:02.211Z`, serve time
+`22:19:00.626Z`, population 11,125, sample 150, and digest/weak ETag
+`3cd7476fd7d42aed1772a85d4f81c27322c73b088bf58ff217e39454f425f0d7`.
+
 Exact production Chrome `154.0.8037.59` follow-up acceptance retained one
 MapLibre canvas and reported `ORBITS · 192 SHOWN · 0 PASSES ≤90M` in the
 measured world view. The 454 safe current orbital features contained exactly

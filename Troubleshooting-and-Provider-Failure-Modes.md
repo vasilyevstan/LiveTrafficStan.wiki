@@ -503,6 +503,17 @@ retrieval/publication times, population 11,125, and sample 150 all remained the
 same bootstrap generation. Do not treat that truthful result as a reason to
 trigger provider acquisition manually.
 
+The first eligible ordinary `22:17Z` event subsequently published normally.
+The first strictly post-`22:18Z` route observation at `22:19:00.327863Z`
+returned `source=kv`, GP retrieval `22:18:01.730Z`, SATCAT
+retrieval/publication `22:18:02.211Z`, serve time `22:19:00.626Z`,
+population 11,125, sample 150, and digest/weak ETag
+`3cd7476fd7d42aed1772a85d4f81c27322c73b088bf58ff217e39454f425f0d7`.
+If a future eligible event remains on an older generation, preserve the
+last-good snapshot and inspect the shared coordinator outcome, global
+`Retry-After`/terminal state, in-progress lock, complete-pair validation, and
+final KV write; do not call the scheduler or provider manually.
+
 ## Orbital purpose or image is unavailable
 
 Purpose and real imagery are intentionally narrow. Manifest

@@ -125,6 +125,20 @@ The ordinary `2026-10-02T12:17Z` Cron preceded the Starlink row's exact
 identical bootstrap source, retrieval/publication times, population 11,125,
 sample 150, canonical digest, and weak ETag.
 
+The first eligible ordinary `22:17Z` Cron succeeded without a workflow
+dispatch, manual scheduler call, or manual provider acquisition. Attempt 1
+requested the read-only route at `22:17:59.998669Z`, 1.331 ms before the
+observer's nominal `22:18Z` target, completed after the target, and still
+served bootstrap. Attempt 2 at `22:19:00.327863Z` returned HTTP 200,
+`source=kv`, and release `bba0bf4f...`; GP retrieval was
+`22:18:01.730Z`, SATCAT retrieval/publication was `22:18:02.211Z`, and the
+response was served at `22:19:00.626Z`. It retained population 11,125 and
+sample 150 while advancing digest/weak ETag to
+`3cd7476fd7d42aed1772a85d4f81c27322c73b088bf58ff217e39454f425f0d7`.
+A bounded provider-contract review found no cadence, lock/backoff, complete-pair,
+last-good, one-final-write, route-identity, privacy, or failure-isolation
+blocker.
+
 Deployment attempt 1 (`36996396517`) encountered the independent OCI
 aircraft-path `502`; one documented diagnostic reboot restored real JSON.
 Attempt 2 (`36997137283`) encountered a separate transient AWC METAR `504`.

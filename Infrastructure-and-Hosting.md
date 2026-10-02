@@ -254,6 +254,19 @@ remained the immutable bootstrap with GP retrieval `08:40:03Z`,
 SATCAT/publication `08:40:05Z`, population 11,125, sample 150, the canonical
 digest, and matching weak ETag.
 
+The first eligible ordinary `22:17Z` event completed the fixed pair and one
+final KV publication without manual acquisition. A read-only route request at
+`22:17:59.998669Z` completed after `22:18Z` and still returned the bootstrap;
+the first request strictly after the observer target, at
+`22:19:00.327863Z`, returned exact release `bba0bf4f...`, `source=kv`, GP
+retrieval `22:18:01.730Z`, SATCAT retrieval/publication `22:18:02.211Z`,
+serve time `22:19:00.626Z`, population 11,125, sample 150, and digest/weak
+ETag
+`3cd7476fd7d42aed1772a85d4f81c27322c73b088bf58ff217e39454f425f0d7`.
+The exact 74,962-byte body and response headers were retained with SHA-256
+`beddf705cd549e11411447ebc0db9ca587144007a150cc52e035fc4aba7453db`
+and `be232df809d63a4c0617cf2df6cf16529d1d9bbcddfdd6a0ec1c1c93da3160d7`.
+
 Rollback also restores deployment-level trigger state. A pre-orbital target
 cannot directly orphan the provisioned SQLite Durable Object class. The
 rollback workflow therefore rebuilds that exact target source and assets with

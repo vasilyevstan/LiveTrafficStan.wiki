@@ -135,7 +135,13 @@ The ordinary `2026-10-02T12:17Z` event was still before the exact
 `20:40:03Z` admission boundary. At `12:17:59.818Z`, the Starlink route
 returned the unchanged bootstrap source, GP/SATCAT/publication times,
 11,125-record population, 150-record sample, canonical digest, and weak ETag.
-The observer remained active for the first eligible `22:17Z` event.
+The first eligible ordinary `22:17Z` event then produced the newer complete
+generation without manual acquisition. At `22:19:00.327863Z`, the route
+returned `source=kv` for exact release `bba0bf4f...`, with GP retrieval
+`22:18:01.730Z`, SATCAT retrieval/publication `22:18:02.211Z`, serve time
+`22:19:00.626Z`, population 11,125, sample 150, and digest/weak ETag
+`3cd7476fd7d42aed1772a85d4f81c27322c73b088bf58ff217e39454f425f0d7`.
+The newer GP clock proves replacement of the `08:40:03Z` bootstrap generation.
 
 ## Same-route predecessor compatibility
 
