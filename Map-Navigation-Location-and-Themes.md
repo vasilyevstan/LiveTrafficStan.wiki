@@ -17,6 +17,11 @@ At exactly 100 km, ADSB.lol's integer transport unit requires 54 NM
 (100.008 km). Eligibility and display remain bounded to 100 km and the exact
 polygon.
 
+When a retained share or local state opens in HISTORY, an over-wide camera, or
+excessive tilt, **Resume live** exits HISTORY and fits the existing 30 km Home
+bounds through the normal navigation path. It does not clamp an unsafe view,
+create a scheduler, reconnect MQTT, or reset aircraft cadence/Retry-After.
+
 ## Home, coordinates, and named search
 
 Session Home begins at configured Tallinn unless one rounded browser-location
@@ -83,6 +88,11 @@ remains intentionally absent.
 Cargo/container, passenger, tanker, and tug add coarse line art while keeping
 identity in the outer silhouette. The passenger/ferry has a broad forward
 section and continuous stern taper instead of the prior hourglass-like shape.
+All nine artwork contours are normalized to a common 56-source-pixel
+longitudinal span before marker scale is applied. Valid AIS dimensions use
+`clamp(0.8 + (lengthMeters - 20) / 260, 0.8, 1.6)`; missing or invalid length
+uses the neutral 40 m fallback. Equal reported lengths therefore retain equal
+visible ship length across different silhouettes.
 
 ![Production vessel symbols at the reduced scale](https://github.com/user-attachments/assets/f9157cbf-e325-4d8d-bd45-573ae39db97e)
 
@@ -199,7 +209,7 @@ ordinary MMSI. The lookup is bundled and creates no request, cache, loading
 state, or history field. Vessel details show reported speed in both km/h and
 knots; the underlying normalized value remains metric.
 
-When a selected live vessel reports one of the five reviewed checksum-valid
+When a selected live vessel reports one of the eight reviewed checksum-valid
 IMOs, its historical reference photo appears directly below the ship heading.
 The image remains inside the bounded details panel, uses responsive dimensions,
 and keeps source and license links reachable on 390x844 and 390x568 layouts.
@@ -273,7 +283,7 @@ the existing orbital symbol layer when the active style exposes a usable font.
 
 The explicit whole-world share view for this release is:
 
-<https://livetrafficstan.syntal.workers.dev/?release=560a9bb4#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+<https://livetrafficstan.syntal.workers.dev/?release=bba0bf4f#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital

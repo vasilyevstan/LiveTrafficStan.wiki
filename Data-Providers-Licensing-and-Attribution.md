@@ -13,7 +13,7 @@ data retain their own terms and attribution.
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
-| Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled snapshot; visible CelesTrak attribution; positions modeled locally with SGP4 |
+| Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled curated snapshot plus a separate bounded Starlink sample; visible CelesTrak attribution; positions modeled locally with SGP4 |
 | Selected Hubble/ISS purpose and images | NASA mission pages and Image and Video Library | Exact-NORAD reviewed manifest; two bundled immutable photographs; visible source, credit, usage policy, and no-endorsement caveat |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
@@ -95,8 +95,8 @@ must not be presented as covered.
 - Guard: no MMSI, name, callsign, type, class, sister-ship, fuzzy, or generic
   fallback; no image in HISTORY, search results, touch-only interaction, or
   before the 500 ms hover dwell.
-- Delivery: five bundled 640-pixel-maximum derivatives under immutable
-  `/vessel-photos/2026-09-26-v1/` paths, totaling 781,436 bytes.
+- Delivery: eight bundled 640-pixel-maximum derivatives under immutable
+  `/vessel-photos/2026-10-02-v1/` paths, totaling 951,872 bytes.
 - Attribution: visible author, fixed Commons source, license, change notice,
   and historical/not-live caveat; file-specific records remain in the
   repository `LICENSES.md`.
@@ -204,6 +204,19 @@ ETags/conditional `304`s and `Vary: Accept`, and never expose the internal
 bundle. The browser uses pinned `satellite.js` 7.1.0 SGP4 to model positions.
 No viewport, Home, geolocation, selection, cookie, or browser credential is
 sent to the provider.
+
+The separate default-off Starlink child uses the official fixed
+`GROUP=starlink` GP and SATCAT JSON pair. Each admitted refresh must validate
+the complete same-window population before deterministic inclination/RAAN
+systematic sampling to a maximum 150 records. The immutable
+`starlink-2026-10-02-v1` review joined 11,125 GP rows to 11,125 SATCAT rows and
+published 150 records with digest
+`16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`.
+It shares the protected Cron/coordinator/KV infrastructure but has an
+independent 12-hour admission row and literal same-origin
+`GET /api/orbits/starlink`. Camera, search, paging, selection, theme, and
+child enable state never become provider input. The sample is not represented
+as the whole constellation or as optical/live telemetry.
 
 CelesTrak publishes a public nonprofit orbital-data service but does not
 publish a conventional formal license covering every downstream caching and

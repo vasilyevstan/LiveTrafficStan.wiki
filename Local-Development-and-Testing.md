@@ -42,19 +42,21 @@ git diff --check
 
 Current validation evidence:
 
-- The exact smaller-marker release tree passed 746 tests.
+- The exact #267 release tree passed 127 files / 950 tests.
 - Oxlint and strict TypeScript passed.
-- Aircraft metadata, country allocation, vessel-photo, orbital-catalog,
-  orbital-enrichment, airport, and port integrity checks passed.
-- Production build and Wrangler deployment dry-run passed.
+- Aircraft metadata, country allocation, eight-entry vessel-photo,
+  curated-catalog, Starlink-catalog, orbital-enrichment, airport, and port
+  integrity checks passed.
+- Production/PWA-retirement builds and both Wrangler deployment dry-runs
+  passed.
 - Exact production release
-  `9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63` deployed and passed smoke in
-  [run 36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
-  successful attempt 2, as Cloudflare version
-  `d83f68ae-907e-4b2d-a086-00b4fde00372`.
-- Prior-version rollback and current-version restoration:
-  [run 36188474191](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188474191) and
-  [run 36188545228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188545228).
+  `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a` deployed and passed smoke in
+  [run 36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
+  successful attempt 3.
+- Current rollback/restoration:
+  [run 36998162009](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998162009) and
+  [run 36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095);
+  restored version `146e74df-c960-4a41-bc0c-6d5b9fa0d660`.
 - Documentation-only `main` validation:
   [run 36188840228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188840228).
 - Exact ancestry-synchronized `dev` validation:
@@ -201,6 +203,14 @@ Measured release examples:
   Light -> Dark -> Light restoration retained one map/canvas/source/layer set,
   attribution remained visible at 1280x900, 390x844, and 390x568, and the
   fixture added zero protected requests or browser errors.
+- The current #267 pass exercised the changed behavior on exact source
+  `bba0bf4f...`: Resume Live rendered four aircraft and 28 ships from one
+  `34 NM` request; 27 exact production vessel features retained monotonic
+  60-213 m visible-size ordering; all eight exact-IMO assets and both
+  unavailable states passed; and STARLINK made one same-origin request, zero
+  browser CelesTrak requests, exposed all eight pages, retained one
+  canvas/one active physical orbital worker, restored theme state, and passed
+  trusted mobile touch without diagnostics.
 - Ordinary publication verification passed at
   `2026-10-01T02:25:11.854Z`: retrieval
   `2026-10-01T02:17:32.034Z`; schema 2 from `kv`, 462 records

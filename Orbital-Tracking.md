@@ -13,13 +13,20 @@ Issue
 [#239](https://github.com/vasilyevstan/LiveTrafficStan/issues/239)
 restores compact rendered/pass counts and makes exact reviewed Hubble and ISS
 objects recognizable on the map.
+Issue
+[#257](https://github.com/vasilyevstan/LiveTrafficStan/issues/257)
+adds a separate default-off bounded Starlink child that validates the complete
+official paired population but publishes only a deterministic 150-record
+inclination/RAAN systematic sample.
 
 The current exact application release is
-[`9e1d8c23`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63),
+[`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
 deployed by protected run
-[36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
-successful attempt 2, as Cloudflare version
-`d83f68ae-907e-4b2d-a086-00b4fde00372`. It uses KV namespace
+[36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
+successful attempt 3. Protected restoration run
+[36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
+returned it as running Cloudflare version
+`146e74df-c960-4a41-bc0c-6d5b9fa0d660`. It uses KV namespace
 `59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
 
 Coordinated delivery used:
@@ -37,6 +44,12 @@ Coordinated delivery used:
   rendered/pass counts and exact ISS/Hubble map labels;
 - [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246) for the
   checked map follow-up release.
+- [#258](https://github.com/vasilyevstan/LiveTrafficStan/pull/258) and
+  [#260](https://github.com/vasilyevstan/LiveTrafficStan/pull/260) for the
+  bounded Starlink layer and release;
+- [#264](https://github.com/vasilyevstan/LiveTrafficStan/pull/264) and
+  [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267) for
+  bootstrap-derived cadence seeding and the coordinated production release.
 
 Orbital objects remain modeled context, not traffic observations:
 
@@ -76,6 +89,47 @@ Newest valid OMM epoch wins; an equal-epoch propagation conflict rejects the
 complete refresh. Public records stay numerically ordered by NORAD ID.
 `displayOrder` is derived only from reviewed group order plus numeric NORAD ID
 and is the sole rank used by map tiers.
+
+## Bounded Starlink child
+
+STARLINK appears inside **Operations -> More -> Orbits** and starts off
+independently. It becomes effective only while ORBITS, Live mode, and page
+visibility are effective. The browser reads literal same-origin
+`GET /api/orbits/starlink`; it never contacts CelesTrak or sends camera,
+search, selection, Home, geolocation, cookie, credential, or arbitrary header
+state.
+
+The immutable `starlink-2026-10-02-v1` generation was built from one complete
+paired acquisition:
+
+- GP retrieved `2026-10-02T08:40:03Z`: 11,125 rows / 4,699,409 bytes;
+- SATCAT retrieved `2026-10-02T08:40:05Z`: 11,125 rows / 3,684,028 bytes;
+- zero extra SATCAT rows;
+- 150 published records / 74,982 bytes;
+- canonical digest
+  `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`.
+
+One physical orbital worker owns isolated `curated` and `starlink` logical
+channels. Starlink has separate point/highlight/track sources and layers plus
+owner-qualified IDs `orbital:starlink:<NORAD>`, so a duplicate NORAD cannot
+borrow curated purpose, image, tooltip, halo, or selection. Exact payloads use
+the flat-panel spacecraft image; `R/B`, `DEB`, and `UNK` retain their exact
+type silhouettes. The list exposes 20 rows per page and uses Operations More
+as the only vertical scroll owner.
+
+A second SQLite row in the existing named coordinator permits at most one
+actual Starlink GP start per 12 hours after curated work. On first activation,
+an absent row is seeded from the immutable GP retrieval time, making
+`2026-10-02T20:40:03Z` the first safe provider boundary while the bootstrap is
+already usable. There is no second Cron, provider retry loop, partial
+publication, browser-triggered refresh, or hidden full-constellation claim.
+
+Exact production Chrome acceptance made zero Starlink request before enable
+and exactly one same-origin `200` afterward, made zero browser CelesTrak
+requests, reached all eight pages and rows 141-150, preserved owner-correct
+details, restored Light -> Dark -> Light image bytes, retained one canvas and
+one active physical orbital worker, and passed 390x568 trusted touch without
+runtime/log/HTTP error.
 
 ## Same-route predecessor compatibility
 

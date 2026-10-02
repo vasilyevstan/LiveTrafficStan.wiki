@@ -37,7 +37,7 @@ platform.
     and, after the same dwell, may load one bundled reference photo only for a
     reviewed checksum-valid exact IMO.
 11. Read request-free country allocation in selected details and vessel speed
-    in km/h and knots. When a selected live vessel has one of the five reviewed
+    in km/h and knots. When a selected live vessel has one of the eight reviewed
     exact IMOs, inspect its bundled historical reference photo and visible
     source/license/change caveat.
 12. Select an eligible live aircraft to request one callsign-based ADSB.lol/VRS
@@ -52,7 +52,8 @@ platform.
     current Hubble or ISS identities retain the separately reviewed
     NASA-sourced purpose and one validated same-origin photograph. Other
     objects remain explicitly unenriched; imagery never implies live telemetry
-    or optical visibility.
+    or optical visibility. Optionally enable the separate STARLINK child for a
+    deterministic 150-record sample of the validated official population.
 14. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
 15. Optionally enable private local history, enter a frozen historical range,
@@ -110,7 +111,7 @@ platform.
   returned URLs, mandatory credit/source link, and no image-byte persistence or
   proxying. A hover-loaded exact match is published to already-open matching
   details without another request.
-- Five bundled historical vessel reference photos selected only by valid exact
+- Eight bundled historical vessel reference photos selected only by valid exact
   AIS IMO, with fixed Commons revisions, file-specific rights, visible
   attribution/change notices in selected details and stable fine-pointer
   tooltips, no runtime image provider, and no HISTORY or fallback image.
@@ -126,6 +127,14 @@ platform.
   NASA photographs validated before session Blob display, visible
   source/credit/rights context, no hover fetch, and truthful unavailable
   fallback for all unreviewed objects.
+- A separate default-off Starlink child with an immutable 11,125-record source
+  inventory and deterministic 150-record inclination/RAAN systematic sample,
+  owner-qualified selection IDs, separate MapLibre sources/layers, one shared
+  physical orbital worker, complete local paging, a 12-hour coordinator row,
+  and zero browser-to-CelesTrak requests.
+- Resume Live recovery for retained HISTORY, over-wide, or tilted views, plus
+  valid AIS-length vessel scaling after normalization of all nine silhouette
+  contours to the same source span.
 - Public Cloudflare Workers Free hosting with exact-main deployment smoke and
   protected prior-version rollback/restoration.
 - Configurable selected trails with deterministic memory bounds.
@@ -153,7 +162,7 @@ V1.6.0 does not include:
   arrival/departure status, or operational intent; the displayed route is
   truthfully labeled **Plausible** standing-data context;
 - broad, approximate, name/MMSI/fuzzy, sister-ship, class, or generic vessel
-  photos beyond the five-file exact-IMO reviewed manifest;
+  photos beyond the eight-file exact-IMO reviewed manifest;
 - arrivals/departures boards without an authorized airport/time-window source;
 - inferred routes, operators, port calls, boards, weather forecasts, or global
   coverage;
@@ -165,8 +174,8 @@ V1.6.0 does not include:
 - a general application backend or open forward proxy;
 - live satellite telemetry, powered ascent, operational reentry, impact,
   conjunction, hazard, illumination, or naked-eye visibility prediction;
-- a full active/debris orbital catalog or globe projection in the current
-  Mercator orbital release;
+- a full active/debris orbital catalog, a full Starlink constellation display,
+  or globe projection in the current Mercator orbital release;
 - inferred or broad orbital purpose/image coverage beyond the two exact
   current identities in the reviewed manifest;
 - a physical iOS Safari or Android Chrome acceptance claim for the curated
@@ -203,12 +212,13 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`9e1d8c23`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63);
+  [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a);
 - protected deployment and smoke:
-  [36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
-  successful attempt 2;
+  [36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
+  successful attempt 3;
 - Cloudflare version:
-  `d83f68ae-907e-4b2d-a086-00b4fde00372`;
+  `146e74df-c960-4a41-bc0c-6d5b9fa0d660`, restored by protected run
+  [36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095);
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;
@@ -250,6 +260,15 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
   [#244](https://github.com/vasilyevstan/LiveTrafficStan/pull/244),
   [#245](https://github.com/vasilyevstan/LiveTrafficStan/pull/245), and
   [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246);
+- traffic-recovery release:
+  Resume Live, normalized physical vessel sizing, eight exact-IMO reference
+  photos, and the separate bounded Starlink layer through
+  [#262](https://github.com/vasilyevstan/LiveTrafficStan/pull/262),
+  [#263](https://github.com/vasilyevstan/LiveTrafficStan/pull/263),
+  [#264](https://github.com/vasilyevstan/LiveTrafficStan/pull/264),
+  [#265](https://github.com/vasilyevstan/LiveTrafficStan/pull/265),
+  [#266](https://github.com/vasilyevstan/LiveTrafficStan/pull/266), and
+  [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267);
 - private-relay feature, ancestry-sync, and release PRs:
   [#149](https://github.com/vasilyevstan/LiveTrafficStan/pull/149),
   [#151](https://github.com/vasilyevstan/LiveTrafficStan/pull/151), and

@@ -79,6 +79,15 @@ exact-ICAO24 provider request, while an exact-IMO vessel loads one reviewed
 same-origin bundled image. Both remain isolated from traffic schedulers and
 other enrichment.
 
+### Reported vessel length controls size only after contour normalization
+
+The nine exact AIS-derived render classes remain classification truth; vessel
+dimensions never select a class. To avoid artwork bounds reversing perceived
+size, every contour is normalized to a common 56-source-pixel longitudinal
+span before the bounded reported-length scale is applied. Valid length uses
+`clamp(0.8 + (lengthMeters - 20) / 260, 0.8, 1.6)`; invalid or absent length
+uses a neutral 40 m fallback.
+
 Exact AIS types `Sailing vessel` and `Pleasure craft` receive distinct yacht
 silhouettes when known length is at least 8 m, reported speed is at least one
 knot, and position age is no more than 120 seconds. Digitraffic publishes
@@ -209,6 +218,16 @@ modify the orbital snapshot, SGP4 output, current points, crossings, track,
 selection identity, provider health, traffic freshness, camera, history, or
 PWA shell.
 
+### Starlink is a separate bounded child, not a full-catalog expansion
+
+The curated 462-object catalog remains unchanged. The separate default-off
+STARLINK child validates one complete official GP/SATCAT `starlink` pair,
+samples at most 150 records deterministically across inclination/RAAN bands,
+and uses owner-qualified IDs plus separate sources/layers while sharing one
+physical orbital worker. It has an independent 12-hour coordinator row but no
+second Cron, browser provider request, viewport-driven acquisition, fallback,
+partial publication, or claim of whole-constellation coverage.
+
 ### Private relay preserves the Cloudflare failure boundary
 
 Shared Cloudflare Worker egress was not a reliable ADSB.lol transport and
@@ -226,7 +245,7 @@ aircraft-only states.
 ### Evidence-backed external blocker
 
 Public Cloudflare deployment, aircraft photos, plausible routes, and the
-five-file exact-IMO vessel-photo slice are proven. Reliable ADSB.lol delivery
+eight-file exact-IMO vessel-photo slice are proven. Reliable ADSB.lol delivery
 through the private relay is also proven. The remaining measurable external
 blocker is airport boards in #46.
 
@@ -287,6 +306,9 @@ deleting preferences or IndexedDB history.
   exact current Hubble and ISS identities; every other object remains
   unenriched. Broader purpose/image expansion remains separately reviewed and
   cannot infer from group, name, or orbit.
+- STARLINK is a separate 150-record systematic sample of a validated official
+  population, not complete constellation coverage, live telemetry, operational
+  status, or optical visibility.
 - The current map remains Mercator. Optional projection-aware globe work is
   separate in #163 and must not weaken aircraft/marine viewport truthfulness.
 - Photon sees explicitly submitted search text and normal network metadata.
@@ -295,8 +317,8 @@ deleting preferences or IndexedDB history.
 - AWC coverage depends on reporting stations and the pinned airport projection.
 - Plausible standing-data routes are production-enabled but are not filed
   plans, schedules, diversions, or operational status.
-- Aircraft photos are production-enabled. Vessel photos cover five reviewed
-  exact-IMO ferries in selected details and stable fine-pointer hover only;
+- Aircraft photos are production-enabled. Vessel photos cover eight reviewed
+  exact-IMO hulls in selected details and stable fine-pointer hover only;
   broad vessel and yacht photo coverage is not claimed.
 - No airport arrival/departure boards until #46 is satisfied.
 - Private history is device/origin-local only; there is no export, account,

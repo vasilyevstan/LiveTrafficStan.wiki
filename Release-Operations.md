@@ -4,14 +4,14 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`9e1d8c23`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63)
+  [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a)
 - Canonical deployment and smoke:
-  [36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
-  successful attempt 2
-- Cloudflare version:
-  `d83f68ae-907e-4b2d-a086-00b4fde00372`
+  [36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
+  successful attempt 3
+- Current restored Cloudflare version:
+  `146e74df-c960-4a41-bc0c-6d5b9fa0d660`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
-  plausible routes `true`, orbital catalog `true`
+  plausible routes `true`, orbital catalog `true`, Starlink catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
 - Orbital Cron: `17 */2 * * *`
 - Schema-2 bootstrap: `curated-2026-09-30-v1`, 462 records
@@ -21,15 +21,20 @@
   `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`
 - Orbital enrichment: manifest `2026-09-29-v1`, two exact-NORAD records,
   two immutable NASA JPEGs, `95,457` total bytes
+- Starlink bootstrap: `starlink-2026-10-02-v1`, 150 records from a validated
+  population of 11,125, digest
+  `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`
+- Vessel photos: `2026-10-02-v1`, eight exact IMO entries, 951,872 bytes
 - Coordinated delivery:
-  [#242](https://github.com/vasilyevstan/LiveTrafficStan/pull/242) vessel
-  artwork,
-  [#243](https://github.com/vasilyevstan/LiveTrafficStan/pull/243) orbital
-  counts/labels,
-  [#244](https://github.com/vasilyevstan/LiveTrafficStan/pull/244) Home
-  framing,
-  [#245](https://github.com/vasilyevstan/LiveTrafficStan/pull/245) ancestry,
-  and [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246)
+  [#262](https://github.com/vasilyevstan/LiveTrafficStan/pull/262) Resume Live,
+  [#263](https://github.com/vasilyevstan/LiveTrafficStan/pull/263) physical
+  vessel scale,
+  [#264](https://github.com/vasilyevstan/LiveTrafficStan/pull/264) safe
+  Starlink activation,
+  [#265](https://github.com/vasilyevstan/LiveTrafficStan/pull/265) eight
+  exact-IMO photos,
+  [#266](https://github.com/vasilyevstan/LiveTrafficStan/pull/266) ancestry,
+  and [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267)
   release
 - Relay release: `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`
 - Retained relay rollback release:
@@ -97,6 +102,30 @@ browser errors occurred.
 ![Production vessel symbols at the reduced scale](https://github.com/user-attachments/assets/f9157cbf-e325-4d8d-bd45-573ae39db97e)
 
 ![Production vessel symbols at 390x568](https://github.com/user-attachments/assets/d16a52c8-9b73-4215-8c5a-d88a3f9bae05)
+
+The current #267 release passed protected validation run `36996187462` with
+127 test files / 950 tests and every required static-data/build/deployment
+gate. Exact production acceptance then proved:
+
+- **Resume live** returned a retained paused view from zoom `5.6` to
+  `8.9776297284`, rendered four aircraft and 28 ships, and made one `34 NM`
+  request;
+- 27 current production vessels retained monotonic visible size from 60 m /
+  22.97 CSS px through a 126 m tug / 29.08 px and 193 m passenger ship /
+  35.29 px to 213 m / 37.14 px;
+- all eight exact-IMO assets and both unavailable states passed without an
+  external image-provider request;
+- STARLINK made zero request before enable and exactly one same-origin `200`
+  afterward, zero browser CelesTrak requests, exposed all 150 rows across eight
+  pages, retained one canvas and one active physical orbital worker, restored
+  theme state, and passed trusted mobile touch without diagnostics.
+
+Deployment attempt 1 (`36996396517`) encountered the independent OCI
+aircraft-path `502`; one documented diagnostic reboot restored real JSON.
+Attempt 2 (`36997137283`) encountered a separate transient AWC METAR `504`.
+Attempt 3 (`36997443034`) passed unchanged. Rollback
+`36998162009` restored predecessor source/version and target-aware smoke;
+restoration `36998245095` returned exact current main and full smoke.
 
 The unchanged-tree 512-record benchmark measured search p95 `1.9 ms` desktop /
 `5.6 ms` at 4x CPU, filter p95 `1.5 / 6.8 ms`, position tick p95 `3.1 ms`,

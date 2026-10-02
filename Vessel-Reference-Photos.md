@@ -2,24 +2,29 @@
 
 ## Status
 
-LiveTrafficStan production includes five bundled historical vessel reference
+LiveTrafficStan production includes eight bundled historical vessel reference
 photos in selected details and stable fine-pointer hover. They are selected
 only from the live vessel's checksum-valid exact AIS-reported IMO and never
 through a runtime image search.
 
 The released source is
-[`d56f890`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d56f8900d25bd57338c459487df6b992edab62f4),
+[`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
 deployed in
-[run 36266052761](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36266052761)
-as Cloudflare version `0c84f9de-8a5e-443c-9fc5-b539b7464fec`.
+[run 36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034)
+and restored in
+[run 36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
+as current Cloudflare version `146e74df-c960-4a41-bc0c-6d5b9fa0d660`.
 
 ## Reviewed set
 
 | IMO | Vessel | Wikidata | Fixed Commons revision | Author | License |
 | --- | --- | --- | --- | --- | --- |
+| `5352886` | Tarmo | [Q1530233](https://www.wikidata.org/wiki/Q1530233) | [1263937541](https://commons.wikimedia.org/w/index.php?title=File%3ATarmo_1963_IMO_5352886_Tallinn_14_July_2012.JPG&oldid=1263937541) | Pjotr Mahhonin | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `9214379` | Finlandia | [Q3022529](https://www.wikidata.org/wiki/Q3022529) | [1253024543](https://commons.wikimedia.org/w/index.php?title=File%3AFinlandia_Starboard_Side_Tallinn_24_April_2014.JPG&oldid=1253024543) | Pjotr Mahhonin | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `9237589` | Romantika | [Q2576348](https://www.wikidata.org/wiki/Q2576348) | [1019112070](https://commons.wikimedia.org/w/index.php?title=File%3ARomantika%2C_Stockholm%2C_2019_%2804%29.jpg&oldid=1019112070) | Bahnfrend | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `9281281` | Victoria I | [Q115464](https://www.wikidata.org/wiki/Q115464) | [1248176797](https://commons.wikimedia.org/w/index.php?title=File%3AVictoria_I_Tallinn.jpg&oldid=1248176797) | Kjet | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `9375654` | Viking XPRS | [Q2301456](https://www.wikidata.org/wiki/Q2301456) | [790437743](https://commons.wikimedia.org/w/index.php?title=File%3AViking_XPRS_arriving_at_Tallinn_2_July_2015.JPG&oldid=790437743) | Pjotr Mahhonin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `9387085` | MSC Magnifica | [Q1881854](https://www.wikidata.org/wiki/Q1881854) | [1107507134](https://commons.wikimedia.org/w/index.php?title=File%3AMSC_Magnifica_at_Ocean_Cay_MSC_Marine_Reserve_%28March_12%2C_2024%29_01.jpg&oldid=1107507134) | Kiran891 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `9773064` | Megastar | [Q23137888](https://www.wikidata.org/wiki/Q23137888) | [1215134198](https://commons.wikimedia.org/w/index.php?title=File%3AMegastar_departing_Tallinn_1_February_2017.jpg&oldid=1215134198) | Pjotr Mahhonin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `9892690` | MyStar | [Q97203939](https://www.wikidata.org/wiki/Q97203939) | [1258843739](https://commons.wikimedia.org/w/index.php?title=File%3ATallink_MyStar_arriving_to_Port_of_Tallinn.png&oldid=1258843739) | KarlShipSpotting | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
@@ -47,7 +52,7 @@ touch-only, marker-only, and sub-dwell vessels show no image.
 ## Runtime, privacy, and caching
 
 The browser loads a matched file from
-`/vessel-photos/2026-09-26-v1/` only when selected live-vessel details render
+`/vessel-photos/2026-10-02-v1/` only when selected live-vessel details render
 or a fine-pointer hover remains stable for 500 ms. There is no runtime request
 to Wikimedia, Wikidata, MarineTraffic, VesselFinder, ShipSpotting, another
 gallery, an image API, or a LiveTrafficStan proxy. No coordinates, AIS payload,
@@ -73,7 +78,7 @@ The photo card appears directly below the selected-ship heading and includes:
   independent confirmation of the current AIS transmitter.
 
 The repository's Apache-2.0 license does not relicense the photographs. The
-four CC BY-SA derivatives remain under their listed source version. MyStar is
+seven CC BY-SA derivatives remain under their listed source version. MyStar is
 CC0, but visible source credit is retained.
 
 After a stable fine-pointer hover, a compact map tooltip may show the same
@@ -95,8 +100,9 @@ historical immutability.
 
 Production acceptance verified:
 
-- all five exact matches rendered the correct 640-pixel image;
-- valid-unmatched IMO `8917601` and invalid IMO `8917602` showed no photo;
+- all eight exact matches rendered the correct current-generation image;
+- missing/invalid IMO and valid-but-uncovered IMO showed distinct explanations
+  and no substitute;
 - A-to-B-to-A transitions never paired a selected title with the wrong hull;
 - every asset returned HTTP 200, its declared image MIME, and exact one-year
   immutable caching;
@@ -120,8 +126,9 @@ asset under a new manifest version and deploy it. Do not replace it with
 another hull or weaken matching. Validation permits a reduced manifest so
 removal does not depend on finding a replacement.
 
-This initial set contains ferries, not yachts. Digitraffic publishes Class A
-AIS only, and many yachts lack a stable IMO. Existing sailing/pleasure
+This set contains ferries, one icebreaker, and one cruise ship, not yachts.
+Digitraffic publishes Class A AIS only, and many yachts lack a stable IMO.
+Existing sailing/pleasure
 silhouettes remain the general yacht presentation; a future real yacht photo
 requires the same exact-IMO and file-specific rights evidence.
 

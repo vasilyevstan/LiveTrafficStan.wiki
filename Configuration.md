@@ -39,6 +39,14 @@ coordinator, same-origin route, and Cron `17 */2 * * *`. It is not accepted
 from an HTTP request and is separate from the user preference: ORBITS still
 starts off until explicitly enabled or shared with `orbits=1`.
 
+The Starlink browser route is fixed at `/api/orbits/starlink` and also has no
+environment override. Protected
+`ORBITAL_STARLINK_CATALOG_ENABLED=true` requires
+`ORBITAL_CATALOG_ENABLED=true`, reuses the same KV namespace, named coordinator,
+and Cron, and activates a second 12-hour source row rather than another
+scheduler. The STARLINK preference remains default-off and effective only
+while parent ORBITS is effective.
+
 Orbital enrichment has no environment flag, endpoint override, credential,
 Worker route, or provider scheduler. Manifest `2026-09-29-v1` and its two
 immutable same-origin image paths are compiled application inputs. Selection
@@ -81,6 +89,10 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 - Vessel details show the same normalized speed in km/h and knots.
 - Vessel symbols use a maritime-blue palette; cargo/container, passenger,
   tanker, and tug use coarse line art without changing exact AIS mapping.
+- Valid AIS length uses
+  `clamp(0.8 + (lengthMeters - 20) / 260, 0.8, 1.6)` after per-image
+  normalization to a common 56-source-pixel longitudinal span. Missing or
+  invalid length uses a neutral 40 m fallback.
 
 ### Marine
 
@@ -88,7 +100,7 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 - REST and metadata start gates: 5 minutes.
 - One connection and one requested vessel/topic union.
 - Vessel reference photos have no environment flag or provider endpoint.
-  Version `2026-09-26-v1` is a synchronous exact-IMO lookup over five bundled
+  Version `2026-10-02-v1` is a synchronous exact-IMO lookup over eight bundled
   files for selected details or the existing 500 ms stable fine-pointer hover;
   it never changes marine acquisition.
 
@@ -255,6 +267,7 @@ npm run check:aircraft-metadata
 npm run check:country-allocations
 npm run check:vessel-photos
 npm run check:orbital-catalog
+npm run check:orbital-starlink-catalog
 npm run check:orbital-enrichment
 npm run check:airports
 npm run check:ports
@@ -267,7 +280,9 @@ For local rendered testing of the real same-origin bootstrap route:
 
 ```bash
 npm run build
-npx wrangler dev --local --var ORBITAL_CATALOG_ENABLED:true
+npx wrangler dev --local \
+  --var ORBITAL_CATALOG_ENABLED:true \
+  --var ORBITAL_STARLINK_CATALOG_ENABLED:true
 ```
 
 Ordinary `npm run dev` does not emulate production KV, the coordinator, or

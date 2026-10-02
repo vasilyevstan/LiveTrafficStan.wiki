@@ -164,31 +164,27 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production, including the October 1 map-visibility follow-ups and
-smaller vessel markers:
+Current production, including live-traffic recovery, physical vessel sizing,
+the bounded Starlink child layer, and expanded vessel-photo coverage:
 
 - deployed application source:
-  [`9e1d8c23`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63);
+  [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a);
 - protected deployment and smoke:
-  [36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
-  successful attempt 2;
-- Cloudflare version:
-  `d83f68ae-907e-4b2d-a086-00b4fde00372`;
-- map follow-up PRs:
-  [#242](https://github.com/vasilyevstan/LiveTrafficStan/pull/242) vessel
-  artwork,
-  [#243](https://github.com/vasilyevstan/LiveTrafficStan/pull/243) orbital
-  counts and labels,
-  [#244](https://github.com/vasilyevstan/LiveTrafficStan/pull/244) 30 km
-  framing,
-  [#245](https://github.com/vasilyevstan/LiveTrafficStan/pull/245) ancestry,
-  and [#246](https://github.com/vasilyevstan/LiveTrafficStan/pull/246)
+  [36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
+  successful attempt 3;
+- current restored Cloudflare version:
+  `146e74df-c960-4a41-bc0c-6d5b9fa0d660`;
+- coordinated release:
+  [#262](https://github.com/vasilyevstan/LiveTrafficStan/pull/262) Resume Live,
+  [#263](https://github.com/vasilyevstan/LiveTrafficStan/pull/263) physical
+  vessel scale,
+  [#264](https://github.com/vasilyevstan/LiveTrafficStan/pull/264) safe
+  Starlink activation,
+  [#265](https://github.com/vasilyevstan/LiveTrafficStan/pull/265) eight
+  exact-IMO photos,
+  [#266](https://github.com/vasilyevstan/LiveTrafficStan/pull/266) ancestry,
+  and [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267)
   release;
-- smaller-marker PRs:
-  [#251](https://github.com/vasilyevstan/LiveTrafficStan/pull/251) feature,
-  [#252](https://github.com/vasilyevstan/LiveTrafficStan/pull/252) ancestry,
-  and [#253](https://github.com/vasilyevstan/LiveTrafficStan/pull/253)
-  release.
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
 - immutable schema-2 bootstrap:
@@ -197,6 +193,17 @@ smaller vessel markers:
   `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`,
   file SHA-256
   `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`;
+- immutable Starlink sample:
+  `starlink-2026-10-02-v1`, 150 records from 11,125 validated GP/SATCAT
+  records, digest
+  `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`;
+- vessel photos: generation `2026-10-02-v1`, eight exact IMO entries,
+  951,872 bundled bytes;
+- protected rollback/restoration:
+  [36998162009](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998162009)
+  to the predecessor and
+  [36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
+  back to exact current `main`;
 - literal catalog route: default/predecessor requests receive the newest valid
   schema 1, while the exact fixed vendor `Accept` receives schema 2; each
   representation has its own ETag and conditional `304`, responses use
@@ -218,6 +225,15 @@ smaller vessel markers:
   `5.6 ms` at 4x CPU, filters `1.5 / 6.8 ms`, position tick `3.1 ms`,
   prediction `478.7 ms`, latest acknowledgement `15.7 ms`, zero tasks over
   50 ms, and a 602.74-second bounded soak.
+
+The current release additionally proved **Resume live** with four aircraft and
+28 ships from one `34 NM` request, 27 exact production vessel features ordered
+from 60 m / 22.97 CSS px to 213 m / 37.14 px, all eight same-origin exact-IMO
+photos plus both unavailable states, and the complete 150-record Starlink
+experience. STARLINK made one same-origin request and zero browser CelesTrak
+requests, reached all eight pages, retained one canvas/one active physical
+orbital worker, restored theme state, and passed 390x568 trusted touch without
+browser diagnostics.
 
 Exact production Chrome `154.0.8037.59` follow-up acceptance retained one
 MapLibre canvas and reported `ORBITS · 192 SHOWN · 0 PASSES ≤90M` in the

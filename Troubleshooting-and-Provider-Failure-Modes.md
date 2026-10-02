@@ -118,14 +118,14 @@ Vessel photos are bundled static references, not a runtime provider:
 - a selected live vessel is eligible immediately, and a fine-pointer hover is
   eligible only after remaining stable for 500 ms;
 - its AIS-reported IMO must be a checksum-valid seven-digit value;
-- that exact IMO must exist in manifest version `2026-09-26-v1`;
+- that exact IMO must exist in manifest version `2026-10-02-v1`;
 - invalid, missing, unmatched, historical, search-only, touch-only,
   marker-only, and sub-dwell states intentionally show no image;
 - the UI never substitutes by MMSI, name, callsign, destination, vessel type,
   class, sister ship, or visual similarity.
 
 For a missing expected image, inspect the exact IMO and request under
-`/vessel-photos/2026-09-26-v1/`. It must return the declared image MIME and
+`/vessel-photos/2026-10-02-v1/`. It must return the declared image MIME and
 `Cache-Control: public, max-age=31536000, immutable`. Run
 `npm run check:vessel-photos` to verify manifest, fixed source paths, rights,
 license notice, dimensions, bytes, SHA-256, historical immutability, and
@@ -188,6 +188,16 @@ returned `504`, and the next returned real exact-release aircraft JSON.
 Attempt 2 passed unchanged as version
 `d83f68ae-907e-4b2d-a086-00b4fde00372`. Recover the relay independently; do
 not roll back unrelated healthy application changes.
+
+The traffic-recovery release repeated the aircraft-only recurrence. Run
+`36996396517` deployed exact source `bba0bf4f...`, then only aircraft returned
+`502`. One exact-instance `DIAGNOSTICREBOOT` was requested at
+`2026-10-02T10:41:00Z`; OCI reached `STOPPING` at `10:41:02Z`, `STARTING` at
+`10:42:10Z`, and `RUNNING` at `10:42:50Z`. Four bounded 20-second probes
+remained `502`; the fifth returned real aircraft JSON at `10:44:21Z`.
+Unchanged run `36997137283` then met a separate AWC METAR `504` after aircraft
+passed, and unchanged run `36997443034` passed complete smoke. Do not reboot
+OCI for an isolated weather-provider failure.
 
 ## Marine data is empty or disconnected
 
@@ -454,6 +464,39 @@ Rollback to a pre-orbital target must use the protected workflow so the Cron
 is removed while the Durable Object namespace remains preserved through the
 compatibility export.
 
+## STARLINK is unavailable or shows fewer objects than expected
+
+STARLINK is a default-off child of ORBITS. No `/api/orbits/starlink` request or
+Starlink worker channel should exist until both toggles, Live mode, and page
+visibility are effective. Turning ORBITS off remembers the child preference
+but clears Starlink selection/track and disposes its worker channel.
+
+The layer is intentionally a maximum 150-record systematic sample of the
+validated official population, not the complete constellation. The current
+immutable generation reports 11,125 source records and 150 sample records.
+Use the separate population, sample, modeled, in-map, shown, and pass counts;
+zero shown or zero passes is not evidence that the route failed.
+
+Interpret literal `GET /api/orbits/starlink`:
+
+- `404`: the protected Starlink flag or parent orbital flag is off;
+- `200` with source `bootstrap` or `kv`: one complete validated sample;
+- `304`: the same identity/digest/publication/serve/release headers must be
+  repeated;
+- `503`: no candidate passed validation or equal-generation digests conflict.
+
+The browser must make exactly one same-origin request after first effective
+enable and zero requests to `celestrak.org`. Search, paging, selection, camera,
+theme, parent off/on, and re-enable of a fulfilled current snapshot must not
+refetch.
+
+Do not manually refresh CelesTrak. The second coordinator row permits one
+actual GP start per 12 hours after curated work. A fresh row is seeded from GP
+retrieval `2026-10-02T08:40:03Z`, so `not-due` before
+`2026-10-02T20:40:03Z` is expected while the immutable bootstrap continues to
+serve. A non-payload record using the flat-panel payload symbol or inheriting
+curated purpose/image is an owner/type boundary defect.
+
 ## Orbital purpose or image is unavailable
 
 Purpose and real imagery are intentionally narrow. Manifest
@@ -533,9 +576,9 @@ proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
 `36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
-application is `9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63`, deployed by run
-`36908605830` attempt 2 as version
-`d83f68ae-907e-4b2d-a086-00b4fde00372`. The ordinary bundle was retrieved
+application is `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a`, deployed by run
+`36997443034` attempt 3 and restored by run `36998245095` as version
+`146e74df-c960-4a41-bc0c-6d5b9fa0d660`. The ordinary curated bundle was retrieved
 at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest
 `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;

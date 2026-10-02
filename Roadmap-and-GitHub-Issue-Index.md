@@ -156,12 +156,15 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63`.
+application source `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a`.
 Protected run
-[36908605830](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36908605830),
-successful attempt 2, produced Cloudflare version
-`d83f68ae-907e-4b2d-a086-00b4fde00372` with `oci-private-relay`, photos,
-plausible routes, orbital KV/coordinator, and Cron enabled. The compatible
+[36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
+successful attempt 3, passed complete production smoke. Protected restoration
+run
+[36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
+returned exact current source as Cloudflare version
+`146e74df-c960-4a41-bc0c-6d5b9fa0d660` with `oci-private-relay`, photos,
+plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public
 release header identifies the running application source.
@@ -306,6 +309,41 @@ release header identifies the running application source.
 - The byte-exact rollback target remains source
   `538edd25afa49f62c13e93745b322099f662791d`, version
   `83b98933-a609-405e-b07c-3e4f4ded46e8`.
+
+## Delivered traffic recovery, physical vessel sizing, photos, and Starlink
+
+- [#250 Resume live traffic](https://github.com/vasilyevstan/LiveTrafficStan/issues/250)
+  adds one contextual recovery action for retained HISTORY, over-wide, or
+  tilted views without changing the 100 km traffic contract or scheduler
+  lifecycles.
+- [#241 Wider Home traffic framing](https://github.com/vasilyevstan/LiveTrafficStan/issues/241)
+  now also has exact production recovery proof: four aircraft and 28 ships
+  rendered after Resume Live from one bounded `34 NM` request.
+- [#263 Physical vessel scale](https://github.com/vasilyevstan/LiveTrafficStan/pull/263)
+  applies valid AIS length only after normalizing all nine silhouette spans;
+  production evidence retained monotonic 60-213 m ordering across 27 matched
+  current vessel features.
+- [#261 Vessel photo expansion](https://github.com/vasilyevstan/LiveTrafficStan/issues/261)
+  expands the immutable exact-IMO manifest to eight hulls, with distinct
+  invalid/uncovered states and no runtime photo provider.
+- [#257 Separate Starlink layer](https://github.com/vasilyevstan/LiveTrafficStan/issues/257)
+  adds a default-off deterministic 150-record sample from a validated 11,125
+  record official population, isolated owner IDs/sources/layers, and one
+  shared physical orbital worker.
+- Focused implementation and release PRs:
+  [#258](https://github.com/vasilyevstan/LiveTrafficStan/pull/258),
+  [#260](https://github.com/vasilyevstan/LiveTrafficStan/pull/260),
+  [#262](https://github.com/vasilyevstan/LiveTrafficStan/pull/262),
+  [#263](https://github.com/vasilyevstan/LiveTrafficStan/pull/263),
+  [#264](https://github.com/vasilyevstan/LiveTrafficStan/pull/264),
+  [#265](https://github.com/vasilyevstan/LiveTrafficStan/pull/265),
+  [#266](https://github.com/vasilyevstan/LiveTrafficStan/pull/266), and
+  [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267).
+- Protected rollback
+  [36998162009](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998162009)
+  restored predecessor source `9e1d8c23...`; restoration
+  [36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
+  returned exact current source without resetting orbital cadence or KV state.
 
 ## Delivered private aircraft recovery
 
