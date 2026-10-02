@@ -120,6 +120,11 @@ gate. Exact production acceptance then proved:
   pages, retained one canvas and one active physical orbital worker, restored
   theme state, and passed trusted mobile touch without diagnostics.
 
+The ordinary `2026-10-02T12:17Z` Cron preceded the Starlink row's exact
+`20:40:03Z` boundary. A route observation at `12:17:59.818Z` retained the
+identical bootstrap source, retrieval/publication times, population 11,125,
+sample 150, canonical digest, and weak ETag.
+
 Deployment attempt 1 (`36996396517`) encountered the independent OCI
 aircraft-path `502`; one documented diagnostic reboot restored real JSON.
 Attempt 2 (`36997137283`) encountered a separate transient AWC METAR `504`.

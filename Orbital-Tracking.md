@@ -131,6 +131,12 @@ details, restored Light -> Dark -> Light image bytes, retained one canvas and
 one active physical orbital worker, and passed 390x568 trusted touch without
 runtime/log/HTTP error.
 
+The ordinary `2026-10-02T12:17Z` event was still before the exact
+`20:40:03Z` admission boundary. At `12:17:59.818Z`, the Starlink route
+returned the unchanged bootstrap source, GP/SATCAT/publication times,
+11,125-record population, 150-record sample, canonical digest, and weak ETag.
+The observer remained active for the first eligible `22:17Z` event.
+
 ## Same-route predecessor compatibility
 
 The public route remains literally:

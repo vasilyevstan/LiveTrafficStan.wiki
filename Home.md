@@ -235,6 +235,12 @@ requests, reached all eight pages, retained one canvas/one active physical
 orbital worker, restored theme state, and passed 390x568 trusted touch without
 browser diagnostics.
 
+The ordinary `2026-10-02T12:17Z` Cron occurred before the Starlink row's exact
+`20:40:03Z` boundary. At `12:17:59.818Z`, the route still served the identical
+bootstrap source, retrieval/publication times, 11,125-record population,
+150-record sample, digest, and weak ETag. That unchanged generation is the
+expected pre-boundary result.
+
 Exact production Chrome `154.0.8037.59` follow-up acceptance retained one
 MapLibre canvas and reported `ORBITS · 192 SHOWN · 0 PASSES ≤90M` in the
 measured world view. The 454 safe current orbital features contained exactly

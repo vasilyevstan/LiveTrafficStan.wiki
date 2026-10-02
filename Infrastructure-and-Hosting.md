@@ -248,6 +248,12 @@ passed. KV, the named coordinator, cadence rows, private relay secret, Tunnel,
 and relay source remained intact; no standalone secret mutation or manual
 provider refresh was used.
 
+The ordinary `2026-10-02T12:17Z` scheduled event preceded the Starlink row's
+exact `20:40:03Z` boundary. The public route observation at `12:17:59.818Z`
+remained the immutable bootstrap with GP retrieval `08:40:03Z`,
+SATCAT/publication `08:40:05Z`, population 11,125, sample 150, the canonical
+digest, and matching weak ETag.
+
 Rollback also restores deployment-level trigger state. A pre-orbital target
 cannot directly orphan the provisioned SQLite Durable Object class. The
 rollback workflow therefore rebuilds that exact target source and assets with

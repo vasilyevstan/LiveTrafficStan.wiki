@@ -497,6 +497,12 @@ retrieval `2026-10-02T08:40:03Z`, so `not-due` before
 serve. A non-payload record using the flat-panel payload symbol or inheriting
 curated purpose/image is an owner/type boundary defect.
 
+The release observer confirmed the expected pre-boundary state after the
+ordinary `2026-10-02T12:17Z` event: at `12:17:59.818Z`, source, digest, ETag,
+retrieval/publication times, population 11,125, and sample 150 all remained the
+same bootstrap generation. Do not treat that truthful result as a reason to
+trigger provider acquisition manually.
+
 ## Orbital purpose or image is unavailable
 
 Purpose and real imagery are intentionally narrow. Manifest
