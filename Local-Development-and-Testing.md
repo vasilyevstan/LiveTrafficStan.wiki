@@ -40,7 +40,42 @@ npm run check:deploy
 git diff --check
 ```
 
-Current UI release evidence:
+Current minimal UI release evidence (#291):
+
+- Application `cd05a38f7c2f130629e961cb4a56fc67d9c42a44`, Worker
+  `89313ed1-b31a-467d-86b5-4cf8d558af9c`; exact-main Validation `37152118432`
+  and deployment `37152238178` attempt 2 passed 973 tests in 129 files.
+  Full smoke passed at `2026-10-03T20:55:36.196Z`.
+- Local fixtures measured 56/104/120 px headers, both themes, three
+  intermediate widths, preserved 44 px primary targets, explicit-submit
+  navigation, and the existing provider/map/input lifecycle.
+- Real production Chrome, without response fixtures, measured eight layouts:
+  56 px desktop / 120 px mobile headers, right 76 px rail, inward panels,
+  opposite inspector, and unchanged 70 px dock. Cached navigation loaded the
+  new assets without clearing storage; remembered layers and the pending app
+  update remained visible.
+- All 26 Starlink pages, selected final-row focus, visual-viewport mismatch,
+  Provider details/Escape, live/historical selection and Return to Live worked.
+  The selected row was 61.16 px inside a 125 px body at 315x517, or a 101 px
+  body / 221 px control area under the 844-layout/517-visual mismatch.
+- The map contained 49 rendered vector-source features. Main-target PBF
+  responses were font glyphs, not vector-tile proof. A stale terminal
+  assertion was corrected against the preserved report in a separate
+  verification receipt at `21:00:21.143Z`; no accepted interactions were
+  repeated. Zero browser errors were recorded.
+- Impeccable's installed distill/craft guidance and detector were used for the
+  final refinement. No application dependency, design framework or provider
+  change was added. The existing map-review agent now warns against glyph
+  counts masquerading as vector evidence.
+- [Actual screenshots and complete release evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428).
+  Chrome emulation is not physical iOS/Android or Safari.
+
+The structural predecessor #288 is application `2d11e3e...` / Worker
+`ce0dffd2-a22a-48d9-95a8-695e814c4c5e`, accepted by deployment `37144136921`
+attempt 2 at `19:54:45.336Z`. Its [production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/288#issuecomment-5973032236)
+is retained, not overwritten by the later refinement.
+
+Historical first-refresh evidence (#282):
 
 - #280/#281/#282 delivered application
   `9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8`.
@@ -61,7 +96,7 @@ Current UI release evidence:
   retained a reachable result inside a 239 px stack.
 - Keyboard Tab focus, Provider details/Escape, attribution touch disclosure,
   one map, one physical orbital worker, and one request per catalog passed.
-  Seven vector-tile responses succeeded; no runtime/console error was
+  Seven glyph-PBF responses succeeded; no runtime/console error was
   observed. A transient aircraft `503` remained PARTIAL with independent
   marine operation; other captures showed LIVE aircraft.
 - Harness-only Enter/toggle assumptions were corrected without application

@@ -7,14 +7,21 @@ blockers rather than being silently expanded.
 ## Delivered overall visual redesign
 
 [#276](https://github.com/vasilyevstan/LiveTrafficStan/issues/276) tracks the
-user-requested overall map-first desktop/mobile redesign, delivered through
-#280/#281/#282: hierarchy, typography, spacing, controls, contextual panels,
-selected details, both themes, and responsive playback. The earlier compact
-controls in #272/#275 were not counted as its completion. Impeccable was
-unavailable and was not used; direct implementation added no dependency.
-Real desktop/mobile production evidence, canonical docs, and this Wiki
-preserve behavior, provider boundaries, and accessibility. No additional
-approval gate or arbitrary scope restriction was introduced.
+user-requested overall map-first desktop/mobile redesign. The first refresh
+#280-#282 was too subtle; #286-#288 supplied a structurally different masthead,
+desktop rail and mobile dock. The user then favored those buttons but requested
+minimalism, controls on the right and a smaller bar. #289-#291 delivered that
+focused refinement with 56/104/120 px headers, inward desktop panels and an
+unchanged mobile dock. The earlier compact #272/#275 controls were not counted
+as fulfilling the overall redesign.
+
+Impeccable was not used for the original implementation. It was subsequently
+installed and registered from the official source; its distill/craft guidance
+and detector were used for the final refinement. No application dependency,
+new design framework or automatic edit hook was added.
+[Actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428),
+canonical docs and this Wiki preserve behavior, provider boundaries and
+accessibility, while distinguishing local fixtures and Chrome emulation.
 
 ## Delivered through V1.2
 
@@ -168,11 +175,11 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8`.
+application source `cd05a38f7c2f130629e961cb4a56fc67d9c42a44`.
 Protected run
-[37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858)
+[37152238178, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37152238178)
 passed complete production smoke as Cloudflare version
-`85d1418b-3316-4299-9758-20810aa58898` with `oci-private-relay`, photos,
+`89313ed1-b31a-467d-86b5-4cf8d558af9c` with `oci-private-relay`, photos,
 plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public

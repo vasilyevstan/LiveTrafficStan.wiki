@@ -185,12 +185,13 @@ scheduling, or connections. Explicit Close, committed navigation, mutually
 exclusive context selection, layer/filter exclusion, and true removal still
 clear selection intentionally.
 
-V1.6.0 uses two task-based surfaces:
+The current minimal layout keeps the familiar buttons and two task disclosures:
 
-- **Explore map** keeps icon-and-text Center, Aircraft, Ships, and Orbits
-  actions visible;
-- **View & settings** keeps the one mounted location input visible and groups
-  Auto/Light/Dark and Trails under **Appearance** inside More;
+- the 56/104/120 px masthead keeps search, Center and provider status visible;
+- Aircraft, Ships, ORBITS, More and Settings occupy a right desktop rail or
+  the unchanged 70 px mobile bottom dock;
+- desktop panels open inward to the left, opposite the selected inspector;
+- Settings groups Auto/Light/Dark and Trails under **Appearance**;
 - secondary controls live under native **More** disclosures with shared
   ownership, so opening one closes the other;
 - Operations More separates Layers, Find, Context, Orbits, and Sources into
@@ -206,21 +207,27 @@ V1.6.0 uses two task-based surfaces:
   disclosures;
 - typed search state survives disclosure switching.
 
-At desktop, 390x844, 390x568, and a 315x517-class view, each collapsed panel
-needs no internal scroll and remains within 112 CSS px. The combined expanded
-stack is capped at 58% of the current visual viewport. The open More body is
+The collapsed 76 px desktop rail and mobile dock need no internal scrolling.
+The combined expanded stack is capped at 58% of the current visual viewport.
+The open More body is
 the only vertical scroll owner; result lists, including unbounded
 `.orbital-results` and 20-row Catalog pages, expand inside it instead of
 creating nested scroll areas. The task selector scrolls away so the final
 result remains topmost and actionable. A real map strip remains unobscured for
 touch drag while controls and attribution stay reachable.
 
-Live selected details reserve a separate area below the mobile tools.
+Live selected details reserve a separate area below the mobile masthead.
 HISTORY playback has its own bottom area. A selected historical detail sheet
 temporarily replaces the tool rail without resetting its state; closing the
 sheet restores the rail, while playback and Return to Live remain reachable.
 Provider details in the compact header can be opened on mobile or desktop;
 Escape closes it and returns focus to its summary.
+
+#291's [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428)
+includes ordinary retained-cache navigation, both themes, 315x517 selected
+rows and the shortened visual viewport. It retains the pending app-update
+notice and remembered orbital visibility rather than pretending to be a fresh
+layers-off visit. Physical Safari/iOS/Android is not claimed.
 
 Selected details derive country/allocation locally from the existing ICAO24 or
 ordinary MMSI. The lookup is bundled and creates no request, cache, loading
@@ -251,9 +258,8 @@ disclosure and focuses the first relevant modeled-object result, or the
 already-visible ORBITS toggle when no result exists, without fetching again,
 selecting automatically, or moving the camera.
 
-The upper-left status panel mirrors the compact summary within Provider
-details and changes the
-eligible enabled subtitle to **Visible traffic and orbital area**. Traffic
+The masthead mirrors the compact summary within Provider details; the
+redundant brand subtitle is hidden in the minimal layout. Traffic
 health remains aircraft/marine-only. The duplicate visual clause is excluded
 from the status panel's ARIA live announcement. Mobile retains both the
 primary orbital summary and the accessible Provider details disclosure.

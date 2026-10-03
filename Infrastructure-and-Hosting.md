@@ -28,18 +28,30 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`9f5ee37d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8);
+  [`cd05a38f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cd05a38f7c2f130629e961cb4a56fc67d9c42a44);
 - canonical production deployment:
-  [37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858);
+  [37152238178, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37152238178);
 - current Cloudflare version:
-  `85d1418b-3316-4299-9758-20810aa58898`;
+  `89313ed1-b31a-467d-86b5-4cf8d558af9c`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-UI release #282 changes no infrastructure or provider protocol. Attempt 1
+Minimal UI release #291 changes no infrastructure or provider protocol.
+Attempt 1 encountered the known private-aircraft `502`; one exact-instance,
+fresh-ETag-fenced diagnostic reboot restored real JSON at
+`2026-10-03T20:53:57.430Z`. All eleven before/after resource groups and cost
+configuration matched. The same deployment job passed full smoke at
+`20:55:36.196Z`. #174 remains open for a durable diagnosis.
+
+The immediate predecessor #288 is `2d11e3e...` /
+`ce0dffd2-a22a-48d9-95a8-695e814c4c5e`; its attempt-2 success at
+`19:54:45.336Z` followed marked admission backoff without a reboot.
+Reachable admission is not evidence for restarting the VM.
+
+Historical UI release #282 also changed no infrastructure or provider protocol. Attempt 1
 exposed the known private-aircraft `502`; one recorded-instance diagnostic
 reboot recovered real JSON at `2026-10-03T15:58:39.121Z`. All eleven before/
 after resource groups and cost configuration matched, and unchanged attempt 2

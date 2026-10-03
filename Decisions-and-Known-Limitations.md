@@ -37,12 +37,12 @@ ordinary updates and style rehydration.
 
 ### Controls are compact task-based disclosures
 
-Operations and Location & Settings are separate compact surfaces. Center,
-Aircraft, Ships, Orbits, and the location field stay immediately available.
-**Explore map** and **View & settings** label two native More disclosures;
-only one opens at a time. Appearance groups Auto/Light/Dark and Trails inside
-settings rather than occupying a permanent mobile row. Search remains
-mounted, active HISTORY controls stay
+The masthead keeps Center, search and provider status visible. Familiar
+Aircraft, Ships, ORBITS, More and Settings buttons sit in a right desktop
+rail or the unchanged mobile bottom dock. Desktop panels open inward and
+details occupy the opposite side. Only one native task disclosure opens at
+a time. Appearance groups Auto/Light/Dark and Trails inside settings rather
+than occupying a permanent mobile row. Search remains mounted, HISTORY stays
 outside both disclosures, and one urgent recovery action may be promoted
 without duplication.
 
@@ -53,6 +53,15 @@ traffic context visible; Provider details remains accessible on mobile.
 Live detail and playback areas do not cover the final orbital result.
 Historical selection temporarily replaces the mobile rail and restores it
 without losing disclosure state when closed.
+
+The first refresh #282 was too subtle for the requested structural change;
+#288 introduced the masthead/rail/dock composition. The next request favored
+the buttons but asked for minimalism, right-side controls and a smaller bar.
+#291 therefore reduced heights to 56/104/120 px and removed redundant branding
+and a decorative notice accent, not functionality. The official installed
+Impeccable distill/craft guidance and detector informed this bounded refinement;
+the earlier implementation was not created with it. No framework, dependency,
+new provider or repeated specialist review was needed.
 
 Operations More separates Layers, Find, Context, Orbits, and Sources into
 session-only views while keeping inactive controlled content mounted. Orbits
@@ -66,6 +75,12 @@ sticky, so a short viewport cannot leave the final result present but covered.
 The duplicate traffic legend is intentionally omitted. Existing filters,
 status text, tooltips, selected details, silhouettes, and non-color labels
 retain the same altitude, movement, and vessel-type meaning.
+
+Rendered proof must distinguish font glyphs from vector tiles. A main-target
+`.pbf` count or loaded style is insufficient; inspect rendered vector-source
+features and the visible basemap, or worker-target tile traffic. Keep prior
+successful interaction evidence when correcting only a terminal harness
+assertion, and preserve the raw report plus the explicit continuation result.
 
 ### Traffic state uses bounded shape, altitude color, and a stopped dot
 

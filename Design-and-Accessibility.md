@@ -2,17 +2,19 @@
 
 ## Visual direction
 
-V1.6.0 retains the restrained radar-inspired interface:
+The current minimal interface retains the familiar radar-inspired buttons:
 
-- deep blue translucent semantic panels;
+- white Light and slate Dark semantic panels with restrained borders/shadows;
 - cyan borders, focus, and active states;
-- orange vessel hulls and four winged aircraft silhouettes;
+- maritime-blue vessel hulls and four winged aircraft silhouettes;
 - five theme-aware aircraft altitude colors instead of altitude rings;
 - small red dots only for valid below-one-knot stopped/slow reports;
 - a neutral selected-object halo that does not imply motion or altitude;
 - explicit Auto, Light, and Dark controls;
-- compact Operations and Location & Settings panels, with Center, Aircraft,
-  Ships, and Orbits directly reachable and secondary controls behind More;
+- a compact masthead with search, Center and status, a right desktop rail,
+  and the unchanged mobile bottom dock;
+- existing Aircraft, Ships, ORBITS, More and Settings buttons remain directly
+  reachable, with secondary controls in mutually exclusive disclosures;
 - readable source attribution in every theme;
 - unmistakable LIVE, HISTORY, OFFLINE, PAUSED, and fallback-map wording.
 
@@ -34,16 +36,21 @@ status already carry the semantics.
 Ports, airports, weather, clusters, and live traffic are visually distinct.
 Static points and weather never imitate live traffic markers.
 
+Impeccable's installed distill/craft guidance and detector informed the #291
+refinement. The user preferred the existing buttons, so the change removed
+redundant branding and a decorative notice accent rather than functionality
+or source caveats. No application dependency or new design framework was added.
+
 ## Responsive behavior
 
-On desktop, identity/status sits upper left, controls upper right, and selected
-details lower left. At narrow widths:
+The wide/intermediate/mobile masthead is 56/104/120 px. Desktop has a 76 px
+right rail, inward-opening panels and an opposite left inspector. Mobile keeps
+its 70 px bottom dock. At narrow widths:
 
 - panels use small margins and available width;
-- the desktop/medium brand panel and fixed controls retain a measured 16 px
-  horizontal gap at 1024, 900, and 761 CSS pixels;
-- the collapsed Operations and Location & Settings panels require no internal
-  scrolling and each remains within 112 CSS px;
+- the header contains search, status and 44 px primary targets at 1024, 900
+  and 761 CSS pixels without horizontal overflow;
+- the collapsed rail or dock requires no internal scrolling;
 - only one native More disclosure opens at a time;
 - the combined expanded stack is capped at 58% of the current visual viewport,
   including browser-chrome and keyboard changes that differ from the layout
@@ -57,7 +64,8 @@ details lower left. At narrow widths:
 - an unobscured map strip remains available for real touch drag;
 - 390x844 and 390x568 keep location, layers, search, filters, and source
   information reachable;
-- selected details use a bounded bottom panel;
+- selected live details use a reserved area below the mobile masthead,
+  separate from the bottom dock and playback area;
 - selected-aircraft details put the compact plausible-route action directly
   below the heading, and a selection change resets that panel to the top;
 - a matched selected-vessel photo sits directly below the ship heading and
@@ -66,6 +74,12 @@ details lower left. At narrow widths:
   panel, with source and rights text reachable below it;
 - there is no horizontal document overflow;
 - MapLibre/provider attribution remains visible.
+
+[Actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428)
+includes both themes, retained-cache navigation, a selected final orbital row
+at 315x517, and a shortened visual viewport. Browser emulation is not physical
+Safari/iOS/Android testing. Font-glyph PBF responses must not be counted as
+vector-tile proof; verify actual rendered vector features and basemap content.
 
 ## Accessibility decisions
 

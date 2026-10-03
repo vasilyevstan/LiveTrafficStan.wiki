@@ -5,7 +5,7 @@
 ```text
 Browser
   ├─ React application state and semantic panels
-  ├─ compact Operations / Location & Settings task panels
+  ├─ compact masthead + right rail/mobile dock + inward task panels
   ├─ one persistent MapLibre GL JS map
   ├─ OpenFreeMap style, OpenMapTiles tiles, OpenStreetMap attribution
   ├─ Worker-emitted MapLibre runtime asset
@@ -38,6 +38,16 @@ MapLibre is intentionally not the owner of provider, selection, discovery,
 weather, or layer-preference state. React and application-domain modules retain
 plain values so style rehydration and optional data failures cannot recreate
 providers or lose user state.
+
+## Interface composition
+
+The full-width masthead retains one mounted search input, Center and truthful
+provider status. Its wide/intermediate/mobile heights are 56/104/120 px.
+Desktop preserves the existing 76 px button rail on the right, opens panels
+inward and places the inspector opposite. Mobile retains its 70 px bottom
+dock and separately reserved details/playback areas. More remains the sole
+orbital scroll owner; theme, navigation and disclosure changes retain the
+existing map, provider and worker lifecycles.
 
 ## Viewport and traffic pipeline
 
@@ -391,9 +401,9 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The eight-file vessel-photo manifest and stable exact-IMO hover
 are also live without a runtime provider. Current application source
-`9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8` passed canonical deployment run
-`37134585858`, attempt 2; the running Cloudflare version is
-`85d1418b-3316-4299-9758-20810aa58898`. It uses
+`cd05a38f7c2f130629e961cb4a56fc67d9c42a44` passed canonical deployment run
+`37152238178`, attempt 2; the running Cloudflare version is
+`89313ed1-b31a-467d-86b5-4cf8d558af9c`. It uses
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`, and both protected
 curated/Starlink catalog flags.

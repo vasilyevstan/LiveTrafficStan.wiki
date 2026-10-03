@@ -22,12 +22,12 @@ platform.
 5. If the enclosing query would exceed 100 km, traffic and observations pause
    truthfully until the view becomes eligible.
 6. Use **Center** to return to session Home.
-7. Use compact **Explore map** for Center, Aircraft, Ships, Orbits, recovery,
-   discovery, contextual layers, and provenance.
-8. Use compact **View & settings** for the immediate single location field;
-   More contains Appearance (Auto/Light/Dark and Trails), browser location,
-   history, preferences, sharing, reset, and application state. Opening either
-   **More** closes the other without losing typed search state.
+7. Use the right desktop rail or mobile bottom dock for Aircraft, Ships,
+   ORBITS and **More** discovery, context, recovery and provenance. Search and
+   Center stay in the compact masthead.
+8. Use **Settings** for Appearance (Auto/Light/Dark and Trails), browser
+   location, history, preferences, sharing, reset and application state.
+   Opening a task disclosure closes the other without losing typed search.
 9. Search current aircraft or vessels locally, apply vessel filters, and inspect
    live details and observed trails. Selection keeps the same eligible marker
    rendered and leaves the camera unchanged through live source updates.
@@ -86,7 +86,7 @@ platform.
   Class A-only source still excludes many smaller Class B yachts.
 - Property-safe incremental MapLibre source updates that preserve selected
   markers, halos, identity, details, trails, and exact camera state.
-- Operations and Location & Settings panels with native mutually exclusive
+- A minimal masthead, right desktop rail and mobile bottom dock with native mutually exclusive
   disclosures, one vertical scroll owner per open body, bounded mobile
   obstruction, urgent-action promotion, and deterministic focus return. The
   duplicate traffic legend is omitted while existing non-color labels retain
@@ -215,11 +215,11 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`9f5ee37d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8);
+  [`cd05a38f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cd05a38f7c2f130629e961cb4a56fc67d9c42a44);
 - protected deployment and smoke:
-  [37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858);
+  [37152238178, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37152238178);
 - Cloudflare version:
-  `85d1418b-3316-4299-9758-20810aa58898`;
+  `89313ed1-b31a-467d-86b5-4cf8d558af9c`;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;

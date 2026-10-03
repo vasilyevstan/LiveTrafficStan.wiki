@@ -81,12 +81,11 @@ persistent location tracking.
 - A compact header keeps traffic mode, counts, regional marine qualification,
   and freshness visible. **Provider details** reveals independent messages
   and errors on desktop and mobile.
-- Two compact task panels: **Explore map** keeps icon-and-text Center,
-  Aircraft, Ships, and Orbits actions visible and separates secondary work
-  into Layers, Find, Context, Orbits, and Sources views. **View & settings**
-  keeps the location field immediate; **Appearance** groups Auto/Light/Dark
-  and Trails with the existing location, history, preferences, sharing,
-  reset, and app settings.
+- A minimal full-width masthead keeps search and Center visible. The existing
+  Aircraft, Ships, ORBITS, More and Settings buttons occupy a right desktop
+  rail or the unchanged mobile bottom dock. Panels open inward; the desktop
+  inspector is opposite. More separates Layers, Find, Context, Orbits and
+  Sources; Settings includes Appearance, location, history and preferences.
 - Mutually exclusive native **More** disclosures, active HISTORY controls and
   urgent recovery outside collapsed content, deterministic focus return, and a
   touchable map strip at both 390x844 and 390x568.
@@ -178,15 +177,15 @@ retaining the released shell-balanced Starlink representation and earlier
 live-traffic, vessel, photo, and curated-orbital behavior:
 
 - deployed application source:
-  [`9f5ee37d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8);
+  [`cd05a38f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cd05a38f7c2f130629e961cb4a56fc67d9c42a44);
 - protected deployment and smoke:
-  [37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858);
+  [37152238178, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37152238178);
 - current Cloudflare version:
-  `85d1418b-3316-4299-9758-20810aa58898`;
+  `89313ed1-b31a-467d-86b5-4cf8d558af9c`;
 - coordinated release:
-  [#280](https://github.com/vasilyevstan/LiveTrafficStan/pull/280) redesign,
-  [#281](https://github.com/vasilyevstan/LiveTrafficStan/pull/281) ancestry,
-  and [#282](https://github.com/vasilyevstan/LiveTrafficStan/pull/282) release;
+  [#289](https://github.com/vasilyevstan/LiveTrafficStan/pull/289) minimal refinement,
+  [#290](https://github.com/vasilyevstan/LiveTrafficStan/pull/290) ancestry,
+  and [#291](https://github.com/vasilyevstan/LiveTrafficStan/pull/291) release;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
 - immutable schema-2 bootstrap:
@@ -205,11 +204,11 @@ live-traffic, vessel, photo, and curated-orbital behavior:
   `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`;
 - vessel photos: generation `2026-10-02-v1`, eight exact IMO entries,
   951,872 bundled bytes;
-- protected rollback/restoration:
+- historical protected rollback/restoration:
   [36998162009](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998162009)
   to the predecessor and
   [36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
-  back to exact current `main`;
+  back to the then-current `main`;
 - literal catalog route: default/predecessor requests receive the newest valid
   schema 1, while the exact fixed vendor `Accept` receives schema 2; each
   representation has its own ETag and conditional `304`, responses use
@@ -267,14 +266,21 @@ Protected rollback `37129586003` and restoration `37129687283` passed, with
 both fresh KV representations retained byte-identically. Those are historical
 #275 milestone checks. The separate overall redesign in
 [#276](https://github.com/vasilyevstan/LiveTrafficStan/issues/276) subsequently
-shipped through #280-#282, rather than being counted complete by the compact
-controls. Real production acceptance includes both themes, a 420 px desktop
-header, 265.375 px mobile collapsed-panel bottom, selected final orbital rows
-at 315x517, and a shortened visual viewport.
-[Current production screenshots and evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/282)
+first shipped through #280-#282, then gained a genuinely different structure
+in #288 after the user found the first change too subtle. #291 follows the
+next request: preserve the buttons, move desktop controls right and reduce the
+bar. Impeccable's installed distill/craft guidance and detector were used for
+this final refinement, not the original implementation.
+
+Production measured 56 px desktop / 120 px mobile mastheads, a 76 px right
+rail, inward panels, an opposite inspector and an unchanged 70 px mobile
+dock. Cached navigation, selected final rows, shortened visual height and
+HISTORY remained usable.
+[Current production screenshots and evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428)
 distinguish actual LIVE/PARTIAL states and Chrome emulation from physical
-device testing. The existing relay recurrence was recovered during rollout;
-#174 remains open for infrastructure reliability.
+device testing. The existing relay recurrence recovered during rollout;
+#174 remains open. The real rollback predecessor is #288's `2d11e3e...` /
+`ce0dffd2-a22a-48d9-95a8-695e814c4c5e`, not a later docs-only commit.
 
 For predecessor release #267, the first eligible ordinary `22:17Z` Cron
 published the replacement without a manual scheduler or provider invocation.
