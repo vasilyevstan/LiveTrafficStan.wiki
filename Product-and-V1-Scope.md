@@ -52,8 +52,9 @@ platform.
     current Hubble or ISS identities retain the separately reviewed
     NASA-sourced purpose and one validated same-origin photograph. Other
     objects remain explicitly unenriched; imagery never implies live telemetry
-    or optical visibility. Optionally enable the separate STARLINK child for a
-    deterministic 150-record sample of the validated official population.
+    or optical visibility. Optionally enable the separate STARLINK child for
+    the deterministic 512-record shell-balanced sample; the route also retains
+    the 150-record systematic representation for predecessor clients.
 14. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
 15. Optionally enable private local history, enter a frozen historical range,
@@ -128,10 +129,12 @@ platform.
   source/credit/rights context, no hover fetch, and truthful unavailable
   fallback for all unreviewed objects.
 - A separate default-off Starlink child with an immutable 11,125-record source
-  inventory and deterministic 150-record inclination/RAAN systematic sample,
-  owner-qualified selection IDs, separate MapLibre sources/layers, one shared
-  physical orbital worker, complete local paging, a 12-hour coordinator row,
-  and zero browser-to-CelesTrak requests.
+  inventory, a deterministic 512-record shell-balanced representation with
+  four exact 128-record inclination quotas, and a retained 150-record
+  systematic compatibility representation. It keeps owner-qualified selection
+  IDs, separate MapLibre sources/layers, one shared physical orbital worker,
+  complete local paging, a 12-hour coordinator row, and zero
+  browser-to-CelesTrak requests.
 - Resume Live recovery for retained HISTORY, over-wide, or tilted views, plus
   valid AIS-length vessel scaling after normalization of all nine silhouette
   contours to the same source span.
@@ -212,13 +215,11 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a);
+  [`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4);
 - protected deployment and smoke:
-  [36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
-  successful attempt 3;
+  [37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015);
 - Cloudflare version:
-  `146e74df-c960-4a41-bc0c-6d5b9fa0d660`, restored by protected run
-  [36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095);
+  `e9e473d1-fac5-4594-b62b-7ba68573efeb`;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;

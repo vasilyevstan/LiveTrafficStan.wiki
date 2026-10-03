@@ -207,16 +207,21 @@ sent to the provider.
 
 The separate default-off Starlink child uses the official fixed
 `GROUP=starlink` GP and SATCAT JSON pair. Each admitted refresh must validate
-the complete same-window population before deterministic inclination/RAAN
-systematic sampling to a maximum 150 records. The immutable
-`starlink-2026-10-02-v1` review joined 11,125 GP rows to 11,125 SATCAT rows and
-published 150 records with digest
+the complete same-window population before deriving both public
+representations. Schema 1 remains the 150-record
+`inclination-raan-systematic-v1` predecessor. Schema 2 contains exactly 512
+records, 128 from each fixed inclination band `<48`, `48-<60`, `60-<85`, and
+`>=85` degrees, selected by a deterministic 16 RAAN by 8 common-time phase
+grid per band. The immutable source joined 11,125 GP rows to 11,125 SATCAT
+rows. Schema 2 is 254,275 bytes with digest
+`56db2f4d7ea342fa8b1e74f4e2f6567d1f6d416caedeefc021eed3d8a04b71c2`;
+the retained schema-1 bytes have digest
 `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`.
-It shares the protected Cron/coordinator/KV infrastructure but has an
-independent 12-hour admission row and literal same-origin
-`GET /api/orbits/starlink`. Camera, search, paging, selection, theme, and
-child enable state never become provider input. The sample is not represented
-as the whole constellation or as optical/live telemetry.
+Both share one protected Cron/coordinator/KV infrastructure, one complete
+normalization, and one final bundle write. The browser route remains literal
+same-origin `GET /api/orbits/starlink`. Camera, search, paging, selection,
+theme, and child enable state never become provider input. Neither sample is
+represented as the whole constellation or as optical/live telemetry.
 
 CelesTrak publishes a public nonprofit orbital-data service but does not
 publish a conventional formal license covering every downstream caching and

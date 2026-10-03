@@ -222,11 +222,14 @@ PWA shell.
 
 The curated 462-object catalog remains unchanged. The separate default-off
 STARLINK child validates one complete official GP/SATCAT `starlink` pair,
-samples at most 150 records deterministically across inclination/RAAN bands,
-and uses owner-qualified IDs plus separate sources/layers while sharing one
-physical orbital worker. It has an independent 12-hour coordinator row but no
-second Cron, browser provider request, viewport-driven acquisition, fallback,
-partial publication, or claim of whole-constellation coverage.
+derives the retained 150-record inclination/RAAN representation and the current
+512-record shell/RAAN/common-time-phase representation, and publishes both in
+one aligned bundle. Schema 2 has exact 128-record quotas in four reviewed
+inclination bands. Both use owner-qualified IDs plus separate sources/layers
+while sharing one physical orbital worker. The child has an independent
+12-hour coordinator row but no second Cron, browser provider request,
+viewport-driven acquisition, fallback group, partial publication, or claim of
+whole-constellation coverage.
 
 ### Private relay preserves the Cloudflare failure boundary
 
@@ -306,9 +309,11 @@ deleting preferences or IndexedDB history.
   exact current Hubble and ISS identities; every other object remains
   unenriched. Broader purpose/image expansion remains separately reviewed and
   cannot infer from group, name, or orbit.
-- STARLINK is a separate 150-record systematic sample of a validated official
-  population, not complete constellation coverage, live telemetry, operational
-  status, or optical visibility.
+- STARLINK is a separate bounded sample of a validated official population:
+  the current browser representation has 512 shell-balanced records and the
+  retained compatibility representation has 150 systematic records. Neither
+  is complete constellation coverage, live telemetry, operational status, or
+  optical visibility.
 - The current map remains Mercator. Optional projection-aware globe work is
   separate in #163 and must not weaken aircraft/marine viewport truthfulness.
 - Photon sees explicitly submitted search text and normal network metadata.

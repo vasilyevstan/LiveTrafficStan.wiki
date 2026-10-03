@@ -191,6 +191,12 @@ V1.6.0 uses two task-based surfaces:
 - Operations More separates Layers, Find, Context, Orbits, and Sources into
   session-only views without remounting controlled content; Orbits itself has
   Nearby and Catalog views without another disclosure;
+- those five task controls use the application's ordinary button, active,
+  hover, disabled, and focus-visible styles rather than browser defaults, stay
+  non-sticky, and keep complete labels at desktop and 390 px widths;
+- Starlink context is metric-first: modeled, in-map/shown, and next-pass
+  values precede compact provider, retrieval, sample, SGP4, not-live, and
+  not-optical caveats;
 - active HISTORY playback and one urgent recovery action remain outside closed
   disclosures;
 - typed search state survives disclosure switching.

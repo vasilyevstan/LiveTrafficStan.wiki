@@ -376,10 +376,9 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The eight-file vessel-photo manifest and stable exact-IMO hover
 are also live without a runtime provider. Current application source
-`bba0bf4f7a69939e3c07fbeb24470fa959f6f20a` passed canonical deployment run
-`36997443034`, successful attempt 3, and protected restoration run
-`36998245095`; the running Cloudflare version is
-`146e74df-c960-4a41-bc0c-6d5b9fa0d660`. It uses
+`d565b56278e81ff2478ab1e476c269084f2297d4` passed canonical deployment run
+`37121314015`; the running Cloudflare version is
+`e9e473d1-fac5-4594-b62b-7ba68573efeb`. It uses
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`, and both protected
 curated/Starlink catalog flags.
@@ -392,9 +391,12 @@ identities in the curated point layer, and uses 30 km initial/Home/Center
 framing. **Resume live** restores retained unsafe views through the existing
 navigation path. The default-off STARLINK child reuses the same physical
 orbital worker but has separate persistent sources/layers and a separate
-12-hour coordinator row. None of those presentation changes adds a second
-map, Cron, provider namespace, browser CelesTrak request, or runtime vessel
-photo provider.
+12-hour coordinator row. Its literal same-origin route now negotiates the
+retained 150-record systematic schema 1 and a 512-record shell-balanced schema
+2 with exact 128-record quotas in four inclination bands. One complete
+GP/SATCAT normalization and one final KV bundle write produce both members.
+None of those presentation changes adds a second map, Cron, provider
+namespace, browser CelesTrak request, or runtime vessel photo provider.
 
 The curated compatibility rollback/restoration record is:
 `36807920596` / `2891a8b4-8111-4d7c-be93-1d355ebdf289` and
@@ -409,10 +411,13 @@ All representation and envelope checks passed at
 `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained as its rollback.
 The current application rollback target is predecessor source
-`9e1d8c23f9047d0bf57b12bd4abc7d5fcae90f63` at recorded version
-`d83f68ae-907e-4b2d-a086-00b4fde00372`. Run `36998162009` proved that target;
-run `36998245095` restored exact current source without resetting the shared
-KV namespace, Durable Object, cadence rows, Tunnel, or relay source.
+`bba0bf4f7a69939e3c07fbeb24470fa959f6f20a` at recorded version
+`146e74df-c960-4a41-bc0c-6d5b9fa0d660`. Run `37129586003` proved that target;
+run `37129687283` restored `d565b562...` /
+`e9e473d1-fac5-4594-b62b-7ba68573efeb` without resetting the shared KV
+namespace, Durable Object, cadence rows, Tunnel, or relay source. Both
+Starlink representations retained byte-identical bodies and the fresh
+`2026-10-03T14:17:23.055Z` publication.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

@@ -164,26 +164,23 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production, including live-traffic recovery, physical vessel sizing,
-the bounded Starlink child layer, and expanded vessel-photo coverage:
+Current production adds compact Operations task controls and the
+shell-balanced Starlink representation while retaining the earlier
+live-traffic, vessel, photo, and curated-orbital behavior:
 
 - deployed application source:
-  [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a);
+  [`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4);
 - protected deployment and smoke:
-  [36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
-  successful attempt 3;
-- current restored Cloudflare version:
-  `146e74df-c960-4a41-bc0c-6d5b9fa0d660`;
+  [37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015);
+- current Cloudflare version:
+  `e9e473d1-fac5-4594-b62b-7ba68573efeb`;
 - coordinated release:
-  [#262](https://github.com/vasilyevstan/LiveTrafficStan/pull/262) Resume Live,
-  [#263](https://github.com/vasilyevstan/LiveTrafficStan/pull/263) physical
-  vessel scale,
-  [#264](https://github.com/vasilyevstan/LiveTrafficStan/pull/264) safe
-  Starlink activation,
-  [#265](https://github.com/vasilyevstan/LiveTrafficStan/pull/265) eight
-  exact-IMO photos,
-  [#266](https://github.com/vasilyevstan/LiveTrafficStan/pull/266) ancestry,
-  and [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267)
+  [#272](https://github.com/vasilyevstan/LiveTrafficStan/pull/272) compact
+  controls,
+  [#273](https://github.com/vasilyevstan/LiveTrafficStan/pull/273)
+  shell-balanced sampling,
+  [#274](https://github.com/vasilyevstan/LiveTrafficStan/pull/274) ancestry,
+  and [#275](https://github.com/vasilyevstan/LiveTrafficStan/pull/275)
   release;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
@@ -193,9 +190,13 @@ the bounded Starlink child layer, and expanded vessel-photo coverage:
   `5cb57fdeaa99dc585dc6c16e1548aa6e5bd05217f23b28c6ae205b96ee70bde6`,
   file SHA-256
   `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`;
-- immutable Starlink sample:
-  `starlink-2026-10-02-v1`, 150 records from 11,125 validated GP/SATCAT
-  records, digest
+- immutable shell-balanced Starlink sample:
+  `starlink-shell-balanced-2026-10-02-v1`, 512 records with exact
+  `128/128/128/128` inclination-shell quotas, 254,275 bytes, digest
+  `56db2f4d7ea342fa8b1e74f4e2f6567d1f6d416caedeefc021eed3d8a04b71c2`;
+- retained predecessor:
+  `starlink-2026-10-02-v1`, 150 records from the same 11,125 validated
+  GP/SATCAT records, digest
   `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`;
 - vessel photos: generation `2026-10-02-v1`, eight exact IMO entries,
   951,872 bundled bytes;
@@ -226,30 +227,54 @@ the bounded Starlink child layer, and expanded vessel-photo coverage:
   prediction `478.7 ms`, latest acknowledgement `15.7 ms`, zero tasks over
   50 ms, and a 602.74-second bounded soak.
 
-The current release additionally proved **Resume live** with four aircraft and
-28 ships from one `34 NM` request, 27 exact production vessel features ordered
-from 60 m / 22.97 CSS px to 213 m / 37.14 px, all eight same-origin exact-IMO
-photos plus both unavailable states, and the complete 150-record Starlink
-experience. STARLINK made one same-origin request and zero browser CelesTrak
-requests, reached all eight pages, retained one canvas/one active physical
-orbital worker, restored theme state, and passed 390x568 trusted touch without
-browser diagnostics.
+The shell-balanced candidate passed 128 files / 962 tests and a 4x-CPU
+ten-minute combined-worker soak. One physical worker accepted 462 curated plus
+512 Starlink records with position p95 `8.2 ms`, prediction p95 `501.2 ms`,
+latest-request acknowledgement `8.5 ms`, and only `6,696` bytes post-warmup
+post-GC growth. Chrome 154 reached all 26 pages and rows 501-512, proved exact
+192/384/512 tiers plus a 193-ID selected exception, retained one canvas and
+one physical worker, restored theme/selection state, and passed 390x844 and
+390x568 DPR 2 reachability and trusted touch.
 
-The ordinary `2026-10-02T12:17Z` Cron occurred before the Starlink row's exact
-`20:40:03Z` boundary. At `12:17:59.818Z`, the route still served the identical
-bootstrap source, retrieval/publication times, 11,125-record population,
-150-record sample, digest, and weak ETag. That unchanged generation is the
-expected pre-boundary result.
+Immediate production negotiation selected fresh schema 1 from KV for default,
+wildcard, and combined requests while exact schema 2 exposed the immutable
+bootstrap. Both representations had independent ETags/`304`,
+cross-representation validators returned `200`, `Vary: Accept` was present,
+and schema-2 `q=0` exclusion selected schema 1.
 
-The first eligible ordinary `22:17Z` Cron then published the replacement
-without a manual scheduler or provider invocation. The first strictly
+The ordinary `2026-10-03T12:17Z` observation window remained on the prior
+schema-1 KV generation through `12:28:56Z`. No scheduler call or manual
+CelesTrak request was used. The ordinary `14:17Z` event then published one
+fresh, aligned 150/512-record KV generation at `14:17:23.055Z`. Full record,
+canonical-digest, quota, and ten-case negotiation checks passed; the real
+browser preference now receives fresh schema 2.
+
+Exact production Chrome `154.0.8037.95`, without response fixtures, passed
+the 512-record, 26-page, 192/384/512-tier, one-map/one-worker lifecycle and
+390x844/390x568 touch/reachability checks. At `14:30Z`, views covering Estonia
+and Finland showed six Starlinks / 86 next-90-minute passes on desktop and
+two / 63 on the narrower mobile canvas. These are modeled observations at
+that time and viewport, not guaranteed density or optical visibility.
+[Production screenshots and evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/275#issuecomment-5970127249)
+state the Chrome-emulation, not physical-device, limitation.
+
+Protected rollback `37129586003` and restoration `37129687283` passed, with
+both fresh KV representations retained byte-identically. The broader visual
+redesign remains explicitly open in
+[#276](https://github.com/vasilyevstan/LiveTrafficStan/issues/276); compact
+controls do not complete that separate workstream.
+
+For predecessor release #267, the first eligible ordinary `22:17Z` Cron
+published the replacement without a manual scheduler or provider invocation.
+The first strictly
 post-`22:18Z` observation, requested at `22:19:00.327863Z`, returned
 `source=kv` for exact release `bba0bf4f...`: GP retrieval
 `22:18:01.730Z`, SATCAT retrieval/publication `22:18:02.211Z`, serve time
 `22:19:00.626Z`, population 11,125, sample 150, and digest/weak ETag
 `3cd7476fd7d42aed1772a85d4f81c27322c73b088bf58ff217e39454f425f0d7`.
 
-Exact production Chrome `154.0.8037.59` follow-up acceptance retained one
+That predecessor's exact production Chrome `154.0.8037.59` follow-up
+acceptance retained one
 MapLibre canvas and reported `ORBITS · 192 SHOWN · 0 PASSES ≤90M` in the
 measured world view. The 454 safe current orbital features contained exactly
 two reviewed labels, `HUBBLE` and `ISS`; the browser made one same-origin

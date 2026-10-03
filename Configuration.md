@@ -163,6 +163,19 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 - Exact reviewed Hubble `20580` and ISS `25544` identities may use larger
   `HUBBLE`/`ISS` labels in the existing symbol layer when the active style has
   a usable font.
+- Starlink endpoint: literal same-origin `GET /api/orbits/starlink`; there is
+  no endpoint override or browser-selected provider.
+- Browser Starlink preference: schema 2 first, schema 1 at lower quality;
+  missing/legacy/wildcard requests remain schema 1.
+- Starlink response limit: 512 KiB / 512 complete records.
+- Schema 1: exact retained 150-record
+  `inclination-raan-systematic-v1` representation.
+- Schema 2: exactly 512 records, 128 per fixed inclination shell, selected by
+  `inclination-shell-raan-phase-grid-v1`.
+- Starlink cadence: one actual GP start per 12 hours after curated work; no
+  browser-triggered refresh, immediate retry, truncation, or fallback group.
+- Starlink publication: one complete normalization and one final aligned
+  schema-1/schema-2 bundle write.
 
 ## Browser storage
 

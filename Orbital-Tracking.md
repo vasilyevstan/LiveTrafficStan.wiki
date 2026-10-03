@@ -18,15 +18,16 @@ Issue
 adds a separate default-off bounded Starlink child that validates the complete
 official paired population but publishes only a deterministic 150-record
 inclination/RAAN systematic sample.
+Issue
+[#271](https://github.com/vasilyevstan/LiveTrafficStan/issues/271)
+retains that predecessor and adds the 512-record shell-balanced representation.
 
 The current exact application release is
-[`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
+[`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4),
 deployed by protected run
-[36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
-successful attempt 3. Protected restoration run
-[36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
-returned it as running Cloudflare version
-`146e74df-c960-4a41-bc0c-6d5b9fa0d660`. It uses KV namespace
+[37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
+as running Cloudflare version
+`e9e473d1-fac5-4594-b62b-7ba68573efeb`. It uses KV namespace
 `59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
 
 Coordinated delivery used:
@@ -99,15 +100,23 @@ visibility are effective. The browser reads literal same-origin
 search, selection, Home, geolocation, cookie, credential, or arbitrary header
 state.
 
-The immutable `starlink-2026-10-02-v1` generation was built from one complete
-paired acquisition:
+The immutable predecessor and shell-balanced generations were built from one
+complete paired acquisition:
 
 - GP retrieved `2026-10-02T08:40:03Z`: 11,125 rows / 4,699,409 bytes;
 - SATCAT retrieved `2026-10-02T08:40:05Z`: 11,125 rows / 3,684,028 bytes;
 - zero extra SATCAT rows;
-- 150 published records / 74,982 bytes;
-- canonical digest
+- schema 1: 150 records / 74,982 bytes / digest
   `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`.
+- schema 2: 512 records / 254,275 bytes / exact `128/128/128/128` shell
+  quotas / digest
+  `56db2f4d7ea342fa8b1e74f4e2f6567d1f6d416caedeefc021eed3d8a04b71c2`.
+
+The literal route negotiates both representations. Missing, legacy, and
+wildcard `Accept` values select schema 1. The browser prefers schema 2 and
+permits schema 1 as a same-request freshness fallback. Each representation has
+its own ETag/`304`, opposite validators return `200`, responses include
+`Vary: Accept`, and explicit media exclusions override wildcard acceptance.
 
 One physical orbital worker owns isolated `curated` and `starlink` logical
 channels. Starlink has separate point/highlight/track sources and layers plus
@@ -124,24 +133,38 @@ an absent row is seeded from the immutable GP retrieval time, making
 already usable. There is no second Cron, provider retry loop, partial
 publication, browser-triggered refresh, or hidden full-constellation claim.
 
-Exact production Chrome acceptance made zero Starlink request before enable
-and exactly one same-origin `200` afterward, made zero browser CelesTrak
-requests, reached all eight pages and rows 141-150, preserved owner-correct
-details, restored Light -> Dark -> Light image bytes, retained one canvas and
-one active physical orbital worker, and passed 390x568 trusted touch without
-runtime/log/HTTP error.
+Candidate Chrome acceptance made zero Starlink request before enable and
+exactly one same-origin `200` afterward, made zero browser CelesTrak requests,
+reached all 26 pages and rows 501-512, proved exact 192/384/512 tiers plus a
+193-ID selected exception, preserved owner-correct details, restored Light ->
+Dark -> Light state, retained one canvas and one physical orbital worker, and
+passed 390x844/390x568 DPR 2 touch and reachability without runtime/log/HTTP
+error.
 
-The ordinary `2026-10-02T12:17Z` event was still before the exact
-`20:40:03Z` admission boundary. At `12:17:59.818Z`, the Starlink route
-returned the unchanged bootstrap source, GP/SATCAT/publication times,
-11,125-record population, 150-record sample, canonical digest, and weak ETag.
-The first eligible ordinary `22:17Z` event then produced the newer complete
-generation without manual acquisition. At `22:19:00.327863Z`, the route
-returned `source=kv` for exact release `bba0bf4f...`, with GP retrieval
-`22:18:01.730Z`, SATCAT retrieval/publication `22:18:02.211Z`, serve time
-`22:19:00.626Z`, population 11,125, sample 150, and digest/weak ETag
-`3cd7476fd7d42aed1772a85d4f81c27322c73b088bf58ff217e39454f425f0d7`.
-The newer GP clock proves replacement of the `08:40:03Z` bootstrap generation.
+Release #275 deployed exact application source `d565b562...` as Worker version
+`e9e473d1-fac5-4594-b62b-7ba68573efeb`. Immediate production negotiation
+returned fresh schema 1 from KV for default/wildcard/combined requests and the
+immutable schema-2 bootstrap for exact schema 2. The ordinary
+`2026-10-03T12:17Z` observation remained on the prior schema-1 generation
+through `12:28:56Z`; no manual scheduler or provider request was made.
+
+The ordinary `14:17Z` event then published one aligned 150/512-record
+generation at `2026-10-03T14:17:23.055Z`. Both actual KV bodies passed complete
+record/digest validation, four exact 128-record quotas, and all ten
+negotiation/ETag cases. Fresh schema 2 has digest
+`cebc2fd1dfe8b58e6dce30ca15dfa1ec0e327d7e1272d2f79690116a6a41356b`.
+
+Chrome `154.0.8037.95` repeated the lifecycle, 26-page, exact-tier, selected
+exception, theme, one-map/one-worker, and responsive-touch acceptance against
+that actual production response with interception disabled. At `14:30Z`,
+Estonia/Finland desktop and mobile views showed six/two Starlinks and 86/63
+next-90-minute map passes. Smaller views can correctly be empty; these
+observations are not a minimum-density promise. Protected rollback
+`37129586003` and restoration `37129687283` retained both fresh KV bodies,
+digests, ETags, and publication clocks byte-identically.
+[Actual screenshots and measured evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/275#issuecomment-5970127249)
+remain distinct from candidate fixtures and unavailable physical-device
+acceptance.
 
 ## Same-route predecessor compatibility
 
@@ -455,9 +478,12 @@ the named coordinator, exact target Cron state, exact-SHA smoke, and production
 serialization. They do not trigger an extra provider refresh to recover the
 retained schema-2 bundle.
 
-The current map follow-up rollback target is the prior accepted application
+The historical map-follow-up rollback target was the prior accepted application
 source `538edd25afa49f62c13e93745b322099f662791d` at recorded Cloudflare version
-`83b98933-a609-405e-b07c-3e4f4ded46e8`.
+`83b98933-a609-405e-b07c-3e4f4ded46e8`. The current shell-balanced release
+instead proved `bba0bf4f...` / `146e74df-c960-4a41-bc0c-6d5b9fa0d660` in
+run `37129586003` and restored `d565b562...` /
+`e9e473d1-fac5-4594-b62b-7ba68573efeb` in run `37129687283`.
 
 ## Licensing and attribution
 

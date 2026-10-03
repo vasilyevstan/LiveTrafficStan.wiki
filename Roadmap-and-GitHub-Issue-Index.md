@@ -4,6 +4,16 @@ V1.6.0 is released and publicly deployed. Remaining work stays in detailed
 GitHub Issues and explicit
 blockers rather than being silently expanded.
 
+## Active overall visual redesign
+
+[#276](https://github.com/vasilyevstan/LiveTrafficStan/issues/276) tracks the
+user-requested overall map-first desktop/mobile redesign: hierarchy,
+typography, spacing, controls, contextual panels, selected details, and both
+themes. The compact controls in #272/#275 are partial progress, not completion
+of this workstream. The unavailable Impeccable plugin does not block direct
+implementation. Existing behavior, provider boundaries, and accessibility
+remain required; no additional approval gate or arbitrary scope cap is added.
+
 ## Delivered through V1.2
 
 - [#19 Viewport-driven traffic](https://github.com/vasilyevstan/LiveTrafficStan/issues/19)
@@ -156,14 +166,11 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a`.
+application source `d565b56278e81ff2478ab1e476c269084f2297d4`.
 Protected run
-[36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
-successful attempt 3, passed complete production smoke. Protected restoration
-run
-[36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
-returned exact current source as Cloudflare version
-`146e74df-c960-4a41-bc0c-6d5b9fa0d660` with `oci-private-relay`, photos,
+[37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
+passed complete production smoke as Cloudflare version
+`e9e473d1-fac5-4594-b62b-7ba68573efeb` with `oci-private-relay`, photos,
 plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public
@@ -194,11 +201,11 @@ release header identifies the running application source.
 - The restored trigger was installed at `2026-09-28T21:46:41Z`; public checks
   through `2026-09-29T20:31:40.271Z`, after the next `20:17Z` schedule,
   remained on the exact validated bootstrap.
-- The curated schema-2 browser release is deployed. The final admitted KV
-  publication and schema-2 -> predecessor -> schema-2 rollback/restoration
-  record remain represented below by explicit placeholders. Physical iOS
-  Safari, Android Chrome, and supported-device drag-FPS evidence remain
-  unavailable and are not claimed.
+- The curated schema-2 browser and admitted KV publication are released;
+  [Release Operations](Release-Operations) records the dated publication and
+  protected rollback/restoration evidence. Physical iOS Safari, Android
+  Chrome, and supported-device drag-FPS evidence remain unavailable and are
+  not claimed.
 - [#163 Optional globe projection](https://github.com/vasilyevstan/LiveTrafficStan/issues/163)
   remains a separate dependent workstream; Mercator remains the default.
 
@@ -330,6 +337,14 @@ release header identifies the running application source.
   adds a default-off deterministic 150-record sample from a validated 11,125
   record official population, isolated owner IDs/sources/layers, and one
   shared physical orbital worker.
+- [#271 Shell-balanced northern Starlink coverage](https://github.com/vasilyevstan/LiveTrafficStan/issues/271)
+  retains that predecessor while adding a deterministic 512-record schema 2
+  with four exact 128-record inclination-shell quotas, same-route negotiation,
+  one complete normalization/publication, and materially lower Baltic and
+  northern-European empty time.
+- [#194 Compact map controls](https://github.com/vasilyevstan/LiveTrafficStan/issues/194)
+  now uses application-styled task/active/focus states, metric-first Starlink
+  context, one outer scroll owner, and the existing 58vh mobile budget.
 - Focused implementation and release PRs:
   [#258](https://github.com/vasilyevstan/LiveTrafficStan/pull/258),
   [#260](https://github.com/vasilyevstan/LiveTrafficStan/pull/260),
@@ -338,12 +353,17 @@ release header identifies the running application source.
   [#264](https://github.com/vasilyevstan/LiveTrafficStan/pull/264),
   [#265](https://github.com/vasilyevstan/LiveTrafficStan/pull/265),
   [#266](https://github.com/vasilyevstan/LiveTrafficStan/pull/266), and
-  [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267).
-- Protected rollback
+  [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267), followed by
+  [#272](https://github.com/vasilyevstan/LiveTrafficStan/pull/272),
+  [#273](https://github.com/vasilyevstan/LiveTrafficStan/pull/273),
+  [#274](https://github.com/vasilyevstan/LiveTrafficStan/pull/274), and
+  [#275](https://github.com/vasilyevstan/LiveTrafficStan/pull/275).
+- The traffic-recovery release's protected rollback
   [36998162009](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998162009)
   restored predecessor source `9e1d8c23...`; restoration
   [36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
-  returned exact current source without resetting orbital cadence or KV state.
+  returned exact source `bba0bf4f...` without resetting orbital cadence or KV
+  state.
 
 ## Delivered private aircraft recovery
 

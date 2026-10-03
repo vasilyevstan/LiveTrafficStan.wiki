@@ -7,13 +7,13 @@ photos in selected details and stable fine-pointer hover. They are selected
 only from the live vessel's checksum-valid exact AIS-reported IMO and never
 through a runtime image search.
 
-The released source is
+The photo expansion was released in
 [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
-deployed in
-[run 36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034)
-and restored in
-[run 36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095)
-as current Cloudflare version `146e74df-c960-4a41-bc0c-6d5b9fa0d660`.
+and remains included unchanged in current application source
+[`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4),
+deployed by
+[run 37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
+as Cloudflare version `e9e473d1-fac5-4594-b62b-7ba68573efeb`.
 
 ## Reviewed set
 

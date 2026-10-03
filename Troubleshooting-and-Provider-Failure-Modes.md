@@ -471,19 +471,26 @@ Starlink worker channel should exist until both toggles, Live mode, and page
 visibility are effective. Turning ORBITS off remembers the child preference
 but clears Starlink selection/track and disposes its worker channel.
 
-The layer is intentionally a maximum 150-record systematic sample of the
-validated official population, not the complete constellation. The current
-immutable generation reports 11,125 source records and 150 sample records.
-Use the separate population, sample, modeled, in-map, shown, and pass counts;
-zero shown or zero passes is not evidence that the route failed.
+The layer is intentionally bounded, not the complete constellation. Schema 1
+is the retained 150-record systematic predecessor. Schema 2 contains exactly
+512 records with `128/128/128/128` fixed inclination-shell quotas. Use the
+separate population, sample, modeled, in-map, shown, and pass counts; zero
+shown or zero passes is not evidence that the route failed.
 
 Interpret literal `GET /api/orbits/starlink`:
 
 - `404`: the protected Starlink flag or parent orbital flag is off;
-- `200` with source `bootstrap` or `kv`: one complete validated sample;
+- `200` with source `bootstrap` or `kv`: one complete validated selected
+  representation;
 - `304`: the same identity/digest/publication/serve/release headers must be
   repeated;
 - `503`: no candidate passed validation or equal-generation digests conflict.
+
+Missing, legacy, or wildcard `Accept` receives schema 1. Exact schema-2
+preference receives schema 2 when fresh, while a combined schema-2/schema-1
+request may receive fresher schema 1 in the same request. Independent ETags
+must not produce cross-representation `304`; the other representation's ETag
+must return `200`. Exact `q=0` exclusions override a wildcard.
 
 The browser must make exactly one same-origin request after first effective
 enable and zero requests to `celestrak.org`. Search, paging, selection, camera,
@@ -497,22 +504,21 @@ retrieval `2026-10-02T08:40:03Z`, so `not-due` before
 serve. A non-payload record using the flat-panel payload symbol or inheriting
 curated purpose/image is an owner/type boundary defect.
 
-The release observer confirmed the expected pre-boundary state after the
-ordinary `2026-10-02T12:17Z` event: at `12:17:59.818Z`, source, digest, ETag,
-retrieval/publication times, population 11,125, and sample 150 all remained the
-same bootstrap generation. Do not treat that truthful result as a reason to
-trigger provider acquisition manually.
+The release observer found the ordinary `2026-10-03T12:17Z` window still on
+the prior schema-1 KV generation through `12:28:56Z`. The ordinary `14:17Z`
+event then published one aligned fresh 150/512-record bundle at
+`14:17:23.055Z`. Both production bodies passed full validation and survived
+protected rollback/restoration byte-identically. The earlier unchanged
+observation did not prove an admission reason or justify a forced refresh.
 
-The first eligible ordinary `22:17Z` event subsequently published normally.
-The first strictly post-`22:18Z` route observation at `22:19:00.327863Z`
-returned `source=kv`, GP retrieval `22:18:01.730Z`, SATCAT
-retrieval/publication `22:18:02.211Z`, serve time `22:19:00.626Z`,
-population 11,125, sample 150, and digest/weak ETag
-`3cd7476fd7d42aed1772a85d4f81c27322c73b088bf58ff217e39454f425f0d7`.
-If a future eligible event remains on an older generation, preserve the
-last-good snapshot and inspect the shared coordinator outcome, global
-`Retry-After`/terminal state, in-progress lock, complete-pair validation, and
-final KV write; do not call the scheduler or provider manually.
+For a future unchanged event, preserve the last-good snapshot and inspect the
+shared coordinator outcome, global `Retry-After`/terminal state, in-progress
+lock, complete-pair validation, and final KV write. Do not call the scheduler
+or provider manually. A 512-record sample can correctly contain zero points in
+a smaller southern-Finland/Estonia view: compare the settled viewport, current
+modeled time, and exact records before diagnosing missing markers. The release
+also observed six/two shown points in full Estonia/Finland desktop/mobile
+views; neither observation promises a minimum count at every place/time.
 
 ## Orbital purpose or image is unavailable
 
@@ -593,9 +599,9 @@ proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
 `36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
-application is `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a`, deployed by run
-`36997443034` attempt 3 and restored by run `36998245095` as version
-`146e74df-c960-4a41-bc0c-6d5b9fa0d660`. The ordinary curated bundle was retrieved
+application is `d565b56278e81ff2478ab1e476c269084f2297d4`, deployed by run
+`37121314015` as version `e9e473d1-fac5-4594-b62b-7ba68573efeb`. The ordinary
+curated bundle was retrieved
 at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest
 `ef7abc9080efe0ec338b1b0e516c54b27c75cd8dfb4239fa1f944f16fbbeb443`;

@@ -42,21 +42,21 @@ git diff --check
 
 Current validation evidence:
 
-- The exact #267 release tree passed 127 files / 950 tests.
+- The exact #273 feature tree passed 128 files / 962 tests.
 - Oxlint and strict TypeScript passed.
 - Aircraft metadata, country allocation, eight-entry vessel-photo,
   curated-catalog, Starlink-catalog, orbital-enrichment, airport, and port
   integrity checks passed.
 - Production/PWA-retirement builds and both Wrangler deployment dry-runs
   passed.
-- Exact production release
-  `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a` deployed and passed smoke in
-  [run 36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
-  successful attempt 3.
-- Current rollback/restoration:
-  [run 36998162009](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998162009) and
-  [run 36998245095](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36998245095);
-  restored version `146e74df-c960-4a41-bc0c-6d5b9fa0d660`.
+- Exact production application source
+  `d565b56278e81ff2478ab1e476c269084f2297d4` deployed and passed smoke in
+  [run 37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
+  as version `e9e473d1-fac5-4594-b62b-7ba68573efeb`.
+- The final 4x-CPU ten-minute combined-worker soak accepted 462 curated plus
+  512 Starlink records in one physical worker: position p95 `8.2 ms`,
+  prediction p95 `501.2 ms`, acknowledgement `8.5 ms`, and `6,696` bytes
+  post-warmup post-GC growth.
 - Documentation-only `main` validation:
   [run 36188840228](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36188840228).
 - Exact ancestry-synchronized `dev` validation:
@@ -203,7 +203,7 @@ Measured release examples:
   Light -> Dark -> Light restoration retained one map/canvas/source/layer set,
   attribution remained visible at 1280x900, 390x844, and 390x568, and the
   fixture added zero protected requests or browser errors.
-- The current #267 pass exercised the changed behavior on exact source
+- The predecessor #267 pass exercised the changed behavior on exact source
   `bba0bf4f...`: Resume Live rendered four aircraft and 28 ships from one
   `34 NM` request; 27 exact production vessel features retained monotonic
   60-213 m visible-size ordering; all eight exact-IMO assets and both
@@ -345,6 +345,26 @@ Existing external OpenFreeMap font-range 404 responses may appear; they are not
 application diagnostics.
 
 ## Provider-test discipline
+
+The shell-balanced release passed real production Chrome `154.0.8037.95`
+acceptance with response interception disabled and startup request/error
+evidence retained. It observed zero Starlink startup requests, one actual
+schema-2/KV request, 512 modeled records, 26 pages, exact 192/384/512 tiers,
+a 193-ID selected exception, one map/physical worker, theme restoration, and
+parent off/on without refetch. The 390x844/390x568 profiles kept the final
+result topmost in the one outer scroll owner, attribution reachable, the
+58vh bound intact, and trusted map touch working without runtime/log/HTTP
+errors. These are Chrome-emulation results, not physical-device evidence.
+
+The ordinary `2026-10-03T14:17Z` publication passed complete production
+record/digest and negotiation checks. Protected rollback `37129586003` and
+restoration `37129687283` retained both fresh representations byte-identically.
+Settled Estonia/Finland views at `14:30Z` showed six/two Starlinks and 86/63
+next-90-minute map passes. A smaller earlier view correctly contained zero
+sample points, independently confirmed from the exact records with SGP4;
+do not assert fixed positive counts for a time-dependent production view.
+[Screenshots and measured evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/275#issuecomment-5970127249)
+are retained on the release PR.
 
 - Prefer fake clocks, deterministic fixtures, mocked fetch/MQTT, and local
   middleware.

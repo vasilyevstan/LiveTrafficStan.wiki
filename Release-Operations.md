@@ -4,12 +4,11 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a)
+  [`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4)
 - Canonical deployment and smoke:
-  [36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
-  successful attempt 3
-- Current restored Cloudflare version:
-  `146e74df-c960-4a41-bc0c-6d5b9fa0d660`
+  [37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
+- Current Cloudflare version:
+  `e9e473d1-fac5-4594-b62b-7ba68573efeb`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`, Starlink catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -21,24 +20,47 @@
   `9716c21b171085c66f48f57396aec745917e7f30211dc48f4f4f94d3687d6159`
 - Orbital enrichment: manifest `2026-09-29-v1`, two exact-NORAD records,
   two immutable NASA JPEGs, `95,457` total bytes
-- Starlink bootstrap: `starlink-2026-10-02-v1`, 150 records from a validated
-  population of 11,125, digest
+- Starlink schema 2:
+  `starlink-shell-balanced-2026-10-02-v1`, 512 records,
+  `128/128/128/128` shell quotas, 254,275 bytes, digest
+  `56db2f4d7ea342fa8b1e74f4e2f6567d1f6d416caedeefc021eed3d8a04b71c2`
+- Retained Starlink schema 1: `starlink-2026-10-02-v1`, 150 records from the
+  same validated population of 11,125, digest
   `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`
 - Vessel photos: `2026-10-02-v1`, eight exact IMO entries, 951,872 bytes
 - Coordinated delivery:
-  [#262](https://github.com/vasilyevstan/LiveTrafficStan/pull/262) Resume Live,
-  [#263](https://github.com/vasilyevstan/LiveTrafficStan/pull/263) physical
-  vessel scale,
-  [#264](https://github.com/vasilyevstan/LiveTrafficStan/pull/264) safe
-  Starlink activation,
-  [#265](https://github.com/vasilyevstan/LiveTrafficStan/pull/265) eight
-  exact-IMO photos,
-  [#266](https://github.com/vasilyevstan/LiveTrafficStan/pull/266) ancestry,
-  and [#267](https://github.com/vasilyevstan/LiveTrafficStan/pull/267)
+  [#272](https://github.com/vasilyevstan/LiveTrafficStan/pull/272) compact
+  controls,
+  [#273](https://github.com/vasilyevstan/LiveTrafficStan/pull/273)
+  shell-balanced sampling,
+  [#274](https://github.com/vasilyevstan/LiveTrafficStan/pull/274) ancestry,
+  and [#275](https://github.com/vasilyevstan/LiveTrafficStan/pull/275)
   release
 - Relay release: `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`
 - Retained relay rollback release:
   `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
+
+The ordinary `2026-10-03T14:17Z` event published one aligned fresh Starlink
+150/512-record KV generation at `14:17:23.055Z`, with GP retrieval
+`14:17:20.296Z` and SATCAT retrieval `14:17:23.055Z`. Schema-1 digest is
+`1e570978cdc4854651c1dd5256882273040b8c0980964a0b4307d7b509567c44`;
+schema-2 digest is
+`cebc2fd1dfe8b58e6dce30ca15dfa1ec0e327d7e1272d2f79690116a6a41356b`.
+Complete record/digest validation and all ten negotiation/ETag cases passed.
+
+Protected predecessor rollback
+[37129586003](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37129586003)
+passed for application `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a` / Worker
+`146e74df-c960-4a41-bc0c-6d5b9fa0d660`. Exact restoration
+[37129687283](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37129687283)
+returned `d565b562...` / `e9e473d1-fac5-4594-b62b-7ba68573efeb` and passed
+full smoke. Both fresh KV bodies, digests, ETags, and publication clocks were
+unchanged at `14:30:12.614Z`; no namespace, cadence, or secret reset occurred.
+
+[Exact-production Chrome 154.0.8037.95 evidence and screenshots](https://github.com/vasilyevstan/LiveTrafficStan/pull/275#issuecomment-5970127249)
+prove the 512-record lifecycle and mobile reachability with no response
+fixtures. Physical iOS/Android evidence remains unavailable. The overall
+visual redesign is still open in #276, not completed by the compact controls.
 
 The public `X-LiveTrafficStan-Release` header returns the exact application
 source. The catalog remains the literal same-origin
@@ -62,7 +84,7 @@ measured maximum pairwise IoU `0.74813`, minimum normalized symmetric
 difference `0.25187`, and a 5 CSS px minimum identity feature. The duplicate
 Traffic legend remains intentionally absent.
 
-Exact-release Chrome `154.0.8037.59` acceptance passed 27/27 checks:
+Historical curated-release Chrome `154.0.8037.59` acceptance passed 27/27 checks:
 
 - zero catalog requests before ORBITS enable, one negotiated same-origin
   request after enable, and zero browser CelesTrak requests;
@@ -103,7 +125,7 @@ browser errors occurred.
 
 ![Production vessel symbols at 390x568](https://github.com/user-attachments/assets/d16a52c8-9b73-4215-8c5a-d88a3f9bae05)
 
-The current #267 release passed protected validation run `36996187462` with
+The predecessor #267 release passed protected validation run `36996187462` with
 127 test files / 950 tests and every required static-data/build/deployment
 gate. Exact production acceptance then proved:
 

@@ -28,26 +28,34 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a);
+  [`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4);
 - canonical production deployment:
-  [36997443034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/36997443034),
-  successful attempt 3;
-- current restored Cloudflare version:
-  `146e74df-c960-4a41-bc0c-6d5b9fa0d660`;
+  [37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015);
+- current Cloudflare version:
+  `e9e473d1-fac5-4594-b62b-7ba68573efeb`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-The deployment, full smoke, rollback/restoration, and exact-release Chrome 154
-acceptance passed. The browser retained one MapLibre canvas, recovered a
-paused retained view through **Resume live**, rendered monotonic 60-213 m
-vessel scale across normalized silhouettes, loaded all eight exact-IMO photo
-assets, and exercised all eight Starlink pages with one same-origin request,
-zero browser CelesTrak requests, and one active physical orbital worker. The
-matching aircraft relay remains source `18082a1e...` with `1f9a2fd...`
-retained as its relay rollback target.
+Protected predecessor rollback
+[37129586003](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37129586003)
+passed for `bba0bf4f...` / `146e74df-c960-4a41-bc0c-6d5b9fa0d660`.
+[Restoration 37129687283](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37129687283)
+returned the exact current application/version and passed full smoke. Both
+Starlink representations retained byte-identical bodies, digests, ETags, and
+the fresh `2026-10-03T14:17:23.055Z` publication. KV/coordinator namespaces,
+Cron, cadence state, secrets, and the relay were not reset. Later docs-only
+commits do not change the running application SHA.
+
+Deployment attempt `37120958690` published the exact source but isolated the
+documented aircraft-only private-relay `502`; direct ADSB.lol and non-aircraft
+surfaces were healthy. One exact-instance diagnostic reboot progressed
+`STOPPING` at `11:54:26Z`, `STARTING` at `11:55:12Z`, and `RUNNING` at
+`11:55:46Z`; bounded probe 6 returned real JSON at `11:57:37Z`. The unchanged
+canonical run then passed. The matching aircraft relay remains source
+`18082a1e...` with `1f9a2fd...` retained as its relay rollback target.
 
 ## Aircraft private relay
 
@@ -232,7 +240,7 @@ on attempt 2. Public Chrome then proved every vessel class at
 22/24/30/37 CSS px with one map lifecycle and zero fixture-added protected
 requests.
 
-The current traffic-recovery release is exact source
+The traffic-recovery release was exact source
 `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a`, merged through #267. Canonical
 run `36996396517` first deployed exact source but met the known independent OCI
 aircraft-path `502`; one `DIAGNOSTICREBOOT` restored real aircraft JSON after
@@ -242,7 +250,7 @@ complete smoke as version `63e5a14d-7115-44aa-9386-36b13b5ff91d`.
 
 Protected run `36998162009` restored predecessor source `9e1d8c23...` and
 version `d83f68ae-907e-4b2d-a086-00b4fde00372`; target-aware smoke passed.
-Protected run `36998245095` restored exact current main as version
+Protected run `36998245095` restored that exact release as version
 `146e74df-c960-4a41-bc0c-6d5b9fa0d660`; both orbital routes and full smoke
 passed. KV, the named coordinator, cadence rows, private relay secret, Tunnel,
 and relay source remained intact; no standalone secret mutation or manual
