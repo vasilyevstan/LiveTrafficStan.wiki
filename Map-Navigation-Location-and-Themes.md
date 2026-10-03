@@ -45,6 +45,10 @@ explicitly submitted place query:
 
 ## Auto, Light, and Dark
 
+Open **View & settings → More → Appearance** for Auto/Light/Dark and Trails.
+Light uses white panels and Dark uses slate panels, with readable text,
+consistent borders/cards, and solid three-pixel keyboard focus rings.
+
 Theme preference and resolved rendering theme are separate:
 
 - **Auto** follows `prefers-color-scheme`;
@@ -183,9 +187,10 @@ clear selection intentionally.
 
 V1.6.0 uses two task-based surfaces:
 
-- **Operations** keeps Center, Aircraft, Ships, and Orbits visible;
-- **Location & Settings** keeps the one mounted location input,
-  Auto/Light/Dark, and Trails visible;
+- **Explore map** keeps icon-and-text Center, Aircraft, Ships, and Orbits
+  actions visible;
+- **View & settings** keeps the one mounted location input visible and groups
+  Auto/Light/Dark and Trails under **Appearance** inside More;
 - secondary controls live under native **More** disclosures with shared
   ownership, so opening one closes the other;
 - Operations More separates Layers, Find, Context, Orbits, and Sources into
@@ -209,6 +214,13 @@ the only vertical scroll owner; result lists, including unbounded
 creating nested scroll areas. The task selector scrolls away so the final
 result remains topmost and actionable. A real map strip remains unobscured for
 touch drag while controls and attribution stay reachable.
+
+Live selected details reserve a separate area below the mobile tools.
+HISTORY playback has its own bottom area. A selected historical detail sheet
+temporarily replaces the tool rail without resetting its state; closing the
+sheet restores the rail, while playback and Return to Live remain reachable.
+Provider details in the compact header can be opened on mobile or desktop;
+Escape closes it and returns focus to its summary.
 
 Selected details derive country/allocation locally from the existing ICAO24 or
 ordinary MMSI. The lookup is bundled and creates no request, cache, loading
@@ -239,11 +251,14 @@ disclosure and focuses the first relevant modeled-object result, or the
 already-visible ORBITS toggle when no result exists, without fetching again,
 selecting automatically, or moving the camera.
 
-The wider upper-left status panel mirrors the compact summary and changes the
+The upper-left status panel mirrors the compact summary within Provider
+details and changes the
 eligible enabled subtitle to **Visible traffic and orbital area**. Traffic
 health remains aircraft/marine-only. The duplicate visual clause is excluded
-from the status panel's ARIA live announcement, and compact mobile layouts
-retain the primary toggle/summary while hiding the provider-detail row.
+from the status panel's ARIA live announcement. Mobile retains both the
+primary orbital summary and the accessible Provider details disclosure.
+Only the duplicate compact orbital summary is omitted while the detailed
+Orbits view is open.
 
 All safe current positions remain in one persistent application-owned GeoJSON
 source. Exact type/source-group filters, raw settled zoom, and selection are

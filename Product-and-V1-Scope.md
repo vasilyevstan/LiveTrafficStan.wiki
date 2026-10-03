@@ -22,12 +22,12 @@ platform.
 5. If the enclosing query would exceed 100 km, traffic and observations pause
    truthfully until the view becomes eligible.
 6. Use **Center** to return to session Home.
-7. Use compact **Operations** for Center, Aircraft, Ships, Orbits, recovery,
+7. Use compact **Explore map** for Center, Aircraft, Ships, Orbits, recovery,
    discovery, contextual layers, and provenance.
-8. Use compact **Location & Settings** for the single location field,
-   Auto/Light/Dark, Trails, browser location, history, preferences, sharing,
-   reset, and application state. Opening either **More** closes the other
-   without losing typed search state.
+8. Use compact **View & settings** for the immediate single location field;
+   More contains Appearance (Auto/Light/Dark and Trails), browser location,
+   history, preferences, sharing, reset, and application state. Opening either
+   **More** closes the other without losing typed search state.
 9. Search current aircraft or vessels locally, apply vessel filters, and inspect
    live details and observed trails. Selection keeps the same eligible marker
    rendered and leaves the camera unchanged through live source updates.
@@ -215,11 +215,11 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4);
+  [`9f5ee37d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8);
 - protected deployment and smoke:
-  [37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015);
+  [37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858);
 - Cloudflare version:
-  `e9e473d1-fac5-4594-b62b-7ba68573efeb`;
+  `85d1418b-3316-4299-9758-20810aa58898`;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;

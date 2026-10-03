@@ -599,8 +599,9 @@ proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
 `36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
-application is `d565b56278e81ff2478ab1e476c269084f2297d4`, deployed by run
-`37121314015` as version `e9e473d1-fac5-4594-b62b-7ba68573efeb`. The ordinary
+application is `9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8`, deployed by run
+`37134585858` attempt 2 as version `85d1418b-3316-4299-9758-20810aa58898`.
+The UI release preserves the orbital contracts. The ordinary
 curated bundle was retrieved
 at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest

@@ -10,7 +10,7 @@ persistent location tracking.
 
 **Public application:** <https://livetrafficstan.syntal.workers.dev>
 
-![LiveTrafficStan V1.5 experience showing altitude-colored aircraft, distinct vessel silhouettes, and compact task panels](https://raw.githubusercontent.com/wiki/vasilyevstan/LiveTrafficStan/images/live-traffic-map-v150.png)
+![Released map-first Light interface with real aircraft and vessels](https://github.com/user-attachments/assets/00098d08-b551-4f83-911b-ed2ef96bfb97)
 
 ## What V1.6.0 provides
 
@@ -53,7 +53,9 @@ persistent location tracking.
   exact physical shape of an object.
 - Coordinate navigation, explicit-submit Photon named-place search, and
   privacy-safe one-shot browser location.
-- Auto, Light, and Dark themes on one persistent MapLibre instance.
+- White Light and slate Dark surfaces, system typography, consistent cards,
+  and solid keyboard focus rings. Auto follows the system preference; all
+  themes retain one persistent MapLibre instance.
 - Four aircraft silhouettes rendered in five theme-aware altitude colors,
   distinct vessel hulls, and small red dots only for valid reported speeds
   below one knot. Unknown speed is never presented as stopped.
@@ -76,11 +78,15 @@ persistent location tracking.
 - Exact-first marker selection plus a touch-only unique-marker fallback.
 - Selected traffic retains its marker, neutral halo, details, trail, and exact
   camera through incremental source updates and theme changes.
-- Two compact task panels: **Operations** keeps Center, Aircraft, Ships, and
-  Orbits visible and separates secondary work into session-only Layers, Find,
-  Context, Orbits, and Sources views; **Location & Settings** owns the one
-  mounted location input, theme, trails, browser location, history,
-  preferences, sharing, reset, and app state.
+- A compact header keeps traffic mode, counts, regional marine qualification,
+  and freshness visible. **Provider details** reveals independent messages
+  and errors on desktop and mobile.
+- Two compact task panels: **Explore map** keeps icon-and-text Center,
+  Aircraft, Ships, and Orbits actions visible and separates secondary work
+  into Layers, Find, Context, Orbits, and Sources views. **View & settings**
+  keeps the location field immediate; **Appearance** groups Auto/Light/Dark
+  and Trails with the existing location, history, preferences, sharing,
+  reset, and app settings.
 - Mutually exclusive native **More** disclosures, active HISTORY controls and
   urgent recovery outside collapsed content, deterministic focus return, and a
   touchable map strip at both 390x844 and 390x568.
@@ -91,6 +97,9 @@ persistent location tracking.
   scrolling. The duplicate traffic legend remains intentionally omitted.
 - Configurable selected trails and default-off private origin-local IndexedDB
   history with bounded retention, playback, scrub, speed, and Return to Live.
+- Selected live details and mobile playback reserve separate space. Historical
+  details temporarily replace the mobile tool rail; closing restores the
+  same rail/disclosure state, while playback remains reachable.
 - Versioned preferences and explicit rounded share links that never
   automatically save Home, search text, selection, or history.
 - An installable shell that caches only versioned application files, supports
@@ -164,24 +173,20 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production adds compact Operations task controls and the
-shell-balanced Starlink representation while retaining the earlier
+Current production delivers the overall map-first interface redesign while
+retaining the released shell-balanced Starlink representation and earlier
 live-traffic, vessel, photo, and curated-orbital behavior:
 
 - deployed application source:
-  [`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4);
+  [`9f5ee37d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8);
 - protected deployment and smoke:
-  [37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015);
+  [37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858);
 - current Cloudflare version:
-  `e9e473d1-fac5-4594-b62b-7ba68573efeb`;
+  `85d1418b-3316-4299-9758-20810aa58898`;
 - coordinated release:
-  [#272](https://github.com/vasilyevstan/LiveTrafficStan/pull/272) compact
-  controls,
-  [#273](https://github.com/vasilyevstan/LiveTrafficStan/pull/273)
-  shell-balanced sampling,
-  [#274](https://github.com/vasilyevstan/LiveTrafficStan/pull/274) ancestry,
-  and [#275](https://github.com/vasilyevstan/LiveTrafficStan/pull/275)
-  release;
+  [#280](https://github.com/vasilyevstan/LiveTrafficStan/pull/280) redesign,
+  [#281](https://github.com/vasilyevstan/LiveTrafficStan/pull/281) ancestry,
+  and [#282](https://github.com/vasilyevstan/LiveTrafficStan/pull/282) release;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
 - immutable schema-2 bootstrap:
@@ -259,10 +264,17 @@ that time and viewport, not guaranteed density or optical visibility.
 state the Chrome-emulation, not physical-device, limitation.
 
 Protected rollback `37129586003` and restoration `37129687283` passed, with
-both fresh KV representations retained byte-identically. The broader visual
-redesign remains explicitly open in
-[#276](https://github.com/vasilyevstan/LiveTrafficStan/issues/276); compact
-controls do not complete that separate workstream.
+both fresh KV representations retained byte-identically. Those are historical
+#275 milestone checks. The separate overall redesign in
+[#276](https://github.com/vasilyevstan/LiveTrafficStan/issues/276) subsequently
+shipped through #280-#282, rather than being counted complete by the compact
+controls. Real production acceptance includes both themes, a 420 px desktop
+header, 265.375 px mobile collapsed-panel bottom, selected final orbital rows
+at 315x517, and a shortened visual viewport.
+[Current production screenshots and evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/282)
+distinguish actual LIVE/PARTIAL states and Chrome emulation from physical
+device testing. The existing relay recurrence was recovered during rollout;
+#174 remains open for infrastructure reliability.
 
 For predecessor release #267, the first eligible ordinary `22:17Z` Cron
 published the replacement without a manual scheduler or provider invocation.

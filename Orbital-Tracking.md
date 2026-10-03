@@ -23,12 +23,18 @@ Issue
 retains that predecessor and adds the 512-record shell-balanced representation.
 
 The current exact application release is
-[`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4),
+[`9f5ee37d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8),
 deployed by protected run
-[37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
+[37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858)
 as running Cloudflare version
-`e9e473d1-fac5-4594-b62b-7ba68573efeb`. It uses KV namespace
+`85d1418b-3316-4299-9758-20810aa58898`. It uses KV namespace
 `59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
+
+The #282 interface redesign preserves the #275 orbital source, sampling,
+acquisition, and compatibility contracts. Its production acceptance adds
+selected final-row reachability at 315x517 and a shortened visual viewport.
+The earlier density, publication, and rollback records below remain
+historical evidence rather than newly repeated experiments.
 
 Coordinated delivery used:
 
@@ -480,7 +486,7 @@ retained schema-2 bundle.
 
 The historical map-follow-up rollback target was the prior accepted application
 source `538edd25afa49f62c13e93745b322099f662791d` at recorded Cloudflare version
-`83b98933-a609-405e-b07c-3e4f4ded46e8`. The current shell-balanced release
+`83b98933-a609-405e-b07c-3e4f4ded46e8`. The #275 shell-balanced release
 instead proved `bba0bf4f...` / `146e74df-c960-4a41-bc0c-6d5b9fa0d660` in
 run `37129586003` and restored `d565b562...` /
 `e9e473d1-fac5-4594-b62b-7ba68573efeb` in run `37129687283`.

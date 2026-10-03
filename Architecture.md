@@ -220,10 +220,19 @@ with focus returned to the canvas, and revalidate the exact rendered entity on
 map renders. A moved, clustered, expired, hidden, or identity-changed marker
 cannot leave a stale photo visible.
 
+Opaque white Light/slate Dark surfaces, shared typography/spacing, and solid
+three-pixel focus rings form one presentation system. The compact status
+header retains mode, counts, regional qualification, and freshness; native
+Provider details exposes independent messages/errors on every screen size.
+Escape closes that disclosure and restores summary focus.
+
 The Operations and Location & Settings panels are application-owned DOM, not
-map state. Their native More disclosures are mutually exclusive, keep search
+map state. Their **Explore map** and **View & settings** native More
+disclosures are mutually exclusive, keep search
 state mounted, leave active HISTORY controls and one urgent recovery action
 reachable, and return focus to a visible owner when disclosed content closes.
+The location field remains immediate; Appearance groups Auto/Light/Dark and
+Trails inside settings without remounting controls.
 Operations separates secondary work into session-only Layers, Find, Context,
 Orbits, and Sources views. Orbits contains separate Nearby and complete
 Catalog views without another disclosure. Each disclosure body is its only
@@ -232,6 +241,12 @@ that body rather than creating nested overflow; the labelled focusable region
 supports touch, wheel, Page Down, and Tab navigation within 58% of the current
 visual viewport. The task selector scrolls away so it cannot cover the final
 result on a short screen.
+
+Live selected details and mobile HISTORY playback have separate space
+budgets. A historical detail sheet temporarily hides the mobile rail without
+resetting disclosure state; closing it restores the rail. Playback controls
+remain reachable. The pending deletion message appears once in the existing
+history status, while distinct supplementary notices remain.
 
 The duplicate traffic legend is intentionally absent. Application-owned text
 in filters, status summaries, tooltips, and selected details continues to
@@ -376,9 +391,9 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The eight-file vessel-photo manifest and stable exact-IMO hover
 are also live without a runtime provider. Current application source
-`d565b56278e81ff2478ab1e476c269084f2297d4` passed canonical deployment run
-`37121314015`; the running Cloudflare version is
-`e9e473d1-fac5-4594-b62b-7ba68573efeb`. It uses
+`9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8` passed canonical deployment run
+`37134585858`, attempt 2; the running Cloudflare version is
+`85d1418b-3316-4299-9758-20810aa58898`. It uses
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`, and both protected
 curated/Starlink catalog flags.
@@ -410,7 +425,7 @@ All representation and envelope checks passed at
 `2026-10-01T02:25:11.854Z`. The compatible aircraft relay remains at
 `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained as its rollback.
-The current application rollback target is predecessor source
+The #275 milestone's application rollback target was predecessor source
 `bba0bf4f7a69939e3c07fbeb24470fa959f6f20a` at recorded version
 `146e74df-c960-4a41-bc0c-6d5b9fa0d660`. Run `37129586003` proved that target;
 run `37129687283` restored `d565b562...` /
@@ -418,6 +433,11 @@ run `37129687283` restored `d565b562...` /
 namespace, Durable Object, cadence rows, Tunnel, or relay source. Both
 Starlink representations retained byte-identical bodies and the fresh
 `2026-10-03T14:17:23.055Z` publication.
+
+The current UI release's real rollback target is `d565b562...` /
+`e9e473d1-fac5-4594-b62b-7ba68573efeb`. The protected mechanism and historical
+drills remain applicable; no new provider or data migration was introduced.
+Later docs-only repository commits do not change the running application.
 
 Canonical detail:
 [docs/architecture.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).

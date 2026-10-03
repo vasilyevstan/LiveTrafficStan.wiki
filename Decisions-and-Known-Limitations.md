@@ -38,11 +38,21 @@ ordinary updates and style rehydration.
 ### Controls are compact task-based disclosures
 
 Operations and Location & Settings are separate compact surfaces. Center,
-Aircraft, Ships, Orbits, the location field, Auto/Light/Dark, and Trails stay
-immediately available; secondary controls use two native More disclosures with
-only one open at a time. Search remains mounted, active HISTORY controls stay
+Aircraft, Ships, Orbits, and the location field stay immediately available.
+**Explore map** and **View & settings** label two native More disclosures;
+only one opens at a time. Appearance groups Auto/Light/Dark and Trails inside
+settings rather than occupying a permanent mobile row. Search remains
+mounted, active HISTORY controls stay
 outside both disclosures, and one urgent recovery action may be promoted
 without duplication.
+
+The overall redesign uses genuinely white Light and slate Dark panels,
+restrained borders/shadows, readable text, and strong focus rings rather
+than only changing button copy. A smaller status header keeps essential
+traffic context visible; Provider details remains accessible on mobile.
+Live detail and playback areas do not cover the final orbital result.
+Historical selection temporarily replaces the mobile rail and restores it
+without losing disclosure state when closed.
 
 Operations More separates Layers, Find, Context, Orbits, and Sources into
 session-only views while keeping inactive controlled content mounted. Orbits

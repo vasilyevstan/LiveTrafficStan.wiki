@@ -4,15 +4,17 @@ V1.6.0 is released and publicly deployed. Remaining work stays in detailed
 GitHub Issues and explicit
 blockers rather than being silently expanded.
 
-## Active overall visual redesign
+## Delivered overall visual redesign
 
 [#276](https://github.com/vasilyevstan/LiveTrafficStan/issues/276) tracks the
-user-requested overall map-first desktop/mobile redesign: hierarchy,
-typography, spacing, controls, contextual panels, selected details, and both
-themes. The compact controls in #272/#275 are partial progress, not completion
-of this workstream. The unavailable Impeccable plugin does not block direct
-implementation. Existing behavior, provider boundaries, and accessibility
-remain required; no additional approval gate or arbitrary scope cap is added.
+user-requested overall map-first desktop/mobile redesign, delivered through
+#280/#281/#282: hierarchy, typography, spacing, controls, contextual panels,
+selected details, both themes, and responsive playback. The earlier compact
+controls in #272/#275 were not counted as its completion. Impeccable was
+unavailable and was not used; direct implementation added no dependency.
+Real desktop/mobile production evidence, canonical docs, and this Wiki
+preserve behavior, provider boundaries, and accessibility. No additional
+approval gate or arbitrary scope restriction was introduced.
 
 ## Delivered through V1.2
 
@@ -166,11 +168,11 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `d565b56278e81ff2478ab1e476c269084f2297d4`.
+application source `9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8`.
 Protected run
-[37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
+[37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858)
 passed complete production smoke as Cloudflare version
-`e9e473d1-fac5-4594-b62b-7ba68573efeb` with `oci-private-relay`, photos,
+`85d1418b-3316-4299-9758-20810aa58898` with `oci-private-relay`, photos,
 plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public

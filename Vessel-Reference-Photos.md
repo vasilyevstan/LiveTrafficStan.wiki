@@ -10,10 +10,10 @@ through a runtime image search.
 The photo expansion was released in
 [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
 and remains included unchanged in current application source
-[`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4),
+[`9f5ee37d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8),
 deployed by
-[run 37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
-as Cloudflare version `e9e473d1-fac5-4594-b62b-7ba68573efeb`.
+[run 37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858)
+as Cloudflare version `85d1418b-3316-4299-9758-20810aa58898`.
 
 ## Reviewed set
 

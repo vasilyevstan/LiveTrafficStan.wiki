@@ -28,28 +28,35 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`d565b562`](https://github.com/vasilyevstan/LiveTrafficStan/commit/d565b56278e81ff2478ab1e476c269084f2297d4);
+  [`9f5ee37d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8);
 - canonical production deployment:
-  [37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015);
+  [37134585858, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37134585858);
 - current Cloudflare version:
-  `e9e473d1-fac5-4594-b62b-7ba68573efeb`;
+  `85d1418b-3316-4299-9758-20810aa58898`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
+UI release #282 changes no infrastructure or provider protocol. Attempt 1
+exposed the known private-aircraft `502`; one recorded-instance diagnostic
+reboot recovered real JSON at `2026-10-03T15:58:39.121Z`. All eleven before/
+after resource groups and cost configuration matched, and unchanged attempt 2
+passed complete smoke. #174 remains the underlying reliability workstream.
+
 Protected predecessor rollback
 [37129586003](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37129586003)
 passed for `bba0bf4f...` / `146e74df-c960-4a41-bc0c-6d5b9fa0d660`.
 [Restoration 37129687283](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37129687283)
-returned the exact current application/version and passed full smoke. Both
+returned the then-current #275 source `d565b562...` /
+`e9e473d1-fac5-4594-b62b-7ba68573efeb` and passed full smoke. Both
 Starlink representations retained byte-identical bodies, digests, ETags, and
 the fresh `2026-10-03T14:17:23.055Z` publication. KV/coordinator namespaces,
 Cron, cadence state, secrets, and the relay were not reset. Later docs-only
 commits do not change the running application SHA.
 
-Deployment attempt `37120958690` published the exact source but isolated the
+The earlier #275 deployment attempt `37120958690` published its exact source but isolated the
 documented aircraft-only private-relay `502`; direct ADSB.lol and non-aircraft
 surfaces were healthy. One exact-instance diagnostic reboot progressed
 `STOPPING` at `11:54:26Z`, `STARTING` at `11:55:12Z`, and `RUNNING` at

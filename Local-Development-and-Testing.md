@@ -40,7 +40,36 @@ npm run check:deploy
 git diff --check
 ```
 
-Current validation evidence:
+Current UI release evidence:
+
+- #280/#281/#282 delivered application
+  `9f5ee37d9ad2bbeedb20a89ea08e7cd5629e36e8`.
+- Exact-main Validation `37134495129` and deployment `37134585858` attempt 2
+  passed 970 tests in 129 files and required integrity/build checks. Complete
+  production smoke passed at `2026-10-03T15:59:57.387Z`.
+- The original local design evidence used deterministic provider fixtures,
+  one real MapLibre render, both themes, keyboard/touch, history/playback,
+  and the 844-layout/517-visual-height mismatch. Main/secondary text and focus
+  contrast are covered by deterministic tests.
+- Real production Chrome 154.0.8037.95, without response fixtures, completed
+  at `16:07:15.828Z`. Desktop header width was 420 px; visible collapsed
+  panels ended at 232 px on desktop and 265.375 px on mobile. Measure actual
+  panels, not their transparent 58% stack budget.
+- All 26 Starlink pages and final rows were reachable at 1280x900, 390x844,
+  390x568, and 315x517. A trusted-touch-selected narrow row was 74.453 px
+  inside a 91.625 px scroll owner; the selected visual-viewport mismatch
+  retained a reachable result inside a 239 px stack.
+- Keyboard Tab focus, Provider details/Escape, attribution touch disclosure,
+  one map, one physical orbital worker, and one request per catalog passed.
+  Seven vector-tile responses succeeded; no runtime/console error was
+  observed. A transient aircraft `503` remained PARTIAL with independent
+  marine operation; other captures showed LIVE aircraft.
+- Harness-only Enter/toggle assumptions were corrected without application
+  changes; attribution resumed on the same page without repeating accepted
+  stages. Chrome emulation is not physical iOS/Android or Safari evidence.
+- [Actual screenshots and complete release evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/282).
+
+Retained Starlink validation evidence (unchanged provider/worker contracts):
 
 - The exact #273 feature tree passed 128 files / 962 tests.
 - Oxlint and strict TypeScript passed.
@@ -49,7 +78,7 @@ Current validation evidence:
   integrity checks passed.
 - Production/PWA-retirement builds and both Wrangler deployment dry-runs
   passed.
-- Exact production application source
+- That milestone's exact production application source
   `d565b56278e81ff2478ab1e476c269084f2297d4` deployed and passed smoke in
   [run 37121314015](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37121314015)
   as version `e9e473d1-fac5-4594-b62b-7ba68573efeb`.
@@ -109,6 +138,9 @@ Check at minimum:
 - compact mutually exclusive Operations / Location & Settings disclosures,
   primary Center/Aircraft/Ships/Orbits controls, retained search state, active
   HISTORY/urgent-action promotion, and focus return;
+- white Light/slate Dark surfaces, Provider details on both desktop/mobile,
+  Appearance under View & settings, and historical detail sheets restoring
+  the mobile tool rail while playback stays reachable;
 - one vertical scroll owner per open More body, no nested orbital-list
   overflow, complete 20-row Catalog pages reachable by
   touch/wheel/Page Down/Tab, focus restoration, and no duplicate traffic
