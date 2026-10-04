@@ -10,11 +10,12 @@ through a runtime image search.
 The photo expansion was released in
 [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
 and remains included unchanged in current application source
-[`e2b2afaa`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e2b2afaa04466116719310d6286441f8e6ba60ca),
+[`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373),
 deployed by
-[run 37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394)
-as Cloudflare version `816506f7-2cb1-4e6c-8626-ae990eb62b8a`. That run's
-aircraft-only smoke failure is tracked separately in #174.
+[run 37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439)
+as Cloudflare version `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`. Full smoke
+passed after the separate #174 guest-maintenance repair. Photo assets,
+selection, licensing and provider behavior are unchanged.
 
 ## Reviewed set
 

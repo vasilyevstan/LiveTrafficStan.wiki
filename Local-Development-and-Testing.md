@@ -40,13 +40,13 @@ npm run check:deploy
 git diff --check
 ```
 
-Current ship release evidence (#313-#316):
+Ship release evidence (#313-#316), retained for unchanged application code:
 
 - Application `e2b2afaa04466116719310d6286441f8e6ba60ca`, Worker
   `816506f7-2cb1-4e6c-8626-ae990eb62b8a`; all required local gates passed
   1,011 tests in 131 files and exact-main Validation `37202642661` passed.
   Deployment `37203064394` installed the source but failed private-aircraft
-  smoke with `502`. That #174 blocker is not a passed activation.
+  smoke with `502`. That failed run is not retrospectively relabeled.
 - Controlled before/after yacht fixtures prove two old versus four corrected
   rendered vessels, stopped/unknown speed, stale selection, normal expiry,
   history/filter compatibility, real wheel reachability and narrow/touch UX.
@@ -67,6 +67,15 @@ Current ship release evidence (#313-#316):
   the rendered hit target. It remains failed evidence. The accepted helper
   waits for the actual hull hit target before its native click. Physical
   Safari/iOS/Android and Class B/ANTARES coverage are not claimed.
+
+Later canonical activation `37214110439` passed full smoke for source
+`1afa175d8bb6b3f0636c2a02576cc82a35ced373` / Worker
+`cb5b199b-5fc9-46f4-b7d8-f816928eae5f` at `2026-10-04T15:45:14.901Z`.
+The #174 host fix disabled only optional DNF metadata prefetch. One controlled
+relay-service restart preserved the admission deadline and same boot. Source
+comparison confirms the application, Worker, relay, asset and workflow code
+matches the accepted ship evidence; no duplicate browser experiment is claimed.
+See [Release Operations](Release-Operations) for the recurrence-window result.
 
 Historical atlas release evidence (#307):
 

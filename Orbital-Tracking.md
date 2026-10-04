@@ -23,13 +23,13 @@ Issue
 retains that predecessor and adds the 512-record shell-balanced representation.
 
 The current exact application release is
-[`e2b2afaa`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e2b2afaa04466116719310d6286441f8e6ba60ca),
+[`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373),
 deployed by protected run
-[37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394)
+[37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439)
 as running Cloudflare version
-`816506f7-2cb1-4e6c-8626-ae990eb62b8a`. Overall smoke remains failed on the
-separate aircraft #174 incident; this ship-only release does not claim new
-orbital acceptance or acquisition. It uses KV namespace
+`cb5b199b-5fc9-46f4-b7d8-f816928eae5f`. Full smoke passed after the separate
+aircraft #174 guest-maintenance repair. The orbital code is unchanged; this
+does not claim new orbital acceptance or acquisition. It uses KV namespace
 `59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
 
 The #307 atlas map preserves the #300 compact layout and #275 orbital source,

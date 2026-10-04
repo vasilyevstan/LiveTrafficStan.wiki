@@ -3,15 +3,17 @@
 ## Current production
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
-- Application source: `e2b2afaa04466116719310d6286441f8e6ba60ca`
-- Exact-main Validation: `37202642661`, passed
-- Canonical deployment: [37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394)
-- Running Worker: `816506f7-2cb1-4e6c-8626-ae990eb62b8a`
+- Application source: `1afa175d8bb6b3f0636c2a02576cc82a35ced373`
+- Exact-main Validation: `37204522573`, passed
+- Canonical deployment: [37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439)
+- Running Worker: `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`
 - Scope: #313 yacht filtering, #314 MMSI-country flags, #315 ancestry, #316 release
-- Overall activation: **blocked**, not green; post-deployment aircraft smoke
-  returned `502` at `2026-10-04T12:44:18Z`
-- Build inputs, private relay, KV, Cron and all provider boundaries: unchanged
-- Accepted rollback target: `0972ba8d24ba96e18627b13b252e6ac7c5473f10` /
+- Production smoke: passed at `2026-10-04T15:45:14.901Z`; recurrence-window,
+  final same-boot guest and private-route checks also passed
+- Application/relay code, build inputs, KV, Cron and provider boundaries:
+  unchanged; only optional guest DNF metadata prefetch was disabled
+- Preceding installed version: `e2b2afaa...` / `816506f7...`
+- Earlier accepted rollback target: `0972ba8d24ba96e18627b13b252e6ac7c5473f10` /
   `a22bfa09-03fa-40cd-ac76-3915e0e52eea`
 
 [Actual production ship proof](https://github.com/vasilyevstan/LiveTrafficStan/pull/316#issuecomment-5980143455)
@@ -24,15 +26,44 @@ The local fixture receipts separately prove exclusions, expiry, both themes,
 narrow layouts, touch and lifecycle behavior; they are not physical-device or
 live coverage evidence.
 
-The unchanged aircraft-only failure is recorded on
-[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980126344).
-No second dispatch, VM reboot, service restart, resource mutation, fallback,
-secret change, admission reset or weakened smoke was performed. The healthy
-marine result is not rolled back. #311/#312 keep their overall-activation
-criterion open; #296 remains the independent Class B/ANTARES coverage issue.
-Resolve #174 in its existing workstream before completing the canonical
-exact-current-source gate. Do not blindly rerun an old SHA after a later
-docs-only main promotion. Documentation commits do not deploy another Worker.
+The original ship deployment `37203064394` failed aircraft smoke and remains a
+failed historical run. The later
+[#174 native guest diagnosis](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)
+found `dnf makecache --timer` starting at 09:40 and fetching 184 MB of metadata
+before the 09:45 telemetry gap and sustained CPU plateau. Retained system logs
+also record earlier DNF OOM kills; there is no terminal OOM record for the last
+stall. The 1 GB shape has only 498 MiB usable RAM after its 448 MiB crash
+reservation. Assigned IPv6 and console silence were not treated as a proven
+network diagnosis.
+
+One controlled SOFTRESET recovered evidence access, not a claimed fix. At
+15:32:35, only `dnf-makecache.timer` was disabled. Security agents, package
+upgrades, kdump, swap, networking, secrets, release code and admission were
+preserved. A private request returned four aircraft and HTTP 200 at 15:35.
+One controlled relay-service restart at 15:40:57 retained the same boot,
+active Tunnel and exact persisted admission deadline. Canonical activation
+then passed with unchanged inputs. All eleven infrastructure inventory groups
+matched. No second VM reboot, paid capacity, provider fallback or weakened
+smoke was used.
+
+Provider-free observation finished at 16:21, beyond the former 16:15:33 timer
+deadline. Eleven consecutive five-minute memory maxima from 15:30 through
+16:20 ranged from 49.21% to 54.02%, with fresh reporting and no gap.
+The final guest check at 16:24:56 retained the same boot, disabled/inactive
+timer, inactive metadata service with no recorded start, active
+relay/Tunnel/kdump, unchanged crash reservation and exact relay source.
+It reported zero automatic service restarts, 240 MiB available memory and
+zero OOM kills, with a complete successful footer.
+
+One post-window production request at 16:23:44-16:23:45 returned two aircraft,
+716 bytes and HTTP 200 in 732 ms, with the exact running release, no-store,
+no CORS allowance and no Retry-After. No retry was needed. These complete
+bounded operational acceptance for #174/#311/#312, not a guarantee of future
+cloud availability. Their documentation/Wiki publication is recorded in the
+single #174 recovery checkpoint. #296 stays separate for Class B/ANTARES
+coverage. See the
+[canonical relay maintenance and rollback procedure](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/oci-aircraft-relay.md#memory-safe-package-maintenance).
+Documentation commits do not deploy another Worker.
 
 ## Atlas predecessor (#307)
 

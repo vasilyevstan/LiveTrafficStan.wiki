@@ -217,15 +217,16 @@ The remaining external prerequisite is explicit:
 The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
-Ship changes are deployed and verified; overall activation smoke is blocked by
-the separate aircraft-only #174 `502`, not reported as fully green.
+Ship changes are deployed and verified. Canonical production smoke now passes
+after the separate #174 metadata-prefetch repair; [Release Operations](Release-Operations)
+records the bounded recovery observation. Application features are unchanged.
 
 - deployed application source:
-  [`e2b2afaa`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e2b2afaa04466116719310d6286441f8e6ba60ca);
-- protected deployment (installed; aircraft smoke failed):
-  [37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394);
+  [`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373);
+- protected deployment (full smoke passed):
+  [37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439);
 - Cloudflare version:
-  `816506f7-2cb1-4e6c-8626-ae990eb62b8a`;
+  `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`;
 - atlas basemap: richer water, vegetation, roads and close-up footprints in
   both themes, without changing the compact controls, source data, traffic
   semantics or camera. Terrain, globe mode and geometric 3D buildings are

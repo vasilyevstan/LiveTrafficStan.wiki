@@ -28,22 +28,29 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`e2b2afaa`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e2b2afaa04466116719310d6286441f8e6ba60ca);
-- canonical production deployment (installed; aircraft smoke failed):
-  [37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394);
+  [`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373);
+- canonical production deployment (full smoke passed):
+  [37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439);
 - current Cloudflare version:
-  `816506f7-2cb1-4e6c-8626-ae990eb62b8a`;
+  `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-Ship release #316 preserves all infrastructure/provider configuration. Real
-flags and stopped-yacht selection work, but private-aircraft `502` keeps the
-overall deployment gate failed. [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980126344)
-remains open; no reboot, mutation, fallback or second dispatch was performed.
-The accepted rollback target is atlas source `0972ba8d...` /
+Ship release #316's application and provider code is unchanged. The later
+[#174 recovery](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)
+disabled only `dnf-makecache.timer`: automatic repository-metadata prefetch
+stressed the 498 MiB usable guest memory before the outage. Retained logs
+contain earlier DNF OOM kills. Kdump's 448 MiB reservation, security agents,
+package upgrades, swap, network configuration, relay code and admission were
+preserved. One controlled relay-service restart retained admission before the
+successful exact-current-main deployment. See [Release Operations](Release-Operations)
+for the final recurrence-window record and the
+[canonical maintenance procedure](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/oci-aircraft-relay.md#memory-safe-package-maintenance).
+The preceding installed Worker was `816506f7...` / `e2b2afaa...`; its original
+failed deployment remains historical. The earlier accepted rollback target is atlas source `0972ba8d...` /
 `a22bfa09-03fa-40cd-ac76-3915e0e52eea`, not a later docs-only main commit.
 
 Historical atlas release #307 changed no infrastructure or provider protocol. Its private
@@ -70,7 +77,7 @@ Attempt 1 encountered the known private-aircraft `502`; one exact-instance,
 fresh-ETag-fenced diagnostic reboot restored real JSON at
 `2026-10-03T20:53:57.430Z`. All eleven before/after resource groups and cost
 configuration matched. The same deployment job passed full smoke at
-`20:55:36.196Z`. #174 remains open for a durable diagnosis.
+`20:55:36.196Z`. #174 remained open at that point for a durable diagnosis.
 
 That release's immediate predecessor #288 is `2d11e3e...` /
 `ce0dffd2-a22a-48d9-95a8-695e814c4c5e`; its attempt-2 success at

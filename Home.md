@@ -179,18 +179,20 @@ and visible attribution.
 
 Current production adds normal yacht filtering and compact vessel country flags
 to the compact floating interface and atlas map. The ship result is verified,
-but overall activation smoke remains blocked by the separate aircraft-only
-`502` incident [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174).
+and canonical production smoke now passes after the targeted guest-maintenance
+repair for [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174).
+See [Release Operations](Release-Operations) for the recovery evidence and
+recurrence-window observation.
 The following source is actually deployed, not a later documentation commit.
 It retains the released shell-balanced Starlink representation and earlier
 live-traffic, photo and curated-orbital behavior:
 
 - deployed application source:
-  [`e2b2afaa`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e2b2afaa04466116719310d6286441f8e6ba60ca);
-- protected deployment (installed; aircraft smoke failed):
-  [37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394);
+  [`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373);
+- protected deployment (full production smoke passed):
+  [37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439);
 - current Cloudflare version:
-  `816506f7-2cb1-4e6c-8626-ae990eb62b8a`;
+  `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`;
 - coordinated release:
   [#313](https://github.com/vasilyevstan/LiveTrafficStan/pull/313) yacht filters,
   [#314](https://github.com/vasilyevstan/LiveTrafficStan/pull/314) flags,

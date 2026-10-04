@@ -599,14 +599,26 @@ proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
 `36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
-application is `e2b2afaa04466116719310d6286441f8e6ba60ca`, deployed by run
-`37203064394` as version `816506f7-2cb1-4e6c-8626-ae990eb62b8a`.
-The ship-only release preserves the orbital contracts. Aircraft smoke and
-normal browser aircraft requests returned `502` while real flags, yachts,
-selection and tiles worked. [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980126344)
-remains open; no repeat reboot, resource mutation, fallback, second dispatch
-or weakened activation gate was used. Earlier recovery is historical evidence,
-not a permanent diagnosis. The ordinary
+application is `1afa175d8bb6b3f0636c2a02576cc82a35ced373`, deployed by run
+`37214110439` as version `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`.
+Full smoke passed after the separate #174 repair; the orbital and ship code is
+unchanged. The earlier failed ship deployment remains historical evidence.
+The [native guest diagnosis](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)
+found automatic `dnf makecache --timer` fetching 184 MB of metadata immediately
+before guest telemetry stopped, plus earlier retained DNF OOM kills.
+Only `dnf-makecache.timer` was disabled. Keep manual package upgrades, security
+agents, kdump, swap, networking and provider admission unchanged. The measured
+1 GB VM has 498 MiB usable RAM after a 448 MiB crash reservation.
+
+Do not infer a route-lifetime failure from assigned IPv6 or silent console
+diagnostics. The same generic `502 Aircraft upstream unavailable` can come
+from either the Worker or relay; a Worker release header does not identify
+the failing boundary. When journald has no previous boot, inspect the retained
+system log. Missing PSI is unavailable telemetry, not zero pressure.
+OCI Run Command TEXT output is capped at 1,024 bytes here: require compact
+output, its explicit completion footer and `data.content` exit code.
+See [Release Operations](Release-Operations) for the restart and
+recurrence-window record. The ordinary
 curated bundle was retrieved
 at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest

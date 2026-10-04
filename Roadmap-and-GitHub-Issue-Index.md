@@ -30,8 +30,12 @@ Separate open work remains in #296 (Class B yacht coverage) and #297
 approved removing the yacht-only movement/freshness gates under #311 and
 adding country badges under #312. #313/#314 implemented them and #316 deployed
 both: actual SINILIND (`276014100`), 16 m at zero knots, now renders with its
-Estonian flag. Those workstreams retain an open overall-activation criterion
-because the independent aircraft #174 incident failed final deployment smoke.
+Estonian flag. The initial aircraft-only smoke failure was addressed by the
+separate #174 metadata-prefetch repair; current-main deployment `37214110439`
+passed full smoke. Bounded recovery observation, same-boot guest health and
+the final private-route check also passed. [Release Operations](Release-Operations)
+records the completed operational acceptance and publication evidence for
+#174/#311/#312.
 
 ## Delivered through V1.2
 
@@ -185,11 +189,11 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `e2b2afaa04466116719310d6286441f8e6ba60ca`.
+application source `1afa175d8bb6b3f0636c2a02576cc82a35ced373`.
 Protected run
-[37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394)
+[37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439)
 installed Cloudflare version
-`816506f7-2cb1-4e6c-8626-ae990eb62b8a` but failed aircraft smoke with `502`.
+`cb5b199b-5fc9-46f4-b7d8-f816928eae5f` and passed full production smoke.
 The unchanged inputs keep `oci-private-relay`, photos,
 plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with

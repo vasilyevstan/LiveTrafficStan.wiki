@@ -410,10 +410,13 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The eight-file vessel-photo manifest and stable exact-IMO hover
 are also live without a runtime provider. Current application source
-`e2b2afaa04466116719310d6286441f8e6ba60ca` was installed by canonical run
-`37203064394`; the running Cloudflare version is
-`816506f7-2cb1-4e6c-8626-ae990eb62b8a`. Overall smoke failed on the separate
-private-aircraft `502` (#174), while real marine flags/selection passed. It uses
+`1afa175d8bb6b3f0636c2a02576cc82a35ced373` was installed by canonical run
+`37214110439`; the running Cloudflare version is
+`cb5b199b-5fc9-46f4-b7d8-f816928eae5f`. Full smoke passed after the #174
+guest-maintenance repair disabled only optional DNF metadata prefetch. The
+application, relay and provider topology is unchanged; accepted marine
+flags/selection evidence is reused. [Release Operations](Release-Operations)
+records the bounded recovery observation. It uses
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`, and both protected
 curated/Starlink catalog flags.
