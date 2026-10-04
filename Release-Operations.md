@@ -4,11 +4,11 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`cd05a38f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cd05a38f7c2f130629e961cb4a56fc67d9c42a44)
+  [`81178595`](https://github.com/vasilyevstan/LiveTrafficStan/commit/8117859518155f77e9413fa0d86902a3b371da9e)
 - Canonical deployment and smoke:
-  [37152238178, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37152238178)
+  [37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027)
 - Current Cloudflare version:
-  `89313ed1-b31a-467d-86b5-4cf8d558af9c`
+  `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`, Starlink catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -29,40 +29,51 @@
   `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`
 - Vessel photos: `2026-10-02-v1`, eight exact IMO entries, 951,872 bytes
 - Coordinated delivery:
-  [#289](https://github.com/vasilyevstan/LiveTrafficStan/pull/289) minimal refinement,
-  [#290](https://github.com/vasilyevstan/LiveTrafficStan/pull/290) ancestry,
-  and [#291](https://github.com/vasilyevstan/LiveTrafficStan/pull/291) release;
+  [#298](https://github.com/vasilyevstan/LiveTrafficStan/pull/298) floating card,
+  [#299](https://github.com/vasilyevstan/LiveTrafficStan/pull/299) ancestry,
+  and [#300](https://github.com/vasilyevstan/LiveTrafficStan/pull/300) release;
   earlier #275 Starlink behavior is unchanged
 - Relay release: `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`
 - Retained relay rollback release:
   `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
 
-Exact-main Validation `37152118432` and deployment both passed 973 tests in
-129 files. Full smoke completed at `2026-10-03T20:55:36.196Z`. Attempt 1
-exposed the existing aircraft-only private `502`. One fresh-ETag-fenced
-diagnostic reboot of the recorded instance restored real aircraft JSON at
-`20:53:57.430Z`; all eleven before/after resource groups and cost configuration
-matched. The same job passed on attempt 2 with no source, provider, credential
-or network-policy change. #174 remains open; recovery is not a durable repair.
+Exact-main Validation `37163497963` and deployment both passed 973 tests in
+129 files. Full smoke completed at `2026-10-04T00:13:26.611Z`. The real
+predecessor baseline already showed aircraft-only `502` before deployment.
+Attempt 1 encountered that recurrence; one fresh-ETag-fenced exact-instance
+diagnostic reboot restored valid aircraft JSON at `00:12:34.414Z`. All eleven
+before/after resource hashes and cost configuration matched. The same job
+passed on attempt 2 with unchanged source and inputs.
+[The #174 recovery record](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5974933051)
+is not a durable repair or a UI regression.
 
-[Real production UI acceptance and screenshots](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428)
-show both themes, a 56 px desktop / 120 px mobile masthead, right rail,
-inward panels, left inspector, and unchanged 70 px mobile dock. Ordinary
-retained-cache navigation loaded the new assets without clearing storage.
-Selected final rows, visual-viewport mismatch, HISTORY and native keyboard
-focus remained reachable. The map rendered 49 vector-source features and
-kept one request per catalog. A terminal glyph-counter bookkeeping error was
-corrected against retained evidence at `21:00:21.143Z`, without another
-browser run. LIVE and aircraft-503 PARTIAL remained truthful.
+[Real production UI acceptance and screenshots](https://github.com/vasilyevstan/LiveTrafficStan/pull/300#issuecomment-5974937301)
+ran at `00:15:09.566Z-00:15:49.187Z`. Both themes measured a 280x88 px
+floating card, with 16 px desktop / 12 px mobile insets. The 76x335 px right
+rail starts at y=16; inward panels, one 44 px Settings input and the 70 px
+mobile dock remain. The selected final row fits a 145 px body at 315x517, or
+a 121 px body under the 844-layout/517-visual mismatch. HISTORY and native
+focus remain reachable. The map rendered 49 vector-source features and two
+real aircraft, with one request per catalog and no recorded browser errors.
 Physical mobile/Safari coverage is not claimed.
 
+Normal retained-cache navigation loaded `index-KqCAW4Ds.js` and
+`index-B5IN6iN9.css`, installing shell `84e5a30fc6fce373d145` while preserving
+service-worker control, the predecessor cache and normal update notice.
+Storage was not cleared and caching was not disabled.
+
 For an evidenced UI release regression, the real predecessor is
-`2d11e3e649fc55f8be0965d9b0cce41a42545ad0` /
-`ce0dffd2-a22a-48d9-95a8-695e814c4c5e`, not a later docs-only main commit.
+`cd05a38f7c2f130629e961cb4a56fc67d9c42a44` /
+`89313ed1-b31a-467d-86b5-4cf8d558af9c`, not a later docs-only main commit.
 Use the existing protected rollback workflow with the same flags; no migration
 or provider-state reset is needed. This release does not claim a new rollback
 rehearsal for unchanged backend/provider contracts. The following Starlink
 publication and rollback records remain historical evidence.
+
+That #291 predecessor passed deployment `37152238178` attempt 2 at
+`2026-10-03T20:55:36.196Z`. Its 56/104/120 px bar and independent recovery are
+retained [historical evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428);
+its own predecessor was #288's `2d11e3e...` / `ce0dffd2...`.
 
 The ordinary `2026-10-03T14:17Z` event published one aligned fresh Starlink
 150/512-record KV generation at `14:17:23.055Z`, with GP retrieval
@@ -85,8 +96,9 @@ unchanged at `14:30:12.614Z`; no namespace, cadence, or secret reset occurred.
 prove the 512-record lifecycle and mobile reachability with no response
 fixtures. Physical iOS/Android evidence remains unavailable. That compact
 controls milestone did not complete #276. The first refresh #282 was too
-subtle, #288 supplied the structural correction, and #291 then preserved its
-buttons while moving desktop controls right and reducing the bar.
+subtle, #288 supplied the structural correction, and #291 then moved the
+buttons right and reduced the bar. #295/#300 removed the full-width bar after
+the user's explicit follow-up, retaining the buttons and Settings navigation.
 
 The public `X-LiveTrafficStan-Release` header returns the exact application
 source. The catalog remains the literal same-origin

@@ -37,7 +37,8 @@ ordinary updates and style rehydration.
 
 ### Controls are compact task-based disclosures
 
-The masthead keeps Center, search and provider status visible. Familiar
+The 280x88 px floating card keeps provider status visible. Center, search,
+results and privacy copy remain together inside Settings. Familiar
 Aircraft, Ships, ORBITS, More and Settings buttons sit in a right desktop
 rail or the unchanged mobile bottom dock. Desktop panels open inward and
 details occupy the opposite side. Only one native task disclosure opens at
@@ -63,6 +64,12 @@ Impeccable distill/craft guidance and detector informed this bounded refinement;
 the earlier implementation was not created with it. No framework, dependency,
 new provider or repeated specialist review was needed.
 
+The user then explicitly rejected retaining any full-width upper bar.
+#295/#300 restore a small floating card, rather than counting another height
+reduction as completion. The installed Impeccable guidance and executable
+were used directly. Moving existing navigation into Settings preserves one
+mounted input/model and avoids another bar, disclosure or scheduler.
+
 Operations More separates Layers, Find, Context, Orbits, and Sources into
 session-only views while keeping inactive controlled content mounted. Orbits
 contains separate Nearby and complete Catalog views without another
@@ -81,6 +88,12 @@ Rendered proof must distinguish font glyphs from vector tiles. A main-target
 features and the visible basemap, or worker-target tile traffic. Keep prior
 successful interaction evidence when correcting only a terminal harness
 assertion, and preserve the raw report plus the explicit continuation result.
+
+The separate yacht investigation retained the requested moving/from-8-metre
+rule: the `2026-10-03T23:21Z` Tallinn sample included a fresh 16 m pleasure
+craft reporting zero knots, correctly excluded. #296 tracks the Class B source-coverage dependency.
+#297 separately tracks a pre-existing repeated-decimal coordinate-token gap;
+neither finding was silently folded into the floating-card implementation.
 
 ### Traffic state uses bounded shape, altitude color, and a stopped dot
 

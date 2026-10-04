@@ -11,17 +11,24 @@ user-requested overall map-first desktop/mobile redesign. The first refresh
 #280-#282 was too subtle; #286-#288 supplied a structurally different masthead,
 desktop rail and mobile dock. The user then favored those buttons but requested
 minimalism, controls on the right and a smaller bar. #289-#291 delivered that
-focused refinement with 56/104/120 px headers, inward desktop panels and an
-unchanged mobile dock. The earlier compact #272/#275 controls were not counted
-as fulfilling the overall redesign.
+focused refinement with 56/104/120 px headers and an unchanged mobile dock.
+The user then rejected retaining a full-width upper bar: #295 and #298-#300
+restore a 280x88 px floating card, preserve the right buttons and place existing
+navigation in Settings. The earlier compact #272/#275 controls were not
+counted as fulfilling the overall redesign.
 
 Impeccable was not used for the original implementation. It was subsequently
-installed and registered from the official source; its distill/craft guidance
-and detector were used for the final refinement. No application dependency,
+installed from the official source; its context/distill/craft guidance and
+executable were used directly for the refinements. No application dependency,
 new design framework or automatic edit hook was added.
-[Actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428),
+[Actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/300#issuecomment-5974937301),
 canonical docs and this Wiki preserve behavior, provider boundaries and
 accessibility, while distinguishing local fixtures and Chrome emulation.
+
+Separate open work remains in #296 (Class B yacht coverage) and #297
+(pre-existing malformed numeric coordinate tokens). The real Tallinn yacht
+sample found a fresh 16 m pleasure craft reporting zero knots, correctly
+excluded by the requested moving-only rule; the UI release did not weaken it.
 
 ## Delivered through V1.2
 
@@ -175,11 +182,11 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `cd05a38f7c2f130629e961cb4a56fc67d9c42a44`.
+application source `8117859518155f77e9413fa0d86902a3b371da9e`.
 Protected run
-[37152238178, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37152238178)
+[37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027)
 passed complete production smoke as Cloudflare version
-`89313ed1-b31a-467d-86b5-4cf8d558af9c` with `oci-private-relay`, photos,
+`79f74a36-f1a6-4e1b-b41a-1314a3e92a76` with `oci-private-relay`, photos,
 plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public

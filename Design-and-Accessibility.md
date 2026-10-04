@@ -11,7 +11,7 @@ The current minimal interface retains the familiar radar-inspired buttons:
 - small red dots only for valid below-one-knot stopped/slow reports;
 - a neutral selected-object halo that does not imply motion or altitude;
 - explicit Auto, Light, and Dark controls;
-- a compact masthead with search, Center and status, a right desktop rail,
+- a compact floating status card, Settings navigation, a right desktop rail,
   and the unchanged mobile bottom dock;
 - existing Aircraft, Ships, ORBITS, More and Settings buttons remain directly
   reachable, with secondary controls in mutually exclusive disclosures;
@@ -36,20 +36,22 @@ status already carry the semantics.
 Ports, airports, weather, clusters, and live traffic are visually distinct.
 Static points and weather never imitate live traffic markers.
 
-Impeccable's installed distill/craft guidance and detector informed the #291
-refinement. The user preferred the existing buttons, so the change removed
-redundant branding and a decorative notice accent rather than functionality
-or source caveats. No application dependency or new design framework was added.
+Impeccable's installed context/distill/craft-floor guidance and detector
+informed #300. Merely reducing the full-width bar in #291 did not meet the
+user's preference, so this refinement restores a small floating card while
+preserving the buttons. Navigation and its source/privacy caveats stay together
+in Settings. No application dependency or new design framework was added.
 
 ## Responsive behavior
 
-The wide/intermediate/mobile masthead is 56/104/120 px. Desktop has a 76 px
-right rail, inward-opening panels and an opposite left inspector. Mobile keeps
-its 70 px bottom dock. At narrow widths:
+The card is 280x88 px at wide, intermediate and mobile sizes, with 16 px
+desktop and 12 px mobile insets. Desktop has a 76 px right rail starting at
+y=16, inward-opening panels and an opposite left inspector. Mobile keeps its
+70 px bottom dock. At narrow widths:
 
 - panels use small margins and available width;
-- the header contains search, status and 44 px primary targets at 1024, 900
-  and 761 CSS pixels without horizontal overflow;
+- Settings keeps one 44 px location input usable at intermediate and short
+  mobile sizes; counts and Provider details stay visible in the floating card;
 - the collapsed rail or dock requires no internal scrolling;
 - only one native More disclosure opens at a time;
 - the combined expanded stack is capped at 58% of the current visual viewport,
@@ -64,7 +66,7 @@ its 70 px bottom dock. At narrow widths:
 - an unobscured map strip remains available for real touch drag;
 - 390x844 and 390x568 keep location, layers, search, filters, and source
   information reachable;
-- selected live details use a reserved area below the mobile masthead,
+- selected live details use a reserved area below the floating card,
   separate from the bottom dock and playback area;
 - selected-aircraft details put the compact plausible-route action directly
   below the heading, and a selection change resets that panel to the top;
@@ -75,7 +77,7 @@ its 70 px bottom dock. At narrow widths:
 - there is no horizontal document overflow;
 - MapLibre/provider attribution remains visible.
 
-[Actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428)
+[Actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/300#issuecomment-5974937301)
 includes both themes, retained-cache navigation, a selected final orbital row
 at 315x517, and a shortened visual viewport. Browser emulation is not physical
 Safari/iOS/Android testing. Font-glyph PBF responses must not be counted as

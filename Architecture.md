@@ -5,7 +5,7 @@
 ```text
 Browser
   ├─ React application state and semantic panels
-  ├─ compact masthead + right rail/mobile dock + inward task panels
+  ├─ floating status card + right rail/mobile dock + inward task panels
   ├─ one persistent MapLibre GL JS map
   ├─ OpenFreeMap style, OpenMapTiles tiles, OpenStreetMap attribution
   ├─ Worker-emitted MapLibre runtime asset
@@ -41,10 +41,11 @@ providers or lose user state.
 
 ## Interface composition
 
-The full-width masthead retains one mounted search input, Center and truthful
-provider status. Its wide/intermediate/mobile heights are 56/104/120 px.
-Desktop preserves the existing 76 px button rail on the right, opens panels
-inward and places the inspector opposite. Mobile retains its 70 px bottom
+The 280x88 px floating card retains truthful mode, counts, freshness and
+Provider details without a full-width bar. The same mounted search input,
+Center, results and privacy text live at the start of Settings. No new model
+or controller was added. Desktop preserves the 76 px right button rail at
+y=16, inward panels and opposite inspector. Mobile retains its 70 px bottom
 dock and separately reserved details/playback areas. More remains the sole
 orbital scroll owner; theme, navigation and disclosure changes retain the
 existing map, provider and worker lifecycles.
@@ -401,9 +402,9 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The eight-file vessel-photo manifest and stable exact-IMO hover
 are also live without a runtime provider. Current application source
-`cd05a38f7c2f130629e961cb4a56fc67d9c42a44` passed canonical deployment run
-`37152238178`, attempt 2; the running Cloudflare version is
-`89313ed1-b31a-467d-86b5-4cf8d558af9c`. It uses
+`8117859518155f77e9413fa0d86902a3b371da9e` passed canonical deployment run
+`37163611027`, attempt 2; the running Cloudflare version is
+`79f74a36-f1a6-4e1b-b41a-1314a3e92a76`. It uses
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`, and both protected
 curated/Starlink catalog flags.

@@ -28,25 +28,34 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`cd05a38f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cd05a38f7c2f130629e961cb4a56fc67d9c42a44);
+  [`81178595`](https://github.com/vasilyevstan/LiveTrafficStan/commit/8117859518155f77e9413fa0d86902a3b371da9e);
 - canonical production deployment:
-  [37152238178, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37152238178);
+  [37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027);
 - current Cloudflare version:
-  `89313ed1-b31a-467d-86b5-4cf8d558af9c`;
+  `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-Minimal UI release #291 changes no infrastructure or provider protocol.
+Floating-header release #300 changes no infrastructure or provider protocol.
+Its predecessor baseline already showed the aircraft-only `502`; one
+fresh-ETag-fenced exact-instance recovery restored valid JSON at
+`2026-10-04T00:12:34.414Z`. All eleven before/after resource hashes and cost
+configuration matched. Unchanged attempt 2 passed smoke at `00:13:26.611Z`.
+[The recurrence record](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5974933051)
+does not claim a permanent #174 fix. The immediate application rollback is
+#291's `cd05a38f...` / `89313ed1...`; no new rollback rehearsal is claimed.
+
+Historical minimal UI release #291 changed no infrastructure or provider protocol.
 Attempt 1 encountered the known private-aircraft `502`; one exact-instance,
 fresh-ETag-fenced diagnostic reboot restored real JSON at
 `2026-10-03T20:53:57.430Z`. All eleven before/after resource groups and cost
 configuration matched. The same deployment job passed full smoke at
 `20:55:36.196Z`. #174 remains open for a durable diagnosis.
 
-The immediate predecessor #288 is `2d11e3e...` /
+That release's immediate predecessor #288 is `2d11e3e...` /
 `ce0dffd2-a22a-48d9-95a8-695e814c4c5e`; its attempt-2 success at
 `19:54:45.336Z` followed marked admission backoff without a reboot.
 Reachable admission is not evidence for restarting the VM.

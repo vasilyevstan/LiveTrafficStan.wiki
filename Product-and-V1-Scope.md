@@ -21,12 +21,12 @@ platform.
    the active traffic footprint.
 5. If the enclosing query would exceed 100 km, traffic and observations pause
    truthfully until the view becomes eligible.
-6. Use **Center** to return to session Home.
+6. Use **Settings -> Center** to return to session Home.
 7. Use the right desktop rail or mobile bottom dock for Aircraft, Ships,
-   ORBITS and **More** discovery, context, recovery and provenance. Search and
-   Center stay in the compact masthead.
-8. Use **Settings** for Appearance (Auto/Light/Dark and Trails), browser
-   location, history, preferences, sharing, reset and application state.
+   ORBITS and **More** discovery, context, recovery and provenance. The
+   floating card keeps traffic counts and Provider details visible.
+8. Use **Settings** for search and Center, Appearance (Auto/Light/Dark and
+   Trails), browser location, history, preferences, sharing, reset and application state.
    Opening a task disclosure closes the other without losing typed search.
 9. Search current aircraft or vessels locally, apply vessel filters, and inspect
    live details and observed trails. Selection keeps the same eligible marker
@@ -86,8 +86,9 @@ platform.
   Class A-only source still excludes many smaller Class B yachts.
 - Property-safe incremental MapLibre source updates that preserve selected
   markers, halos, identity, details, trails, and exact camera state.
-- A minimal masthead, right desktop rail and mobile bottom dock with native mutually exclusive
-  disclosures, one vertical scroll owner per open body, bounded mobile
+- A compact floating status card, Settings navigation, right desktop rail and
+  mobile bottom dock with native mutually exclusive disclosures, one vertical
+  scroll owner per open body, bounded mobile
   obstruction, urgent-action promotion, and deterministic focus return. The
   duplicate traffic legend is omitted while existing non-color labels retain
   the same meaning.
@@ -215,11 +216,11 @@ The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
 - deployed application source:
-  [`cd05a38f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/cd05a38f7c2f130629e961cb4a56fc67d9c42a44);
+  [`81178595`](https://github.com/vasilyevstan/LiveTrafficStan/commit/8117859518155f77e9413fa0d86902a3b371da9e);
 - protected deployment and smoke:
-  [37152238178, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37152238178);
+  [37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027);
 - Cloudflare version:
-  `89313ed1-b31a-467d-86b5-4cf8d558af9c`;
+  `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;

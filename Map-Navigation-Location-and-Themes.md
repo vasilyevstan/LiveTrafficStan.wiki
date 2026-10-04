@@ -187,7 +187,8 @@ clear selection intentionally.
 
 The current minimal layout keeps the familiar buttons and two task disclosures:
 
-- the 56/104/120 px masthead keeps search, Center and provider status visible;
+- a 280x88 px floating card keeps provider status visible without a top bar;
+- search, Center, results and privacy text stay together at the start of Settings;
 - Aircraft, Ships, ORBITS, More and Settings occupy a right desktop rail or
   the unchanged 70 px mobile bottom dock;
 - desktop panels open inward to the left, opposite the selected inspector;
@@ -216,18 +217,19 @@ creating nested scroll areas. The task selector scrolls away so the final
 result remains topmost and actionable. A real map strip remains unobscured for
 touch drag while controls and attribution stay reachable.
 
-Live selected details reserve a separate area below the mobile masthead.
+Live selected details reserve a separate area below the floating card.
 HISTORY playback has its own bottom area. A selected historical detail sheet
 temporarily replaces the tool rail without resetting its state; closing the
 sheet restores the rail, while playback and Return to Live remain reachable.
 Provider details in the compact header can be opened on mobile or desktop;
 Escape closes it and returns focus to its summary.
 
-#291's [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/291#issuecomment-5973461428)
+#300's [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/300#issuecomment-5974937301)
 includes ordinary retained-cache navigation, both themes, 315x517 selected
-rows and the shortened visual viewport. It retains the pending app-update
-notice and remembered orbital visibility rather than pretending to be a fresh
-layers-off visit. Physical Safari/iOS/Android is not claimed.
+rows and the shortened visual viewport. It retains service-worker control,
+the predecessor cache and pending app-update notice. That observed tab began
+layers-off with zero catalog requests until enable; remembered enabled layers
+remain a supported preference. Physical Safari/iOS/Android is not claimed.
 
 Selected details derive country/allocation locally from the existing ICAO24 or
 ordinary MMSI. The lookup is bundled and creates no request, cache, loading
@@ -258,7 +260,7 @@ disclosure and focuses the first relevant modeled-object result, or the
 already-visible ORBITS toggle when no result exists, without fetching again,
 selecting automatically, or moving the camera.
 
-The masthead mirrors the compact summary within Provider details; the
+The floating card mirrors the compact summary within Provider details; the
 redundant brand subtitle is hidden in the minimal layout. Traffic
 health remains aircraft/marine-only. The duplicate visual clause is excluded
 from the status panel's ARIA live announcement. Mobile retains both the

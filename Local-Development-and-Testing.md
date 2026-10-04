@@ -40,7 +40,38 @@ npm run check:deploy
 git diff --check
 ```
 
-Current minimal UI release evidence (#291):
+Current floating-header release evidence (#300):
+
+- Application `8117859518155f77e9413fa0d86902a3b371da9e`, Worker
+  `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`; exact-main Validation `37163497963`
+  and deployment `37163611027` attempt 2 passed 973 tests in 129 files.
+  Full smoke passed at `2026-10-04T00:13:26.611Z`.
+- Local fixtures covered 14 theme/viewport layouts, a 280x88 px card, native
+  Enter, local coordinates with zero Photon requests, supported invalid-input
+  rejection, one named-query fixture and unchanged Home/Center behavior.
+  Installed Impeccable guidance/executable were used; its detector returned `[]`.
+- Actual production Chrome at `00:15:09Z-00:15:49Z` passed eight layouts in both
+  themes, the 76x335 px right rail at y=16, one 44 px Settings input and the
+  unchanged 70 px dock. Source fixtures and physical Safari/iOS/Android are not
+  implied by this evidence.
+- Normal navigation from the actual predecessor loaded new hashed JS/CSS while
+  retaining service-worker control, old cache and the update notice. No cache
+  disabling or storage clearing was used; the observed tab made zero catalog
+  requests before enable.
+- All 26 Starlink pages, final-row focus, native touch, provider disclosure,
+  theme, live/historical selection and Return to Live passed. A selected
+  61.16 px row fits a 145 px body / 265 px controls at 315x517; the shortened
+  visual viewport uses a 121 px body / 241 px controls. No nested scroller,
+  extra catalog request or ordinary-presentation worker restart occurred.
+- HISTORY at 315 px uses native two-pixel focus scrolling to keep Return to
+  Live within the notice boundary. The same canvas rendered 49 vector-source
+  features and real traffic, with zero recorded runtime/console errors.
+- The before-deployment baseline already showed the #174 relay recurrence.
+  Its recovery is separate from UI acceptance. #296 yacht coverage and the
+  pre-existing #297 parser defect remain separate open work.
+- [Actual screenshots and complete release evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/300#issuecomment-5974937301).
+
+Historical minimal UI release evidence (#291):
 
 - Application `cd05a38f7c2f130629e961cb4a56fc67d9c42a44`, Worker
   `89313ed1-b31a-467d-86b5-4cf8d558af9c`; exact-main Validation `37152118432`
