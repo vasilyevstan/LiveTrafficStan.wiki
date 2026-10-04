@@ -599,9 +599,12 @@ proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
 `36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
-application is `8117859518155f77e9413fa0d86902a3b371da9e`, deployed by run
-`37163611027` attempt 2 as version `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`.
-The UI release preserves the orbital contracts. The ordinary
+application is `0972ba8d24ba96e18627b13b252e6ac7c5473f10`, deployed by run
+`37187599808` attempt 2 as version `a22bfa09-03fa-40cd-ac76-3915e0e52eea`.
+The atlas release preserves the orbital contracts. Its independent relay
+recurrence and one fenced recovery are recorded on
+[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5978306226);
+recovery is not a permanent diagnosis. The ordinary
 curated bundle was retrieved
 at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest

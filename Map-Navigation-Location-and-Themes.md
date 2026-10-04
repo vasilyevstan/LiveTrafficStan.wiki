@@ -62,6 +62,15 @@ The value is stored in `livetrafficstan.preferences.v1`; the legacy
 retain one MapLibre instance, camera, Home, viewport, data, selection, trails,
 provider timing, and connections.
 
+The default maps now receive atlas paint: blue water, visible forest/parks,
+warm roads and readable building/harbour footprints. This uses existing vector
+geometry and leaves marker artwork, labels/placement, attribution, controls,
+camera and provider timing intact. Wood is available from zoom 5. Custom and
+offline styles remain unchanged; deliberately sharing a stock URL between
+themes resets its original paint when leaving the atlas-owning theme through
+the existing generation-fenced loader. No imagery, terrain, 3D geometry or
+globe projection is added by this first pass.
+
 ## Traffic visual grammar
 
 V1.6.0 separates identity, altitude, motion, and selection without surrounding

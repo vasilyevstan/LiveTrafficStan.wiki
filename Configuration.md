@@ -10,8 +10,8 @@ provider credential to the browser.
 | `VITE_CENTER_LATITUDE` | `59.437` | Fallback session Home latitude |
 | `VITE_CENTER_LONGITUDE` | `24.7536` | Fallback session Home longitude |
 | `VITE_CENTER_LABEL` | `Tallinn, Estonia` | Fallback session Home label |
-| `VITE_MAP_STYLE_URL` | OpenFreeMap Positron | Light style |
-| `VITE_MAP_DARK_STYLE_URL` | OpenFreeMap Dark | Dark style |
+| `VITE_MAP_STYLE_URL` | OpenFreeMap Positron | Light style with default atlas paint |
+| `VITE_MAP_DARK_STYLE_URL` | OpenFreeMap Dark | Dark style with default atlas paint |
 | `VITE_AIRCRAFT_ENDPOINT` | `/api/aircraft` | Same-origin aircraft proxy |
 | `VITE_AIRCRAFT_PHOTO_ENABLED` | `false` | Exact `true` enables only the direct-browser Planespotters evaluation UI |
 | `VITE_FLIGHT_ROUTE_ENABLED` | `true` | Exact `false` hides explicit ADSB.lol plausible-route lookup |
@@ -19,6 +19,13 @@ provider credential to the browser.
 | `VITE_WEATHER_ENDPOINT` | `/api/weather/metar` | Same-origin METAR proxy |
 | `VITE_MARINE_MQTT_ENDPOINT` | Fintraffic secure WebSocket MQTT | Live vessel updates |
 | `VITE_MARINE_REST_ENDPOINT` | Fintraffic location API | Vessel bootstrap and fallback |
+
+Default map URLs are centralized in `DEFAULT_MAP_STYLE_URLS`. The atlas
+treatment changes existing geography/label paint and exposes wood from zoom
+5; it adds no source or provider. Custom URLs and the offline fallback bypass
+it. When both themes share a stock URL, leaving its atlas-owning theme resets
+the original style through the existing loader, preserving the map, camera,
+selection and provider controllers.
 
 The weather browser endpoint must be a root-relative same-origin path.
 Absolute, protocol-relative, query-bearing, fragment-bearing, or root-only

@@ -172,20 +172,24 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production delivers the overall map-first interface redesign while
+Current production pairs the compact floating interface with a richer atlas map while
 retaining the released shell-balanced Starlink representation and earlier
 live-traffic, vessel, photo, and curated-orbital behavior:
 
 - deployed application source:
-  [`81178595`](https://github.com/vasilyevstan/LiveTrafficStan/commit/8117859518155f77e9413fa0d86902a3b371da9e);
+  [`0972ba8d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/0972ba8d24ba96e18627b13b252e6ac7c5473f10);
 - protected deployment and smoke:
-  [37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027);
+  [37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808);
 - current Cloudflare version:
-  `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`;
+  `a22bfa09-03fa-40cd-ac76-3915e0e52eea`;
 - coordinated release:
-  [#298](https://github.com/vasilyevstan/LiveTrafficStan/pull/298) floating card,
-  [#299](https://github.com/vasilyevstan/LiveTrafficStan/pull/299) ancestry,
-  and [#300](https://github.com/vasilyevstan/LiveTrafficStan/pull/300) release;
+  [#305](https://github.com/vasilyevstan/LiveTrafficStan/pull/305) atlas map,
+  [#306](https://github.com/vasilyevstan/LiveTrafficStan/pull/306) ancestry,
+  and [#307](https://github.com/vasilyevstan/LiveTrafficStan/pull/307) release;
+- map treatment: blue water, forests/parks, warm roads and clearer harbour/
+  building footprints in both themes, using the existing vector data.
+  Custom/fallback styles, traffic artwork and compact controls are preserved;
+  this does not add terrain, globe mode or geometric 3D buildings;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
 - immutable schema-2 bootstrap:

@@ -23,14 +23,14 @@ Issue
 retains that predecessor and adds the 512-record shell-balanced representation.
 
 The current exact application release is
-[`81178595`](https://github.com/vasilyevstan/LiveTrafficStan/commit/8117859518155f77e9413fa0d86902a3b371da9e),
+[`0972ba8d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/0972ba8d24ba96e18627b13b252e6ac7c5473f10),
 deployed by protected run
-[37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027)
+[37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808)
 as running Cloudflare version
-`79f74a36-f1a6-4e1b-b41a-1314a3e92a76`. It uses KV namespace
+`a22bfa09-03fa-40cd-ac76-3915e0e52eea`. It uses KV namespace
 `59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
 
-The #300 floating-header refinement preserves the #275 orbital source,
+The #307 atlas map preserves the #300 compact layout and #275 orbital source,
 sampling, acquisition and compatibility contracts. Production retained all
 26 pages, selected final-row focus at 315x517, and the shortened visual
 viewport, with one request per catalog and the existing shared worker.

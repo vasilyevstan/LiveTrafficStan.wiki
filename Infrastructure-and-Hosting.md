@@ -28,24 +28,34 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`81178595`](https://github.com/vasilyevstan/LiveTrafficStan/commit/8117859518155f77e9413fa0d86902a3b371da9e);
+  [`0972ba8d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/0972ba8d24ba96e18627b13b252e6ac7c5473f10);
 - canonical production deployment:
-  [37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027);
+  [37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808);
 - current Cloudflare version:
-  `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`;
+  `a22bfa09-03fa-40cd-ac76-3915e0e52eea`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-Floating-header release #300 changes no infrastructure or provider protocol.
+Atlas release #307 changes no infrastructure or provider protocol. Its private
+aircraft smoke encountered the recurring `502` despite a healthy earlier
+predecessor baseline. One no-retry, fresh-ETag-fenced diagnostic reboot restored
+the recorded relay; all eleven resource groups and cost configuration matched.
+The first subsequent probe returned six aircraft at `2026-10-04T08:40:59Z`,
+and unchanged attempt 2 passed smoke at `08:43:41Z`.
+[The recurrence record](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5978306226)
+does not close #174. The accepted rollback predecessor is #300's
+`81178595...` / `79f74a36...`; no new rollback rehearsal is claimed.
+
+Historical floating-header release #300 changed no infrastructure or provider protocol.
 Its predecessor baseline already showed the aircraft-only `502`; one
 fresh-ETag-fenced exact-instance recovery restored valid JSON at
 `2026-10-04T00:12:34.414Z`. All eleven before/after resource hashes and cost
 configuration matched. Unchanged attempt 2 passed smoke at `00:13:26.611Z`.
 [The recurrence record](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5974933051)
-does not claim a permanent #174 fix. The immediate application rollback is
+does not claim a permanent #174 fix. Its immediate application rollback was
 #291's `cd05a38f...` / `89313ed1...`; no new rollback rehearsal is claimed.
 
 Historical minimal UI release #291 changed no infrastructure or provider protocol.

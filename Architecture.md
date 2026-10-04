@@ -402,12 +402,21 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The eight-file vessel-photo manifest and stable exact-IMO hover
 are also live without a runtime provider. Current application source
-`8117859518155f77e9413fa0d86902a3b371da9e` passed canonical deployment run
-`37163611027`, attempt 2; the running Cloudflare version is
-`79f74a36-f1a6-4e1b-b41a-1314a3e92a76`. It uses
+`0972ba8d24ba96e18627b13b252e6ac7c5473f10` passed canonical deployment run
+`37187599808`, attempt 2; the running Cloudflare version is
+`a22bfa09-03fa-40cd-ac76-3915e0e52eea`. It uses
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`, and both protected
 curated/Starlink catalog flags.
+
+The existing style installer also applies atlas paint only to the exact
+default OpenFreeMap URL for the active theme. It reuses existing water,
+vegetation, road, building and label layers; wood is shown from zoom 5.
+Custom/fallback styles preserve their original contract. Leaving an atlas
+theme when both themes share its stock URL performs one full same-URL reset
+through the existing loader, so `style.load` rehydrates overlays correctly.
+No source, layer, image, provider, paint cache, parallel loader, terrain,
+globe projection or camera action is added.
 
 The same single MapLibre lifecycle now renders roughly 22-37 CSS px
 maritime-blue vessel symbols with coarse cargo/passenger/tanker/tug line art,

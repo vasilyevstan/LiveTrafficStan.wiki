@@ -40,7 +40,35 @@ npm run check:deploy
 git diff --check
 ```
 
-Current floating-header release evidence (#300):
+Current atlas release evidence (#307):
+
+- Application `0972ba8d24ba96e18627b13b252e6ac7c5473f10`, Worker
+  `a22bfa09-03fa-40cd-ac76-3915e0e52eea`; exact-main Validation `37187440710`
+  and canonical deployment `37187599808` attempt 2 passed. Final gates cover
+  991 tests in 130 files, including eighteen focused cartography cases.
+- Controlled before/after Chrome views use actual vector tiles at regional,
+  city and world scales plus 390x844 and 315x517. They preserve marker artwork,
+  selection/full camera, one canvas and trusted touch. Blue-vessel/water
+  contrast is at least 3:1; opaque label/halo paint pairs meet 4.5:1.
+- A separate shared-stock-URL case proves original custom-theme paint is
+  restored via the existing `diff: false` reset without leaking atlas colors
+  or recreating the map/provider controllers. No parallel loader or paint cache
+  was introduced.
+- Actual production at `2026-10-04T08:49:10Z-08:49:48Z`, without response
+  fixtures, passed eight layouts, both atlas palettes, 87 initial rendered
+  vector-source features, real traffic, selection, focus/touch, orbital
+  discovery and HISTORY. There were no recorded runtime/console errors.
+- Retained-cache navigation changed application JS from `index-KqCAW4Ds.js`
+  to `index-BRvLbc4q.js`; `index-B5IN6iN9.css` stayed unchanged intentionally.
+  Old/new shell caches and service-worker control were retained, with no
+  storage clearing or cache disabling.
+- Startup made zero catalog requests; enabled channels made one request each
+  and no browser CelesTrak request. A later aircraft `503` remained truthful.
+  Physical Safari/iOS/Android and uninterrupted provider availability are not
+  claimed. The independent #174 recovery is not a basemap code fix.
+- [Actual production screenshots and complete evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/307#issuecomment-5978336335).
+
+Historical floating-header release evidence (#300):
 
 - Application `8117859518155f77e9413fa0d86902a3b371da9e`, Worker
   `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`; exact-main Validation `37163497963`

@@ -182,15 +182,22 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `8117859518155f77e9413fa0d86902a3b371da9e`.
+application source `0972ba8d24ba96e18627b13b252e6ac7c5473f10`.
 Protected run
-[37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027)
+[37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808)
 passed complete production smoke as Cloudflare version
-`79f74a36-f1a6-4e1b-b41a-1314a3e92a76` with `oci-private-relay`, photos,
+`a22bfa09-03fa-40cd-ac76-3915e0e52eea` with `oci-private-relay`, photos,
 plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public
 release header identifies the running application source.
+
+[#304](https://github.com/vasilyevstan/LiveTrafficStan/issues/304) delivered
+the first atlas basemap pass through #305-#307, preserving the compact UI.
+Globe mode remains separate. The user's concrete ANTARES/Class B comparison
+is queued under [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296)
+after the atlas close-out; AIS presence elsewhere does not establish current
+Digitraffic coverage or eligibility under the fresh/moving-only yacht rules.
 
 ## Delivered modeled orbital tracking
 

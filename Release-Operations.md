@@ -4,11 +4,11 @@
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
-  [`81178595`](https://github.com/vasilyevstan/LiveTrafficStan/commit/8117859518155f77e9413fa0d86902a3b371da9e)
+  [`0972ba8d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/0972ba8d24ba96e18627b13b252e6ac7c5473f10)
 - Canonical deployment and smoke:
-  [37163611027, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37163611027)
+  [37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808)
 - Current Cloudflare version:
-  `79f74a36-f1a6-4e1b-b41a-1314a3e92a76`
+  `a22bfa09-03fa-40cd-ac76-3915e0e52eea`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`, Starlink catalog `true`
 - Orbital KV namespace: `59178d55418247c4bab473b52a5dc07d`
@@ -29,13 +29,46 @@
   `16233efe565c8f07f079ae4ad321219ae756931679d167fb2a3f2f52bf5a81d4`
 - Vessel photos: `2026-10-02-v1`, eight exact IMO entries, 951,872 bytes
 - Coordinated delivery:
-  [#298](https://github.com/vasilyevstan/LiveTrafficStan/pull/298) floating card,
-  [#299](https://github.com/vasilyevstan/LiveTrafficStan/pull/299) ancestry,
-  and [#300](https://github.com/vasilyevstan/LiveTrafficStan/pull/300) release;
-  earlier #275 Starlink behavior is unchanged
+  [#305](https://github.com/vasilyevstan/LiveTrafficStan/pull/305) atlas map,
+  [#306](https://github.com/vasilyevstan/LiveTrafficStan/pull/306) ancestry,
+  and [#307](https://github.com/vasilyevstan/LiveTrafficStan/pull/307) release;
+  the #300 compact interface and #275 Starlink behavior are unchanged
 - Relay release: `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`
 - Retained relay rollback release:
   `1f9a2fd322f141fe761d3bf00113e1ab60526e6c`
+
+Exact-main Validation `37187440710` and canonical deployment passed 991 tests
+in 130 files; full smoke passed at `2026-10-04T08:43:41.594Z`.
+[Actual production acceptance and screenshots](https://github.com/vasilyevstan/LiveTrafficStan/pull/307#issuecomment-5978336335)
+cover both atlas palettes, eight layouts, 87 initial rendered vector-source
+features, real traffic, selection, focus/touch, orbital discovery and HISTORY.
+The 280x88 card, right rail and mobile dock remain unchanged. There were zero
+recorded runtime/console errors; a later aircraft `503` is not hidden.
+
+Ordinary retained-cache navigation upgraded `index-KqCAW4Ds.js` to
+`index-BRvLbc4q.js` while intentionally retaining `index-B5IN6iN9.css`.
+Old shell `84e5a30fc6fce373d145` remained alongside
+`068c4381a2493276f835`; service-worker control and the normal update notice
+were retained without clearing storage or disabling cache. This is Chrome
+emulation, not physical Safari/iOS/Android evidence.
+
+Attempt 1 deployed Worker `55c50d94-364f-45a6-bfcc-5c05d7d0197a` before
+private-aircraft smoke returned `502`. The earlier predecessor baseline had
+been healthy. One no-retry, fresh-ETag-fenced diagnostic reboot returned the
+recorded relay to `RUNNING` at `08:35:53.431Z`; the first later probe returned
+six aircraft at `08:40:59.167Z`. Eleven fresh before/after resource hashes
+matched. The same failed job passed on attempt 2 with unchanged source/inputs.
+[The #174 recurrence record](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5978306226)
+is recovery evidence, not a permanent diagnosis.
+
+The previous accepted application/rollback target is
+`8117859518155f77e9413fa0d86902a3b371da9e` /
+`79f74a36-f1a6-4e1b-b41a-1314a3e92a76`, not the transient failed-attempt
+Worker. Use the existing protected rollback workflow for an evidenced
+regression. No new rollback drill is claimed. Later documentation-only main
+commits do not redeploy or replace the running application.
+
+## Floating-header predecessor (#300)
 
 Exact-main Validation `37163497963` and deployment both passed 973 tests in
 129 files. Full smoke completed at `2026-10-04T00:13:26.611Z`. The real
@@ -62,11 +95,11 @@ Normal retained-cache navigation loaded `index-KqCAW4Ds.js` and
 service-worker control, the predecessor cache and normal update notice.
 Storage was not cleared and caching was not disabled.
 
-For an evidenced UI release regression, the real predecessor is
+That release's accepted predecessor was
 `cd05a38f7c2f130629e961cb4a56fc67d9c42a44` /
 `89313ed1-b31a-467d-86b5-4cf8d558af9c`, not a later docs-only main commit.
-Use the existing protected rollback workflow with the same flags; no migration
-or provider-state reset is needed. This release does not claim a new rollback
+The existing protected rollback workflow used the same flags; no migration
+or provider-state reset was needed. That release did not claim a new rollback
 rehearsal for unchanged backend/provider contracts. The following Starlink
 publication and rollback records remain historical evidence.
 

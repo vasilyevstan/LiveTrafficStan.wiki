@@ -42,6 +42,23 @@ user's preference, so this refinement restores a small floating card while
 preserving the buttons. Navigation and its source/privacy caveats stay together
 in Settings. No application dependency or new design framework was added.
 
+## Atlas basemap
+
+#304/#307 make the map itself more expressive without adding interface chrome.
+Light uses warm paper, blue water, forest/park greens and warm streets/building
+footprints. Dark uses deep-blue water, forest land and bronze urban detail.
+Source geometry, labels/placement, road widths, boundary dashes, traffic
+artwork and attribution remain unchanged. There is no new imagery, terrain,
+geometric 3D building layer, or automatic tilt.
+
+The same style installer rehydrates these roles only for the active theme's
+exact default URL. Custom/fallback styles are preserved, including a full
+same-URL reset when a stock URL is deliberately shared with the other theme.
+The first water color failed the actual blue-vessel 3:1 contrast test and was
+corrected, not waived. Paired real-vector screenshots and actual production
+evidence supplement the paint tests. Installed Impeccable colorize/craft
+guidance and its detector were used directly, without adding a framework.
+
 ## Responsive behavior
 
 The card is 280x88 px at wide, intermediate and mobile sizes, with 16 px
