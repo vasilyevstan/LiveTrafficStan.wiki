@@ -89,9 +89,11 @@ features and the visible basemap, or worker-target tile traffic. Keep prior
 successful interaction evidence when correcting only a terminal harness
 assertion, and preserve the raw report plus the explicit continuation result.
 
-The separate yacht investigation retained the requested moving/from-8-metre
-rule: the `2026-10-03T23:21Z` Tallinn sample included a fresh 16 m pleasure
-craft reporting zero knots, correctly excluded. #296 tracks the Class B source-coverage dependency.
+The initial yacht investigation retained the former moving/from-8-metre rule.
+The user subsequently approved correcting the mandatory motion/freshness gates
+under #311. Release #316 now shows stopped 16 m pleasure craft SINILIND with
+its Estonian flag in actual production. #296 still tracks the separate Class B
+source-coverage dependency.
 #297 separately tracks a pre-existing repeated-decimal coordinate-token gap;
 neither finding was silently folded into the floating-card implementation.
 
@@ -127,9 +129,10 @@ span before the bounded reported-length scale is applied. Valid length uses
 uses a neutral 40 m fallback.
 
 Exact AIS types `Sailing vessel` and `Pleasure craft` receive distinct yacht
-silhouettes when known length is at least 8 m, reported speed is at least one
-knot, and position age is no more than 120 seconds. Digitraffic publishes
-Class A AIS only, so many smaller Class B yachts remain outside coverage.
+silhouettes when known length is at least 8 m and existing filters permit them.
+Any reported speed includes stopped and unknown speed. Finite non-future
+positions become stale after two minutes and expire after ten. Digitraffic
+publishes Class A AIS only, so many smaller Class B yachts remain outside coverage.
 
 ### Country and vessel units are presentation-only enrichment
 
@@ -137,6 +140,14 @@ ICAO24 and ordinary MMSI country allocation comes from validated bundled
 tables and adds no runtime request or stored observation field. Vessel speed is
 normalized once in metric units and formatted in both km/h and knots in
 details. The exact one-knot motion boundary remains `1.852 km/h`.
+
+The same ordinary-MMSI lookup supplies compact map flags, not a new current
+registry service. Bundled MIT-licensed `lipis/flag-icons` pixels avoid OS emoji
+differences and external image requests. Unknown, special, conflicting and
+excluded identifiers remain unflagged. One screen-aligned decorative layer
+shares the existing vessel source, visibility, opacity and theme restoration;
+the AIS hull, heading, stopped dot, selected halo, picking and provider state
+remain unchanged.
 
 ### Local discovery does not schedule providers
 

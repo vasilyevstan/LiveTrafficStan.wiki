@@ -23,13 +23,18 @@ persistent location tracking.
 - Nine distinct map-scale vessel silhouettes for the existing truthful AIS
   presentation classes: generic, cargo, tanker, passenger, fishing, exact
   type-52 tug/service, sailing, pleasure, and high-speed. Sailing and pleasure
-  overrides still require the existing length, motion, freshness, and filter
-  eligibility; many smaller Class B yachts remain outside Digitraffic
+  overrides require known length from 8 m and the existing filters. Any
+  reported speed includes stopped and unknown-speed yachts; positions become
+  stale after two minutes and expire after ten. Many Class B yachts remain
+  outside Digitraffic
   coverage. The released palette is maritime blue; cargo/container, passenger,
   tanker, and tug use coarse line art, and the passenger/ferry outline no
   longer resembles an hourglass. Deterministic 26 CSS px / DPR 1 morphology
   checks measured maximum pairwise IoU `0.74813`, minimum normalized symmetric
   difference `0.25187`, and a 5 CSS px minimum identity-feature thickness.
+- Compact upright country flags beside eligible ship hulls, using the existing
+  ordinary-MMSI allocation and bundled MIT-licensed artwork. Unknown/special
+  identities have no flag; this is not independent current-registry verification.
 - Full-canvas traffic scope following settled pan, zoom, rotation, pitch,
   Center, and resize, with a 30 km initial/Home/Center framing and truthful
   100 km eligibility boundary.
@@ -172,20 +177,28 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production pairs the compact floating interface with a richer atlas map while
-retaining the released shell-balanced Starlink representation and earlier
-live-traffic, vessel, photo, and curated-orbital behavior:
+Current production adds normal yacht filtering and compact vessel country flags
+to the compact floating interface and atlas map. The ship result is verified,
+but overall activation smoke remains blocked by the separate aircraft-only
+`502` incident [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174).
+The following source is actually deployed, not a later documentation commit.
+It retains the released shell-balanced Starlink representation and earlier
+live-traffic, photo and curated-orbital behavior:
 
 - deployed application source:
-  [`0972ba8d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/0972ba8d24ba96e18627b13b252e6ac7c5473f10);
-- protected deployment and smoke:
-  [37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808);
+  [`e2b2afaa`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e2b2afaa04466116719310d6286441f8e6ba60ca);
+- protected deployment (installed; aircraft smoke failed):
+  [37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394);
 - current Cloudflare version:
-  `a22bfa09-03fa-40cd-ac76-3915e0e52eea`;
+  `816506f7-2cb1-4e6c-8626-ae990eb62b8a`;
 - coordinated release:
-  [#305](https://github.com/vasilyevstan/LiveTrafficStan/pull/305) atlas map,
-  [#306](https://github.com/vasilyevstan/LiveTrafficStan/pull/306) ancestry,
-  and [#307](https://github.com/vasilyevstan/LiveTrafficStan/pull/307) release;
+  [#313](https://github.com/vasilyevstan/LiveTrafficStan/pull/313) yacht filters,
+  [#314](https://github.com/vasilyevstan/LiveTrafficStan/pull/314) flags,
+  [#315](https://github.com/vasilyevstan/LiveTrafficStan/pull/315) ancestry,
+  and [#316](https://github.com/vasilyevstan/LiveTrafficStan/pull/316) release;
+- [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/316#issuecomment-5980143455):
+  35 supplied ships, 33 rendered flags and native selection of SINILIND
+  (`276014100`), a 16 m pleasure craft at 0 kn with an Estonian flag;
 - map treatment: blue water, forests/parks, warm roads and clearer harbour/
   building footprints in both themes, using the existing vector data.
   Custom/fallback styles, traffic artwork and compact controls are preserved;

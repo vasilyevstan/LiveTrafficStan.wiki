@@ -164,6 +164,12 @@ exact-IMO vessel-photo identity/rights text, historical mode, and
 update/offline status are also expressed in semantic DOM text. These controls
 do not change provider cadence.
 
+Small vessel country flags are decorative companions to that existing
+accessible country text, not its replacement. They stay 14x11 CSS px,
+screen-aligned and separate from the hull, stopped dot and selected halo.
+Unknown or special-use MMSIs remain unflagged rather than displaying a guess.
+Country artwork does not add another legend, control, focus target or request.
+
 The production ORBITS layer follows the same rule. Nearby results, complete
 Catalog search/filter/paging, and selected details expose name, NORAD ID,
 international designator, exact catalog type, source groups, modeled

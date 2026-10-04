@@ -26,9 +26,12 @@ canonical docs and this Wiki preserve behavior, provider boundaries and
 accessibility, while distinguishing local fixtures and Chrome emulation.
 
 Separate open work remains in #296 (Class B yacht coverage) and #297
-(pre-existing malformed numeric coordinate tokens). The real Tallinn yacht
-sample found a fresh 16 m pleasure craft reporting zero knots, correctly
-excluded by the requested moving-only rule; the UI release did not weaken it.
+(pre-existing malformed numeric coordinate tokens). The user subsequently
+approved removing the yacht-only movement/freshness gates under #311 and
+adding country badges under #312. #313/#314 implemented them and #316 deployed
+both: actual SINILIND (`276014100`), 16 m at zero knots, now renders with its
+Estonian flag. Those workstreams retain an open overall-activation criterion
+because the independent aircraft #174 incident failed final deployment smoke.
 
 ## Delivered through V1.2
 
@@ -182,11 +185,12 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `0972ba8d24ba96e18627b13b252e6ac7c5473f10`.
+application source `e2b2afaa04466116719310d6286441f8e6ba60ca`.
 Protected run
-[37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808)
-passed complete production smoke as Cloudflare version
-`a22bfa09-03fa-40cd-ac76-3915e0e52eea` with `oci-private-relay`, photos,
+[37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394)
+installed Cloudflare version
+`816506f7-2cb1-4e6c-8626-ae990eb62b8a` but failed aircraft smoke with `502`.
+The unchanged inputs keep `oci-private-relay`, photos,
 plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public
@@ -195,9 +199,10 @@ release header identifies the running application source.
 [#304](https://github.com/vasilyevstan/LiveTrafficStan/issues/304) delivered
 the first atlas basemap pass through #305-#307, preserving the compact UI.
 Globe mode remains separate. The user's concrete ANTARES/Class B comparison
-is queued under [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296)
-after the atlas close-out; AIS presence elsewhere does not establish current
-Digitraffic coverage or eligibility under the fresh/moving-only yacht rules.
+remains under [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296).
+The broader filter defect is corrected separately: stopped/unknown-speed
+yachts now follow the speed selector and normal ten-minute expiry. AIS
+presence elsewhere still does not establish Digitraffic coverage.
 
 ## Delivered modeled orbital tracking
 

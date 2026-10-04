@@ -40,7 +40,35 @@ npm run check:deploy
 git diff --check
 ```
 
-Current atlas release evidence (#307):
+Current ship release evidence (#313-#316):
+
+- Application `e2b2afaa04466116719310d6286441f8e6ba60ca`, Worker
+  `816506f7-2cb1-4e6c-8626-ae990eb62b8a`; all required local gates passed
+  1,011 tests in 131 files and exact-main Validation `37202642661` passed.
+  Deployment `37203064394` installed the source but failed private-aircraft
+  smoke with `502`. That #174 blocker is not a passed activation.
+- Controlled before/after yacht fixtures prove two old versus four corrected
+  rendered vessels, stopped/unknown speed, stale selection, normal expiry,
+  history/filter compatibility, real wheel reachability and narrow/touch UX.
+- The built flag candidate retains nine synthetic hulls and six flags, with
+  special/unassigned/excluded MMSIs unflagged. It proves native selection,
+  country text, both themes, bearing/pitch, clustering, visibility, expiry,
+  390x568/315x517 and DPR 1/2 touch behavior, one canvas/three sources and no
+  extra provider/flag requests. [Actual-size screenshots](https://github.com/vasilyevstan/LiveTrafficStan/pull/314#issuecomment-5979883735)
+  accompany the evidence.
+- [Real production proof](https://github.com/vasilyevstan/LiveTrafficStan/pull/316#issuecomment-5980143455)
+  at `2026-10-04T12:51:36.993Z-12:51:41.713Z` used a fresh native-clock/
+  fetch/WebSocket Chrome context, not response fixtures. It observed 35 ships
+  and 33 correct rendered flags, then selected SINILIND (`276014100`), 16 m
+  at 0 kn with Estonia (EE) text. One canvas, 226 images, zero flag requests
+  and zero browser errors remained.
+- The prior production receipt observed that same craft stopped/stale but
+  timed out after clicking stored observation coordinates without verifying
+  the rendered hit target. It remains failed evidence. The accepted helper
+  waits for the actual hull hit target before its native click. Physical
+  Safari/iOS/Android and Class B/ANTARES coverage are not claimed.
+
+Historical atlas release evidence (#307):
 
 - Application `0972ba8d24ba96e18627b13b252e6ac7c5473f10`, Worker
   `a22bfa09-03fa-40cd-ac76-3915e0e52eea`; exact-main Validation `37187440710`

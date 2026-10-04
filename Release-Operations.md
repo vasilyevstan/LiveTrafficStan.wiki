@@ -3,11 +3,45 @@
 ## Current production
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
+- Application source: `e2b2afaa04466116719310d6286441f8e6ba60ca`
+- Exact-main Validation: `37202642661`, passed
+- Canonical deployment: [37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394)
+- Running Worker: `816506f7-2cb1-4e6c-8626-ae990eb62b8a`
+- Scope: #313 yacht filtering, #314 MMSI-country flags, #315 ancestry, #316 release
+- Overall activation: **blocked**, not green; post-deployment aircraft smoke
+  returned `502` at `2026-10-04T12:44:18Z`
+- Build inputs, private relay, KV, Cron and all provider boundaries: unchanged
+- Accepted rollback target: `0972ba8d24ba96e18627b13b252e6ac7c5473f10` /
+  `a22bfa09-03fa-40cd-ac76-3915e0e52eea`
+
+[Actual production ship proof](https://github.com/vasilyevstan/LiveTrafficStan/pull/316#issuecomment-5980143455)
+at `12:51:36.993Z-12:51:41.713Z` used a fresh Chrome 154 context with native
+fetch, WebSocket and clock. It observed 35 supplied vessels, 33 rendered
+country flags and real stopped 16 m pleasure craft SINILIND (`276014100`).
+Native hull selection exposed the matching Estonia (EE) text. One canvas,
+226 bundled flag images, zero flag requests and zero browser errors remained.
+The local fixture receipts separately prove exclusions, expiry, both themes,
+narrow layouts, touch and lifecycle behavior; they are not physical-device or
+live coverage evidence.
+
+The unchanged aircraft-only failure is recorded on
+[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980126344).
+No second dispatch, VM reboot, service restart, resource mutation, fallback,
+secret change, admission reset or weakened smoke was performed. The healthy
+marine result is not rolled back. #311/#312 keep their overall-activation
+criterion open; #296 remains the independent Class B/ANTARES coverage issue.
+Resolve #174 in its existing workstream before completing the canonical
+exact-current-source gate. Do not blindly rerun an old SHA after a later
+docs-only main promotion. Documentation commits do not deploy another Worker.
+
+## Atlas predecessor (#307)
+
+- URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source:
   [`0972ba8d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/0972ba8d24ba96e18627b13b252e6ac7c5473f10)
 - Canonical deployment and smoke:
   [37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808)
-- Current Cloudflare version:
+- Cloudflare version:
   `a22bfa09-03fa-40cd-ac76-3915e0e52eea`
 - Build inputs: `application`, `oci-private-relay`, aircraft photos `true`,
   plausible routes `true`, orbital catalog `true`, Starlink catalog `true`

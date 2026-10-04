@@ -599,12 +599,14 @@ proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
 `36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
-application is `0972ba8d24ba96e18627b13b252e6ac7c5473f10`, deployed by run
-`37187599808` attempt 2 as version `a22bfa09-03fa-40cd-ac76-3915e0e52eea`.
-The atlas release preserves the orbital contracts. Its independent relay
-recurrence and one fenced recovery are recorded on
-[#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5978306226);
-recovery is not a permanent diagnosis. The ordinary
+application is `e2b2afaa04466116719310d6286441f8e6ba60ca`, deployed by run
+`37203064394` as version `816506f7-2cb1-4e6c-8626-ae990eb62b8a`.
+The ship-only release preserves the orbital contracts. Aircraft smoke and
+normal browser aircraft requests returned `502` while real flags, yachts,
+selection and tiles worked. [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980126344)
+remains open; no repeat reboot, resource mutation, fallback, second dispatch
+or weakened activation gate was used. Earlier recovery is historical evidence,
+not a permanent diagnosis. The ordinary
 curated bundle was retrieved
 at `2026-10-01T02:17:32.034Z`: schema 2 served 462 records
 (`369 PAY`, `91 R/B`, `2 DEB`) from `kv` with digest

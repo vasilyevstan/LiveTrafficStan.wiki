@@ -141,10 +141,19 @@ clustering, expiry, filtering, or identity change removes a stale popup unless
 the user is actively interacting with it.
 
 Exact AIS types `Sailing vessel` and `Pleasure craft` use yacht silhouettes
-when known length is at least 8 m, reported speed is at least one knot,
-position age is no more than 120 seconds, and the active maximum-length filter
-allows them. Digitraffic Class A-only coverage excludes many smaller Class B
-yachts.
+when known length is at least 8 m and existing filters allow them. Any reported
+speed includes stopped and unknown-speed yachts; explicit moving/stopped/
+unknown choices remain restrictive. Positions become stale after two minutes
+and expire after ten, with invalid/future reports excluded. Digitraffic Class
+A-only coverage excludes many smaller Class B yachts.
+
+Compact country badges reuse the existing ordinary-MMSI allocation and bundled
+licensed pixels. Flags stay 14x11 CSS px and screen-aligned through heading,
+bearing, pitch and themes, outside the rotating hull; the separate stopped
+dot, stale opacity and selected halo remain. Unknown/special/excluded MMSIs
+and mixed-country clusters have no flag. Hull picking and the same source,
+visibility and theme-restoration paths are unchanged. The flag is allocation
+context, not independent current-registry verification.
 
 ## Restored and shared camera state
 

@@ -28,18 +28,25 @@ deployment secret.
 Current production identity:
 
 - application source:
-  [`0972ba8d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/0972ba8d24ba96e18627b13b252e6ac7c5473f10);
-- canonical production deployment:
-  [37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808);
+  [`e2b2afaa`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e2b2afaa04466116719310d6286441f8e6ba60ca);
+- canonical production deployment (installed; aircraft smoke failed):
+  [37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394);
 - current Cloudflare version:
-  `a22bfa09-03fa-40cd-ac76-3915e0e52eea`;
+  `816506f7-2cb1-4e6c-8626-ae990eb62b8a`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-Atlas release #307 changes no infrastructure or provider protocol. Its private
+Ship release #316 preserves all infrastructure/provider configuration. Real
+flags and stopped-yacht selection work, but private-aircraft `502` keeps the
+overall deployment gate failed. [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980126344)
+remains open; no reboot, mutation, fallback or second dispatch was performed.
+The accepted rollback target is atlas source `0972ba8d...` /
+`a22bfa09-03fa-40cd-ac76-3915e0e52eea`, not a later docs-only main commit.
+
+Historical atlas release #307 changed no infrastructure or provider protocol. Its private
 aircraft smoke encountered the recurring `502` despite a healthy earlier
 predecessor baseline. One no-retry, fresh-ETag-fenced diagnostic reboot restored
 the recorded relay; all eleven resource groups and cost configuration matched.

@@ -79,11 +79,13 @@ platform.
 - Truthful fine-pointer hover summaries with safe text insertion; only the
   bounded aircraft-photo dwell or exact-IMO same-origin vessel-photo dwell may
   add an image request.
-- Bundled offline ICAO24/MMSI country allocation in selected details.
+- Bundled offline ICAO24/MMSI country allocation in selected details and small
+  upright MMSI-country vessel badges; no external flag service or registry claim.
 - Vessel speed in both km/h and knots.
 - Exact reported `Sailing vessel` and `Pleasure craft` yacht treatment with
-  distinct silhouettes and moving/fresh/length eligibility; Digitraffic's
-  Class A-only source still excludes many smaller Class B yachts.
+  distinct silhouettes, known length from 8 m, the normal speed selector and
+  two-minute stale/ten-minute expiry rules; Any includes stopped/unknown speed.
+  Digitraffic's Class A-only source still excludes many smaller Class B yachts.
 - Property-safe incremental MapLibre source updates that preserve selected
   markers, halos, identity, details, trails, and exact camera state.
 - A compact floating status card, Settings navigation, right desktop rail and
@@ -215,12 +217,15 @@ The remaining external prerequisite is explicit:
 The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
+Ship changes are deployed and verified; overall activation smoke is blocked by
+the separate aircraft-only #174 `502`, not reported as fully green.
+
 - deployed application source:
-  [`0972ba8d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/0972ba8d24ba96e18627b13b252e6ac7c5473f10);
-- protected deployment and smoke:
-  [37187599808, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37187599808);
+  [`e2b2afaa`](https://github.com/vasilyevstan/LiveTrafficStan/commit/e2b2afaa04466116719310d6286441f8e6ba60ca);
+- protected deployment (installed; aircraft smoke failed):
+  [37203064394](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37203064394);
 - Cloudflare version:
-  `a22bfa09-03fa-40cd-ac76-3915e0e52eea`;
+  `816506f7-2cb1-4e6c-8626-ae990eb62b8a`;
 - atlas basemap: richer water, vegetation, roads and close-up footprints in
   both themes, without changing the compact controls, source data, traffic
   semantics or camera. Terrain, globe mode and geometric 3D buildings are

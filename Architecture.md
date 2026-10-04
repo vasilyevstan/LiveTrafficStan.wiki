@@ -101,6 +101,14 @@ special-purpose, conflicting, invalid, and excluded rows produce no detail
 instead of a guessed country. Opening details creates no request or persistent
 record.
 
+The same ordinary-MMSI lookup now supplies a render-only `flagIcon` on the
+existing vessel source. One decorative `traffic-vessel-flags` symbol layer
+uses synchronously bundled MIT-licensed pixels; it shares visibility, stale
+opacity and idempotent style restoration. Flags stay upright and outside the
+rotating hull. Clusters/unavailable countries have none, and picking stays on
+the hull. No domain/history field, request, scheduler, provider lifecycle,
+persistence, DOM marker or second source/map is added.
+
 Plausible route lookup is enabled by default. Selecting a new eligible live
 aircraft makes one credential-free browser GET to the fixed ADSB.lol/VRS
 standing-data origin. Hover and HISTORY remain passive. The selected aircraft
@@ -402,9 +410,10 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The eight-file vessel-photo manifest and stable exact-IMO hover
 are also live without a runtime provider. Current application source
-`0972ba8d24ba96e18627b13b252e6ac7c5473f10` passed canonical deployment run
-`37187599808`, attempt 2; the running Cloudflare version is
-`a22bfa09-03fa-40cd-ac76-3915e0e52eea`. It uses
+`e2b2afaa04466116719310d6286441f8e6ba60ca` was installed by canonical run
+`37203064394`; the running Cloudflare version is
+`816506f7-2cb1-4e6c-8626-ae990eb62b8a`. Overall smoke failed on the separate
+private-aircraft `502` (#174), while real marine flags/selection passed. It uses
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`, and both protected
 curated/Starlink catalog flags.
