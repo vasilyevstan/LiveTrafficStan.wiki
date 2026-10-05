@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 20.19+; repository CI currently uses Node 24.
+- Node.js 24+ as required by `package.json`; repository CI uses Node 24.
 - npm 10+.
 - A browser with ES modules, WebSocket, and WebGL support.
 
@@ -17,6 +17,51 @@ npm run dev
 
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
+
+## Supplemental marine acceptance
+
+The default Vite build remains Digitraffic-only. A real supplement check needs
+the enabled browser build and the actual Worker/Durable Object path, with
+provider credentials held only in server memory or protected deployment
+secrets. Setting a client flag alone does not create a local relay.
+
+The #325 implementation passed all mandatory gates: 141 test files / 1,077
+tests, lint, typecheck, required static-data checks, normal/enabled builds and
+both Worker configurations. Deterministic cases cover message types and
+sentinels, clocks, identity conflicts, multi-viewer admission, backpressure,
+quota/retry restart fences, old/new history and cold-relay recovery.
+
+Actual native Worker acceptance received 80 southern-Baltic vessels with both
+supplemental sources live. Actual Chrome/MapLibre rendered 30 Tallinn,
+12 southern-Baltic and 785 Rotterdam vessels in bounded observation windows;
+Rotterdam included 141 reported sailing/pleasure craft at least 8 m. Real
+selection, source credits, theme rehydration, reconnect retention, native
+filter Clear, 390x568/315x517 layouts and touch panning were checked.
+These counts are observations, not fixed test expectations or promised
+coverage of ANTARES.
+
+The local Miniflare 5-alpha harness required converted options and the
+unchanged compiled Worker as inline `script`. A local `ASSETS` service binding
+served built files because converted native assets lacked the user-worker
+binding. This is local harness evidence, not proof of production asset routing.
+The actual Cloudflare deployment must separately pass real-browser source,
+rendering and recovery acceptance.
+
+The existing HTTP/Digitraffic deployment smoke does not prove the new feed.
+Retain aggregate receipts and attributed screenshots, not raw AIS archives.
+Use the exact vessel Clear selector `#vessel-search + button` in this interface;
+aircraft and vessel discovery deliberately share CSS classes.
+
+Final production Chrome acceptance at 2026-10-05 `00:33:02Z-00:35:12Z`
+used native traffic and clock, not response fixtures. It rendered 30 Tallinn,
+13 southern-Baltic and 792 Rotterdam vessels; the Rotterdam view contained
+143 eligible reported yachts. Both supplemental sources were live in all
+regional snapshots. It retained selected stopped 10 m TALISMAN, original-source
+credits and the exact camera through both themes and cold reconnect.
+Search/Clear, 390x568 and 315x517 layouts, and native touch pan passed with one
+map and no uncaught exception. Mobile emulation is not physical-device
+certification. [Release Operations](Release-Operations) links the actual
+screenshots, exact source, all four rollout stages and compatible rollback.
 
 ## Validation matrix
 

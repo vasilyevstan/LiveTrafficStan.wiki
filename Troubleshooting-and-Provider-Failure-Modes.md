@@ -201,18 +201,39 @@ OCI for an isolated weather-provider failure.
 
 ## Marine data is empty or disconnected
 
-Digitraffic is regionally focused; empty output does not prove worldwide
-coverage absence.
+Digitraffic is regionally focused. AISStream and Open Waters add complementary
+reception where available; no connected empty stream proves that no vessels
+exist. **Provider details** distinguishes sources and partial failures.
 
 Check:
 
-- secure WebSocket connectivity;
-- REST bootstrap status;
+- secure Digitraffic MQTT and same-origin marine WebSocket connectivity;
+- Digitraffic REST bootstrap and individual supplemental source status;
 - whether the view is eligible;
 - whether filters exclude unknown values;
-- 15-second reconnect and five-minute REST/metadata gates.
+- preserved Digitraffic reconnect/REST deadlines and supplemental 15-120-second
+  reconnect backoff;
+- matched browser/runtime supplement flags, protected provider credentials and
+  explicit viewer/geographic/daily-budget admission errors.
 
-Aircraft should remain independently usable.
+Aircraft and useful observations from unaffected marine sources should remain
+usable. Do not restart the aircraft VM, disable validation, buy capacity or
+reconnect per camera event to hide a marine-only failure.
+
+Native Open Waters position time establishes freshness. REST `seen` can move
+after a metadata message and must not be used to resurrect a position. Missing
+class/type/length means unknown, not zero Class B, and a yacht still requires
+reported sailing/pleasure type and known length at least 8 m.
+
+After a cold relay restart, the browser may retain still-valid pre-disconnect
+observations and compatible metadata until their original expiry. Selection
+should not disappear solely because the first reconnect snapshot is empty.
+Expired or out-of-view records must still clear.
+
+Database version 2 preserves existing local history and fences old readers
+that would discard new providers. Restore updated code with the supplement
+disabled when rolling back; never delete history or force the database back
+to version 1.
 
 ## Browser location timed out
 
@@ -599,10 +620,11 @@ proved real JSON, marked `503 Retry-After: 20`, and real JSON after the wait.
 The curated catalog base release remains
 `538edd25afa49f62c13e93745b322099f662791d`, deployed by run
 `36788698617` as version `83b98933-a609-405e-b07c-3e4f4ded46e8`. The current
-application is `1afa175d8bb6b3f0636c2a02576cc82a35ced373`, deployed by run
-`37214110439` as version `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`.
-Full smoke passed after the separate #174 repair; the orbital and ship code is
-unchanged. The earlier failed ship deployment remains historical evidence.
+application is `65eb71bad7b873c7980096f6e92a477e76fd6102`, deployed by run
+`37247800498` as version `5c6538ce-7fde-44ac-b288-e005f8d3d67b`.
+All marine activation/rollback stages passed smoke without changing the
+private aircraft infrastructure or orbital acquisition. The earlier
+`1afa175d...` #174 recovery and failed ship deployment remain historical evidence.
 The [native guest diagnosis](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)
 found automatic `dnf makecache --timer` fetching 184 MB of metadata immediately
 before guest telemetry stopped, plus earlier retained DNF OOM kills.

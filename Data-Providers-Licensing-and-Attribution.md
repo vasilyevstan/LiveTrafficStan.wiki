@@ -11,6 +11,8 @@ data retain their own terms and attribution.
 | Basemap | OpenFreeMap / OpenMapTiles / OpenStreetMap | Direct browser access; MapLibre attribution control remains visible |
 | Aircraft | ADSB.lol | ODbL 1.0; fixed same-origin Worker through private OCI relay; source attribution in UI |
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
+| Supplemental marine | AISStream | Private server-side API key; documented service use, not a blanket MIT data license; source attribution in UI |
+| Supplemental marine | Open Waters AIS | Private server-side personal token; normalized native stream and REST metadata; original-source licenses and credits retained |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled curated snapshot plus a separate bounded Starlink sample; visible CelesTrak attribution; positions modeled locally with SGP4 |
@@ -19,9 +21,11 @@ data retain their own terms and attribution.
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
 
 V1.6 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
-It retains Digitraffic after dated global-AIS evaluation because no authorized
-alternative proved a compatible improvement. Digitraffic is regionally focused
-and empty output is not presented as a global coverage statement.
+The current marine decision combines Digitraffic, AISStream and Open Waters.
+It supersedes the earlier Digitraffic-only evaluation: regional reception is
+retained while complementary networks broaden eligible local views. Empty
+output is not a statement that no vessels exist or that all networks cover
+the region.
 
 ADSB.lol returned HTTP `429` to Cloudflare's shared Worker egress even when the
 same bounded request succeeded from a stable OCI IPv6 identity. Production now
@@ -40,8 +44,42 @@ Digitraffic publishes Class A AIS only. LiveTrafficStan recognizes exact
 silhouettes when known length is at least 8 m and the existing filters allow
 them. Any reported speed includes stopped and unknown-speed yachts. Finite
 non-future positions become stale after two minutes and expire after ten;
-invalid reports stay excluded. Many smaller Class B yachts are outside this
-source and must not be presented as covered.
+invalid reports stay excluded. Class B supplementation does not itself
+establish yacht type, length or reception of a particular boat.
+
+## Complementary global marine sources
+
+One shared server-side connection per supplemental provider supplies only
+normalized, view-filtered records through same-origin `/api/marine/stream`.
+Browsers never receive provider keys. Connections stop and server vessel/
+metadata caches clear after the last eligible viewer leaves; only operational
+budget reservations and retry deadlines persist.
+
+[AISStream's documentation](https://aisstream.io/documentation) describes
+server-side proxying of information clients need. The implementation follows
+its connection, subscription and compression rules. An individual unanswered
+permission inquiry is not a provider-imposed approval gate; the code's MIT
+license is also not an unrestricted data license. No raw feed, bulk archive
+or feed resale service is offered.
+
+[Open Waters AIS](https://openwaters.io/ais/) supplies source-specific
+attribution and terms. Its data is not uniformly CC0 and may overlap
+Digitraffic or AISStream. Exact MMSIs are deduplicated; metadata enrichment
+retains contributing-source attribution and rejects incompatible identities.
+The free personal token's documented limits are two streams, 50 messages per
+second and 400 square degrees. The account identity private key stays in
+protected GitHub storage and is not deployed to the Worker.
+
+**Position freshness comes from native position events.** Open Waters REST
+`seen` can advance for static updates, so REST supplies metadata only. A
+static update never makes an old position live. Missing IMO, voyage fields,
+class, type or dimensions stay unavailable rather than inferred.
+
+The relay respects a finite Workers Free budget and explicit admission bounds.
+It does not move global ingestion onto the low-memory aircraft host or buy
+capacity on exhaustion. The actual source/use decisions and bounded comparison
+receipts are in the
+[canonical marine evaluation](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/marine-provider-evaluation.md).
 
 ## Bundled immutable datasets
 
@@ -300,13 +338,17 @@ terminal for the running tab and does not create an automatic retry loop.
 
 - Live traffic remains in bounded memory for current display.
 - Location is rounded to three decimals and remains session-only.
-- Explicit opt-in private history stores only allowlisted normalized ADSB.lol
-  and Digitraffic observations with identity, provenance, and source time in
-  origin-local IndexedDB.
-- The ADSB.lol ODbL and Fintraffic CC BY reviews authorize only personal local
-  playback in that browser origin. No export, sharing, synchronization, backend
-  history, public retained-history output, or Service Worker live cache is
-  covered.
+- Explicit opt-in private history stores only allowlisted normalized ADSB.lol,
+  Digitraffic and attributed supplemental marine observations with identity,
+  provenance and source time in origin-local IndexedDB.
+- The existing ADSB.lol/Fintraffic decisions and
+  `marine-per-source-local-playback-2026-10-04` cover the bounded personal local
+  playback path. No export, sharing, synchronization, backend history, public
+  retained-history output or Service Worker live cache is offered.
+- Database version 2 preserves the record schema, stores, existing rows,
+  consent and epoch. It fences older readers that would otherwise delete
+  unfamiliar providers. Primary rollback uses the updated reader with the
+  supplement disabled, never history deletion.
 - Durable retention is bounded to 1/6/24 hours, 100,000 records, and 32 MiB
   logical size; the first reached limit prunes oldest receipt-time rows.
 - METAR, static metadata/context, country allocation, routes, traffic photos,
@@ -325,6 +367,7 @@ Distributed derivatives must preserve:
 - ADSB.lol ODbL attribution;
 - VRS Standing Data CC0 attribution when plausible routes are displayed;
 - Fintraffic CC BY 4.0 attribution;
+- AISStream and Open Waters contributing-source attribution and terms;
 - OpenStreetMap/OpenMapTiles/OpenFreeMap attribution;
 - Photon/OSM search attribution;
 - Mictronics/ODC-By/DbCL notices;

@@ -4,6 +4,22 @@ V1.6.0 is released and publicly deployed. Remaining work stays in detailed
 GitHub Issues and explicit
 blockers rather than being silently expanded.
 
+## Complementary global marine coverage
+
+[#325](https://github.com/vasilyevstan/LiveTrafficStan/pull/325) and release
+[#326](https://github.com/vasilyevstan/LiveTrafficStan/pull/326) combine useful
+Digitraffic reception with AISStream and Open Waters, using exact-MMSI fusion,
+per-source attribution, bounded free hosting and history-compatible rollback.
+The existing 100 km eligible-view contract, yacht rules, flags, photos,
+selection, themes and optional local history remain.
+
+See [Release Operations](Release-Operations) for actual production and rollback
+receipts. [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296)
+retains the unproved original Tallinn/Gulf Class B type/dimension observation;
+no release promises ANTARES or complete global reception. Aircraft registration
+flags and broader factual orbital descriptions/purpose (#193) remain deferred
+follow-ups, not additions to this marine release.
+
 ## Delivered overall visual redesign
 
 [#276](https://github.com/vasilyevstan/LiveTrafficStan/issues/276) tracks the
@@ -189,12 +205,12 @@ V1.5.0 was promoted through
   [#206](https://github.com/vasilyevstan/LiveTrafficStan/pull/206).
 
 Current production is <https://livetrafficstan.syntal.workers.dev> at deployed
-application source `1afa175d8bb6b3f0636c2a02576cc82a35ced373`.
+application source `65eb71bad7b873c7980096f6e92a477e76fd6102`.
 Protected run
-[37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439)
+[37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498)
 installed Cloudflare version
-`cb5b199b-5fc9-46f4-b7d8-f816928eae5f` and passed full production smoke.
-The unchanged inputs keep `oci-private-relay`, photos,
+`5c6538ce-7fde-44ac-b288-e005f8d3d67b` and passed full production smoke.
+The new marine supplement is enabled. Preserved inputs keep `oci-private-relay`, photos,
 plausible routes, curated/Starlink KV/coordinator, and Cron enabled. The compatible
 relay remains at `18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`, with
 `1f9a2fd322f141fe761d3bf00113e1ab60526e6c` retained for rollback. The public

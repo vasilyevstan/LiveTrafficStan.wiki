@@ -23,12 +23,13 @@ Issue
 retains that predecessor and adds the 512-record shell-balanced representation.
 
 The current exact application release is
-[`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373),
+[`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102),
 deployed by protected run
-[37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439)
+[37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498)
 as running Cloudflare version
-`cb5b199b-5fc9-46f4-b7d8-f816928eae5f`. Full smoke passed after the separate
-aircraft #174 guest-maintenance repair. The orbital code is unchanged; this
+`5c6538ce-7fde-44ac-b288-e005f8d3d67b`. Full smoke passed through the
+separate marine activation and compatible rollback. Orbital acquisition,
+propagation and catalog contracts are unchanged; this
 does not claim new orbital acceptance or acquisition. It uses KV namespace
 `59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
 

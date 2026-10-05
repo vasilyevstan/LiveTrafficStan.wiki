@@ -19,6 +19,7 @@ provider credential to the browser.
 | `VITE_WEATHER_ENDPOINT` | `/api/weather/metar` | Same-origin METAR proxy |
 | `VITE_MARINE_MQTT_ENDPOINT` | Fintraffic secure WebSocket MQTT | Live vessel updates |
 | `VITE_MARINE_REST_ENDPOINT` | Fintraffic location API | Vessel bootstrap and fallback |
+| `VITE_MARINE_SUPPLEMENT_ENABLED` | `false` | Exact `true` combines AISStream/Open Waters with Digitraffic through the fixed same-origin marine socket |
 
 Default map URLs are centralized in `DEFAULT_MAP_STYLE_URLS`. The atlas
 treatment changes existing geography/label paint and exposes wood from zoom
@@ -38,6 +39,14 @@ standing-data origin and is not environment-selectable. The route flag adds no
 Worker route or credential. `VITE_AIRCRAFT_PHOTO_ENABLED` likewise contains no
 credential and adds no proxy; enabled photo evaluation requests Planespotters
 directly from the browser.
+
+The marine supplement has no browser endpoint override: its route is literal
+`/api/marine/stream`. Deployment input `marine_supplement_enabled` sets the
+browser flag, Worker `MARINE_SUPPLEMENT_ENABLED` and independent
+`MARINE_TRAFFIC_RELAY` binding together. Enabled production requires protected
+`AISSTREAM_API_KEY` and `OPENWATERS_AIS_TOKEN`; neither is a `VITE_` variable.
+The Open Waters account identity private key is not a Worker secret. The
+deployment installs required secrets atomically with the exact code.
 
 The orbital browser route is fixed at `/api/orbits/catalog` and has no
 environment override. Production-only Worker variable
@@ -103,9 +112,22 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 
 ### Marine
 
-- MQTT reconnect start spacing: 15 seconds.
-- REST and metadata start gates: 5 minutes.
-- One connection and one requested vessel/topic union.
+- Digitraffic MQTT reconnect start spacing: 15 seconds.
+- Digitraffic REST and metadata start gates: 5 minutes.
+- Digitraffic keeps one connection and one requested vessel/topic union.
+- Supplemental connections are shared across admitted eligible viewers.
+  Reconnect backoff is 15-120 seconds; subscription/publication batching is
+  one second. Open Waters metadata has a five-second changed-query gate and
+  five-minute unchanged-view refresh; REST never supplies live positions.
+- Stale/expiry thresholds remain two/ten minutes. The browser retains raw
+  pre-disconnect observations only to their original expiry so a cold relay
+  snapshot does not immediately erase a still-valid selected vessel.
+- Admission caps include 128 viewers, 20,000 output records and 80,000 daily
+  request equivalents. Frames, source memory and pending client output are
+  bounded separately; capacity failure is explicit, not silent sampling.
+- Limits are centralized in `src/config/marineStreamConfig.ts` and re-exported
+  through `appConfig.ts`. Checked-in defaults remain keyless and supplemental
+  requests remain disabled without the build flag.
 - Vessel reference photos have no environment flag or provider endpoint.
   Version `2026-10-02-v1` is a synchronous exact-IMO lookup over eight bundled
   files for selected details or the existing 500 ms stable fine-pointer hover;
@@ -269,6 +291,12 @@ Production selects one protected aircraft-delivery value:
 Private mode is current production. The relay secret is installed only as a
 Worker secret and is never a `VITE_*` value. Missing binding/secret or VPC
 failure is explicit aircraft unavailability with no shared-egress fallback.
+
+Production also enables `marine_supplement_enabled=true` on the checked
+application release. The same-source disabled version is the rehearsed
+history-compatible fallback; changing the checked-in default is unnecessary.
+Provider keys remain server-only and the marine binding remains independent
+from orbital configuration.
 
 Current production also records orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`. The namespace ID is a non-secret resource

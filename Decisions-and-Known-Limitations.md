@@ -131,8 +131,11 @@ uses a neutral 40 m fallback.
 Exact AIS types `Sailing vessel` and `Pleasure craft` receive distinct yacht
 silhouettes when known length is at least 8 m and existing filters permit them.
 Any reported speed includes stopped and unknown speed. Finite non-future
-positions become stale after two minutes and expire after ten. Digitraffic
-publishes Class A AIS only, so many smaller Class B yachts remain outside coverage.
+positions become stale after two minutes and expire after ten. Digitraffic's
+regional Class A observations are complemented by AISStream and Open Waters.
+Supplementation preserves useful reception and functionality rather than
+requiring every network to mirror Digitraffic. Class B alone never proves
+yacht type/length, and no provider guarantees a specific vessel.
 
 ### Country and vessel units are presentation-only enrichment
 

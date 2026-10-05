@@ -17,6 +17,7 @@ The Worker serves:
 - the fixed aircraft route
   `/api/aircraft/v2/point/{lat}/{lon}/{radiusNm}`;
 - the fixed weather route `/api/weather/metar`;
+- the optional same-origin marine WebSocket route `/api/marine/stream`;
 - the fixed curated orbital route `/api/orbits/catalog`;
 - the fixed bounded Starlink route `/api/orbits/starlink`.
 
@@ -25,14 +26,36 @@ Production deployment is serialized and accepts only the exact current
 `production` environment. Pull requests and dry runs do not receive the
 deployment secret.
 
+The marine route owns one demand-driven SQLite Durable Object, separate from
+the orbital coordinator and private aircraft infrastructure. Each supplemental
+provider has one shared upstream connection. Vessel/metadata caches are
+ephemeral; only operational budget/retry fences persist. Provider keys stay
+in protected production and are installed atomically with the checked code.
+The Open Waters account identity private key is never deployed.
+
+Workers Free remains a finite shared allocation, not an unlimited hosting
+promise. The relay bounds viewers, geographic interests, frames, caches and
+pending snapshots, reserves at most 80,000 request equivalents/day, disconnects
+idle upstreams and reports exhaustion. One always-active 128 MB object alone
+calculates to 11,059.2 GB-s/day against the nominal 13,000 allowance; no paid
+upgrade or ingestion on the low-memory aircraft VM is authorized.
+
+Marine activation must first record an updated-code, marine-disabled version.
+That is the primary history-compatible rollback target. Browser database
+version 2 preserves existing rows while excluding destructive old readers.
+See [Release Operations](Release-Operations) for the actual activation and
+rollback receipts, not just a configuration dry run.
+
 Current production identity:
 
 - application source:
-  [`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373);
+  [`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102);
 - canonical production deployment (full smoke passed):
-  [37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439);
+  [37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498);
 - current Cloudflare version:
-  `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`;
+  `5c6538ce-7fde-44ac-b288-e005f8d3d67b`;
+- history-compatible marine-disabled rollback:
+  `9091ba27-073f-4bb5-acbb-f2ebe395525d`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
 

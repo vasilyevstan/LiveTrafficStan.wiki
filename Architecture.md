@@ -10,7 +10,9 @@ Browser
   ├─ OpenFreeMap style, OpenMapTiles tiles, OpenStreetMap attribution
   ├─ Worker-emitted MapLibre runtime asset
   ├─ ADSB controller → same-origin /api/aircraft
-  ├─ Digitraffic REST bootstrap + one direct MQTT stream
+  ├─ composite marine controller
+  │    ├─ Digitraffic REST bootstrap + one direct MQTT stream
+  │    └─ same-origin /api/marine/stream
   ├─ Photon adapter → explicit named-place requests
   ├─ lazy immutable aircraft/airport/port data
   ├─ weather controller → same-origin /api/weather/metar
@@ -28,6 +30,9 @@ Vite development middleware or Cloudflare Worker
   ├─ exact validated aircraft proxy
   │    └─ Workers VPC Service → private Tunnel → OCI loopback relay
   │         └─ fixed ADSB.lol upstream
+  ├─ marine WebSocket gateway → one shared SQLite Durable Object
+  │    ├─ fixed AISStream native stream
+  │    └─ fixed Open Waters native stream + metadata-only REST
   ├─ exact validated METAR route → fixed AWC upstream
   ├─ fixed orbital catalog reader → default schema 1 / fixed-Accept schema 2
   ├─ protected two-hour Cron → SQLite coordinator → five fixed CelesTrak groups
@@ -73,10 +78,44 @@ selection, stale state, identity, and geometry rather than clearing the
 feature's property object.
 
 Camera movement never creates a second scheduler. Aircraft starts remain
-non-overlapping and at least 20 seconds apart; MQTT connection attempts remain
-15 seconds apart; marine REST/metadata starts remain five minutes apart.
+non-overlapping and at least 20 seconds apart; Digitraffic MQTT connection
+attempts remain 15 seconds apart and its REST/metadata starts five minutes apart.
 Hidden, offline, ineligible, and unmounted pauses compose while preserving
 deadlines.
+
+## Complementary marine lifecycle
+
+The composite controller preserves Digitraffic startup and lifecycle while
+one browser transport receives attributed application-owned observations from
+the optional shared relay. Newer observed positions win exact-MMSI conflicts;
+ties prefer Digitraffic, then Open Waters, then AISStream. Only compatible
+missing static fields are enriched. Motion/navigation fields never come from
+an older losing source.
+
+The relay subscribes to the bounded union of eligible views using conservative
+rounded boxes, then filters every viewer separately. Camera changes replace
+subscriptions without reconnecting either upstream. A second viewer cannot
+evict the first viewer's interest, and unsafe/over-capacity requests cannot
+fall back to world ingestion. One acknowledged pending snapshot per viewer,
+sequence/revision fences and a ten-second slow-reader deadline bound delivery.
+
+Positions and metadata remain in bounded memory. Last-viewer departure stops
+upstreams and clears their caches; SQLite stores only quota reservations and
+retry deadlines. Source failure stays partial and cannot clear another
+source's observations or affect the aircraft relay, orbit coordinator,
+weather, photos or static assets.
+
+A reconnect can legitimately encounter an empty cold relay. The browser keeps
+raw pre-disconnect observations and compatible static context only until each
+original position expiry, refiltering them to the current view. Repeated
+disconnects cannot turn enriched copies into immortal metadata. A normal newer
+same-source report still owns its unavailable fields; the recovery exception
+does not weaken ordinary normalization.
+
+Native Open Waters events preserve the observation clock; REST `seen` is
+metadata-only. Trails retain source-separated observed segments and playback
+deduplicates hulls. IndexedDB version 2 fences incompatible old readers without
+changing the record schema, stores, consent or existing history.
 
 ## Static and optional context
 
@@ -410,13 +449,13 @@ V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 The plausible-route and client-only aircraft-photo flags are true in
 production. The eight-file vessel-photo manifest and stable exact-IMO hover
 are also live without a runtime provider. Current application source
-`1afa175d8bb6b3f0636c2a02576cc82a35ced373` was installed by canonical run
-`37214110439`; the running Cloudflare version is
-`cb5b199b-5fc9-46f4-b7d8-f816928eae5f`. Full smoke passed after the #174
-guest-maintenance repair disabled only optional DNF metadata prefetch. The
-application, relay and provider topology is unchanged; accepted marine
-flags/selection evidence is reused. [Release Operations](Release-Operations)
-records the bounded recovery observation. It uses
+`65eb71bad7b873c7980096f6e92a477e76fd6102` was installed by canonical run
+`37247800498`; the running Cloudflare version is
+`5c6538ce-7fde-44ac-b288-e005f8d3d67b`. The separate shared marine relay adds
+AISStream and Open Waters without changing private aircraft infrastructure
+or orbital acquisition. All activation/rollback stages passed smoke, and
+[Release Operations](Release-Operations) records actual production rendering,
+source attribution and recovery. It preserves
 `aircraft_delivery=oci-private-relay`, orbital KV namespace
 `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`, and both protected
 curated/Starlink catalog flags.

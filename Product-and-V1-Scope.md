@@ -68,7 +68,8 @@ platform.
 
 ## Included in V1.6.0
 
-- Independent ADSB.lol and Digitraffic live providers.
+- Independent aircraft and marine lifecycles; useful Digitraffic reception
+  complemented by AISStream and Open Waters without duplicate MMSI hulls.
 - Provider-safe full-canvas viewport acquisition and exact polygon filtering.
 - Coordinate entry and explicit-submit named-place search.
 - One-shot rounded session-only browser location.
@@ -85,7 +86,8 @@ platform.
 - Exact reported `Sailing vessel` and `Pleasure craft` yacht treatment with
   distinct silhouettes, known length from 8 m, the normal speed selector and
   two-minute stale/ten-minute expiry rules; Any includes stopped/unknown speed.
-  Digitraffic's Class A-only source still excludes many smaller Class B yachts.
+  Supplemental Class B reception is best effort; class alone does not establish
+  yacht type/length or guarantee a particular vessel.
 - Property-safe incremental MapLibre source updates that preserve selected
   markers, halos, identity, details, trails, and exact camera state.
 - A compact floating status card, Settings navigation, right desktop rail and
@@ -217,16 +219,18 @@ The remaining external prerequisite is explicit:
 The V1.6.0 product plus the later modeled-orbital activation is live at
 <https://livetrafficstan.syntal.workers.dev>.
 
-Ship changes are deployed and verified. Canonical production smoke now passes
-after the separate #174 metadata-prefetch repair; [Release Operations](Release-Operations)
-records the bounded recovery observation. Application features are unchanged.
+Complementary global marine coverage is deployed and verified. All protected
+activation/rollback stages passed smoke; [Release Operations](Release-Operations)
+records actual source, browser and compatible-history rollback evidence.
 
 - deployed application source:
-  [`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373);
+  [`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102);
 - protected deployment (full smoke passed):
-  [37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439);
+  [37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498);
 - Cloudflare version:
-  `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`;
+  `5c6538ce-7fde-44ac-b288-e005f8d3d67b`;
+- marine: Digitraffic plus shared AISStream/Open Waters, with exact-MMSI
+  fusion, original-source attribution and bounded best-effort coverage;
 - atlas basemap: richer water, vegetation, roads and close-up footprints in
   both themes, without changing the compact controls, source data, traffic
   semantics or camera. Terrain, globe mode and geometric 3D buildings are

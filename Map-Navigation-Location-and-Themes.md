@@ -144,8 +144,9 @@ Exact AIS types `Sailing vessel` and `Pleasure craft` use yacht silhouettes
 when known length is at least 8 m and existing filters allow them. Any reported
 speed includes stopped and unknown-speed yachts; explicit moving/stopped/
 unknown choices remain restrictive. Positions become stale after two minutes
-and expire after ten, with invalid/future reports excluded. Digitraffic Class
-A-only coverage excludes many smaller Class B yachts.
+and expire after ten, with invalid/future reports excluded. AISStream and Open
+Waters supplement Digitraffic's regional Class A reception with best-effort
+Class B coverage. Missing type or dimensions never relax the yacht rule.
 
 Compact country badges reuse the existing ordinary-MMSI allocation and bundled
 licensed pixels. Flags stay 14x11 CSS px and screen-aligned through heading,

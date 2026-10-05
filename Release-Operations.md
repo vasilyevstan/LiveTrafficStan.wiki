@@ -3,6 +3,62 @@
 ## Current production
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
+- Application source: `65eb71bad7b873c7980096f6e92a477e76fd6102`
+- Exact-main Validation: `37247107520`, passed
+- Final deployment: [37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498)
+- Running Worker: `5c6538ce-7fde-44ac-b288-e005f8d3d67b`
+- Scope: #325 implementation, #326 checked release; Digitraffic plus AISStream
+  and Open Waters. Existing private aircraft, photos, routes, orbital/Starlink,
+  KV and Cron settings remain enabled.
+- Final smoke: passed at `2026-10-05T00:31:43.586Z`.
+
+Every rollout stage used the same checked application source:
+
+| Stage | Marine | Cloudflare version | Successful run |
+| --- | --- | --- | --- |
+| Compatible baseline | Disabled | `9091ba27-073f-4bb5-acbb-f2ebe395525d` | [37247238771](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247238771) |
+| Initial activation | Enabled | `c50727bb-a105-400e-8a79-9904f5a311fc` | [37247433054](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247433054) |
+| Actual prior-version rollback | Disabled | `9091ba27-073f-4bb5-acbb-f2ebe395525d` | [37247681663](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247681663) |
+| Final restoration | Enabled | `5c6538ce-7fde-44ac-b288-e005f8d3d67b` | [37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498) |
+
+Rollback restored the recorded version to 100% of traffic and passed
+exact-build smoke with target orbital/Cron state preserved. Independent
+requests confirmed the disabled marine `404`, `no-store` and exact release
+before activation and after rollback. This updated-code disabled version is
+the primary database-version-2-compatible rollback, not an old history reader
+or deletion of user data. Required secrets are deployed atomically.
+
+The actual Cloudflare source check at `00:27:34Z-00:28:19Z` authenticated both
+protected upstreams and received 45 acknowledged snapshots / 1,989,085 decoded
+bytes. First useful data arrived in 1.504 seconds; the last Baltic snapshot
+contained 63 distinct vessels (seven AISStream, 56 Open Waters), including one
+reported yacht at least 8 m. The oldest position was 594.695 seconds.
+
+[Final rendered production evidence and screenshots](https://github.com/vasilyevstan/LiveTrafficStan/pull/326#issuecomment-5986155527)
+at `00:33:02Z-00:35:12Z` used native traffic and clock in Chrome 154:
+
+| View | Rendered vessels | Position owners | Eligible reported yachts in view |
+| --- | ---: | --- | ---: |
+| Tallinn | 30 | 27 Digitraffic, 3 Open Waters | 2 |
+| Southern Baltic | 13 | 13 Open Waters | 0 in this later window |
+| Rotterdam | 792 | 63 AISStream, 729 Open Waters | 143 |
+
+Both supplementary sources were live in each snapshot, including where fusion
+selected another source's position. One map, real vector tiles, exact-ID
+deduplication, visible credits, selected stopped 10 m TALISMAN, both themes,
+cold-reconnect retention and native search/Clear passed. Mobile Chrome
+emulation at 390x568 and 315x517 had no horizontal overflow; native touch pan
+worked and no uncaught browser exception occurred. This is not physical
+iOS/Android certification or guaranteed coverage of a particular vessel.
+
+#296 retains the unproved original Tallinn/Gulf Class B type/dimension
+observation. No raw AIS archive, paid fallback, invented provider-permission
+gate or repeated unchanged-source review was added. Later documentation
+commits identify these receipts but do not deploy another application.
+
+## Yacht/flags and aircraft-recovery predecessor (#316/#319)
+
+- URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source: `1afa175d8bb6b3f0636c2a02576cc82a35ced373`
 - Exact-main Validation: `37204522573`, passed
 - Canonical deployment: [37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439)

@@ -10,12 +10,13 @@ through a runtime image search.
 The photo expansion was released in
 [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
 and remains included unchanged in current application source
-[`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373),
+[`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102),
 deployed by
-[run 37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439)
-as Cloudflare version `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`. Full smoke
-passed after the separate #174 guest-maintenance repair. Photo assets,
-selection, licensing and provider behavior are unchanged.
+[run 37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498)
+as Cloudflare version `5c6538ce-7fde-44ac-b288-e005f8d3d67b`. Full smoke
+passed through marine activation and compatible rollback. Photo assets,
+exact-IMO selection, licensing and image delivery are unchanged; compatible
+marine metadata from the new sources does not relax matching.
 
 ## Reviewed set
 
@@ -129,7 +130,8 @@ another hull or weaken matching. Validation permits a reduced manifest so
 removal does not depend on finding a replacement.
 
 This set contains ferries, one icebreaker, and one cruise ship, not yachts.
-Digitraffic publishes Class A AIS only, and many yachts lack a stable IMO.
+Supplemental Class B coverage does not supply an IMO where none is reported,
+and many yachts lack a stable IMO.
 Existing sailing/pleasure
 silhouettes remain the general yacht presentation; a future real yacht photo
 requires the same exact-IMO and file-specific rights evidence.

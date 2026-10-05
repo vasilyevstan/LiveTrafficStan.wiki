@@ -4,9 +4,10 @@ LiveTrafficStan V1.6.0 is a lightweight live map of aircraft and significant
 vessels with truthful traffic identity, motion, altitude, country, and speed
 presentation, plus an optional modeled orbital-object layer; optional search
 and static context; private local playback; and an installable application
-shell. It combines open data with one persistent MapLibre map in a responsive
-React application without accounts, analytics, a server database, or
-persistent location tracking.
+shell. It combines best-effort provider observations and licensed context
+with one persistent MapLibre map, without user accounts, analytics or
+persistent location tracking. Shared backend state contains operational
+quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://livetrafficstan.syntal.workers.dev>
 
@@ -19,15 +20,17 @@ persistent location tracking.
   and isolated OCI relay. Relay admission and provider failures remain
   truthful and affect aircraft only.
 - Live Fintraffic Digitraffic vessels initialized by REST and updated through
-  one MQTT connection.
+  one MQTT connection, complemented by AISStream and Open Waters AIS through
+  one shared, demand-driven Worker relay. Exact-MMSI fusion keeps the newest
+  observed position and compatible attributed metadata, not duplicate hulls.
 - Nine distinct map-scale vessel silhouettes for the existing truthful AIS
   presentation classes: generic, cargo, tanker, passenger, fishing, exact
   type-52 tug/service, sailing, pleasure, and high-speed. Sailing and pleasure
   overrides require known length from 8 m and the existing filters. Any
   reported speed includes stopped and unknown-speed yachts; positions become
-  stale after two minutes and expire after ten. Many Class B yachts remain
-  outside Digitraffic
-  coverage. The released palette is maritime blue; cargo/container, passenger,
+  stale after two minutes and expire after ten. Supplemental Class B coverage
+  remains best effort; missing type or dimensions are not guessed.
+  The released palette is maritime blue; cargo/container, passenger,
   tanker, and tug use coarse line art, and the passenger/ferry outline no
   longer resembles an hourglass. Deterministic 26 CSS px / DPR 1 morphology
   checks measured maximum pairwise IoU `0.74813`, minimum normalized symmetric
@@ -83,9 +86,10 @@ persistent location tracking.
 - Exact-first marker selection plus a touch-only unique-marker fallback.
 - Selected traffic retains its marker, neutral halo, details, trail, and exact
   camera through incremental source updates and theme changes.
-- A 280x88 px floating card keeps traffic mode, counts, regional marine
-  qualification and freshness visible. **Provider details** reveals independent messages
-  and errors on desktop and mobile.
+- A 280x88 px floating card keeps traffic mode, counts, marine coverage
+  qualification and freshness visible. **Provider details** reveals independent
+  source messages and partial failures on desktop and mobile. Global sources
+  do not mean complete worldwide reception or a whole-world traffic viewport.
 - Search, Center, results and privacy text stay together in Settings. The existing
   Aircraft, Ships, ORBITS, More and Settings buttons occupy a right desktop
   rail or the unchanged mobile bottom dock. Panels open inward; the desktop
@@ -101,6 +105,10 @@ persistent location tracking.
   scrolling. The duplicate traffic legend remains intentionally omitted.
 - Configurable selected trails and default-off private origin-local IndexedDB
   history with bounded retention, playback, scrub, speed, and Return to Live.
+  Attributed supplemental marine observations use the same opt-in limits.
+  Database version 2 preserves existing rows and prevents incompatible older
+  readers from deleting unfamiliar providers; rollback uses the updated
+  reader with supplementation disabled.
 - Selected live details and mobile playback reserve separate space. Historical
   details temporarily replace the mobile tool rail; closing restores the
   same rail/disclosure state, while playback remains reachable.
@@ -143,7 +151,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | --- | --- | --- |
 | Map | OpenFreeMap, OpenMapTiles, OpenStreetMap | Direct browser access; visible attribution |
 | Aircraft | ADSB.lol | ODbL 1.0; same-origin Worker through private OCI relay |
-| Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT |
+| Marine | Digitraffic + AISStream + Open Waters AIS | Direct Digitraffic REST/MQTT plus shared same-origin supplementation; CC BY 4.0, documented AISStream service use and Open Waters original-source terms/credits |
 | Place search | Photon / OpenStreetMap | Explicit submitted query; OSM attribution |
 | Aircraft metadata | Mictronics aircraft database projection | Pinned ODC-By/DbCL static shards |
 | Country allocation | Pinned MID and ICAO24 projections | Bundled Apache-2.0/CC0 lookup; no runtime request |
@@ -177,30 +185,33 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production adds normal yacht filtering and compact vessel country flags
-to the compact floating interface and atlas map. The ship result is verified,
-and canonical production smoke now passes after the targeted guest-maintenance
-repair for [#174](https://github.com/vasilyevstan/LiveTrafficStan/issues/174).
-See [Release Operations](Release-Operations) for the recovery evidence and
-recurrence-window observation.
+Current production combines Digitraffic, AISStream and Open Waters while
+preserving normal yacht filtering, country flags, the compact floating
+interface and atlas map. All four activation/rollback stages passed smoke.
+See [Release Operations](Release-Operations) for the compatible rollback and
+actual rendered-browser evidence; the earlier #174 aircraft repair remains
+historical evidence, not a new infrastructure change.
 The following source is actually deployed, not a later documentation commit.
 It retains the released shell-balanced Starlink representation and earlier
 live-traffic, photo and curated-orbital behavior:
 
 - deployed application source:
-  [`1afa175d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/1afa175d8bb6b3f0636c2a02576cc82a35ced373);
+  [`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102);
 - protected deployment (full production smoke passed):
-  [37214110439](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37214110439);
+  [37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498);
 - current Cloudflare version:
-  `cb5b199b-5fc9-46f4-b7d8-f816928eae5f`;
+  `5c6538ce-7fde-44ac-b288-e005f8d3d67b`;
 - coordinated release:
-  [#313](https://github.com/vasilyevstan/LiveTrafficStan/pull/313) yacht filters,
-  [#314](https://github.com/vasilyevstan/LiveTrafficStan/pull/314) flags,
-  [#315](https://github.com/vasilyevstan/LiveTrafficStan/pull/315) ancestry,
-  and [#316](https://github.com/vasilyevstan/LiveTrafficStan/pull/316) release;
-- [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/316#issuecomment-5980143455):
-  35 supplied ships, 33 rendered flags and native selection of SINILIND
-  (`276014100`), a 16 m pleasure craft at 0 kn with an Estonian flag;
+  [#325](https://github.com/vasilyevstan/LiveTrafficStan/pull/325) implementation
+  and [#326](https://github.com/vasilyevstan/LiveTrafficStan/pull/326) release;
+- [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/326#issuecomment-5986155527):
+  30 Tallinn, 13 southern-Baltic and 792 Rotterdam vessels rendered in bounded
+  windows; the Rotterdam view contained 143 eligible reported yachts.
+  Selection, credits, themes, reconnect recovery, filters and narrow/touch
+  interaction passed without replacing the single map;
+- compatible disabled rollback:
+  `9091ba27-073f-4bb5-acbb-f2ebe395525d`, actually restored by run
+  `37247681663` before final re-enablement, without erasing history;
 - map treatment: blue water, forests/parks, warm roads and clearer harbour/
   building footprints in both themes, using the existing vector data.
   Custom/fallback styles, traffic artwork and compact controls are preserved;
