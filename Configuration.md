@@ -64,7 +64,8 @@ scheduler. The STARLINK preference remains default-off and effective only
 while parent ORBITS is effective.
 
 Orbital enrichment has no environment flag, endpoint override, credential,
-Worker route, or provider scheduler. Manifest `2026-09-29-v1` and its two
+Worker route, or provider scheduler. Manifest `2026-10-05-v1`, its nine
+exact descriptions, separate Starlink context and two
 immutable same-origin image paths are compiled application inputs. Selection
 uses the orbital five-second timeout, and the manifest supplies the exact
 media type, byte count, dimensions, and SHA-256 required before Blob display.
@@ -87,7 +88,7 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 - Four aircraft silhouettes use five altitude-color bands.
 - Selected country allocation is bundled and request-free.
 - Photo lookup is disabled in the checked-in default but enabled by the
-  production deployment. Selected details use an explicit action; fine-pointer
+  production deployment. Selected details start one automatic attempt; fine-pointer
   hover uses a 500 ms dwell. Both retain the eight-second deadline, 32 KiB
   response cap, and 32-entry/one-hour tab cache.
 - Plausible route lookup is enabled by default; one request for each newly
@@ -111,6 +112,16 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
   invalid length uses a neutral 40 m fallback.
 
 ### Marine
+
+- Vessel photos prefer the eight reviewed bundled IMOs. Other identities use
+  the literal `/api/vessel-photos/{number}` route; no endpoint override,
+  provider key or deployment binding is added.
+- Dynamic metadata: eight-second Worker / ten-second client deadline, 128 KiB
+  body, at most eight candidate photos, 32 fulfilled cache entries / one hour.
+  The existing 500 ms dwell is reused. There is no automatic retry or persistence.
+- Source and timing constants live in `src/config/vesselPhotoConfig.ts` and
+  are exposed through `appConfig.ts`. MMSI fallback is ordinary-vessel-only
+  and explicitly not independent hull verification.
 
 - Digitraffic MQTT reconnect start spacing: 15 seconds.
 - Digitraffic REST and metadata start gates: 5 minutes.

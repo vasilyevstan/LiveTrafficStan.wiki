@@ -101,12 +101,11 @@ neither finding was silently folded into the floating-card implementation.
 
 Aircraft shape communicates only a bounded provider-reported family, while
 five theme-aware colors communicate altitude bands. Nine vessel hull classes
-remain visually distinct and source-truthful. At the current 22 CSS px / DPR 1
-floor they are held to maximum pairwise IoU `0.78`, minimum normalized
-symmetric difference `0.22`, three different broad-hull width bands, and
-three-pixel identity features. The earlier 26 CSS px release measured maximum
-IoU `0.74813`, minimum symmetric difference `0.25187`, and a five-pixel
-minimum identity feature. A small red dot is reserved for a finite
+remain recognizable and source-truthful. The current designs prioritize
+pointed hulls, decks and nautical features at actual map size rather than
+arbitrary pairwise outline differences. Structural tests and real Light/Dark
+rendering preserve that invariant while keeping length, headings and flags.
+A small red dot is reserved for a finite
 non-negative speed below one knot; unknown speed stays neutral. Selection uses
 a neutral halo. This replaces ordinary altitude/state circles that obscured
 the marker and mixed unrelated meanings.
@@ -115,9 +114,17 @@ Fine-pointer hover summarizes already-loaded fields. Aircraft show
 callsign/type/registration fallback; vessels show name/flag/**AIS
 destination**, not an inferred complete route. The one deliberate exception is
 the production-enabled photo path after a 500 ms dwell: aircraft may make one
-exact-ICAO24 provider request, while an exact-IMO vessel loads one reviewed
-same-origin bundled image. Both remain isolated from traffic schedulers and
+exact-ICAO24 provider request, while a vessel uses a reviewed bundled IMO image
+or bounded Open Waters IMO/MMSI lookup. Selection also starts one automatic
+attempt. Both remain isolated from traffic schedulers and
 other enrichment.
+
+The eight reviewed ship photos are not a worldwide photo library. Dynamic
+number matching expands best-effort coverage without claiming reviewed hull
+identity; MMSI reassignment, historical imagery and per-image rights stay
+explicit. Source credits live in Provider details and Sources, with a compact
+map corner. Description-only orbital records are useful without substituting
+unverified images, and Starlink service context is not an individual mission.
 
 ### Reported vessel length controls size only after contour normalization
 
@@ -234,25 +241,21 @@ Exact-origin CORS, unchanged provider thumbnail loading, visible credit/source
 linking, bounded tab-only JSON, and absence from persistent/cache storage are
 verified.
 
-### Vessel photos use a reviewed exact-IMO bundle
+### Vessel photos preserve reviewed matches and add bounded number lookup
 
-The initial vessel-photo scope contains five manually reviewed historical
-ferry images. Runtime lookup is synchronous from the selected live vessel's
-checksum-valid exact IMO and a versioned application-owned manifest. No MMSI,
-name, callsign, type, class, sister-ship, fuzzy, or generic fallback exists.
-Wikimedia Commons and Wikidata are curation evidence, not runtime providers.
-The photo, source revision, author, license, modification notice, and
-historical/not-live caveat remain together in selected details. A compact
-stable-hover presentation retains the exact source, rights, IMO, and
-historical-reference context. Images bypass the Service Worker and use
-immutable same-origin paths.
+The eight reviewed bundled IMO images remain first choice. Other valid
+reported IMO/MMSI identities use Open Waters' existing media route and direct
+licensed Commons images, not name, class, sister-ship or fuzzy substitution.
+Metadata is bounded, cancellable and session-only. Source, artist, license,
+historical-image and provider-match/reassignment caveats remain together.
+Neither path enters the PWA shell or history.
 
 ### Orbital purpose and images use exact current catalog identity
 
-The first orbital-enrichment manifest deliberately covers only Hubble NORAD
-`20580` and ISS NORAD `25544`. Current NORAD ID, CelesTrak name,
+The current orbital manifest has nine exact descriptions and retains the
+Hubble/ISS photographs. Current NORAD ID, CelesTrak name,
 international designator, and SATCAT type must all match the reviewed record.
-Purpose is paraphrased only from the cited authoritative NASA mission source.
+Purpose is paraphrased only from the cited authoritative NASA/JAXA source.
 The app never infers mission, operator, stage purpose, or imagery from a name,
 orbit, launch family, catalog group, or neighboring record.
 
@@ -357,9 +360,9 @@ deleting preferences or IndexedDB history.
 - ORBITS is modeled from the bounded five-group CelesTrak curated snapshot,
   not live telemetry or an optical-visibility, launch, reentry, impact,
   conjunction, or hazard service. The layer starts off and is not a full
-  active/debris catalog. Reviewed purpose and real photographs cover only
-  exact current Hubble and ISS identities; every other object remains
-  unenriched. Broader purpose/image expansion remains separately reviewed and
+  active/debris catalog. Nine exact descriptions include Hubble/ISS; only
+  those two have reviewed photographs. Unreviewed records remain explicit.
+  Broader purpose/image expansion remains separately reviewed and
   cannot infer from group, name, or orbit.
 - STARLINK is a separate bounded sample of a validated official population:
   the current browser representation has 512 shell-balanced records and the

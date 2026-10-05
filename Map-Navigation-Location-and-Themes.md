@@ -89,25 +89,23 @@ ordinary traffic in large state circles:
 - the selected-object halo is neutral rather than another motion/altitude
   signal.
 
-At the current minimum 22 CSS px / DPR 1 rendered size, deterministic
-morphology checks still require maximum IoU `0.78`, minimum normalized
-symmetric difference `0.22`, three materially different longitudinal bands
-for broad hulls, and three-pixel identity features. The earlier 26 CSS px
-release measured maximum IoU `0.74813`, minimum symmetric difference
-`0.25187`, and a five-pixel minimum identity feature. These are source-truthful
+Pointed bows, recognizable decks, containers/tanks, wheelhouses, sails,
+outriggers and twin hulls now distinguish the nine classes. Structural tests
+and actual Light/Dark MapLibre evidence at roughly 20/28/39 CSS-pixel lengths
+replace artificial outline-difference thresholds. These are source-truthful
 category symbols, not exact hull depictions. The duplicate Traffic legend
 remains intentionally absent.
 
-Cargo/container, passenger, tanker, and tug add coarse line art while keeping
-identity in the outer silhouette. The passenger/ferry has a broad forward
-section and continuous stern taper instead of the prior hourglass-like shape.
+Cargo/container, passenger, tanker, and tug add nautical line art while keeping
+recognizable pointed hulls.
 All nine artwork contours are normalized to a common 56-source-pixel
 longitudinal span before marker scale is applied. Valid AIS dimensions use
 `clamp(0.8 + (lengthMeters - 20) / 260, 0.8, 1.6)`; missing or invalid length
 uses the neutral 40 m fallback. Equal reported lengths therefore retain equal
 visible ship length across different silhouettes.
 
-![Production vessel symbols at the reduced scale](https://github.com/user-attachments/assets/f9157cbf-e325-4d8d-bd45-573ae39db97e)
+[Current actual-scale ship galleries](https://github.com/vasilyevstan/LiveTrafficStan/pull/332#issuecomment-5999874960)
+show both themes. Gallery positions are fixtures, not live reception evidence.
 
 On fine pointers, hover shows a small summary from normalized data already in
 memory. Aircraft use callsign, provider-reported type, and
@@ -115,8 +113,9 @@ registration/ICAO24 fallback. Vessels use name, MMSI-derived flag when known,
 and **AIS destination** rather than claiming a complete route. Immediate hover
 starts no route, metadata, traffic-provider, reconnect, or polling work. The
 only request-bounded exceptions after a 500 ms fine-pointer dwell are one
-exact-ICAO24 aircraft-photo lookup or one same-origin bundled image for a
-reviewed checksum-valid exact-IMO vessel. All provider strings enter the DOM
+exact-ICAO24 aircraft-photo lookup or a vessel's bundled IMO image / bounded
+Open Waters IMO/MMSI lookup. Selected details also start one automatic attempt.
+All provider strings enter the DOM
 through text content. Hover and selected aircraft details share only the
 bounded provider-result cache: if details are already open for the exact same
 ICAO24, a hover result updates them without a second request; other identities,
@@ -259,9 +258,11 @@ When a selected live vessel reports one of the eight reviewed checksum-valid
 IMOs, its historical reference photo appears directly below the ship heading.
 The image remains inside the bounded details panel, uses responsive dimensions,
 and keeps source and license links reachable on 390x844 and 390x568 layouts.
-The same image may appear in a compact stable fine-pointer tooltip. Invalid,
-missing, unmatched, historical, search-only, touch-only, marker-only, and
-sub-dwell states show no real-photo substitute.
+The same image may appear in a compact stable fine-pointer tooltip. Other
+valid reported IMO/MMSI identities may use Open Waters' licensed Commons
+lookup, with an explicit provider-match/reassignment caveat. No name or sister
+ship is substituted; missing usable identity, HISTORY, search-only, marker-only
+and sub-dwell interactions start no lookup. Touch selection is supported.
 
 ## Modeled orbital layer
 
@@ -321,8 +322,10 @@ Selected Hubble NORAD `20580` and ISS NORAD `25544` details can additionally
 show a short reviewed NASA-sourced purpose, one validated same-origin NASA
 photograph, exact source, credit, usage policy, and no-endorsement caveat.
 Matching requires the current name, international designator, and SATCAT type
-as well as NORAD ID. Every other object shows explicit purpose/image
-unavailable text. Purpose and imagery never change modeled coordinates,
+as well as NORAD ID. Terra, Aqua, Midori II, ALOS-2, Hitomi, XRISM and ACS3
+also have exact NASA/JAXA-supported descriptions, without substitute images.
+Unreviewed objects stay explicit; Starlink's separately sourced constellation
+context is not a verified individual mission/status. Purpose and imagery never change modeled coordinates,
 crossings, selected track, catalog freshness, provider state, or camera.
 The same exact reviewed identities receive larger `HUBBLE` and `ISS` labels in
 the existing orbital symbol layer when the active style exposes a usable font.

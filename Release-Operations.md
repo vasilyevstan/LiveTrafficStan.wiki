@@ -3,6 +3,43 @@
 ## Current production
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
+- Application: `de9d8603bebe1797a1b57cd0b9f99fe343858f8b`, #332/#333.
+- Exact-main Validation: `37351007615`, passed.
+- Final deployment: [37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014).
+- Worker: `90338910-c837-46a5-9f55-c4eb513dd885`.
+- Final smoke: `2026-10-05T18:24:26.553Z`.
+- Private aircraft, photos, routes, curated/Starlink and all three AIS services
+  remain enabled. No new binding, credential, paid service or history schema.
+
+| Stage | Source | Worker | Run |
+| --- | --- | --- | --- |
+| Initial activation | `de9d8603...` | `86ac6bf7-fabc-45dd-98fb-7799454563c3` | `37351156520` |
+| Compatible rollback/verification | `65eb71ba...` | `5c6538ce-7fde-44ac-b288-e005f8d3d67b` | `37354059156`, attempt 2 |
+| Final restoration | `de9d8603...` | `90338910-c837-46a5-9f55-c4eb513dd885` | `37355581014` |
+
+Rollback attempt 1 actually switched 100% of traffic at `18:11:55.872Z`, but
+its immediate Starlink release-SHA check failed. Later read-only responses
+from curated and both Starlink schemas matched the target; unchanged attempt 2
+passed full smoke while reselecting that already-active target. The first
+response's precise cause was not established. No assertion or protection was
+weakened; the failure remains recorded rather than relabeled.
+
+[Actual production imagery/context evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/333#issuecomment-6001037124)
+includes real non-bundled BALTIC WHALE (960x640), normal Chrome's real CS-TJN
+aircraft image (200x134), actual Terra/Hubble/unreviewed/Starlink context, and
+native complete-image/rights/Close checks at 390x844/568. Both orbital channels
+share one corner credit. Final map/context interactions kept one canvas and
+one socket per marine path. An earlier headless aircraft-photo CORS failure
+was not reproduced by normal Chrome; no fake headers, proxy or binary
+rehosting was used. Physical-device certification is not claimed.
+
+The enabled-marine predecessor above is the current compatible rollback.
+Later documentation-only commits and the planned trackstan.xyz domain do not
+change the identity of this running application.
+
+## Complementary marine predecessor (#325/#326)
+
+- URL: <https://livetrafficstan.syntal.workers.dev>
 - Application source: `65eb71bad7b873c7980096f6e92a477e76fd6102`
 - Exact-main Validation: `37247107520`, passed
 - Final deployment: [37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498)
@@ -24,8 +61,8 @@ Every rollout stage used the same checked application source:
 Rollback restored the recorded version to 100% of traffic and passed
 exact-build smoke with target orbital/Cron state preserved. Independent
 requests confirmed the disabled marine `404`, `no-store` and exact release
-before activation and after rollback. This updated-code disabled version is
-the primary database-version-2-compatible rollback, not an old history reader
+before activation and after rollback. This updated-code disabled version was
+that release's database-version-2-compatible rollback, not an old history reader
 or deletion of user data. Required secrets are deployed atomically.
 
 The actual Cloudflare source check at `00:27:34Z-00:28:19Z` authenticated both

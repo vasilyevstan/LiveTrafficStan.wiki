@@ -18,7 +18,36 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
-## Supplemental marine acceptance
+## Current imagery and context acceptance
+
+#332/#333 passed all required gates: 1,128 tests in 144 files, lint/typecheck,
+static-data integrity, build and Worker dry-run. `npm run preview:worker`
+exercises the actual `/api/vessel-photos/{number}` boundary; Vite alone does
+not implement that route. Use fixtures for repeated error, cancellation,
+identity, cooldown, CSP and history cases.
+
+[Actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/333#issuecomment-6001037124)
+records BALTIC WHALE's non-bundled 960x640 Commons image and normal Chrome's
+real 200x134 aircraft photo for CS-TJN / `49514E`. An earlier headless CORS
+failure was not reproduced in the normal browser; no fake headers/proxy or
+photo rehosting was used.
+
+Final native production orbital acceptance displayed Terra purpose, Hubble's
+verified image, unreviewed ATLAS CENTAUR 2 and separate Starlink context.
+Touch at 390x844/568 displayed complete 240x160 / 150x100 vessel images inside
+the unchanged 200/128 px inspectors, with reachable credits and Close, no
+horizontal overflow and no camera pan from inspector scrolling. Named-source
+disclosure is bounded and touch-scrollable. Both orbital channels deduplicate
+their corner credit; one canvas and one socket per marine path remained.
+
+The both-theme nine-class map-scale gallery is explicitly fixture artwork
+evidence, separate from real provider observations. Keep CDP metrics active
+for the whole action, respect `aria-disabled`, and wait for committed selected
+identity rather than treating a button's presence or stale observation
+coordinates as successful selection. Do not repeat accepted unchanged-source
+checks just for a new PR; exact-SHA CI still runs.
+
+## Supplemental marine acceptance (preceding release)
 
 The default Vite build remains Digitraffic-only. A real supplement check needs
 the enabled browser build and the actual Worker/Durable Object path, with
@@ -395,7 +424,7 @@ Measured release examples:
   desktop/mobile layouts, picking, and style rehydration. At 26 CSS px /
   DPR 1, maximum pairwise IoU was `0.74813`, minimum normalized symmetric
   difference `0.25187`, and minimum identity-feature thickness 5 CSS px.
-- Current production Chrome `154.0.8037.59` repeated all eight vessel
+- That release's production Chrome `154.0.8037.59` repeated all eight vessel
   desktop/mobile theme/DPR scenarios against the deployed bundle, picked every
   fixture marker, restored exact Light -> Dark -> Light image bytes, retained
   one map/canvas/source/layer set, and added zero provider/search/catalog

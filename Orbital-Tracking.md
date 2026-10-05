@@ -23,14 +23,18 @@ Issue
 retains that predecessor and adds the 512-record shell-balanced representation.
 
 The current exact application release is
-[`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102),
+[`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b),
 deployed by protected run
-[37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498)
+[37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014)
 as running Cloudflare version
-`5c6538ce-7fde-44ac-b288-e005f8d3d67b`. Full smoke passed through the
-separate marine activation and compatible rollback. Orbital acquisition,
-propagation and catalog contracts are unchanged; this
-does not claim new orbital acceptance or acquisition. It uses KV namespace
+`90338910-c837-46a5-9f55-c4eb513dd885`. Full smoke and compatible rollback/
+restoration passed, with the first immediate rollback SHA-check failure
+preserved in the [release receipt](Release-Operations).
+Manifest `2026-10-05-v1` now supplies nine exact descriptions and the two
+retained NASA pictures, plus separate Starlink service context. Actual
+production Terra, Hubble, unreviewed ATLAS CENTAUR 2 and Starlink cards were
+verified without fixtures. Acquisition, propagation and catalog contracts
+are unchanged. It uses KV namespace
 `59178d55418247c4bab473b52a5dc07d` and Cron `17 */2 * * *`.
 
 The #307 atlas map preserves the #300 compact layout and #275 orbital source,
@@ -348,17 +352,24 @@ airports, and ports follow. No DOM markers or second canvas are created.
 
 ## Reviewed purpose and image context
 
-Manifest `2026-09-29-v1` remains deliberately narrow:
+Manifest `2026-10-05-v1` retains these two reviewed photographs:
 
 | NORAD ID | Required current identity | Purpose | Image |
 | --- | --- | --- | --- |
 | `20580` | `HST`, `1990-037B`, `PAY` | Space-based astronomical observatory | NASA photograph `s125e011615` |
 | `25544` | `ISS (ZARYA)`, `1998-067A`, `PAY` | Crewed microgravity science laboratory | NASA photograph `s132e012212` |
 
+Seven exact description-only records add Terra (`25994`), Aqua (`27424`),
+Midori II (`27597`), ALOS-2 (`39766`), Hitomi (`41337`), XRISM (`57800`) and
+ACS3 (`59588`). Their official NASA/JAXA source pages, retrieval dates and
+HTML digests are pinned in the manifest. Starlink details separately explain
+general internet service from its official site, with an explicit
+not-individual-purpose/not-operational-status caveat.
+
 Matching requires exact current NORAD ID, name, international designator, and
 SATCAT type, then remains fenced by feature ID, snapshot digest, manifest
 version, and selection revision. Purpose is a short paraphrase of the cited
-NASA mission source. The application never infers mission, operator, owner,
+NASA/JAXA mission source. The application never infers mission, operator, owner,
 payload purpose, stage purpose, or imagery from name, orbit, launch family,
 source group, or neighboring records.
 

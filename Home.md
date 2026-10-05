@@ -30,11 +30,10 @@ quota/retry fences, not a vessel-history archive.
   reported speed includes stopped and unknown-speed yachts; positions become
   stale after two minutes and expire after ten. Supplemental Class B coverage
   remains best effort; missing type or dimensions are not guessed.
-  The released palette is maritime blue; cargo/container, passenger,
-  tanker, and tug use coarse line art, and the passenger/ferry outline no
-  longer resembles an hourglass. Deterministic 26 CSS px / DPR 1 morphology
-  checks measured maximum pairwise IoU `0.74813`, minimum normalized symmetric
-  difference `0.25187`, and a 5 CSS px minimum identity-feature thickness.
+  The released palette is maritime blue. Pointed bows, decks, containers,
+  tanks, wheelhouses, sails, outriggers and twin hulls make the nine designs
+  recognizable at actual map scale. Structural tests and Light/Dark browser
+  evidence replace arbitrary outline-difference thresholds.
 - Compact upright country flags beside eligible ship hulls, using the existing
   ordinary-MMSI allocation and bundled MIT-licensed artwork. Unknown/special
   identities have no flag; this is not independent current-registry verification.
@@ -69,16 +68,19 @@ quota/retry fences, not a vessel-history archive.
   below one knot. Unknown speed is never presented as stopped.
 - Fine-pointer hover summaries: callsign/type/registration for aircraft and
   name/flag/AIS destination for vessels. After a 500 ms dwell, aircraft may
-  load one exact-ICAO24 provider photo and a reviewed exact-IMO vessel may load
-  its bundled same-origin reference photo. Both paths remain isolated from
+  load one exact-ICAO24 provider photo. Vessels prefer reviewed bundled IMO
+  images, then use a bounded Open Waters IMO/MMSI lookup. Both paths remain isolated from
   traffic scheduling.
 - Selected details with bundled request-free ICAO24 or MMSI country allocation
   and vessel speed in both km/h and knots.
-- Five bundled historical vessel reference photos for Finlandia, Victoria I,
-  Viking XPRS, Megastar, and MyStar. A photo appears only when a selected live
-  vessel or stable fine-pointer hover reports the checksum-valid exact IMO in
-  the reviewed manifest; author, fixed Commons revision, license, modification,
-  and historical-image caveats remain visible.
+- Eight reviewed bundled vessel images remain first choice. Other reported
+  IMO/MMSI identities can load a credited Commons photo through Open Waters;
+  provider-number matches and MMSI reassignment are explicitly qualified.
+  Images remain historical, not live confirmation of the AIS transmitter.
+- Nine exact orbital descriptions cover Hubble, ISS, Terra, Aqua, Midori II,
+  ALOS-2, Hitomi, XRISM and ACS3. Hubble/ISS retain reviewed NASA photographs;
+  the seven additions are description-only. Starlink has separately labeled
+  general service context, not an inferred individual purpose or status.
 - Local current-aircraft and vessel search plus typed vessel filters.
 - Licensed selected-aircraft metadata, optional OurAirports context, optional
   Natural Earth port context, separate AIR/SEA clustering, and bounded
@@ -88,7 +90,9 @@ quota/retry fences, not a vessel-history archive.
   camera through incremental source updates and theme changes.
 - A 280x88 px floating card keeps traffic mode, counts, marine coverage
   qualification and freshness visible. **Provider details** reveals independent
-  source messages and partial failures on desktop and mobile. Global sources
+  source messages, service names, original contributors and photo credits on
+  desktop and mobile. More -> Sources keeps the same provenance accessible;
+  the corner uses concise credits without duplicating orbital attribution. Global sources
   do not mean complete worldwide reception or a whole-world traffic viewport.
 - Search, Center, results and privacy text stay together in Settings. The existing
   Aircraft, Ships, ORBITS, More and Settings buttons occupy a right desktop
@@ -124,8 +128,8 @@ quota/retry fences, not a vessel-history archive.
   success cache. Same-flight position updates stay passive. Provider
   `Retry-After` or a bounded local cooldown disables manual retry without
   scheduling one. The compact result is explicitly not a filed flight plan.
-- Production-enabled rights-bounded Planespotters aircraft photos through the
-  selected-details action or 500 ms fine-pointer dwell: exact ICAO24 lookup,
+- Production-enabled rights-bounded Planespotters aircraft photos through one
+  automatic selected-details attempt or 500 ms fine-pointer dwell: exact ICAO24 lookup,
   direct unchanged provider image, visible photographer credit/source link,
   bounded current-tab JSON only, and no proxying or persistence. A matching
   hover result updates already-open selected details without another request.
@@ -159,10 +163,10 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Ports | Natural Earth | Pinned public-domain generalized projection |
 | METAR/SPECI | NOAA/NWS Aviation Weather Center | Same-origin proxy; generally U.S. public domain unless marked otherwise |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled snapshot; visible CelesTrak attribution; positions modeled locally with SGP4 |
-| Selected Hubble/ISS context | NASA mission pages and Image and Video Library | Two-record exact-NORAD manifest; bundled immutable photographs; visible source, credit, rights, and no-endorsement caveat |
+| Orbital purpose/images | NASA/JAXA mission pages, NASA images; separate official Starlink context | Nine exact descriptions, two reviewed photographs; explicit general-service and unavailable-image caveats |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters | Direct browser request and unchanged provider-hosted image; enabled in production |
-| Selected-vessel reference photos | Reviewed Wikimedia Commons files | Bundled versioned derivatives; exact valid IMO only; file-specific CC BY-SA 3.0, CC BY-SA 4.0, or CC0 1.0 |
+| Selected-vessel photos | Reviewed Commons assets plus Open Waters / Wikimedia Commons | Eight bundled IMO matches, otherwise reported IMO/MMSI lookup; visible per-image source, artist and license |
 
 LiveTrafficStan source is Apache-2.0. Distributed derivatives must preserve
 applicable [`NOTICE`](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/NOTICE)
@@ -185,9 +189,10 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production combines Digitraffic, AISStream and Open Waters while
-preserving normal yacht filtering, country flags, the compact floating
-interface and atlas map. All four activation/rollback stages passed smoke.
+Current production adds dynamic photos, recognizable ships, expanded orbital
+context and compact source credits while retaining Digitraffic, AISStream and
+Open Waters, normal yacht filtering and vessel country flags. Aircraft marker
+flags remain pending; aircraft registration-country text is already available.
 See [Release Operations](Release-Operations) for the compatible rollback and
 actual rendered-browser evidence; the earlier #174 aircraft repair remains
 historical evidence, not a new infrastructure change.
@@ -196,22 +201,22 @@ It retains the released shell-balanced Starlink representation and earlier
 live-traffic, photo and curated-orbital behavior:
 
 - deployed application source:
-  [`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102);
+  [`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b);
 - protected deployment (full production smoke passed):
-  [37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498);
+  [37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014);
 - current Cloudflare version:
-  `5c6538ce-7fde-44ac-b288-e005f8d3d67b`;
+  `90338910-c837-46a5-9f55-c4eb513dd885`;
 - coordinated release:
-  [#325](https://github.com/vasilyevstan/LiveTrafficStan/pull/325) implementation
-  and [#326](https://github.com/vasilyevstan/LiveTrafficStan/pull/326) release;
-- [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/326#issuecomment-5986155527):
-  30 Tallinn, 13 southern-Baltic and 792 Rotterdam vessels rendered in bounded
-  windows; the Rotterdam view contained 143 eligible reported yachts.
-  Selection, credits, themes, reconnect recovery, filters and narrow/touch
-  interaction passed without replacing the single map;
-- compatible disabled rollback:
-  `9091ba27-073f-4bb5-acbb-f2ebe395525d`, actually restored by run
-  `37247681663` before final re-enablement, without erasing history;
+  [#332](https://github.com/vasilyevstan/LiveTrafficStan/pull/332) implementation
+  and [#333](https://github.com/vasilyevstan/LiveTrafficStan/pull/333) release;
+- [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/333#issuecomment-6001037124):
+  real BALTIC WHALE and CS-TJN pictures, Terra/Hubble/unreviewed/Starlink
+  context, named sources, complete 390x844/568 touch-accessible images and
+  credits, one retained map, and no horizontal overflow;
+- compatible enabled-marine rollback: predecessor `65eb71ba...` /
+  `5c6538ce-7fde-44ac-b288-e005f8d3d67b`. Rollback `37354059156` changed
+  versions; an immediate SHA check failed, unchanged attempt 2 passed, and
+  the new release was restored. The failed check is preserved in the receipt;
 - map treatment: blue water, forests/parks, warm roads and clearer harbour/
   building footprints in both themes, using the existing vector data.
   Custom/fallback styles, traffic artwork and compact controls are preserved;

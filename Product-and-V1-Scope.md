@@ -34,12 +34,13 @@ platform.
 10. On a fine pointer, hover for a short summary. Aircraft show
     callsign/type/registration and, after a 500 ms dwell, may load one direct
     exact-ICAO24 Planespotters photo. Vessels show name/flag/AIS destination
-    and, after the same dwell, may load one bundled reference photo only for a
-    reviewed checksum-valid exact IMO.
+    and, after the same dwell, use a reviewed bundled IMO picture or bounded
+    Open Waters IMO/MMSI lookup.
 11. Read request-free country allocation in selected details and vessel speed
     in km/h and knots. When a selected live vessel has one of the eight reviewed
     exact IMOs, inspect its bundled historical reference photo and visible
-    source/license/change caveat.
+    source/license/change caveat. Other number matches retain a separate
+    provider-match/reassignment caveat and individual Commons rights.
 12. Select an eligible live aircraft to request one callsign-based ADSB.lol/VRS
     standing-data route and show the compact result directly below its heading.
     Treat a plausible result as context, never as a filed plan, schedule,
@@ -49,12 +50,14 @@ platform.
 13. Optionally enable ORBITS, inspect deterministic raw-zoom tiers, switch
     between Nearby and complete Catalog views, search or filter the complete
     local snapshot, and select a safe object without moving the camera. Exact
-    current Hubble or ISS identities retain the separately reviewed
-    NASA-sourced purpose and one validated same-origin photograph. Other
-    objects remain explicitly unenriched; imagery never implies live telemetry
+    current Hubble or ISS identities retain reviewed NASA purpose and imagery.
+    Terra, Aqua, Midori II, ALOS-2, Hitomi, XRISM and ACS3 add description-only
+    records. Unreviewed objects remain explicit; imagery never implies live telemetry
     or optical visibility. Optionally enable the separate STARLINK child for
     the deterministic 512-record shell-balanced sample; the route also retains
     the 150-record systematic representation for predecessor clients.
+    Separately labeled Starlink service context does not infer an individual
+    mission or operational status.
 14. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
    observations.
 15. Optionally enable private local history, enter a frozen historical range,
@@ -77,9 +80,9 @@ platform.
 - Four aircraft silhouettes in five theme-aware altitude colors, distinct
   vessel hulls, a neutral selected halo, and a small red stopped marker only
   for a valid reported speed below one knot.
-- Truthful fine-pointer hover summaries with safe text insertion; only the
-  bounded aircraft-photo dwell or exact-IMO same-origin vessel-photo dwell may
-  add an image request.
+- Truthful fine-pointer hover summaries with safe text insertion and bounded
+  500 ms photo dwell. Selected aircraft/vessels also start one automatic
+  attempt; cache, cancellation and failures remain independent of traffic.
 - Bundled offline ICAO24/MMSI country allocation in selected details and small
   upright MMSI-country vessel badges; no external flag service or registry claim.
 - Vessel speed in both km/h and knots.

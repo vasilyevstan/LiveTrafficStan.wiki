@@ -16,9 +16,11 @@ data retain their own terms and attribution.
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled curated snapshot plus a separate bounded Starlink sample; visible CelesTrak attribution; positions modeled locally with SGP4 |
-| Selected Hubble/ISS purpose and images | NASA mission pages and Image and Video Library | Exact-NORAD reviewed manifest; two bundled immutable photographs; visible source, credit, usage policy, and no-endorsement caveat |
+| Orbital purpose and images | NASA/JAXA mission pages and NASA Image and Video Library | Nine exact-NORAD descriptions and two immutable photographs; source/review dates and rights remain explicit |
+| Starlink service context | Official Starlink site | Separately labeled general internet-service description, not an individual mission/status inference |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
+| Dynamic vessel photos | Open Waters / Wikimedia Commons | Fixed same-origin metadata route; direct anonymous Commons image; reported IMO/MMSI match and per-image artist/file/license |
 
 V1.6 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
 The current marine decision combines Digitraffic, AISStream and Open Waters.
@@ -87,8 +89,8 @@ receipts are in the
 
 - Source: pinned Mictronics aircraft database release/projection.
 - Rights: ODC-By 1.0 database with DbCL 1.0 individual contents.
-- Use: lazily loaded ICAO24 shards for registration, manufacturer/model,
-  registered operator, and registration-country context.
+- Use: lazily loaded ICAO24 shards for exact registration/type consistency,
+  model, configuration and wake context; country allocation is separate.
 - Guard: registration conflicts, missing records, reassignment risk, and
   malformed data remain unavailable rather than being guessed.
 - Footprint: 6,996,485 raw bytes and 2,605,020 deterministic gzip-9 bytes for
@@ -146,23 +148,33 @@ The bounded offline generator and pinned checksums are documented in the
 
 ### Vessel reference photos
 
-- Source: five manually reviewed Wikimedia Commons files linked through
+- Source: eight manually reviewed Wikimedia Commons files linked through
   exact-IMO Wikidata evidence and fixed Commons page revisions.
-- Rights: CC BY-SA 3.0 for Finlandia and Victoria I; CC BY-SA 4.0 for Viking
-  XPRS and Megastar; CC0 1.0 for MyStar.
+- Rights: file-specific CC BY-SA 3.0/4.0 or CC0 1.0, recorded with all eight
+  exact identities and authors in [Vessel Reference Photos](Vessel-Reference-Photos).
 - Use: one historical reference image in selected live-vessel details or after
   a stable fine-pointer hover, only after a checksum-valid exact AIS IMO match.
-- Guard: no MMSI, name, callsign, type, class, sister-ship, fuzzy, or generic
-  fallback; no image in HISTORY, search results, touch-only interaction, or
+- Bundled guard: no alternate lookup key; no image in HISTORY, search results, or
   before the 500 ms hover dwell.
 - Delivery: eight bundled 640-pixel-maximum derivatives under immutable
   `/vessel-photos/2026-10-02-v1/` paths, totaling 951,872 bytes.
 - Attribution: visible author, fixed Commons source, license, change notice,
   and historical/not-live caveat; file-specific records remain in the
   repository `LICENSES.md`.
-- Runtime boundary: the selected-details or stable-hover image request is
-  same-origin only; there is no Wikimedia, Wikidata, tracker, gallery, image
-  API, Worker proxy, storage, or Service Worker photo request.
+- Bundled matches remain same-origin and make no external lookup.
+
+Other vessels use Open Waters' public media route through the fixed Worker
+boundary, preferring valid reported IMO and otherwise ordinary MMSI. This is
+a provider-number/category match, not a reviewed hull claim; MMSI reassignment
+and historical-image caveats remain visible. No name, location, class or sister
+ship is substituted. AISStream supplies traffic, not a photo API.
+
+The client validates exact Commons image/file hosts, dimensions, artist and
+supported license before direct anonymous/no-referrer loading. Only fulfilled
+metadata is cached in the tab for one hour; images and metadata never enter
+history or PWA storage. Genuine empty differs from failure, including Open
+Waters' incomplete `max-age=900` result. No blanket Commons/CC0 license is
+assigned to all imagery.
 
 ## Selected-aircraft plausible routes: ADSB.lol standing data
 
@@ -202,8 +214,8 @@ by this narrower, truthfully labeled scope.
 ## Selected-aircraft photos: enabled direct Planespotters path
 
 The checked-in feature default is false, while the protected production build
-enables the exact-ICAO24 Planespotters path. No request occurs on selection or
-in HISTORY. A selected-details **Load photo** action or a 500 ms
+enables the exact-ICAO24 Planespotters path. HISTORY makes no photo request.
+One automatic selected-details attempt or a 500 ms
 fine-pointer hover dwell calls the provider directly. The browser accepts only
 the exact API, `cdn.planespotters.net`, `t.plnspttrs.net`, and photo-page
 origins, keeps returned URLs unchanged, loads the image from the provider CDN,
@@ -218,7 +230,7 @@ Official policy review confirmed that keyless public/free browser use does not
 require membership, email, provider contact, or prior written approval. Fresh
 exact-production-origin acceptance returned HTTP 200 and rendered the unchanged
 provider thumbnail directly. A Worker proxy remains unnecessary and
-prohibited. Vessel photos use the separate bundled exact-IMO boundary above;
+prohibited. Vessel photos use the separate bundled/Open Waters boundary above;
 they do not call Planespotters or extend the aircraft-photo contract.
 
 ## Aviation weather
@@ -298,15 +310,20 @@ The five source groups define bounded catalog membership, not purpose or
 operational status. Broader purpose/image expansion remains a separate
 exact-identity reviewed workstream.
 
-## Selected orbital purpose and images: reviewed NASA context
+## Selected orbital purpose and images: reviewed NASA/JAXA context
 
-Manifest `2026-09-29-v1` covers only two exact current catalog identities:
+Manifest `2026-10-05-v1` covers nine exact descriptions. The two retained
+photographs match:
 
 - Hubble, NORAD `20580`, current identity `HST` / `1990-037B` / `PAY`;
 - International Space Station, NORAD `25544`, current identity
   `ISS (ZARYA)` / `1998-067A` / `PAY`.
 
-The purpose summaries are short paraphrases of NASA Science's **About Hubble**
+Description-only records add Terra, Aqua, Midori II, ALOS-2, Hitomi, XRISM and
+ACS3 from pinned official NASA/JAXA pages. Starlink's separately sourced
+general service context is not an individual mission/status inference.
+
+The original two purpose summaries paraphrase NASA Science's **About Hubble**
 and NASA's **Space Station Research and Technology** pages. The photographs
 are exact byte copies of reviewed NASA Image and Video Library small JPEG
 alternates `s125e011615` and `s132e012212`; no crop, resize, retouching,

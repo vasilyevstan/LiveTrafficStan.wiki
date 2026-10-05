@@ -53,10 +53,9 @@ V1.6.0 does not use ordinary altitude/state circles around traffic.
 
 - Aircraft altitude is encoded by one of five theme-aware colors.
 - Aircraft and vessels use distinct wing/hull silhouettes.
-- The nine vessel category silhouettes are intentionally bounded rather than
-  exact hull depictions; minimum-size checks require maximum pairwise IoU no
-  greater than the measured `0.74813`, minimum symmetric difference
-  `0.25187`, and a 5 CSS px identity feature.
+- The nine vessel category symbols use pointed hulls and nautical details,
+  not exact hull depictions. Judge recognition in the real rendered map,
+  including both themes and length sizes, not arbitrary outline-overlap scores.
 - A small red dot means the provider reported a finite non-negative speed below
   one knot.
 - Missing, invalid, or negative speed is unknown and must not receive the red
@@ -67,7 +66,7 @@ On a fine pointer, hover shows a short summary. Vessel text says **AIS
 destination**, not route. Hover must not start route, metadata, traffic
 provider, reconnect, or polling work. The isolated exception is aircraft photo
 loading after a 500 ms dwell when the production photo flag is enabled, or one
-same-origin bundled image when the hovered vessel has a reviewed exact IMO.
+bundled IMO image or a bounded Open Waters IMO/MMSI lookup for a live vessel.
 
 ## Plausible route is unavailable or implausible
 
@@ -101,9 +100,9 @@ or Durable Object is used.
 
 ## Aircraft photo is unavailable
 
-Aircraft photos are enabled in production. Selection alone makes no request.
-The user can activate **Load photo** for a valid ICAO24, or sustain a
-500 ms fine-pointer hover over a live aircraft.
+Aircraft photos are enabled in production. A new live selection starts one
+automatic exact-ICAO24 attempt; a 500 ms fine-pointer dwell is another trigger.
+An explicit retry remains available without an automatic retry loop.
 
 The browser calls Planespotters directly. A CORS failure, no-photo result,
 throttle, timeout, invalid response, or selection race remains local to the
@@ -111,17 +110,24 @@ photo surface. Do not proxy/rehost the image or rewrite returned URLs. Current
 accepted image origins are exactly `cdn.planespotters.net` and
 `t.plnspttrs.net`; wildcard provider domains are rejected.
 
+An automated/headless failure alone is not proof that ordinary users cannot
+load photos. On 2026-10-05 an earlier CORS failure was not reproduced by normal
+Chrome on the actual production origin: CS-TJN's 200x134 image loaded with
+credit and the unchanged source link. Verify the real client/origin and
+published access rules; do not spoof headers, proxy/rehost or weaken CORS.
+
 ## Vessel reference photo is missing or wrong
 
-Vessel photos are bundled static references, not a runtime provider:
+Vessel photos prefer the eight reviewed bundled references:
 
 - a selected live vessel is eligible immediately, and a fine-pointer hover is
   eligible only after remaining stable for 500 ms;
 - its AIS-reported IMO must be a checksum-valid seven-digit value;
 - that exact IMO must exist in manifest version `2026-10-02-v1`;
-- invalid, missing, unmatched, historical, search-only, touch-only,
-  marker-only, and sub-dwell states intentionally show no image;
-- the UI never substitutes by MMSI, name, callsign, destination, vessel type,
+- other valid IMO/MMSI identities may use the dynamic path below;
+- HISTORY, missing usable identity, search-only, marker-only and sub-dwell
+  states make no photo request; touch selection is supported;
+- the UI never substitutes by name, callsign, destination, vessel type,
   class, sister ship, or visual similarity.
 
 For a missing expected image, inspect the exact IMO and request under
@@ -130,6 +136,18 @@ For a missing expected image, inspect the exact IMO and request under
 `npm run check:vessel-photos` to verify manifest, fixed source paths, rights,
 license notice, dimensions, bytes, SHA-256, historical immutability, and
 directory inventory.
+
+For other reported numbers, inspect `/api/vessel-photos/{number}` and the
+visible status. Genuine empty is missing coverage; `429` or `503` with
+Retry-After requires waiting. In particular, Open Waters' incomplete
+900-second empty cache must not be reported as "no photo". Invalid metadata,
+unsupported license, timeout and image failure stay local to photos.
+
+Valid images load directly from exact Commons hosts with anonymous CORS and
+no referrer. Verify CSP and actual decoded dimensions, not only JSON `200`.
+The historical file name may differ from the current AIS name. MMSI results
+carry a reassignment/category-match caveat, not independently reviewed hull
+identity. No dynamic photo data enters history or PWA persistence.
 
 If identity or reuse rights become disputed, remove only that entry and asset
 under a new manifest version and deploy it. Do not edit an immutable published
@@ -543,13 +561,17 @@ views; neither observation promises a minimum count at every place/time.
 
 ## Orbital purpose or image is unavailable
 
-Purpose and real imagery are intentionally narrow. Manifest
-`2026-09-29-v1` recognizes only:
+Purpose and real imagery remain source-bounded. Manifest `2026-10-05-v1`
+retains photographs only for:
 
 - NORAD `20580` when the current identity is exactly
   `HST` / `1990-037B` / `PAY`;
 - NORAD `25544` when the current identity is exactly
   `ISS (ZARYA)` / `1998-067A` / `PAY`.
+
+Terra, Aqua, Midori II, ALOS-2, Hitomi, XRISM and ACS3 have exact descriptions
+without substitute images. Starlink service context is separately labeled,
+not a verified individual mission or operational-status claim.
 
 Every rocket body, debris record, and other unreviewed payload must show the
 explicit unavailable fallback. Do not infer purpose from the object name,
@@ -557,7 +579,7 @@ orbit, owner, launch family, or associated payload, and do not add a generic
 spacecraft image.
 
 For an expected Hubble or ISS image, inspect the exact immutable path under
-`/orbital-enrichment/2026-09-29-v1/`. It must return `200 image/jpeg` with
+`/orbital-enrichment/2026-10-05-v1/`. It must return `200 image/jpeg` with
 `Cache-Control: public, max-age=31536000, immutable`, the manifest byte count,
 and the manifest SHA-256. The application deliberately initiates the request
 as `Fetch`, validates the complete response, and only then renders a `blob:`

@@ -18,6 +18,7 @@ The Worker serves:
   `/api/aircraft/v2/point/{lat}/{lon}/{radiusNm}`;
 - the fixed weather route `/api/weather/metar`;
 - the optional same-origin marine WebSocket route `/api/marine/stream`;
+- the fixed photo-metadata route `/api/vessel-photos/{IMO-or-MMSI}`;
 - the fixed curated orbital route `/api/orbits/catalog`;
 - the fixed bounded Starlink route `/api/orbits/starlink`.
 
@@ -40,8 +41,9 @@ idle upstreams and reports exhaustion. One always-active 128 MB object alone
 calculates to 11,059.2 GB-s/day against the nominal 13,000 allowance; no paid
 upgrade or ingestion on the low-memory aircraft VM is authorized.
 
-Marine activation must first record an updated-code, marine-disabled version.
-That is the primary history-compatible rollback target. Browser database
+The original marine activation recorded an updated-code, marine-disabled
+fallback. The current imagery release can roll back to its enabled-marine
+predecessor without losing that history compatibility. Browser database
 version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
@@ -49,12 +51,14 @@ rollback receipts, not just a configuration dry run.
 Current production identity:
 
 - application source:
-  [`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102);
+  [`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b);
 - canonical production deployment (full smoke passed):
-  [37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498);
+  [37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014);
 - current Cloudflare version:
-  `5c6538ce-7fde-44ac-b288-e005f8d3d67b`;
-- history-compatible marine-disabled rollback:
+  `90338910-c837-46a5-9f55-c4eb513dd885`;
+- current history-compatible enabled-marine rollback:
+  `65eb71ba...` / `5c6538ce-7fde-44ac-b288-e005f8d3d67b`;
+- historical same-source marine-disabled fallback:
   `9091ba27-073f-4bb5-acbb-f2ebe395525d`;
 - Workers KV namespace:
   `59178d55418247c4bab473b52a5dc07d`.
@@ -62,7 +66,7 @@ Current production identity:
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-Ship release #316's application and provider code is unchanged. The later
+The private aircraft/provider infrastructure is unchanged. The earlier
 [#174 recovery](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)
 disabled only `dnf-makecache.timer`: automatic repository-metadata prefetch
 stressed the 498 MiB usable guest memory before the outage. Retained logs
@@ -252,16 +256,18 @@ allowances. The feature does not enable a paid fallback.
 
 ## Orbital enrichment static assets
 
-Purpose context is compiled from manifest `2026-09-29-v1`; it adds no Worker,
+Nine exact descriptions and separate Starlink service context are compiled
+from manifest `2026-10-05-v1`; they add no Worker,
 KV, Durable Object, Cron, provider request, or retained state. The only two
 images are immutable Static Assets:
 
-- `/orbital-enrichment/2026-09-29-v1/norad-20580.jpg` — 46,716 bytes,
+- `/orbital-enrichment/2026-10-05-v1/norad-20580.jpg` — 46,716 bytes,
   SHA-256 `adcf73f7e244cfa5f2053b4e0e61d5399278b9f1832d030f3fda618d40cee78e`;
-- `/orbital-enrichment/2026-09-29-v1/norad-25544.jpg` — 48,741 bytes,
+- `/orbital-enrichment/2026-10-05-v1/norad-25544.jpg` — 48,741 bytes,
   SHA-256 `19b0fc48542f8c543f01a85aced18aadb2bbc162ac8144741d22dd066a2a40f6`.
 
-They remain outside the PWA shell. Selection fetches the exact same-origin
+The preceding immutable paths remain intact. Both byte-identical images stay
+outside the PWA shell. Selection fetches the exact same-origin
 path through the bounded browser loader; only bytes that pass exact status,
 media-type, length, and digest checks become session Blob URLs. Browser hover
 and `/api/orbits/catalog` cannot initiate an image fetch, and the runtime never

@@ -4,6 +4,27 @@ V1.6.0 is released and publicly deployed. Remaining work stays in detailed
 GitHub Issues and explicit
 blockers rather than being silently expanded.
 
+## Current delivery and requested follow-ups
+
+[#332](https://github.com/vasilyevstan/LiveTrafficStan/pull/332) and
+[#333](https://github.com/vasilyevstan/LiveTrafficStan/pull/333) deliver dynamic
+vessel photos, automatic aircraft photos, recognizable ship designs, named
+sources/compact credits, nine exact orbital descriptions and separate Starlink
+service context. Real production images, orbital fallbacks, mobile touch and
+compatible rollback/restoration are recorded in [Release Operations](Release-Operations).
+Aircraft registration-country marker flags remain pending; only ship markers
+currently have the small badges.
+
+[#334](https://github.com/vasilyevstan/LiveTrafficStan/issues/334) tracks
+`trackstan.xyz` setup on the existing Worker and the separately planned
+**TrackStan** logo/name update. Registration can remain at GoDaddy; the active
+Cloudflare-zone/nameserver prerequisite is
+[#335](https://github.com/vasilyevstan/LiveTrafficStan/issues/335).
+Do not advertise the new origin as active before DNS/HTTPS/browser checks.
+Keep the current workers.dev address available for existing origin-local
+preferences, permissions, installed apps and private history. No automatic
+history migration, paid upgrade or repository/Worker rename is in scope.
+
 ## Complementary global marine coverage
 
 [#325](https://github.com/vasilyevstan/LiveTrafficStan/pull/325) and release
@@ -17,8 +38,9 @@ See [Release Operations](Release-Operations) for actual production and rollback
 receipts. [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296)
 retains the unproved original Tallinn/Gulf Class B type/dimension observation;
 no release promises ANTARES or complete global reception. Aircraft registration
-flags and broader factual orbital descriptions/purpose (#193) remain deferred
-follow-ups, not additions to this marine release.
+flags remained deferred; the later #333 release expands factual orbital
+descriptions/purpose under #193. Neither was part of the original marine
+release.
 
 ## Delivered overall visual redesign
 

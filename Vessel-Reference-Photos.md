@@ -2,21 +2,21 @@
 
 ## Status
 
-LiveTrafficStan production includes eight bundled historical vessel reference
-photos in selected details and stable fine-pointer hover. They are selected
-only from the live vessel's checksum-valid exact AIS-reported IMO and never
-through a runtime image search.
+LiveTrafficStan uses eight reviewed bundled IMO pictures first, then loads
+licensed Open Waters / Wikimedia Commons imagery for other reported IMO/MMSI
+identities. Selection or stable fine-pointer hover starts bounded work;
+startup, camera movement and HISTORY do not. No name or sister-ship search.
 
-The photo expansion was released in
+The historical bundled expansion was released in
 [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
-and remains included unchanged in current application source
-[`65eb71ba`](https://github.com/vasilyevstan/LiveTrafficStan/commit/65eb71bad7b873c7980096f6e92a477e76fd6102),
+and remains included in current application source
+[`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b),
 deployed by
-[run 37247800498](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37247800498)
-as Cloudflare version `5c6538ce-7fde-44ac-b288-e005f8d3d67b`. Full smoke
-passed through marine activation and compatible rollback. Photo assets,
-exact-IMO selection, licensing and image delivery are unchanged; compatible
-marine metadata from the new sources does not relax matching.
+[run 37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014)
+as Cloudflare version `90338910-c837-46a5-9f55-c4eb513dd885`.
+The [production receipt](https://github.com/vasilyevstan/LiveTrafficStan/pull/333#issuecomment-6001037124)
+records actual non-bundled BALTIC WHALE imagery, native hover/cache reuse,
+complete mobile pictures/credits and the compatible rollback/restoration.
 
 ## Reviewed set
 
@@ -38,29 +38,39 @@ dimensions/bytes/SHA-256, and takedown procedure.
 
 ## Exact identity boundary
 
-The lookup accepts only a seven-digit IMO whose standard weighted checksum is
-valid. It then requires an exact manifest key. It never falls back to:
+The bundled lookup requires a checksum-valid IMO and exact manifest key.
+Dynamic lookup prefers that same valid reported IMO, otherwise an ordinary
+nine-digit vessel MMSI. MMSI results explicitly warn about reassignment and
+provider category matching. Neither path substitutes by:
 
-- MMSI;
 - vessel name or callsign;
 - destination or vessel type;
 - class, sister ship, or generic category;
 - fuzzy text or image similarity.
 
-The displayed identity is tagged with selected entity ID, exact IMO, and
-manifest version. Switching A to B to A therefore cannot reuse a photo from an
-older selection or hover. Missing, invalid, unmatched, historical, search-only,
-touch-only, marker-only, and sub-dwell vessels show no image.
+Bundled identity includes entity ID, IMO and manifest version; dynamic identity
+includes entity ID, number kind and number, with revision guards. A-to-B-to-A
+or MMSI-to-IMO changes cannot publish obsolete imagery. Missing usable identity,
+HISTORY, search-only, marker-only and sub-dwell states make no photo request.
+Touch selection supports the same bounded details path.
 
 ## Runtime, privacy, and caching
 
 The browser loads a matched file from
 `/vessel-photos/2026-10-02-v1/` only when selected live-vessel details render
-or a fine-pointer hover remains stable for 500 ms. There is no runtime request
-to Wikimedia, Wikidata, MarineTraffic, VesselFinder, ShipSpotting, another
-gallery, an image API, or a LiveTrafficStan proxy. No coordinates, AIS payload,
-photo URL, or image bytes enter Web Storage, IndexedDB, KV, R2, or an
-application cache.
+or a fine-pointer hover remains stable for 500 ms. Bundled matches make no
+external request. Other identities use `/api/vessel-photos/{number}` against
+the fixed Open Waters media origin, with an eight-second/128 KiB Worker bound,
+no credential/referrer/coordinate forwarding and no-store responses.
+
+The ten-second client validates at most eight records, exact Commons image/
+file origins, dimensions, artist and supported license. Images load directly
+and anonymously without referrer. Completed success/empty metadata shares a
+32-entry/one-hour tab cache across hover/details. In-flight promises are not
+shared. Failures and partial responses are not cached; explicit Retry-After
+is shared without automatic retry. The provider's empty 900-second incomplete
+cache policy becomes unavailable, not false "no photo". No photo content enters
+Web Storage, IndexedDB, KV, R2, history or the PWA shell.
 
 The files are excluded from the Service Worker shell and served with
 `Cache-Control: public, max-age=31536000, immutable`. Any source, rights,
@@ -70,7 +80,7 @@ published version.
 
 ## Presentation and attribution
 
-The photo card appears directly below the selected-ship heading and includes:
+A bundled photo card appears below the selected-ship heading and includes:
 
 - descriptive alt text;
 - author;
@@ -83,6 +93,12 @@ The photo card appears directly below the selected-ship heading and includes:
 The repository's Apache-2.0 license does not relicense the photographs. The
 seven CC BY-SA derivatives remain under their listed source version. MyStar is
 CC0, but visible source credit is retained.
+
+Dynamic cards retain the returned Commons file page, artist and supported
+license, plus the reported number and historical/provider-match caveat.
+At 390x844/568, images fit within the existing 200/128 px inspector after
+native scrolling; source, license and Close remain reachable. This does not
+enlarge or replace the mobile command dock.
 
 After a stable fine-pointer hover, a compact map tooltip may show the same
 matched asset with author, fixed Commons revision, selected license, exact IMO,
@@ -101,7 +117,7 @@ byte counts, SHA-256, per-file/aggregate budgets, the license record, directory
 inventory, and the one-year cache rule. Protected validation also enforces
 historical immutability.
 
-Production acceptance verified:
+Historical bundled-only production acceptance verified:
 
 - all eight exact matches rendered the correct current-generation image;
 - missing/invalid IMO and valid-but-uncovered IMO showed distinct explanations
@@ -121,6 +137,13 @@ Production acceptance verified:
   cleanup;
 - unmatched Gabriella showed no photo, one MapLibre canvas remained, and no
   external image-provider request or browser diagnostic occurred.
+
+Current dynamic production acceptance loaded BALTIC WHALE's reported IMO
+`9354454`, outside the bundled set: a 960x640 Commons image by Eduard47,
+CC BY-SA 4.0, historically captioned ANNA SIRKKA. Stable hover made one metadata
+request and selection reused it; touch displayed the complete image at
+240x160 and 150x100 with no horizontal overflow or map pan during inspector
+scrolling. A provider-number match is not independent AIS-transmitter proof.
 
 ## Takedown and limits
 

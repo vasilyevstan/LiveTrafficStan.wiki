@@ -19,7 +19,7 @@ Browser
   ├─ bundled ICAO24/MMSI country-allocation tables
   ├─ selected route controller → direct ADSB.lol standing-data JSON
   ├─ selected photo controller → direct Planespotters hex endpoint
-  ├─ selected vessel photo → bundled exact-IMO immutable asset
+  ├─ selected/hovered vessel photo → bundled IMO match or Open Waters IMO/MMSI
   ├─ ORBITS controller → same-origin complete catalog → dedicated SGP4 worker
   ├─ exact-NORAD orbital enrichment manifest → validated session Blob URLs
   ├─ bounded volatile history + opt-in IndexedDB history/playback
@@ -33,6 +33,7 @@ Vite development middleware or Cloudflare Worker
   ├─ marine WebSocket gateway → one shared SQLite Durable Object
   │    ├─ fixed AISStream native stream
   │    └─ fixed Open Waters native stream + metadata-only REST
+  ├─ fixed vessel-photo metadata route → Open Waters; direct Commons images
   ├─ exact validated METAR route → fixed AWC upstream
   ├─ fixed orbital catalog reader → default schema 1 / fixed-Accept schema 2
   ├─ protected two-hour Cron → SQLite coordinator → five fixed CelesTrak groups
@@ -45,6 +46,20 @@ plain values so style rehydration and optional data failures cannot recreate
 providers or lose user state.
 
 ## Interface composition
+
+Photo controllers share the existing bounded lifecycle, not another traffic
+scheduler. Vessel dynamic metadata uses only `/api/vessel-photos/{number}`,
+an eight-second/128 KiB Worker boundary and a ten-second client deadline.
+Complete success/empty metadata shares a 32-entry/one-hour tab cache;
+failures, aborts and incomplete results do not. Images remain direct, credited,
+anonymous Commons loads with no referrer or application persistence. Bundled
+matches bypass this route.
+
+Aircraft selection automatically attempts the existing direct Planespotters
+lookup; stable hover and fulfilled-result sharing remain. Provider/photo
+failure cannot alter live observations, cadence, selection or history.
+Nine compiled exact-object orbital descriptions and separate Starlink service
+context add no catalog request or propagation change.
 
 The 280x88 px floating card retains truthful mode, counts, freshness and
 Provider details without a full-width bar. The same mounted search input,
@@ -174,8 +189,8 @@ manual retry or refresh is disabled until the deadline; no timer or automatic
 retry exists.
 
 Selected-aircraft photos deliberately bypass the Worker. Production enables
-the client feature while the checked-in default remains false. An explicit
-**Load photo** action or a 500 ms fine-pointer hover dwell makes one direct
+the client feature while the checked-in default remains false. One automatic
+selected-details attempt or a 500 ms fine-pointer hover dwell makes one direct
 browser request using the six-character ICAO24. Only the exact
 Planespotters API, `cdn.planespotters.net`, `t.plnspttrs.net`, and photo-page
 origins are accepted; URLs remain unchanged, the image loads from the provider
@@ -184,27 +199,29 @@ Successful/no-photo JSON may remain in a 32-entry, one-hour current-tab cache.
 Image bytes and provider data are never rehosted or persisted by the
 application.
 
-Selected-vessel reference photos are a separate synchronous application-owned
-projection. The selected or stably hovered live vessel's existing `imo` must
-be a checksum-valid seven-digit value and exactly match the reviewed bundled
-manifest. The result is tagged by entity ID, exact IMO, and manifest version.
-No MMSI, name, callsign, destination, type, class, sister-ship, fuzzy, or
-image-similarity fallback exists. Missing, invalid, unmatched, historical,
-search-only, touch-only, marker-only, and sub-dwell states show no photo.
+Bundled vessel photos are a synchronous application-owned projection from
+valid IMO, entity ID and manifest version. Other selected/stably hovered
+vessels use the bounded Open Waters number lookup described above, with a
+full entity/kind/number identity and revision. MMSI reassignment is explicit;
+name, callsign, destination, class, sister-ship and fuzzy fallbacks do not exist.
+HISTORY, missing usable identity, search-only, marker-only and sub-dwell states
+start no photo work.
 
 The browser loads the matched image from
 `/vessel-photos/2026-10-02-v1/` only when the details card renders or a
 fine-pointer hover remains stable for 500 ms. Visible text preserves author,
 fixed Commons revision, selected license, modification notice where space
-permits, and the historical/not-live limitation. Wikimedia and Wikidata are
-review evidence, not runtime providers.
+permits, and the historical/not-live limitation. Dynamic images instead load
+directly from validated Commons origins with their own artist/file/license.
 
 Orbital purpose and imagery use another isolated application-owned projection.
-Manifest `2026-09-29-v1` contains only Hubble NORAD `20580` and ISS NORAD
-`25544`. A result requires exact current NORAD ID, object name, international
+Manifest `2026-10-05-v1` contains nine exact descriptions and the two retained
+Hubble/ISS photographs. Separately labeled Starlink service context is not
+an individual mission or operational-status claim. A curated result requires
+exact current NORAD ID, object name, international
 designator, and SATCAT type, then remains tagged by feature ID, catalog digest,
 manifest version, and selection revision. Purpose is compiled text supported
-by the cited NASA mission page; it cannot affect orbital propagation,
+by the cited NASA/JAXA mission page; it cannot affect orbital propagation,
 crossings, catalog state, provider health, traffic, history, or camera state.
 
 An orbital image request starts only when exact selected details need the
@@ -260,13 +277,11 @@ Generation guards stop stale style callbacks and late async work.
 
 Vessel features carry only an application-owned render image ID derived from
 the existing normalized AIS taxonomy and exact reviewed type overrides.
-All nine source-truthful vessel silhouettes retain deterministic morphology at
-the current minimum 22 CSS px / DPR 1 rendered size. The gates remain maximum
-pairwise IoU `0.78`, minimum normalized symmetric difference `0.22`, three
-different longitudinal width bands for broad hulls, and three-pixel
-identity-bearing features. The earlier 26 CSS px release measured maximum IoU
-`0.74813`, minimum symmetric difference `0.25187`, and five-pixel minimum
-feature thickness. These remain category symbols, not exact hull depictions.
+All nine source-truthful vessel designs use recognizable hull/deck geometry.
+Structural tests and actual Light/Dark rendering at normal length scales
+replace arbitrary pairwise-outline thresholds. Length normalization, bearings,
+flags, selection and stopped/stale treatments remain. These are category
+symbols, not exact hull depictions.
 Orbital features carry only the image ID selected by exact SATCAT `PAY`,
 `R/B`, `DEB`, or `UNK`. Theme rehydration updates the same bounded image IDs
 instead of adding a second image set, rebuilding a source, or recreating the
