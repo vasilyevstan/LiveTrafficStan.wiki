@@ -152,12 +152,12 @@ asset under a new manifest version and deploy it. Do not replace it with
 another hull or weaken matching. Validation permits a reduced manifest so
 removal does not depend on finding a replacement.
 
-This set contains ferries, one icebreaker, and one cruise ship, not yachts.
-Supplemental Class B coverage does not supply an IMO where none is reported,
-and many yachts lack a stable IMO.
-Existing sailing/pleasure
-silhouettes remain the general yacht presentation; a future real yacht photo
-requires the same exact-IMO and file-specific rights evidence.
+The bundled manifest contains no yachts. AISStream and Open Waters add
+best-effort Class B reception, and dynamic media lookup can use an ordinary
+MMSI when a yacht has no valid IMO. This does not guarantee that Commons has
+an image, that a receiver sees the yacht, or that a reassigned MMSI identifies
+the current hull. Per-image artist and license requirements still apply;
+reported-type and length filters remain unchanged.
 
 Canonical repository record:
 [docs/vessel-photo-evaluation.md](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/vessel-photo-evaluation.md).
