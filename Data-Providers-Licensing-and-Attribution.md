@@ -121,26 +121,29 @@ receipts are in the
 - Rights: Apache-2.0 and CC0 1.0 source data as identified in repository
   notices and generated metadata.
 - Use: request-free selected-detail aircraft registration allocation or vessel
-  flag state from the already-loaded identifier, also used by vessel map badges.
+  flag state from the already-loaded identifier, also used by aircraft and
+  vessel map badges.
 - Guard: invalid, special-purpose, conflicting, ambiguous, or excluded rows
   produce no country label rather than a guess.
 
-### Vessel country flag artwork
+### Shared aircraft and vessel country flag artwork
 
 - Source: `lipis/flag-icons`, pinned at
   `086f7e97d657358203916dbe84f61c2bccaa81eb`, `flags/4x3`.
 - Rights: MIT, with the complete notice shipped at
   `/licenses/vessel-flags-MIT.txt`; the source allocations retain their own licenses.
 - Coverage: exactly the 226 countries referenced by the existing 282 accepted
-  MID allocations, not a new country authority or registry service.
+  MID allocations, already covering all 192 accepted aircraft countries.
+  No additional artwork or country authority/registry service.
 - Presentation: 14x11 CSS px upright badges backed by 28x22 RGBA pixels,
-  installed synchronously beside the existing ship hull. No emoji dependency,
-  flag CDN, separate startup flag request or per-vessel image request.
+  installed synchronously beside existing aircraft and ship silhouettes.
+  No emoji dependency, flag CDN, startup flag request or per-entity image request.
 - Generated size: 745,409 raw bytes / 53,550 gzip-9 bytes. The existing country
   allocation integrity command checks complete coverage, dimensions, canonical
   bytes, digest, full license and the 1 MiB raw / 64 KiB gzip bounds.
-- Meaning: MMSI allocation country, not independently verified current
-  registration or a vessel-specific maritime ensign. Invalid, special-use,
+- Meaning: ICAO24/MMSI allocation country, not airline/operator nationality,
+  independently verified current registration or a vessel-specific ensign.
+  Invalid, special-use,
   unassigned, conflicting and excluded identifiers remain unflagged.
 
 The bounded offline generator and pinned checksums are documented in the

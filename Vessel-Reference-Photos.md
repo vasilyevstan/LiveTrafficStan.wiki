@@ -9,7 +9,7 @@ startup, camera movement and HISTORY do not. No name or sister-ship search.
 
 The historical bundled expansion was released in
 [`bba0bf4f`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bba0bf4f7a69939e3c07fbeb24470fa959f6f20a),
-and remains included in current application source
+and remains included in the dynamic-imagery release
 [`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b),
 deployed by
 [run 37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014)
@@ -17,6 +17,9 @@ as Cloudflare version `90338910-c837-46a5-9f55-c4eb513dd885`.
 The [production receipt](https://github.com/vasilyevstan/LiveTrafficStan/pull/333#issuecomment-6001037124)
 records actual non-bundled BALTIC WHALE imagery, native hover/cache reuse,
 complete mobile pictures/credits and the compatible rollback/restoration.
+See [Release Operations](Release-Operations) for the latest running application.
+The later aircraft-flag release does not change this photo contract or its
+accepted production evidence.
 
 ## Reviewed set
 

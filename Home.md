@@ -191,8 +191,9 @@ and visible attribution.
 
 Current production adds dynamic photos, recognizable ships, expanded orbital
 context and compact source credits while retaining Digitraffic, AISStream and
-Open Waters, normal yacht filtering and vessel country flags. Aircraft marker
-flags remain pending; aircraft registration-country text is already available.
+Open Waters, normal yacht filtering and vessel country flags. Aircraft markers
+now also have small, upright registration-allocation country flags, reusing
+the same bundled artwork and selected-detail country text without a request.
 See [Release Operations](Release-Operations) for the compatible rollback and
 actual rendered-browser evidence; the earlier #174 aircraft repair remains
 historical evidence, not a new infrastructure change.
@@ -201,22 +202,28 @@ It retains the released shell-balanced Starlink representation and earlier
 live-traffic, photo and curated-orbital behavior:
 
 - deployed application source:
-  [`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b);
+  [`99baed2d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/99baed2dece100f9066f31fecb215df26e781911);
 - protected deployment (full production smoke passed):
-  [37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014);
+  [37386217568](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37386217568);
 - current Cloudflare version:
-  `90338910-c837-46a5-9f55-c4eb513dd885`;
+  `aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`;
 - coordinated release:
-  [#332](https://github.com/vasilyevstan/LiveTrafficStan/pull/332) implementation
-  and [#333](https://github.com/vasilyevstan/LiveTrafficStan/pull/333) release;
+  [#341](https://github.com/vasilyevstan/LiveTrafficStan/pull/341) implementation
+  and [#342](https://github.com/vasilyevstan/LiveTrafficStan/pull/342) release;
+- [actual aircraft-flag acceptance](https://github.com/vasilyevstan/LiveTrafficStan/pull/342#issuecomment-6005079795):
+  11 real Amsterdam-area aircraft and 11 matching Netherlands/UK flags;
+  native selection of G-JZBE / ICAO24 `407181` / EXS75NE shows United Kingdom.
+  One canvas, 226 unchanged flag images, no extra flag requests or browser
+  errors; local fixtures separately cover Light/Dark, mobile, rotation,
+  clustering, stale/stopped/selected state and expiry;
 - [actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/333#issuecomment-6001037124):
   real BALTIC WHALE and CS-TJN pictures, Terra/Hubble/unreviewed/Starlink
   context, named sources, complete 390x844/568 touch-accessible images and
   credits, one retained map, and no horizontal overflow;
-- compatible enabled-marine rollback: predecessor `65eb71ba...` /
-  `5c6538ce-7fde-44ac-b288-e005f8d3d67b`. Rollback `37354059156` changed
-  versions; an immediate SHA check failed, unchanged attempt 2 passed, and
-  the new release was restored. The failed check is preserved in the receipt;
+- compatible rollback: prior imagery application `de9d8603...` /
+  `90338910-c837-46a5-9f55-c4eb513dd885`. Its earlier rollback/restoration
+  evidence, including the first failed immediate SHA check, remains historical.
+  No duplicate rollback drill was added for this render-only flag release;
 - map treatment: blue water, forests/parks, warm roads and clearer harbour/
   building footprints in both themes, using the existing vector data.
   Custom/fallback styles, traffic artwork and compact controls are preserved;

@@ -155,13 +155,18 @@ special-purpose, conflicting, invalid, and excluded rows produce no detail
 instead of a guessed country. Opening details creates no request or persistent
 record.
 
-The same ordinary-MMSI lookup now supplies a render-only `flagIcon` on the
-existing vessel source. One decorative `traffic-vessel-flags` symbol layer
-uses synchronously bundled MIT-licensed pixels; it shares visibility, stale
-opacity and idempotent style restoration. Flags stay upright and outside the
-rotating hull. Clusters/unavailable countries have none, and picking stays on
-the hull. No domain/history field, request, scheduler, provider lifecycle,
-persistence, DOM marker or second source/map is added.
+The same exact-ICAO24 and ordinary-MMSI lookups supply a render-only `flagIcon`
+on their existing traffic sources. Decorative `traffic-aircraft-flags` and
+`traffic-vessel-flags` layers share synchronously bundled MIT-licensed pixels,
+per-kind visibility, stale opacity and idempotent style restoration.
+All 192 aircraft countries are already in the unchanged 226-image set.
+Fixed 14x11 CSS-pixel flags stay upright outside rotating silhouettes;
+aircraft scale has its own offset and vessel placement stays unchanged.
+Clusters/unavailable countries have none; picking stays on the original
+aircraft/hull symbol. No domain/history field, request, scheduler, provider
+lifecycle, persistence, DOM marker or second source/map is added. The flag
+means allocation country, not operator nationality or independently verified
+current registration.
 
 Plausible route lookup is enabled by default. Selecting a new eligible live
 aircraft makes one credential-free browser GET to the fixed ADSB.lol/VRS
@@ -462,13 +467,15 @@ policy to pass. V1.6.0 was rolled back to accepted V1.5.3 version
 V1.6.0 version `8fc9005c-b47a-4bcb-98bd-2c3b6e9cc9ad` in run `36188545228`.
 
 The plausible-route and client-only aircraft-photo flags are true in
-production. The eight-file vessel-photo manifest and stable exact-IMO hover
-are also live without a runtime provider. Current application source
-`65eb71bad7b873c7980096f6e92a477e76fd6102` was installed by canonical run
-`37247800498`; the running Cloudflare version is
-`5c6538ce-7fde-44ac-b288-e005f8d3d67b`. The separate shared marine relay adds
+production. The eight-file bundled vessel-photo manifest and exact-IMO hover
+remain local; other reported IMO/MMSI identities use the bounded Open Waters
+media route described above. Marine predecessor source
+`65eb71bad7b873c7980096f6e92a477e76fd6102` was installed by run
+`37247800498` as version `5c6538ce-7fde-44ac-b288-e005f8d3d67b`.
+The latest application and Worker identities are in
+[Release Operations](Release-Operations). The separate shared marine relay adds
 AISStream and Open Waters without changing private aircraft infrastructure
-or orbital acquisition. All activation/rollback stages passed smoke, and
+or orbital acquisition. The marine activation/rollback stages passed smoke, and
 [Release Operations](Release-Operations) records actual production rendering,
 source attribution and recovery. It preserves
 `aircraft_delivery=oci-private-relay`, orbital KV namespace

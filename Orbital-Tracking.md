@@ -22,14 +22,16 @@ Issue
 [#271](https://github.com/vasilyevstan/LiveTrafficStan/issues/271)
 retains that predecessor and adds the 512-record shell-balanced representation.
 
-The current exact application release is
+The current nine-record enrichment was delivered in application
 [`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b),
 deployed by protected run
 [37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014)
-as running Cloudflare version
+as Cloudflare version
 `90338910-c837-46a5-9f55-c4eb513dd885`. Full smoke and compatible rollback/
 restoration passed, with the first immediate rollback SHA-check failure
-preserved in the [release receipt](Release-Operations).
+preserved in the [release receipt](Release-Operations). That page identifies
+the latest running application; the subsequent aircraft-flag release leaves
+these enrichment, catalog and propagation contracts unchanged.
 Manifest `2026-10-05-v1` now supplies nine exact descriptions and the two
 retained NASA pictures, plus separate Starlink service context. Actual
 production Terra, Hubble, unreviewed ATLAS CENTAUR 2 and Starlink cards were

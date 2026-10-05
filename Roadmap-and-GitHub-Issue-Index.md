@@ -12,14 +12,22 @@ vessel photos, automatic aircraft photos, recognizable ship designs, named
 sources/compact credits, nine exact orbital descriptions and separate Starlink
 service context. Real production images, orbital fallbacks, mobile touch and
 compatible rollback/restoration are recorded in [Release Operations](Release-Operations).
-Aircraft registration-country marker flags remain pending; only ship markers
-currently have the small badges.
+Aircraft registration-country marker flags are now released through
+[#341](https://github.com/vasilyevstan/LiveTrafficStan/pull/341) and
+[#342](https://github.com/vasilyevstan/LiveTrafficStan/pull/342), reusing the
+existing bundled artwork without provider requests or nationality inference.
+Actual production flags and local mobile/theme/lifecycle evidence are recorded
+in [Release Operations](Release-Operations).
 
 [#334](https://github.com/vasilyevstan/LiveTrafficStan/issues/334) tracks
 `trackstan.xyz` setup on the existing Worker and the separately planned
 **TrackStan** logo/name update. Registration can remain at GoDaddy; the active
 Cloudflare-zone/nameserver prerequisite is
 [#335](https://github.com/vasilyevstan/LiveTrafficStan/issues/335).
+The owned Free zone now exists with `ben.ns.cloudflare.com` /
+`nora.ns.cloudflare.com`; the earlier API creation denial is resolved.
+The user reports changing GoDaddy nameservers; authoritative propagation and
+Cloudflare active status must still be verified before binding the Worker.
 Do not advertise the new origin as active before DNS/HTTPS/browser checks.
 Keep the current workers.dev address available for existing origin-local
 preferences, permissions, installed apps and private history. No automatic

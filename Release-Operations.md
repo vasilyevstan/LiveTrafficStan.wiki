@@ -3,6 +3,44 @@
 ## Current production
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
+- Application: `99baed2dece100f9066f31fecb215df26e781911`, #341/#342.
+- Exact-main Validation: `37385967766`, passed.
+- Deployment: [37386217568](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37386217568).
+- Worker: `aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`.
+- Full exact-release smoke: `2026-10-05T23:03:57.186Z`.
+- Private aircraft, photos, routes, curated/Starlink and all three AIS services
+  remain enabled, with unchanged KV/Cron, VPC, secrets and history schema.
+
+This adds aircraft registration-allocation flags using the existing 226
+reviewed country rasters; all 192 aircraft allocations were already covered.
+No new image, request, dependency or provider work. Vessel flags and normal
+marker picking remain unchanged.
+
+[Actual production evidence](https://github.com/vasilyevstan/LiveTrafficStan/pull/342#issuecomment-6005079795)
+at `23:05:21Z-23:06:05Z` used normal Chrome with native fetch, WebSocket and
+clock: 11 aircraft, 11 matching Netherlands/UK badges, and native selection of
+G-JZBE / `407181` / EXS75NE showing United Kingdom and a live age of 1.806 s.
+One intermediate aircraft `503` was followed by `200` through the unchanged
+client lifecycle; uninterrupted provider availability is not claimed.
+One canvas, 226 shared flag images, no extra flag requests or browser errors.
+No aircraft photo binary or selected-aircraft photo screenshot was saved.
+
+Local deterministic Light/Dark, narrow DPR 1/2, native touch, selection,
+stale/stopped, rotation/pitch, clustering and expiry evidence is linked on
+[#341](https://github.com/vasilyevstan/LiveTrafficStan/pull/341#issuecomment-6004900618).
+Required local gates passed 1,162 tests in 145 files; these fixtures are
+separate from real provider coverage and are not physical-device certification.
+
+Compatible rollback is the previously verified imagery application
+`de9d8603bebe1797a1b57cd0b9f99fe343858f8b` /
+`90338910-c837-46a5-9f55-c4eb513dd885`. No provider/state migration or optional
+repeat rollback drill was added. Later documentation-only commits do not
+replace this running application SHA. Domain activation and branding remain
+separate work in #334/#335.
+
+## Identity photos and orbital context predecessor (#332/#333)
+
+- URL: <https://livetrafficstan.syntal.workers.dev>
 - Application: `de9d8603bebe1797a1b57cd0b9f99fe343858f8b`, #332/#333.
 - Exact-main Validation: `37351007615`, passed.
 - Final deployment: [37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014).
@@ -33,9 +71,9 @@ one socket per marine path. An earlier headless aircraft-photo CORS failure
 was not reproduced by normal Chrome; no fake headers, proxy or binary
 rehosting was used. Physical-device certification is not claimed.
 
-The enabled-marine predecessor above is the current compatible rollback.
-Later documentation-only commits and the planned trackstan.xyz domain do not
-change the identity of this running application.
+The enabled-marine predecessor above was this imagery release's compatible
+rollback. The newer aircraft-flag release retains these unchanged contracts
+and reuses the accepted imagery/orbital evidence.
 
 ## Complementary marine predecessor (#325/#326)
 

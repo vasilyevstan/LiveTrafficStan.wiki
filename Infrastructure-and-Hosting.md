@@ -51,13 +51,13 @@ rollback receipts, not just a configuration dry run.
 Current production identity:
 
 - application source:
-  [`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b);
+  [`99baed2d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/99baed2dece100f9066f31fecb215df26e781911);
 - canonical production deployment (full smoke passed):
-  [37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014);
+  [37386217568](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37386217568);
 - current Cloudflare version:
-  `90338910-c837-46a5-9f55-c4eb513dd885`;
+  `aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`;
 - current history-compatible enabled-marine rollback:
-  `65eb71ba...` / `5c6538ce-7fde-44ac-b288-e005f8d3d67b`;
+  `de9d8603...` / `90338910-c837-46a5-9f55-c4eb513dd885`;
 - historical same-source marine-disabled fallback:
   `9091ba27-073f-4bb5-acbb-f2ebe395525d`;
 - Workers KV namespace:
@@ -65,6 +65,12 @@ Current production identity:
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
+
+The aircraft-flag release changes only rendered country context, with no
+infrastructure/provider/secret change. The real `trackstan.xyz` zone is
+created with `ben.ns.cloudflare.com` / `nora.ns.cloudflare.com`; delegation
+and activation remain tracked separately in #334/#335. Do not advertise
+the new origin before its DNS, HTTPS and native-browser acceptance.
 
 The private aircraft/provider infrastructure is unchanged. The earlier
 [#174 recovery](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)
