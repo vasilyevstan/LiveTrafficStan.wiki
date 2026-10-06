@@ -197,15 +197,23 @@ the same bundled artwork and selected-detail country text without a request.
 See [Release Operations](Release-Operations) for the compatible rollback and
 actual rendered-browser evidence; the earlier #174 aircraft repair remains
 historical evidence, not a new infrastructure change.
-The following source is actually deployed, not a later documentation commit.
-It retains the released shell-balanced Starlink representation and earlier
-live-traffic, photo and curated-orbital behavior:
+The running application is now `9de023048387c411ae9dc54f4ba9b4f8d2bc9066`
+at workers.dev. Domain deployment `37390093186` updated the Worker/Cron but
+failed the hostname trigger with Cloudflare 100117; a separate full smoke
+then passed at the existing origin. Application assets/providers are unchanged.
+Later main `2fffb5a1556f883a014ce88ec8f721e76424671e` publishes guarded
+setup automation, not another application deployment. The active zone is
+verified, but DNS-record access failed with HTTP 403 before any deletion:
+[#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350) records
+the required parking-record action. Do not treat `trackstan.xyz` as live.
 
-- deployed application source:
+The accepted aircraft-flag release remains historical and rollback evidence:
+
+- aircraft-flag application source:
   [`99baed2d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/99baed2dece100f9066f31fecb215df26e781911);
 - protected deployment (full production smoke passed):
   [37386217568](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37386217568);
-- current Cloudflare version:
+- aircraft-flag Cloudflare version:
   `aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`;
 - coordinated release:
   [#341](https://github.com/vasilyevstan/LiveTrafficStan/pull/341) implementation
@@ -220,7 +228,7 @@ live-traffic, photo and curated-orbital behavior:
   real BALTIC WHALE and CS-TJN pictures, Terra/Hubble/unreviewed/Starlink
   context, named sources, complete 390x844/568 touch-accessible images and
   credits, one retained map, and no horizontal overflow;
-- compatible rollback: prior imagery application `de9d8603...` /
+- that release's compatible rollback: prior imagery application `de9d8603...` /
   `90338910-c837-46a5-9f55-c4eb513dd885`. Its earlier rollback/restoration
   evidence, including the first failed immediate SHA check, remains historical.
   No duplicate rollback drill was added for this render-only flag release;

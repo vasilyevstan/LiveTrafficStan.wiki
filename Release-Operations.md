@@ -1,6 +1,33 @@
 # Release Operations
 
-## Current production
+## Current production and blocked domain
+
+The existing URL <https://livetrafficstan.syntal.workers.dev> serves application
+`9de023048387c411ae9dc54f4ba9b4f8d2bc9066`. Domain deployment
+[37390093186](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37390093186)
+partially updated the Worker and Cron but failed the Custom Domain trigger
+with **100117: externally managed DNS records**. A separate full exact-release
+smoke passed afterward at workers.dev. The failed trigger phase did not print
+the new Worker version ID; do not assign the prior version ID to this source.
+Application assets, provider inputs and state contracts are unchanged.
+
+The owned Free zone and ben/nora delegation are active; #335 is resolved.
+Checked parking-only preparation #347/#348 is on main
+`2fffb5a1556f883a014ce88ec8f721e76424671e`, not a newer running application.
+Protected run `37392303605` failed DNS GET with HTTP 403 at
+`2026-10-06T00:07:39Z`, before any DELETE. No DNS record changed. Credentials
+were neither extracted nor broadened. Blocker
+[#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350) records the
+smallest owner action: remove only the two known apex parking A records in
+Cloudflare, then resume the checked binding and actual new-origin acceptance.
+This is an account-access boundary, not personal approval for CLI work.
+
+The compatible application fallback is the accepted flag release below,
+`99baed2dece100f9066f31fecb215df26e781911` /
+`aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`. Preserve all existing inputs.
+No new-origin HTTPS/photo/WebSocket acceptance is claimed while blocked.
+
+## Accepted aircraft-flag release (#341/#342)
 
 - URL: <https://livetrafficstan.syntal.workers.dev>
 - Application: `99baed2dece100f9066f31fecb215df26e781911`, #341/#342.
@@ -31,12 +58,13 @@ stale/stopped, rotation/pitch, clustering and expiry evidence is linked on
 Required local gates passed 1,162 tests in 145 files; these fixtures are
 separate from real provider coverage and are not physical-device certification.
 
-Compatible rollback is the previously verified imagery application
+At that release, compatible rollback was the previously verified imagery application
 `de9d8603bebe1797a1b57cd0b9f99fe343858f8b` /
 `90338910-c837-46a5-9f55-c4eb513dd885`. No provider/state migration or optional
-repeat rollback drill was added. Later documentation-only commits do not
-replace this running application SHA. Domain activation and branding remain
-separate work in #334/#335.
+repeat rollback drill was added. This remains the actual flag-release receipt,
+not a claim that later operations commits redeployed that exact version.
+Canonical docs #343 are published and #340 is closed. Domain activation remains
+in #334 with blocker #350; branding is still a separate plan.
 
 ## Identity photos and orbital context predecessor (#332/#333)
 

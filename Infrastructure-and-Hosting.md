@@ -51,13 +51,13 @@ rollback receipts, not just a configuration dry run.
 Current production identity:
 
 - application source:
-  [`99baed2d`](https://github.com/vasilyevstan/LiveTrafficStan/commit/99baed2dece100f9066f31fecb215df26e781911);
-- canonical production deployment (full smoke passed):
-  [37386217568](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37386217568);
-- current Cloudflare version:
-  `aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`;
+  [`9de02304`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9de023048387c411ae9dc54f4ba9b4f8d2bc9066);
+- partial deployment (Worker/Cron updated; domain trigger failed):
+  [37390093186](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37390093186);
+- separate full exact-release smoke at workers.dev passed after that failure;
+- current Worker version ID was not printed by the failed trigger operation;
 - current history-compatible enabled-marine rollback:
-  `de9d8603...` / `90338910-c837-46a5-9f55-c4eb513dd885`;
+  `99baed2d...` / `aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`;
 - historical same-source marine-disabled fallback:
   `9091ba27-073f-4bb5-acbb-f2ebe395525d`;
 - Workers KV namespace:
@@ -66,11 +66,17 @@ Current production identity:
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
 
-The aircraft-flag release changes only rendered country context, with no
-infrastructure/provider/secret change. The real `trackstan.xyz` zone is
-created with `ben.ns.cloudflare.com` / `nora.ns.cloudflare.com`; delegation
-and activation remain tracked separately in #334/#335. Do not advertise
-the new origin before its DNS, HTTPS and native-browser acceptance.
+The aircraft-flag release changed only rendered country context and is
+complete (#340). The `trackstan.xyz` zone and delegation to
+`ben.ns.cloudflare.com` / `nora.ns.cloudflare.com` are verified active;
+#335 is resolved. The custom hostname is not yet serving the app: Cloudflare
+100117 requires removal of imported parking records, but the existing token
+returned DNS GET 403 before any deletion in protected run `37392303605`.
+Blocker [#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350)
+records the exact dashboard action and safe resume path. Main `2fffb5a...`
+contains guarded cleanup automation, not a newer deployed application.
+Do not widen credentials, retry a denied/unconfirmed write, or advertise
+the new origin before HTTPS/API/WebSocket/native-browser acceptance.
 
 The private aircraft/provider infrastructure is unchanged. The earlier
 [#174 recovery](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)

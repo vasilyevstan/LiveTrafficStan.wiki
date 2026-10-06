@@ -17,18 +17,24 @@ Aircraft registration-country marker flags are now released through
 [#342](https://github.com/vasilyevstan/LiveTrafficStan/pull/342), reusing the
 existing bundled artwork without provider requests or nationality inference.
 Actual production flags and local mobile/theme/lifecycle evidence are recorded
-in [Release Operations](Release-Operations).
+in [Release Operations](Release-Operations). Canonical docs #343 are published
+and #340 is closed independently of domain activation.
 
 [#334](https://github.com/vasilyevstan/LiveTrafficStan/issues/334) tracks
 `trackstan.xyz` setup on the existing Worker and the separately planned
 **TrackStan** logo/name update. Registration can remain at GoDaddy; the active
-Cloudflare-zone/nameserver prerequisite is
+Cloudflare-zone/nameserver prerequisite was
 [#335](https://github.com/vasilyevstan/LiveTrafficStan/issues/335).
-The owned Free zone now exists with `ben.ns.cloudflare.com` /
-`nora.ns.cloudflare.com`; the earlier API creation denial is resolved.
-The user reports changing GoDaddy nameservers; authoritative propagation and
-Cloudflare active status must still be verified before binding the Worker.
-Do not advertise the new origin as active before DNS/HTTPS/browser checks.
+It is resolved: authoritative delegation and active Free-zone status for
+`ben.ns.cloudflare.com` / `nora.ns.cloudflare.com` are confirmed.
+The binding is persisted through #344/#345, but Cloudflare rejected the
+hostname because imported parking records remain. Guarded cleanup #347/#348
+then received DNS GET 403 before any deletion. Current external blocker
+[#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350) records the
+smallest account action: remove only the two known apex parking A records in
+Cloudflare DNS. No credential broadening or guessed IP is required. Resume
+the checked deployment and actual new-origin acceptance afterward; do not
+advertise the domain as live while blocked.
 Keep the current workers.dev address available for existing origin-local
 preferences, permissions, installed apps and private history. No automatic
 history migration, paid upgrade or repository/Worker rename is in scope.
