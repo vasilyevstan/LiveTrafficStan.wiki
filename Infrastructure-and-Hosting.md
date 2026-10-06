@@ -7,7 +7,11 @@ reliability, privacy, or shared scheduling.
 
 ## Production topology
 
-The production origin is:
+The primary production origin is:
+
+<https://trackstan.xyz>
+
+The existing origin remains available without a forced redirect:
 
 <https://livetrafficstan.syntal.workers.dev>
 
@@ -51,11 +55,14 @@ rollback receipts, not just a configuration dry run.
 Current production identity:
 
 - application source:
-  [`9de02304`](https://github.com/vasilyevstan/LiveTrafficStan/commit/9de023048387c411ae9dc54f4ba9b4f8d2bc9066);
-- partial deployment (Worker/Cron updated; domain trigger failed):
-  [37390093186](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37390093186);
-- separate full exact-release smoke at workers.dev passed after that failure;
-- current Worker version ID was not printed by the failed trigger operation;
+  [`2fffb5a1`](https://github.com/vasilyevstan/LiveTrafficStan/commit/2fffb5a1556f883a014ce88ec8f721e76424671e);
+- successful apex activation:
+  [37417266192](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37417266192)
+  at `2026-10-06T05:11:53Z`;
+- full exact-release smoke passed on both origins; the new origin also passed
+  trusted HTTPS, native marine WebSocket and actual aircraft/vessel photo
+  and orbital-context acceptance;
+- current Worker version: `d4800a30-8303-4180-b591-c744aef9668b`;
 - current history-compatible enabled-marine rollback:
   `99baed2d...` / `aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`;
 - historical same-source marine-disabled fallback:
@@ -69,14 +76,19 @@ application source.
 The aircraft-flag release changed only rendered country context and is
 complete (#340). The `trackstan.xyz` zone and delegation to
 `ben.ns.cloudflare.com` / `nora.ns.cloudflare.com` are verified active;
-#335 is resolved. The custom hostname is not yet serving the app: Cloudflare
-100117 requires removal of imported parking records, but the existing token
-returned DNS GET 403 before any deletion in protected run `37392303605`.
-Blocker [#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350)
-records the exact dashboard action and safe resume path. Main `2fffb5a...`
-contains guarded cleanup automation, not a newer deployed application.
-Do not widen credentials, retry a denied/unconfirmed write, or advertise
-the new origin before HTTPS/API/WebSocket/native-browser acceptance.
+#335 is resolved. The owner removed the two imported parking A records,
+resolving [#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350).
+The checked apex binding now serves the app with Cloudflare-managed DNS and
+certificate. Registration remains at GoDaddy; no fixed IP, `www`, new Worker
+or paid product was added.
+
+The earlier partial deployment `37390093186` and DNS GET 403 in `37392303605`
+remain historical evidence in [Release Operations](Release-Operations).
+No API DELETE occurred, credential was broadened or denied cleanup retried.
+Preferences, permissions, installed apps and private history remain
+origin-local and do not automatically migrate. Application/provider/state
+contracts are unchanged, and a Worker rollback does not remove the Custom
+Domain. Later documentation-only commits are not another deployment.
 
 The private aircraft/provider infrastructure is unchanged. The earlier
 [#174 recovery](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)

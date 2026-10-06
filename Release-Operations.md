@@ -1,31 +1,75 @@
 # Release Operations
 
-## Current production and blocked domain
+## Current production and accepted domain
 
-The existing URL <https://livetrafficstan.syntal.workers.dev> serves application
-`9de023048387c411ae9dc54f4ba9b4f8d2bc9066`. Domain deployment
+<https://trackstan.xyz> and the retained
+<https://livetrafficstan.syntal.workers.dev> serve application
+`2fffb5a1556f883a014ce88ec8f721e76424671e`. Exact-main Validation
+`37392198111` passed; protected deployment
+[37417266192](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37417266192)
+installed Worker `d4800a30-8303-4180-b591-c744aef9668b` and published the
+Custom Domain at `2026-10-06T05:11:53Z`. Full exact-release smoke passed on
+both origins, with every existing private-aircraft/photo/route/orbital/
+Starlink/marine setting retained. Later documentation-only commits do not
+replace that running source.
+
+After the owner removed both parking A records, both assigned authoritative
+servers returned NOERROR with no apex A/AAAA/CNAME at `05:10:08Z`. Following
+deployment, authoritative, Cloudflare and Google resolvers returned managed
+apex addresses. HTTPS returned `200` with valid certificate verification;
+normal Chrome 154.0.8037.98 accepted the trackstan.xyz / WE1 certificate
+and negotiated QUIC.
+
+Actual new-origin browser acceptance at `05:12:51Z-05:14:45Z` used native
+fetch/WebSocket/clock, without response fixtures or security/header overrides:
+
+- one vector map; 30 initial Tallinn vessels, later 56 vessels and three
+  aircraft in the photo view;
+- `/api/marine/stream` and Digitraffic `/mqtt` both returned `101` with
+  `Origin: https://trackstan.xyz`;
+- BALTIC WHALE / IMO `9354454` loaded same-origin metadata and its attributed
+  960x640 Commons image;
+- PH-BHH / ICAO24 `485342` / KLM192 loaded its actual 200x133 Planespotters
+  image, with Netherlands country, exact aircraft metadata and route context;
+- both orbital APIs returned `200` and the exact release header. Terra,
+  Hubble image/purpose, unreviewed fallback and Starlink service context rendered;
+- one canvas remained, with no runtime exceptions. Initial aircraft `503`
+  recovered through the unchanged lifecycle; later aircraft `200` and real
+  aircraft were observed. Uninterrupted provider availability is not claimed.
+
+No aircraft photo binary or selected-aircraft photo screenshot was saved.
+Application assets/providers, KV, Cron, Durable Objects, VPC, atomic secret
+delivery and history schema are unchanged. No optional duplicate rollback
+drill was added for origin-only activation. The accepted compatible fallback
+remains the flag release below, `99baed2d...` /
+`aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`. A Worker rollback does not remove the
+Custom Domain; preserve it and the enabled inputs.
+
+Registration stays at GoDaddy. There is no `www` binding, redirect, paid
+upgrade or new Worker. Origin-local preferences, permissions, installed apps
+and private history do not migrate automatically. Visible TrackStan branding
+remains planned separately.
+
+### Earlier partial deployment and resolved access blocker
+
+Domain deployment
 [37390093186](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37390093186)
-partially updated the Worker and Cron but failed the Custom Domain trigger
+partially updated workers.dev and Cron to `9de023048387c411ae9dc54f4ba9b4f8d2bc9066`
+but failed the Custom Domain trigger
 with **100117: externally managed DNS records**. A separate full exact-release
 smoke passed afterward at workers.dev. The failed trigger phase did not print
 the new Worker version ID; do not assign the prior version ID to this source.
 Application assets, provider inputs and state contracts are unchanged.
 
-The owned Free zone and ben/nora delegation are active; #335 is resolved.
-Checked parking-only preparation #347/#348 is on main
-`2fffb5a1556f883a014ce88ec8f721e76424671e`, not a newer running application.
-Protected run `37392303605` failed DNS GET with HTTP 403 at
+Checked parking-only preparation #347/#348 then encountered the actual
+DNS-access boundary. Protected run `37392303605` failed DNS GET with HTTP 403 at
 `2026-10-06T00:07:39Z`, before any DELETE. No DNS record changed. Credentials
 were neither extracted nor broadened. Blocker
 [#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350) records the
-smallest owner action: remove only the two known apex parking A records in
-Cloudflare, then resume the checked binding and actual new-origin acceptance.
-This is an account-access boundary, not personal approval for CLI work.
-
-The compatible application fallback is the accepted flag release below,
-`99baed2dece100f9066f31fecb215df26e781911` /
-`aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`. Preserve all existing inputs.
-No new-origin HTTPS/photo/WebSocket acceptance is claimed while blocked.
+smallest owner action, now completed: remove only the two known apex parking
+A records in Cloudflare. The denied cleanup was not rerun. #350 is resolved
+by the confirmed record removal and successful binding, not a claim that
+token permissions changed. This was never a personal-approval gate for CLI work.
 
 ## Accepted aircraft-flag release (#341/#342)
 
@@ -63,8 +107,8 @@ At that release, compatible rollback was the previously verified imagery applica
 `90338910-c837-46a5-9f55-c4eb513dd885`. No provider/state migration or optional
 repeat rollback drill was added. This remains the actual flag-release receipt,
 not a claim that later operations commits redeployed that exact version.
-Canonical docs #343 are published and #340 is closed. Domain activation remains
-in #334 with blocker #350; branding is still a separate plan.
+Canonical docs #343 are published and #340 is closed. The later domain
+activation under #334 is recorded above; branding is still a separate plan.
 
 ## Identity photos and orbital context predecessor (#332/#333)
 

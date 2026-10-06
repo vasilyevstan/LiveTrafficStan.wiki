@@ -9,7 +9,11 @@ with one persistent MapLibre map, without user accounts, analytics or
 persistent location tracking. Shared backend state contains operational
 quota/retry fences, not a vessel-history archive.
 
-**Public application:** <https://livetrafficstan.syntal.workers.dev>
+**Public application:** <https://trackstan.xyz>
+
+The existing <https://livetrafficstan.syntal.workers.dev> address remains
+available. Preferences, permissions, installed apps and private history stay
+separate for each origin; no automatic migration or redirect is imposed.
 
 ![Released map-first Light interface with real aircraft and vessels](https://github.com/user-attachments/assets/00098d08-b551-4f83-911b-ed2ef96bfb97)
 
@@ -197,15 +201,21 @@ the same bundled artwork and selected-detail country text without a request.
 See [Release Operations](Release-Operations) for the compatible rollback and
 actual rendered-browser evidence; the earlier #174 aircraft repair remains
 historical evidence, not a new infrastructure change.
-The running application is now `9de023048387c411ae9dc54f4ba9b4f8d2bc9066`
-at workers.dev. Domain deployment `37390093186` updated the Worker/Cron but
-failed the hostname trigger with Cloudflare 100117; a separate full smoke
-then passed at the existing origin. Application assets/providers are unchanged.
-Later main `2fffb5a1556f883a014ce88ec8f721e76424671e` publishes guarded
-setup automation, not another application deployment. The active zone is
-verified, but DNS-record access failed with HTTP 403 before any deletion:
-[#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350) records
-the required parking-record action. Do not treat `trackstan.xyz` as live.
+The running application is `2fffb5a1556f883a014ce88ec8f721e76424671e`
+on both origins. Successful deployment
+[37417266192](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37417266192)
+installed Worker `d4800a30-8303-4180-b591-c744aef9668b` and published
+`trackstan.xyz` at `2026-10-06T05:11:53Z`. Both origins passed full smoke;
+the new origin also passed trusted HTTPS and native Chrome acceptance with
+real vector traffic, marine WebSockets, BALTIC WHALE and PH-BHH photos, and
+both orbital catalogs/purpose contexts. One initial aircraft `503` recovered
+through the existing lifecycle; continuous provider availability is not claimed.
+The owner removed the two parking records, resolving
+[#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350) without
+changing credentials or retrying denied DNS access. Earlier partial deployment
+and access-failure evidence remains in [Release Operations](Release-Operations).
+Later receipt-only commits do not change this running application SHA.
+TrackStan visible branding remains a separate planned follow-up.
 
 The accepted aircraft-flag release remains historical and rollback evidence:
 

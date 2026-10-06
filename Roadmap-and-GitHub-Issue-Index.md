@@ -27,17 +27,20 @@ Cloudflare-zone/nameserver prerequisite was
 [#335](https://github.com/vasilyevstan/LiveTrafficStan/issues/335).
 It is resolved: authoritative delegation and active Free-zone status for
 `ben.ns.cloudflare.com` / `nora.ns.cloudflare.com` are confirmed.
-The binding is persisted through #344/#345, but Cloudflare rejected the
-hostname because imported parking records remain. Guarded cleanup #347/#348
-then received DNS GET 403 before any deletion. Current external blocker
-[#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350) records the
-smallest account action: remove only the two known apex parking A records in
-Cloudflare DNS. No credential broadening or guessed IP is required. Resume
-the checked deployment and actual new-origin acceptance afterward; do not
-advertise the domain as live while blocked.
+The binding is persisted through #344/#345. After the initial 100117 conflict
+and guarded cleanup's DNS GET 403, the owner removed both imported parking
+A records. [#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350)
+is resolved without credential changes or a denied-cleanup retry. Successful
+deployment `37417266192` activated <https://trackstan.xyz> at
+`2026-10-06T05:11:53Z`. Full new-origin smoke, trusted HTTPS, native marine
+WebSocket, actual vessel/aircraft photos and orbital context passed; see
+[Release Operations](Release-Operations).
 Keep the current workers.dev address available for existing origin-local
 preferences, permissions, installed apps and private history. No automatic
 history migration, paid upgrade or repository/Worker rename is in scope.
+The visible **TrackStan** header/mobile wordmark, favicon/PWA identity, page
+metadata and documentation change remains a planned separate follow-up,
+not part of this accepted domain activation.
 
 ## Complementary global marine coverage
 
