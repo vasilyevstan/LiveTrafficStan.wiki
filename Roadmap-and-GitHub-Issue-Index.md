@@ -6,6 +6,25 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+[#354](https://github.com/vasilyevstan/LiveTrafficStan/issues/354) completes
+the requested **TrackStan** wordmark, browser/install name and current
+documentation identity. The neutral radar artwork and compatibility
+identifiers remain. Companion
+[#355](https://github.com/vasilyevstan/LiveTrafficStan/issues/355) exposes
+Center in the existing desktop rail and unchanged-height mobile dock,
+reusing browser-permission-aware session Home without tracking or per-click GPS.
+Checked #356/#357 and required tree-neutral #358 deliver application
+`bc7c18224c4c07b8814a4e33f4b643ff0ccceba4`.
+[Release Operations](Release-Operations) records both-origin smoke, the
+actual existing-tab update, retained preferences/database identity and
+desktop/narrow Light/Dark production evidence.
+
+The request audit leaves optional globe #163, provider/account/terms-blocked
+airport boards #46, the original regional Class B observation in #296 and
+coordinate parser defect #297 separate. The Node 24 Wiki requirement was
+already published; verification closed stale #320 without another runtime
+or CI change.
+
 [#332](https://github.com/vasilyevstan/LiveTrafficStan/pull/332) and
 [#333](https://github.com/vasilyevstan/LiveTrafficStan/pull/333) deliver dynamic
 vessel photos, automatic aircraft photos, recognizable ship designs, named
@@ -20,9 +39,10 @@ Actual production flags and local mobile/theme/lifecycle evidence are recorded
 in [Release Operations](Release-Operations). Canonical docs #343 are published
 and #340 is closed independently of domain activation.
 
-[#334](https://github.com/vasilyevstan/LiveTrafficStan/issues/334) tracks
-`trackstan.xyz` setup on the existing Worker and the separately planned
-**TrackStan** logo/name update. Registration can remain at GoDaddy; the active
+[#334](https://github.com/vasilyevstan/LiveTrafficStan/issues/334) delivered
+`trackstan.xyz` setup on the existing Worker and planned, but did not
+implement, the **TrackStan** logo/name change now completed under #354.
+Registration remains at GoDaddy; the active
 Cloudflare-zone/nameserver prerequisite was
 [#335](https://github.com/vasilyevstan/LiveTrafficStan/issues/335).
 It is resolved: authoritative delegation and active Free-zone status for
@@ -38,9 +58,9 @@ WebSocket, actual vessel/aircraft photos and orbital context passed; see
 Keep the current workers.dev address available for existing origin-local
 preferences, permissions, installed apps and private history. No automatic
 history migration, paid upgrade or repository/Worker rename is in scope.
-The visible **TrackStan** header/mobile wordmark, favicon/PWA identity, page
-metadata and documentation change remains a planned separate follow-up,
-not part of this accepted domain activation.
+The visible **TrackStan** header/mobile wordmark, favicon/PWA metadata and
+documentation were delivered separately under #354, not silently attributed
+to the earlier domain activation.
 
 ## Complementary global marine coverage
 

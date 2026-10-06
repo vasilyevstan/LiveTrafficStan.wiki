@@ -63,11 +63,13 @@ context add no catalog request or propagation change.
 
 The 280x88 px floating card retains truthful mode, counts, freshness and
 Provider details without a full-width bar. The same mounted search input,
-Center, results and privacy text live at the start of Settings. No new model
-or controller was added. Desktop preserves the 76 px right button rail at
+results and privacy text live at the start of Settings. Center is visible
+outside menus in the existing rail/dock and reuses session Home through the
+existing navigation callback. No new model, location lookup or controller
+was added. Desktop preserves the 76 px right button rail at
 y=16, inward panels and opposite inspector. Mobile retains its 70 px bottom
-dock and separately reserved details/playback areas. More remains the sole
-orbital scroll owner; theme, navigation and disclosure changes retain the
+dock with six slots and separately reserved details/playback areas. More
+remains the sole orbital scroll owner; theme, navigation and disclosure changes retain the
 existing map, provider and worker lifecycles.
 
 ## Viewport and traffic pipeline

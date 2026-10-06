@@ -1,6 +1,6 @@
 # Data Providers, Licensing, and Attribution
 
-LiveTrafficStan separates application source licensing from provider and
+TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
@@ -254,7 +254,7 @@ The application does not claim:
 Production uses only the fixed ordered CelesTrak `visual`, `stations`,
 `weather`, `gnss`, and `science` GP/OMM and SATCAT JSON pairs. GP/OMM supplies
 propagation elements; SATCAT supplies exact public catalog type.
-LiveTrafficStan never infers payload, rocket body, debris, unknown, mission,
+TrackStan never infers payload, rocket body, debris, unknown, mission,
 operator, purpose, or imagery from a name, orbit, launch family, source group,
 or neighboring record.
 

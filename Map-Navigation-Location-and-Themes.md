@@ -33,6 +33,19 @@ lookup succeeds.
 - Coordinates are rounded to three decimals and remain session-only.
 - Explicit coordinate or search navigation wins over late location callbacks.
 
+**Center** is directly visible in the desktop right rail and mobile bottom
+dock, outside menus. It returns to the current session Home without acquiring
+another position. Browser permission already granted at startup, or changed
+to granted while open, authorizes one lookup; permission is origin-specific.
+Prompt/denied keep the configured fallback, with **Settings -> Use location**
+for explicit permission/retry. Permission granted does not guarantee that the
+operating system can supply a position before timeout.
+
+Manual movement, Center and explicit navigation prevent an older location
+result from stealing the view; that result can still update Home silently.
+There is no continuous tracking, app-specific permission preference or saved
+Home coordinate.
+
 The location field accepts decimal `latitude, longitude` values or an
 explicitly submitted place query:
 
@@ -206,8 +219,8 @@ clear selection intentionally.
 The current minimal layout keeps the familiar buttons and two task disclosures:
 
 - a 280x88 px floating card keeps provider status visible without a top bar;
-- search, Center, results and privacy text stay together at the start of Settings;
-- Aircraft, Ships, ORBITS, More and Settings occupy a right desktop rail or
+- search, results and privacy text stay together at the start of Settings;
+- Center, Aircraft, Ships, ORBITS, More and Settings occupy a right desktop rail or
   the unchanged 70 px mobile bottom dock;
 - desktop panels open inward to the left, opposite the selected inspector;
 - Settings groups Auto/Light/Dark and Trails under **Appearance**;

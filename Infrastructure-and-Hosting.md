@@ -1,9 +1,14 @@
 # Infrastructure and Hosting
 
-LiveTrafficStan is a static-first React application served by one Cloudflare
+TrackStan is a static-first React application served by one Cloudflare
 module Worker. Most provider integrations run in the browser, while the Worker
 owns the small set of same-origin boundaries required for production
 reliability, privacy, or shared scheduling.
+
+The public name is TrackStan; repository/Worker, provider headers,
+storage/history/cache namespaces, immutable icons and root PWA identity
+remain compatibility identifiers. The normal shell update changes the
+wordmark/install metadata without an origin, storage or installation migration.
 
 ## Production topology
 
@@ -46,7 +51,7 @@ calculates to 11,059.2 GB-s/day against the nominal 13,000 allowance; no paid
 upgrade or ingestion on the low-memory aircraft VM is authorized.
 
 The original marine activation recorded an updated-code, marine-disabled
-fallback. The current imagery release can roll back to its enabled-marine
+fallback. Subsequent releases can roll back to their enabled-marine
 predecessor without losing that history compatibility. Browser database
 version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
@@ -55,16 +60,16 @@ rollback receipts, not just a configuration dry run.
 Current production identity:
 
 - application source:
-  [`2fffb5a1`](https://github.com/vasilyevstan/LiveTrafficStan/commit/2fffb5a1556f883a014ce88ec8f721e76424671e);
-- successful apex activation:
-  [37417266192](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37417266192)
-  at `2026-10-06T05:11:53Z`;
-- full exact-release smoke passed on both origins; the new origin also passed
-  trusted HTTPS, native marine WebSocket and actual aircraft/vessel photo
-  and orbital-context acceptance;
-- current Worker version: `d4800a30-8303-4180-b591-c744aef9668b`;
+  [`bc7c1822`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bc7c18224c4c07b8814a4e33f4b643ff0ccceba4);
+- successful naming/Center deployment:
+  [37489710479](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37489710479)
+  at `2026-10-06T15:43:11.173Z`;
+- full exact-release smoke passed on both origins; normal Chrome also
+  verified the actual pre-rename REFRESH APP transition, retained preference
+  value/database identity and eight desktop/narrow Light/Dark layouts;
+- current Worker version: `33866cbb-ad29-4361-af0c-ce0842e18a26`;
 - current history-compatible enabled-marine rollback:
-  `99baed2d...` / `aa62b10d-03d6-40d4-bdd2-2cdd2dacaeff`;
+  `2fffb5a1...` / `d4800a30-8303-4180-b591-c744aef9668b`;
 - historical same-source marine-disabled fallback:
   `9091ba27-073f-4bb5-acbb-f2ebe395525d`;
 - Workers KV namespace:
@@ -72,6 +77,12 @@ Current production identity:
 
 The public `X-LiveTrafficStan-Release` response header identifies the running
 application source.
+
+The short production browser window showed two aircraft `503` responses and
+truthful PARTIAL status; both full provider smokes passed. Continuous
+provider availability is not claimed. Location permission/keyboard/touch
+fixtures were separately run on the identical local candidate source, not
+presented as physical-device or actual user-location observations.
 
 The aircraft-flag release changed only rendered country context and is
 complete (#340). The `trackstan.xyz` zone and delegation to

@@ -1,6 +1,6 @@
-# LiveTrafficStan
+# TrackStan
 
-LiveTrafficStan V1.6.0 is a lightweight live map of aircraft and significant
+TrackStan V1.6.0 is a lightweight live map of aircraft and significant
 vessels with truthful traffic identity, motion, altitude, country, and speed
 presentation, plus an optional modeled orbital-object layer; optional search
 and static context; private local playback; and an installable application
@@ -15,7 +15,13 @@ The existing <https://livetrafficstan.syntal.workers.dev> address remains
 available. Preferences, permissions, installed apps and private history stay
 separate for each origin; no automatic migration or redirect is imposed.
 
-![Released map-first Light interface with real aircraft and vessels](https://github.com/user-attachments/assets/00098d08-b551-4f83-911b-ed2ef96bfb97)
+The header, browser title and install name are **TrackStan**. The neutral
+radar artwork and existing repository/Worker, provider headers, saved-data
+namespaces, immutable icon paths and root installed-app identity remain.
+Existing tabs use the ordinary **REFRESH APP** action; launcher-label updates
+remain browser/OS-controlled.
+
+![Released TrackStan Light interface with Center in the main map dock](https://github.com/user-attachments/assets/c746e50e-a12a-4241-b4ce-84a5b5a66f2d)
 
 ## What V1.6.0 provides
 
@@ -98,9 +104,12 @@ separate for each origin; no automatic migration or redirect is imposed.
   desktop and mobile. More -> Sources keeps the same provenance accessible;
   the corner uses concise credits without duplicating orbital attribution. Global sources
   do not mean complete worldwide reception or a whole-world traffic viewport.
-- Search, Center, results and privacy text stay together in Settings. The existing
-  Aircraft, Ships, ORBITS, More and Settings buttons occupy a right desktop
-  rail or the unchanged mobile bottom dock. Panels open inward; the desktop
+- Center, Aircraft, Ships, ORBITS, More and Settings occupy the existing
+  right desktop rail or six-slot, unchanged-height mobile bottom dock.
+  Center is outside menus and returns to session Home without another GPS
+  lookup. Browser-granted location supplies one rounded Home; prompt/denied
+  preserve the configured fallback. Search, results, privacy text and
+  explicit Use location remain in Settings. Panels open inward; the desktop
   inspector is opposite. More separates Layers, Find, Context, Orbits and
   Sources; Settings includes Appearance, location, history and preferences.
 - Mutually exclusive native **More** disclosures, active HISTORY controls and
@@ -172,7 +181,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Selected-aircraft photos | Planespotters | Direct browser request and unchanged provider-hosted image; enabled in production |
 | Selected-vessel photos | Reviewed Commons assets plus Open Waters / Wikimedia Commons | Eight bundled IMO matches, otherwise reported IMO/MMSI lookup; visible per-image source, artist and license |
 
-LiveTrafficStan source is Apache-2.0. Distributed derivatives must preserve
+TrackStan source is Apache-2.0. Distributed derivatives must preserve
 applicable [`NOTICE`](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/NOTICE)
 attribution. Runtime and bundled data keep their separate licenses, provenance,
 and visible attribution.
@@ -201,7 +210,7 @@ the same bundled artwork and selected-detail country text without a request.
 See [Release Operations](Release-Operations) for the compatible rollback and
 actual rendered-browser evidence; the earlier #174 aircraft repair remains
 historical evidence, not a new infrastructure change.
-The running application is `2fffb5a1556f883a014ce88ec8f721e76424671e`
+The domain-activation application was `2fffb5a1556f883a014ce88ec8f721e76424671e`
 on both origins. Successful deployment
 [37417266192](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37417266192)
 installed Worker `d4800a30-8303-4180-b591-c744aef9668b` and published
@@ -214,8 +223,11 @@ The owner removed the two parking records, resolving
 [#350](https://github.com/vasilyevstan/LiveTrafficStan/issues/350) without
 changing credentials or retrying denied DNS access. Earlier partial deployment
 and access-failure evidence remains in [Release Operations](Release-Operations).
-Later receipt-only commits do not change this running application SHA.
-TrackStan visible branding remains a separate planned follow-up.
+This is the historical domain receipt, not the source of the later naming
+release. TrackStan branding and primary Center are delivered under #354/#355;
+the current exact application/Worker receipt is in
+[Release Operations](Release-Operations). Later receipt-only commits do not
+redeploy the application.
 
 The accepted aircraft-flag release remains historical and rollback evidence:
 

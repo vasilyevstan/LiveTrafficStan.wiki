@@ -2,7 +2,7 @@
 
 ## Product goal
 
-LiveTrafficStan gives a quick, honest view of current air and significant
+TrackStan gives a quick, honest view of current air and significant
 marine traffic. The settled visible map defines the traffic area; optional
 search, static context, clustering, and weather add information without
 becoming new traffic providers or implying unavailable operations.
@@ -13,19 +13,21 @@ platform.
 
 ## V1.6.0 user flow
 
-1. Open at the configured Tallinn fallback.
-2. Optionally use one rounded browser location as session Home.
+1. Open at browser-derived Home when native permission and acquisition allow
+   it; otherwise retain the configured Tallinn fallback.
+2. Use **Settings -> Use location** for explicit permission or acquisition retry.
 3. Navigate by decimal coordinates or an explicitly submitted Photon place
    search.
 4. Pan, zoom, rotate, or pitch; after movement settles, the full canvas becomes
    the active traffic footprint.
 5. If the enclosing query would exceed 100 km, traffic and observations pause
    truthfully until the view becomes eligible.
-6. Use **Settings -> Center** to return to session Home.
+6. Use the always-visible **Center** button in the main dock to return to
+   session Home without another GPS request.
 7. Use the right desktop rail or mobile bottom dock for Aircraft, Ships,
    ORBITS and **More** discovery, context, recovery and provenance. The
    floating card keeps traffic counts and Provider details visible.
-8. Use **Settings** for search and Center, Appearance (Auto/Light/Dark and
+8. Use **Settings** for search, Appearance (Auto/Light/Dark and
    Trails), browser location, history, preferences, sharing, reset and application state.
    Opening a task disclosure closes the other without losing typed search.
 9. Search current aircraft or vessels locally, apply vessel filters, and inspect

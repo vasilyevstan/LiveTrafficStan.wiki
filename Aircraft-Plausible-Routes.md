@@ -1,6 +1,6 @@
 # Aircraft Plausible Routes
 
-LiveTrafficStan can show optional callsign-based route context for one selected
+TrackStan can show optional callsign-based route context for one selected
 live aircraft. The source is ADSB.lol's projection of VRS Standing Data. The
 feature is intentionally described as **plausible**, not authoritative.
 

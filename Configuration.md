@@ -1,6 +1,6 @@
 # Configuration
 
-LiveTrafficStan's checked-in default build needs no provider key and exposes no
+TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
 ## Environment variables
@@ -79,6 +79,21 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 - Initial/Home/Center framing: 30 km.
 - Maximum eligible enclosing radius: 100 km.
 - Touch fallback: 8 CSS pixels after exact miss.
+
+### Browser location and Center
+
+The browser's native location permission is authoritative, not a stored
+application preference. Granted permission performs one rounded lookup at
+startup or after a permission change. Prompt/denied retain usable configured
+Home; **Settings -> Use location** is the explicit permission/retry action.
+Permission belongs to each origin separately.
+
+Location uses `getCurrentPosition`, never `watchPosition`, with a 20-second
+timeout, five-minute maximum cached-position age and three-decimal rounding.
+Acquisition failures are distinct from permission denial. Later manual
+navigation wins over a pending result, which may still update Home silently.
+The primary **Center** button returns to Home without another acquisition.
+Neither Home nor search coordinates are automatically persisted.
 
 ### Aircraft
 

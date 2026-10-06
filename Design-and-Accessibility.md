@@ -13,7 +13,7 @@ The current minimal interface retains the familiar radar-inspired buttons:
 - explicit Auto, Light, and Dark controls;
 - a compact floating status card, Settings navigation, a right desktop rail,
   and the unchanged mobile bottom dock;
-- existing Aircraft, Ships, ORBITS, More and Settings buttons remain directly
+- Center, Aircraft, Ships, ORBITS, More and Settings buttons remain directly
   reachable, with secondary controls in mutually exclusive disclosures;
 - readable source attribution in every theme;
 - unmistakable LIVE, HISTORY, OFFLINE, PAUSED, and fallback-map wording.
@@ -39,8 +39,14 @@ Static points and weather never imitate live traffic markers.
 Impeccable's installed context/distill/craft-floor guidance and detector
 informed #300. Merely reducing the full-width bar in #291 did not meet the
 user's preference, so this refinement restores a small floating card while
-preserving the buttons. Navigation and its source/privacy caveats stay together
+preserving the buttons. Search and its source/privacy caveats stay together
 in Settings. No application dependency or new design framework was added.
+
+The TrackStan rename retains the neutral radar symbol and the same 280x88 px
+header. The subsequent primary Center action occupies one slot in the
+existing dock rather than adding another toolbar: 62x52.8 px on desktop and
+at least 51.8x56 px at the measured narrow widths. The mobile dock remains
+70 px high, and native keyboard/touch activation reuses session Home.
 
 ## Atlas basemap
 

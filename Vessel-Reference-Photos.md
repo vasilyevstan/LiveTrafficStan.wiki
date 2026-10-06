@@ -2,7 +2,7 @@
 
 ## Status
 
-LiveTrafficStan uses eight reviewed bundled IMO pictures first, then loads
+TrackStan uses eight reviewed bundled IMO pictures first, then loads
 licensed Open Waters / Wikimedia Commons imagery for other reported IMO/MMSI
 identities. Selection or stable fine-pointer hover starts bounded work;
 startup, camera movement and HISTORY do not. No name or sister-ship search.

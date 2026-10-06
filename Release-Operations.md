@@ -1,9 +1,69 @@
 # Release Operations
 
-## Current production and accepted domain
+## Current production: TrackStan and primary Center
+
+Both <https://trackstan.xyz> and the retained workers.dev origin serve
+application `bc7c18224c4c07b8814a4e33f4b643ff0ccceba4` /
+Worker `33866cbb-ad29-4361-af0c-ce0842e18a26`.
+Exact-main Validation `37489531400` and protected deployment
+[37489710479](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37489710479)
+passed. The Worker published at `2026-10-06T15:43:11.173Z`; full production
+smoke passed on workers.dev and separately on trackstan.xyz.
+
+Checked #356 implements #354/#355. After a real squash-history conflict,
+checked tree-neutral #358 preserved the complete accepted tree and normal
+#357 promoted it. Exact-head push/PR checks and exact-main CI passed.
+Private aircraft, photos, routes, curated/Starlink catalogs and marine
+supplementation remain enabled. DNS, both origins, credentials, atomic
+secrets-file deployment, serialization, KV/Cron/DO/VPC and data formats
+are unchanged.
+
+At `15:44:43.927Z-15:44:55.144Z`, normal Chrome 154.0.8037.98 used the
+actual **REFRESH APP** action in a retained pre-rename tab. Heading, title
+and manifest became TrackStan. Its complete Dark/metric/layer/filter/trail
+preference value was unchanged. `livetrafficstan-history` remained version 2
+and optional history settings remained absent. No historical rows were
+seeded/validated, so this is not claimed as historical-row retention proof.
+Root PWA identity/scope/start URL, controller and immutable icon paths stay
+the same; old/new shells `0bd93ec3ceafe422df41` /
+`a7c0db79c7670bd4e957` coexist through the normal two-generation handover.
+Existing OS launcher labels may refresh on their own schedule.
+
+Eight actual production layouts cover both themes at 1280x900, 390x844,
+390x568 and 315x517: 280x88 px header, unchanged 70 px mobile dock, Center
+outside menus, narrow target at least 51.8x56 px and desktop target
+62x52.8 px. Real vector tiles and rendered vessels remain with one retained
+canvas, no horizontal overflow and no runtime exception.
+Native fetch/WebSocket/clock were not replaced. The short browser window
+received two aircraft `503` responses with the new release header and showed
+truthful PARTIAL status. Both full HTTP/provider smokes passed; this does
+not claim uninterrupted aircraft availability or newly repeat prior imagery
+and orbital observations.
+
+Separate native-browser public-coordinate fixtures on the identical local
+candidate passed startup/later grants, prompt/denied fallback, rounded Home,
+no continuous recentering, keyboard and touch Center, and manual-view fencing.
+Center reuses session Home without a new acquisition. Permission belongs
+to each origin; Settings retains explicit Use location/retry. No production
+geolocation mechanism or provider/camera scheduler changed.
+
+![Released TrackStan desktop Light and primary Center](https://github.com/user-attachments/assets/c746e50e-a12a-4241-b4ce-84a5b5a66f2d)
+
+![Released TrackStan narrow Dark and unchanged-height dock](https://github.com/user-attachments/assets/ea70098d-eaf2-498e-ab33-5bb8bca30ff8)
+
+Immediate compatible fallback is the domain application
+`2fffb5a1556f883a014ce88ec8f721e76424671e` /
+`d4800a30-8303-4180-b591-c744aef9668b`. Preserve the Custom Domain, all enabled
+inputs and installed-app/saved-data identities. No optional destructive
+rollback drill was added for unchanged provider/state contracts.
+Canonical docs and the [#354 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/354)
+record the behavior and delivery; later Wiki/docs publications are not
+another application deployment.
+
+## Accepted domain activation (historical)
 
 <https://trackstan.xyz> and the retained
-<https://livetrafficstan.syntal.workers.dev> serve application
+<https://livetrafficstan.syntal.workers.dev> served application
 `2fffb5a1556f883a014ce88ec8f721e76424671e`. Exact-main Validation
 `37392198111` passed; protected deployment
 [37417266192](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37417266192)
@@ -48,7 +108,7 @@ Custom Domain; preserve it and the enabled inputs.
 Registration stays at GoDaddy. There is no `www` binding, redirect, paid
 upgrade or new Worker. Origin-local preferences, permissions, installed apps
 and private history do not migrate automatically. Visible TrackStan branding
-remains planned separately.
+was separate from domain activation and is now recorded above.
 
 ### Earlier partial deployment and resolved access blocker
 
@@ -108,7 +168,7 @@ At that release, compatible rollback was the previously verified imagery applica
 repeat rollback drill was added. This remains the actual flag-release receipt,
 not a claim that later operations commits redeployed that exact version.
 Canonical docs #343 are published and #340 is closed. The later domain
-activation under #334 is recorded above; branding is still a separate plan.
+activation under #334 and later naming/Center release are recorded above.
 
 ## Identity photos and orbital context predecessor (#332/#333)
 

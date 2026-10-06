@@ -2,6 +2,14 @@
 
 ## Key decisions
 
+### Public branding preserves compatibility
+
+TrackStan is the public wordmark, browser title and install name.
+`LiveTrafficStan` remains the repository/Worker and compatibility namespace.
+Retain root manifest identity, immutable icon URLs/bytes, provider headers,
+storage/history/cache keys and the neutral radar artwork; a global rename
+would create an unnecessary migration or new installed application.
+
 ### Static-first, application-owned models
 
 React and domain code own serializable state; adapters own raw provider
@@ -37,8 +45,8 @@ ordinary updates and style rehydration.
 
 ### Controls are compact task-based disclosures
 
-The 280x88 px floating card keeps provider status visible. Center, search,
-results and privacy copy remain together inside Settings. Familiar
+The 280x88 px floating card keeps provider status visible. Search,
+results and privacy copy remain together inside Settings. Center,
 Aircraft, Ships, ORBITS, More and Settings buttons sit in a right desktop
 rail or the unchanged mobile bottom dock. Desktop panels open inward and
 details occupy the opposite side. Only one native task disclosure opens at
@@ -46,6 +54,10 @@ a time. Appearance groups Auto/Light/Dark and Trails inside settings rather
 than occupying a permanent mobile row. Search remains mounted, HISTORY stays
 outside both disclosures, and one urgent recovery action may be promoted
 without duplication.
+
+Center was explicitly promoted out of Settings under #355. It reuses the
+existing session-Home callback and native browser permission lifecycle:
+no extra mobile toolbar height, per-click acquisition or continuous tracking.
 
 The overall redesign uses genuinely white Light and slate Dark panels,
 restrained borders/shadows, readable text, and strong focus rings rather

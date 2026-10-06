@@ -18,7 +18,31 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
-## Current imagery and context acceptance
+## TrackStan naming and primary Center acceptance
+
+The naming/Center change passed the required local gates: 1,187 tests in
+145 files, lint/typecheck, required static-data integrity and production build.
+Normal Chrome 154.0.8037.98 measured both themes at 1280x900, 390x844,
+390x568 and 315x517. The header remains 280x88 px; mobile dock height remains
+70 px, with Center at least 51.8x56 px. Center is outside menus, actual vector
+tiles remain visible, no horizontal overflow occurs and one canvas survives
+the theme/resize scenarios.
+
+Separate public-coordinate browser fixtures cover granted-at-startup,
+prompt/denied fallback, later permission grants, rounded Home, no continuous
+tracking, manual-camera intent and native keyboard/touch Center. These are
+not physical-device or actual user-location claims. Foreground the target tab
+before native keyboard input; a key sent to a hidden page is not evidence
+that its button callback failed. The configured Tallinn fallback retains its
+configured precision; three-decimal rounding applies to acquired positions.
+
+The [#354 delivery receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/354)
+and [Release Operations](Release-Operations) distinguish production rendering
+and the normal pre-rename **REFRESH APP** transition from these local fixtures.
+Retained preference values/database identity do not prove historical-row
+retention when the baseline contains no saved rows.
+
+## Preceding imagery and context acceptance
 
 #332/#333 passed all required gates: 1,128 tests in 144 files, lint/typecheck,
 static-data integrity, build and Worker dry-run. `npm run preview:worker`
