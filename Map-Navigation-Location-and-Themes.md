@@ -22,6 +22,24 @@ excessive tilt, **Resume live** exits HISTORY and fits the existing 30 km Home
 bounds through the normal navigation path. It does not clamp an unsafe view,
 create a scheduler, reconnect MQTT, or reset aircraft cadence/Retry-After.
 
+## Browser magnification is not map zoom
+
+Native page pinch can shrink the visible viewport and pan its left/top
+offsets without resizing the layout viewport or map. The floating interface
+and native credits follow all four measurements and use the visible size
+for responsive layout. Text stays enlarged; full-canvas traffic eligibility
+is unchanged.
+
+Closed compact header/dock surfaces ignore page-pinch/Ctrl-wheel to reduce
+accidental magnification. Intentional Ctrl-wheel there is indistinguishable
+and is ignored too. Browser keyboard/menu zoom, magnification in open
+information/settings panels, ordinary scrolling and normal map gestures
+remain available.
+
+If an older shell leaves controls offscreen, use Cmd+0 on macOS or Ctrl+0
+on Windows/Linux, then **Refresh app**. Do not clear preferences, permissions
+or private history. Reload alone can retain the browser's magnification.
+
 ## Home, coordinates, and named search
 
 Session Home begins at configured Tallinn unless one rounded browser-location
@@ -58,7 +76,7 @@ explicitly submitted place query:
 
 ## Auto, Light, and Dark
 
-Open **View & settings → More → Appearance** for Auto/Light/Dark and Trails.
+Open **Settings -> Appearance** for Auto/Light/Dark and Trails.
 Light uses white panels and Dark uses slate panels, with readable text,
 consistent borders/cards, and solid three-pixel keyboard focus rings.
 

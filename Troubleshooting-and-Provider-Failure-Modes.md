@@ -1,5 +1,22 @@
 # Troubleshooting and Provider Failure Modes
 
+## Controls disappeared during browser magnification
+
+First use the browser's reset zoom: Cmd+0 on macOS or Ctrl+0 on Windows/Linux.
+This preserves preferences, permissions and private history. Activate a
+waiting **Refresh app** update rather than clearing site data. Reload can
+retain native page magnification and its offsets.
+
+The repaired interface follows `visualViewport` width, height, offsetLeft and
+offsetTop. Header, dock, panels and native credits must fit that rectangle
+without counter-scaling text or resizing the map canvas. Height-only CSS or a
+window-resize-only check does not cover page pinch.
+
+Compact closed header/dock surfaces deliberately ignore page-pinch/Ctrl-wheel,
+including intentional Ctrl-wheel on those surfaces. Use browser keyboard/menu
+zoom or an open readable panel for page magnification. Ordinary scrolling and
+map gestures remain available.
+
 ## Map does not initialize
 
 The application catches synchronous MapLibre construction failure and keeps

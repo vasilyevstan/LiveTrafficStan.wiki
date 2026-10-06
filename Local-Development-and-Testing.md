@@ -18,6 +18,37 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
+## Native browser magnification acceptance (#359)
+
+The controls repair passed required local gates, including 1,206 tests in
+146 files. Normal Chrome 155 covered both themes at 1280x900, 390x844,
+390x568 and 315x517, then native page pinch, offset panning, reload, keyboard/
+touch Center and panel scrolling. The 2x page view was approximately
+640x450 over an unchanged 1280x900 canvas; left/top offsets included
+500/139 px. Closed-control pinch stayed at scale 1, open-panel pinch remained
+available, and normal map pinch changed only map zoom. Supplemental acceptance
+verified actual keyboard Home restoration and a natively selected real-vessel
+inspector with Settings open, including native inspector scrolling.
+
+These are normal-browser/native-input and emulated-size checks, not claims
+about every browser or physical phone. Local photo-route 404s remain explicit
+unavailable states; Vite-only layout acceptance is not production photo proof.
+The [#359 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/359)
+and [Release Operations](Release-Operations) record actual deployment and the
+same-installation **Refresh app** result separately, including the reopened
+tab qualification.
+
+For Chrome CDP input, subtract visual offsets from layout rectangles; do not
+multiply by page scale. Wait for applied viewport variables/layout and verify
+the trusted event's actual target. Return plain values, not DOM nodes or a
+MapLibre instance, through `Runtime.evaluate`. Retain failed harness attempts
+separately rather than relabeling them application faults or accepted runs.
+Use an owned idle tab for genuine visibility/pause transitions, rather than
+artificially freezing a retained installation tab. The frozen production
+predecessor stayed hidden; a visible reopened tab preserved the installation
+and completed the real waiting-worker action. Do not fake visibility or
+claim that the original tab successfully updated.
+
 ## TrackStan naming and primary Center acceptance
 
 The naming/Center change passed the required local gates: 1,187 tests in

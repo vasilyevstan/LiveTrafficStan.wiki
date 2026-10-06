@@ -21,6 +21,13 @@ namespaces, immutable icon paths and root installed-app identity remain.
 Existing tabs use the ordinary **REFRESH APP** action; launcher-label updates
 remain browser/OS-controlled.
 
+Browser page magnification now keeps the header, dock, panels and credits
+inside the visible viewport without shrinking enlarged text or changing the
+map canvas. Compact closed controls ignore accidental page-pinch/Ctrl-wheel;
+browser keyboard/menu zoom, open-panel magnification and map gestures remain
+available. [Navigation and zoom](Map-Navigation-Location-and-Themes) explains
+the distinction and the nondestructive reset-zoom recovery.
+
 ![Released TrackStan Light interface with Center in the main map dock](https://github.com/user-attachments/assets/c746e50e-a12a-4241-b4ce-84a5b5a66f2d)
 
 ## What V1.6.0 provides

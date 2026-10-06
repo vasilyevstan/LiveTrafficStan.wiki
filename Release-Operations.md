@@ -1,8 +1,77 @@
 # Release Operations
 
-## Current production: TrackStan and primary Center
+## Current production: browser zoom controls (#359)
 
 Both <https://trackstan.xyz> and the retained workers.dev origin serve
+application `bff3a17b03b4ca651c9edb7c1c316e974351b725` /
+Worker `d7c9ea18-2a5b-4015-a7fa-d48a98d8517c`.
+Exact-main Validation
+[37535689006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37535689006)
+and deployment
+[37535938937](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37535938937)
+passed. Wrangler reported the installed Worker version around
+`2026-10-06T21:45:13Z`; this is deployment-log time, not an independently
+queried exact publication timestamp. Full exact-release smoke passed in the
+workflow on workers.dev and separately on trackstan.xyz.
+
+Checked #360 supplied the repair. Checked, zero-content #362 resolved an
+actual squash-ancestry conflict before normal release #361. The accepted
+implementation `eaffa5ff6bb8764035055c65fd8ad74474d03c94`, promotion head
+`bea56bc1afed96277a6b345867edd83d7ec971bd` and running main have the identical
+complete tree `f08e389a884cfbac7e68baf0591796fe42f3cacf`.
+Required local gates included 1,206 tests in 146 files; exact-head promotion
+checks and exact-main CI passed. No ruleset or technical safeguard changed.
+
+The visible viewport now anchors header, dock, panels and native credits,
+including native magnification offsets, while the full map canvas and
+enlarged text remain unchanged. Only compact closed header/dock surfaces
+ignore page-pinch/Ctrl-wheel; intentional Ctrl-wheel there is also ignored.
+Open panels, browser keyboard/menu zoom, ordinary scrolling and map gestures
+remain usable.
+
+Normal Chrome 155.0.8059.39 production acceptance at
+`21:58:52.479Z-21:59:24.911Z` covered eight Light/Dark layouts, twenty native
+zoom/offset states and twenty-four recorded trusted-pointer targets. It
+exercised magnified reload, native panel scrolling, actual keyboard/touch
+Center restoration and a selected real KERDA inspector with Settings open.
+One canvas and real vector rendering remained, with no runtime exception.
+These are desktop-browser/native-input and emulated-size checks, not proof
+for every browser or physical phone.
+
+The original artificially frozen test tab remained hidden, so its attempted
+update is retained as a harness failure. A genuinely visible tab reopened in
+the same profile already received current HTML through ordinary navigation.
+In that tab, the real **REFRESH APP** action activated the genuine waiting
+service worker and reloaded the document; the resulting worker was activated,
+with no waiting worker and a controller. Both sides already used
+`index-2mBQ3GGV.js`, so this is not claimed as an old-to-new script transition
+inside the original tab. The baseline preference value, optional-history
+setting, root scope/controller and `livetrafficstan-history` version 2 were
+preserved. Historical rows were not seeded or validated. Shells
+`6920937cff508c7ba3d6` and `a7c0db79c7670bd4e957` coexist normally.
+
+Native fetch, WebSocket and clock were not replaced. Aircraft responses
+included `200` and `503`, with truthful PARTIAL operation; uninterrupted
+provider availability is not claimed. Production vessel-photo metadata
+returned `200`, but this controls release does not repeat the earlier
+photo-coverage acceptance.
+
+All existing private-aircraft, photo, route, curated/Starlink and marine
+supplement inputs remain enabled. DNS, bindings, credentials, atomic relay
+secret handling, provider cadence/connections, Home, history and install
+identity are unchanged. The immediate compatible fallback is
+`bc7c18224c4c07b8814a4e33f4b643ff0ccceba4` /
+`33866cbb-ad29-4361-af0c-ce0842e18a26`; rollback also restores the old zoom
+defect. No extra rollback drill or data clearing was performed.
+
+Canonical documentation is in the running source; the
+[#359 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/359)
+records the delivery. Wiki publication is not another application deployment.
+Smooth globe #163 remains the next separate workstream, followed by #46.
+
+## Accepted TrackStan and primary Center release (historical)
+
+Both <https://trackstan.xyz> and the retained workers.dev origin served
 application `bc7c18224c4c07b8814a4e33f4b643ff0ccceba4` /
 Worker `33866cbb-ad29-4361-af0c-ce0842e18a26`.
 Exact-main Validation `37489531400` and protected deployment

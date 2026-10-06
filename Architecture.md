@@ -47,6 +47,18 @@ providers or lose user state.
 
 ## Interface composition
 
+The existing shell viewport effect publishes visible width, height and
+left/top offsets. The interface and native MapLibre control container use
+that rectangle, with size-container queries for responsive layout and layout
+dimensions/zero offsets as the no-VisualViewport fallback. Page magnification
+does not counter-scale text, resize the map or alter provider geometry.
+
+One shell-owned native wheel policy protects only compact closed header/dock
+surfaces. It leaves ordinary/handled wheel events and noncompact targets
+alone and is removed with the existing effect. Open panels retain one scroll
+owner and permit pinch magnification; map gestures and browser keyboard/menu
+zoom are not intercepted.
+
 Photo controllers share the existing bounded lifecycle, not another traffic
 scheduler. Vessel dynamic metadata uses only `/api/vessel-photos/{number}`,
 an eight-second/128 KiB Worker boundary and a ten-second client deadline.

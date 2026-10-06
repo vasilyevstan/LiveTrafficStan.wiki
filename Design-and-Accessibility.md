@@ -67,6 +67,12 @@ guidance and its detector were used directly, without adding a framework.
 
 ## Responsive behavior
 
+Responsive measurements use the visible viewport, including page-pinch pan
+offsets, rather than only the layout viewport. Header, dock, panels and native
+credits stay anchored to it while the canvas and enlarged text retain their
+normal scale. Compact gesture protection is limited to closed header/dock
+surfaces; open readable panels and browser keyboard/menu zoom remain usable.
+
 The card is 280x88 px at wide, intermediate and mobile sizes, with 16 px
 desktop and 12 px mobile insets. Desktop has a 76 px right rail starting at
 y=16, inward-opening panels and an opposite left inspector. Mobile keeps its
