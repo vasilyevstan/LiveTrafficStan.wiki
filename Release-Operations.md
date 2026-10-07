@@ -1,6 +1,52 @@
 # Release Operations
 
-## Current production: sampled zoom-out context (#370)
+## Current production: reviewed satellite context (#369)
+
+Both <https://trackstan.xyz> and the retained workers.dev origin pass full
+strict-SHA smoke at application `e29c7d590579c7ab8a1a62426596ee2fd536e574`,
+Worker `04aaae4b-0f43-469c-9b47-69d6008c8550`. Exact-main
+[Validation 37691865721](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37691865721)
+passed. Implementation [#374](https://github.com/vasilyevstan/LiveTrafficStan/pull/374),
+required tree-neutral ancestry [#376](https://github.com/vasilyevstan/LiveTrafficStan/pull/376)
+and normal promotion [#375](https://github.com/vasilyevstan/LiveTrafficStan/pull/375)
+preserve complete accepted tree `e306d5347c33ef59c66a8035634607d503db67c1`.
+
+[Deployment 37691998924](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37691998924)
+published that Worker at `2026-10-07T21:49:32.829Z` (log time).
+**The Action remains failed:** immediate smoke rejected an aircraft release
+header mismatch. A later unchanged full strict smoke passed on workers.dev
+and then trackstan.xyz. No assertion was relaxed, no code was changed and no
+duplicate deployment was made. Preserve both the initial failure and the
+successful public rechecks; do not call the failed workflow green.
+
+The isolated production Chrome 155 predecessor was recorded at 21:40:11 UTC.
+Native **REFRESH APP** activated the waiting update during
+21:51:17-21:51:42 UTC, from `/assets/index-B2IqXefs.js` to
+`/assets/index-2GZGIX9_.js`, shell `1046a50eaa43ca105549`.
+Preferences, private-history settings, database identity and root install
+scope/controller were retained.
+
+No production provider fixtures or URL blocking were used. Eight general
+layouts and eight selected-context Light/Dark layouts retained one canvas.
+Real COSMOS 1953 catalog selection, pinned Wikidata/CC0 facts, accessible
+source/reference links, native touch reselection, the existing More focus
+fallback and actual community hover passed. Hubble still decoded its exact
+reviewed image; an unreviewed rocket body and COSMOS did not borrow it.
+There were zero startup catalog calls, one opted-in catalog call, zero
+Wikidata/N2YO/license calls, one Hubble image fetch and no runtime exceptions.
+Aircraft `200` followed by `503` remained truthful independent PARTIAL;
+uninterrupted provider availability is not claimed.
+
+![Production COSMOS 1953 community context](https://github.com/user-attachments/assets/65d2e1db-049a-4367-87e7-7e5544bfd099)
+
+All existing production feature inputs, provider routes, schedules, secret
+boundaries, origin/install identity and user state remain. Compatible rollback
+is predecessor application `14f5b2605170d0fbdb0721f6424f2dd940bb8098` /
+Worker `cf2bab71-790f-4df1-86c7-b387006f08d6`; no new rollback exercise is
+claimed. Canonical docs shipped with the application. This later Wiki commit
+does not redeploy it.
+
+## Historical predecessor: sampled zoom-out context (#370)
 
 Both <https://trackstan.xyz> and the retained workers.dev origin serve
 application `14f5b2605170d0fbdb0721f6424f2dd940bb8098` /

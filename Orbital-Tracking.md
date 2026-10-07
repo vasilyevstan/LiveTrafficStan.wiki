@@ -22,7 +22,14 @@ Issue
 [#271](https://github.com/vasilyevstan/LiveTrafficStan/issues/271)
 retains that predecessor and adds the 512-record shell-balanced representation.
 
-The current nine-record enrichment was delivered in application
+Issue [#369](https://github.com/vasilyevstan/LiveTrafficStan/issues/369) adds
+reviewed COSMOS 1953 community facts in schema-2 manifest `2026-10-07-v1`.
+Nine official descriptions and two NASA images are unchanged. Source kind,
+exact revision, CC0 and the not-verified-mission/current-operation caveat are
+visible; no metadata request or new tracking provider is introduced. The
+[release receipt](Release-Operations) identifies the current application.
+
+The earlier nine-record enrichment was delivered in application
 [`de9d8603`](https://github.com/vasilyevstan/LiveTrafficStan/commit/de9d8603bebe1797a1b57cd0b9f99fe343858f8b),
 deployed by protected run
 [37355581014](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37355581014)
@@ -32,7 +39,7 @@ restoration passed, with the first immediate rollback SHA-check failure
 preserved in the [release receipt](Release-Operations). That page identifies
 the latest running application; the subsequent aircraft-flag release leaves
 these enrichment, catalog and propagation contracts unchanged.
-Manifest `2026-10-05-v1` now supplies nine exact descriptions and the two
+Manifest `2026-10-05-v1` supplied nine exact descriptions and the two
 retained NASA pictures, plus separate Starlink service context. Actual
 production Terra, Hubble, unreviewed ATLAS CENTAUR 2 and Starlink cards were
 verified without fixtures. Acquisition, propagation and catalog contracts
@@ -372,7 +379,7 @@ airports, and ports follow. No DOM markers or second canvas are created.
 
 ## Reviewed purpose and image context
 
-Manifest `2026-10-05-v1` retains these two reviewed photographs:
+Manifest `2026-10-07-v1` retains these two reviewed photographs:
 
 | NORAD ID | Required current identity | Purpose | Image |
 | --- | --- | --- | --- |
@@ -385,6 +392,22 @@ ACS3 (`59588`). Their official NASA/JAXA source pages, retrieval dates and
 HTML digests are pinned in the manifest. Starlink details separately explain
 general internet service from its official site, with an explicit
 not-individual-purpose/not-operational-status caveat.
+
+COSMOS 1953 (`19210`, `1988-050A`, `PAY`) has separate **Community context**.
+Wikidata revision `1609633724` records a 1988-06-14 launch, Tselina-D class
+and Tsyklon-3 launch vehicle. The source has no English individual description;
+the app summarizes structured historical facts without inventing mission or
+current operational status. Its source/revision, CC0, retrieval/review dates
+and exact identity remain visible in details. Nearby rows and actual map hover
+keep the community label. Its image is unavailable, not substituted.
+The [canonical source review](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-enrichment-source-evaluation.md)
+pins the primary and related-label JSON digests.
+
+All selected objects offer an explicit N2YO reference. The app neither copies
+N2YO's website paragraphs nor calls its API; its documented API lacks those
+descriptions. Wikidata, license and N2YO pages load only when a user follows
+a normal link. This reviewed snapshot is capped at 16 records, not an
+automatic all-satellite metadata importer.
 
 Matching requires exact current NORAD ID, name, international designator, and
 SATCAT type, then remains fenced by feature ID, snapshot digest, manifest

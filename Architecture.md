@@ -251,7 +251,8 @@ permits, and the historical/not-live limitation. Dynamic images instead load
 directly from validated Commons origins with their own artist/file/license.
 
 Orbital purpose and imagery use another isolated application-owned projection.
-Manifest `2026-10-05-v1` contains nine exact descriptions and the two retained
+Manifest `2026-10-07-v1` contains nine official descriptions, exact COSMOS 1953
+community metadata and the two retained
 Hubble/ISS photographs. Separately labeled Starlink service context is not
 an individual mission or operational-status claim. A curated result requires
 exact current NORAD ID, object name, international
@@ -259,6 +260,12 @@ designator, and SATCAT type, then remains tagged by feature ID, catalog digest,
 manifest version, and selection revision. Purpose is compiled text supported
 by the cited NASA/JAXA mission page; it cannot affect orbital propagation,
 crossings, catalog state, provider health, traffic, history, or camera state.
+
+Schema 2 explicitly distinguishes `mission-purpose` from `community-metadata`.
+The latter requires a pinned Wikidata revision/CC0 and appears as Community
+context in details, nearby rows and hover. The 16-record bound, identity
+fence and provider/model isolation are unchanged. An N2YO reference is a
+passive external link, not an embed or metadata request.
 
 An orbital image request starts only when exact selected details need the
 reviewed immutable same-origin path. One session-scoped loader omits

@@ -6,12 +6,22 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+[#369](https://github.com/vasilyevstan/LiveTrafficStan/issues/369) adds the
+approved first reviewed open-data context: exact COSMOS 1953 launch/class/
+vehicle facts from revision-pinned Wikidata CC0, clearly separated from the
+nine retained official mission descriptions. Details, nearby rows and hover
+preserve the community label; N2YO is an explicit external reference only.
+Implementation #374 and promotion #375, with required zero-content ancestry
+#376, retain all orbital/provider contracts. This is not a bulk all-satellite
+import. [Release Operations](Release-Operations) records the actual application
+and public browser evidence. The requested open-Issue review follows delivery.
+
 [#370](https://github.com/vasilyevstan/LiveTrafficStan/issues/370) delivers the
 requested smoother zoom-out hand-off through implementation #371 and normal
 release #372, with required tree-neutral ancestry #373. A bounded, fading
 last-local sample preserves a few actual aircraft/ships while wider live
 queries remain paused. It is read-only context, not global coverage or
-automatic ORBITS enablement. The running application is
+automatic ORBITS enablement. It shipped in application
 `14f5b2605170d0fbdb0721f6424f2dd940bb8098`; [Release Operations](Release-Operations)
 records both-origin smoke, actual installed-app update, real-provider rendered
 counts, compact/native input, compatible rollback and the separate

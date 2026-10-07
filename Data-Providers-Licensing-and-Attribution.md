@@ -16,7 +16,7 @@ data retain their own terms and attribution.
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled curated snapshot plus a separate bounded Starlink sample; visible CelesTrak attribution; positions modeled locally with SGP4 |
-| Orbital purpose and images | NASA/JAXA mission pages and NASA Image and Video Library | Nine exact-NORAD descriptions and two immutable photographs; source/review dates and rights remain explicit |
+| Orbital context and images | NASA/JAXA mission pages, NASA images, Wikidata CC0 | Nine official descriptions, one separate community record and two photographs; source/revision/review dates and rights remain explicit |
 | Starlink service context | Official Starlink site | Separately labeled general internet-service description, not an individual mission/status inference |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
@@ -313,9 +313,9 @@ The five source groups define bounded catalog membership, not purpose or
 operational status. Broader purpose/image expansion remains a separate
 exact-identity reviewed workstream.
 
-## Selected orbital purpose and images: reviewed NASA/JAXA context
+## Selected orbital context: official sources and Wikidata
 
-Manifest `2026-10-05-v1` covers nine exact descriptions. The two retained
+Manifest `2026-10-07-v1` retains nine official descriptions. The two retained
 photographs match:
 
 - Hubble, NORAD `20580`, current identity `HST` / `1990-037B` / `PAY`;
@@ -325,6 +325,21 @@ photographs match:
 Description-only records add Terra, Aqua, Midori II, ALOS-2, Hitomi, XRISM and
 ACS3 from pinned official NASA/JAXA pages. Starlink's separately sourced
 general service context is not an individual mission/status inference.
+
+The additional COSMOS 1953 / NORAD `19210` record uses
+[Wikidata revision 1609633724](https://www.wikidata.org/w/index.php?title=Q12753536&oldid=1609633724)
+under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Both NORAD and COSPAR match. Its launch date, Tselina-D class and Tsyklon-3
+vehicle are community-maintained historical facts, not a verified individual
+mission or current operational status. There is no English individual
+description or reviewed photograph. Related entity labels and source digests
+are recorded in the canonical source review and versioned rights notice.
+CC0 does not apply to Wikipedia prose, linked photographs or N2YO paragraphs.
+
+N2YO's documented API does not expose the website descriptions; no API key or
+scrape is introduced. Details have an explicit external reference only.
+Wikidata/N2YO are not contacted by startup, selection or hover. The bounded
+reviewed snapshot is not automatic complete satellite-description coverage.
 
 The original two purpose summaries paraphrase NASA Science's **About Hubble**
 and NASA's **Space Station Research and Technology** pages. The photographs

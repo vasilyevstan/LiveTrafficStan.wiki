@@ -64,11 +64,14 @@ scheduler. The STARLINK preference remains default-off and effective only
 while parent ORBITS is effective.
 
 Orbital enrichment has no environment flag, endpoint override, credential,
-Worker route, or provider scheduler. Manifest `2026-10-05-v1`, its nine
-exact descriptions, separate Starlink context and two
+Worker route, or provider scheduler. Schema-2 manifest `2026-10-07-v1`, its nine
+official descriptions, one revision-pinned Wikidata CC0 community record,
+separate Starlink context and two
 immutable same-origin image paths are compiled application inputs. Selection
 uses the orbital five-second timeout, and the manifest supplies the exact
 media type, byte count, dimensions, and SHA-256 required before Blob display.
+The reviewed-record cap remains 16. No build or browser request is needed for
+the compiled context; future source review deliberately publishes a new version.
 
 ## Checked-in operational defaults
 

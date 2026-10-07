@@ -407,6 +407,10 @@ photograph, exact source, credit, usage policy, and no-endorsement caveat.
 Matching requires the current name, international designator, and SATCAT type
 as well as NORAD ID. Terra, Aqua, Midori II, ALOS-2, Hitomi, XRISM and ACS3
 also have exact NASA/JAXA-supported descriptions, without substitute images.
+COSMOS 1953 / NORAD `19210` has separately labeled Wikidata CC0 community
+launch/class/vehicle facts with an exact revision and historical/not-current
+operation caveat. Nearby rows and hover preserve that label. Details expose
+an explicit N2YO reference without a request or embedded page.
 Unreviewed objects stay explicit; Starlink's separately sourced constellation
 context is not a verified individual mission/status. Purpose and imagery never change modeled coordinates,
 crossings, selected track, catalog freshness, provider state, or camera.

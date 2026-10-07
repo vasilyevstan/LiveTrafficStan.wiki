@@ -18,7 +18,32 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
-## Sampled zoom-out context acceptance (#370)
+## Reviewed satellite context acceptance (#369)
+
+Required local gates passed with 1,252 tests in 149 files. The real
+network-free enrichment checker rejects missing/unknown context kind,
+community metadata mislabeled as mission purpose, wrong/missing CC0,
+floating/mismatched revisions, missing evidence/digests, identity conflicts
+and the unchanged sixteen-record cap. Official context and NASA image bytes
+were compared against the accepted predecessor; only the explicit schema
+and immutable asset generation changed.
+
+Chrome 155 local production-build acceptance at
+2026-10-07 21:37:26-21:37:42 UTC used one real cached catalog response and the
+native orbital worker. Eight Light/Dark layouts at 1280x900, 390x844,
+390x568 and 315x517 retained one canvas, no horizontal overflow, reachable
+source/CC0/N2YO links, native touch close/reselection and the existing
+More focus fallback. Actual map hover displayed Community context. Offline
+text remained available. COSMOS requested no image; Hubble loaded its exact
+reviewed photograph once, and switching through an unreviewed rocket body
+and back did not leak/reload it.
+
+There were zero startup catalog requests, one opt-in cached catalog request,
+zero Wikidata/N2YO/license requests and no runtime exceptions. The
+[production receipt](Release-Operations) separately records actual deployed
+application, installed-shell update and public-origin acceptance.
+
+## Sampled zoom-out context acceptance (#370, predecessor)
 
 Required local gates passed with 1,237 tests in 148 files. Deterministic
 regressions cover eligible-footprint/navigation gates, age and expiry,

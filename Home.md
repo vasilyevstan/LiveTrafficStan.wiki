@@ -189,7 +189,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Ports | Natural Earth | Pinned public-domain generalized projection |
 | METAR/SPECI | NOAA/NWS Aviation Weather Center | Same-origin proxy; generally U.S. public domain unless marked otherwise |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled snapshot; visible CelesTrak attribution; positions modeled locally with SGP4 |
-| Orbital purpose/images | NASA/JAXA mission pages, NASA images; separate official Starlink context | Nine exact descriptions, two reviewed photographs; explicit general-service and unavailable-image caveats |
+| Orbital context/images | NASA/JAXA mission pages, NASA images, Wikidata CC0; separate Starlink context | Nine official descriptions, one labeled community record and two photographs; exact identity, revision, source and limitations |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters | Direct browser request and unchanged provider-hosted image; enabled in production |
 | Selected-vessel photos | Reviewed Commons assets plus Open Waters / Wikimedia Commons | Eight bundled IMO matches, otherwise reported IMO/MMSI lookup; visible per-image source, artist and license |
@@ -215,7 +215,9 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production adds the sampled zoom-out hand-off #370 while retaining
+Current production adds reviewed COSMOS 1953 community context (#369) without
+a new tracking provider, metadata request or N2YO scrape. The nine official
+descriptions and two NASA images remain. It retains the sampled zoom-out hand-off #370,
 smooth globe #163 and the separate browser-zoom controls repair #359.
 A labelled, read-only last-local aircraft/ship sample fades through wider
 zooms without changing the 100 km live-query limit or enabling ORBITS.

@@ -291,14 +291,14 @@ allowances. The feature does not enable a paid fallback.
 
 ## Orbital enrichment static assets
 
-Nine exact descriptions and separate Starlink service context are compiled
-from manifest `2026-10-05-v1`; they add no Worker,
+Nine official descriptions, one Wikidata CC0 community record and separate
+Starlink service context are compiled from manifest `2026-10-07-v1`; they add no Worker,
 KV, Durable Object, Cron, provider request, or retained state. The only two
 images are immutable Static Assets:
 
-- `/orbital-enrichment/2026-10-05-v1/norad-20580.jpg` — 46,716 bytes,
+- `/orbital-enrichment/2026-10-07-v1/norad-20580.jpg` — 46,716 bytes,
   SHA-256 `adcf73f7e244cfa5f2053b4e0e61d5399278b9f1832d030f3fda618d40cee78e`;
-- `/orbital-enrichment/2026-10-05-v1/norad-25544.jpg` — 48,741 bytes,
+- `/orbital-enrichment/2026-10-07-v1/norad-25544.jpg` — 48,741 bytes,
   SHA-256 `19b0fc48542f8c543f01a85aced18aadb2bbc162ac8144741d22dd066a2a40f6`.
 
 The preceding immutable paths remain intact. Both byte-identical images stay

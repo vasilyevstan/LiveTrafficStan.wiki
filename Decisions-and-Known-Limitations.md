@@ -264,12 +264,19 @@ Neither path enters the PWA shell or history.
 
 ### Orbital purpose and images use exact current catalog identity
 
-The current orbital manifest has nine exact descriptions and retains the
+The current orbital manifest has nine official descriptions, one separately
+labeled COSMOS 1953 community record, and retains the
 Hubble/ISS photographs. Current NORAD ID, CelesTrak name,
 international designator, and SATCAT type must all match the reviewed record.
 Purpose is paraphrased only from the cited authoritative NASA/JAXA source.
 The app never infers mission, operator, stage purpose, or imagery from a name,
 orbit, launch family, catalog group, or neighboring record.
+
+Community context uses reviewed Wikidata CC0 structured facts with a pinned
+revision and exact NORAD/COSPAR corroboration. It never becomes an official
+individual mission or current operational claim. No English description or
+photo is invented where the source lacks it. This is a bounded static snapshot,
+not per-selection scraping or a new tracking feed. N2YO is a passive reference.
 
 The two NASA photographs are immutable same-origin byte copies with exact
 source, policy, dimensions, bytes, hashes, credit, and no-endorsement context.

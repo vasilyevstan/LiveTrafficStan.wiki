@@ -612,7 +612,7 @@ views; neither observation promises a minimum count at every place/time.
 
 ## Orbital purpose or image is unavailable
 
-Purpose and real imagery remain source-bounded. Manifest `2026-10-05-v1`
+Purpose and real imagery remain source-bounded. Manifest `2026-10-07-v1`
 retains photographs only for:
 
 - NORAD `20580` when the current identity is exactly
@@ -624,13 +624,20 @@ Terra, Aqua, Midori II, ALOS-2, Hitomi, XRISM and ACS3 have exact descriptions
 without substitute images. Starlink service context is separately labeled,
 not a verified individual mission or operational-status claim.
 
+COSMOS 1953 / NORAD `19210` additionally has **Community context** with
+revision-pinned Wikidata CC0 historical launch/class/vehicle facts. Missing
+official English mission text and image are intentional. The separate
+community label and no-current-operation caveat must remain in details,
+nearby rows and hover. Text is compiled and remains usable offline; N2YO is
+only an explicit external link, not a missing-key or runtime-API dependency.
+
 Every rocket body, debris record, and other unreviewed payload must show the
 explicit unavailable fallback. Do not infer purpose from the object name,
 orbit, owner, launch family, or associated payload, and do not add a generic
 spacecraft image.
 
 For an expected Hubble or ISS image, inspect the exact immutable path under
-`/orbital-enrichment/2026-10-05-v1/`. It must return `200 image/jpeg` with
+`/orbital-enrichment/2026-10-07-v1/`. It must return `200 image/jpeg` with
 `Cache-Control: public, max-age=31536000, immutable`, the manifest byte count,
 and the manifest SHA-256. The application deliberately initiates the request
 as `Fetch`, validates the complete response, and only then renders a `blob:`
