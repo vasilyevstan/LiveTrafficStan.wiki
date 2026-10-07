@@ -18,6 +18,38 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
+## Sampled zoom-out context acceptance (#370)
+
+Required local gates passed with 1,237 tests in 148 files. Deterministic
+regressions cover eligible-footprint/navigation gates, age and expiry,
+sampling limits, stable identities, spacing, wrapping/clipping, observed-only
+features, nonselection, unchanged ordinary opacity and the actual native
+fractional zoom expression.
+
+Chrome 155 rendered 48 fixture aircraft and 48 ships through the native
+controllers. Their 24 ordinary clusters became four representatives per
+kind at zoom 7.7, one per kind at 3.3 and none at 3. The initial hand-off
+recorded 99 frames with no blank traffic frame; a subsequent 129-frame window
+measured about 16.6 ms median / 20.2 ms p95. These are instrumented observations,
+not physical-device or universal performance guarantees.
+
+Auto/Flat, observed coordinates, no sample selection/trail, compact 315 x 517
+labels and native touch Center recovery passed. The final production-input
+build also checked actual rendered History/Return to Live, layer toggles,
+150 m ship filtering, Dark rehydration and native offline/online behavior.
+Observation times were unchanged across History, and a 21-second paused
+dwell added no traffic REST, WebSocket or catalog work. Initial wide startup
+made zero traffic or catalog requests.
+
+Wait boundedly for actual native source **and rendered** state: a committed
+React prop or completed `getData()` is not proof that the worker/rendered
+frame has caught up. Failed fixture/observer attempts are not product defects
+or accepted evidence. A real cached orbital-catalog read exercised unchanged
+worker behavior locally, but fixture screenshots are not receiver coverage.
+See [canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#zoom-out-local-sample-regression-370),
+[#371](https://github.com/vasilyevstan/LiveTrafficStan/pull/371) and the separate
+[real-production receipt](Release-Operations).
+
 ## Smooth globe acceptance (#163)
 
 The production-input candidate passed the required local gates with 1,219

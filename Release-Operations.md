@@ -1,8 +1,108 @@
 # Release Operations
 
-## Current production: smooth automatic globe (#163)
+## Current production: sampled zoom-out context (#370)
 
 Both <https://trackstan.xyz> and the retained workers.dev origin serve
+application `14f5b2605170d0fbdb0721f6424f2dd940bb8098` /
+Worker `cf2bab71-790f-4df1-86c7-b387006f08d6`.
+[Exact-main Validation 37658197707](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37658197707)
+and [serialized deployment 37658364483](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37658364483)
+passed. Wrangler reported that version at `2026-10-07T17:21:50.015Z`
+(deployment-log time). Full exact-release smoke passed on workers.dev in the
+workflow and separately on trackstan.xyz.
+
+Implementation [#371](https://github.com/vasilyevstan/LiveTrafficStan/pull/371)
+accepted source `37446ef4e36c92c7214999c9ccc4fd2bc90aa5d2`.
+The initial promotion had an actual three-file `CONFLICTING`/`DIRTY` state.
+Required zero-content [#373](https://github.com/vasilyevstan/LiveTrafficStan/pull/373)
+used the established narrow merge-method exception only after exact CI,
+unchanged references, current-main ancestry, zero tree difference and resolved
+review-thread checks. No protection was disabled or source review repeated.
+Normal application promotion
+[#372](https://github.com/vasilyevstan/LiveTrafficStan/pull/372) then passed.
+
+Final dev `40660fd6e3e1a707773b357f4c88f7b79eb80e15`, implementation and main
+share complete tree `d2fc2d3ba04c48ec153bb253b98e14555576f216`.
+Feature CI `37656771345`, initial dev `37657286775`, ancestry `37657776295`,
+final dev `37658010767` and promotion `37658018660` passed before exact-main
+validation. Canonical docs are included in that application source; this
+later Wiki publication does not redeploy it.
+
+The accepted bundle is `/assets/index-B2IqXefs.js`, unchanged
+`/assets/index-B1F3hO29.css`, and shell `ca4c967cf53711f78a35`
+(11 URLs / 3,482,244 bytes). Required local gates passed with 1,237 tests in
+148 files. [Local Development and Testing](Local-Development-and-Testing)
+keeps the synthetic fixture/frame evidence separate from production below.
+
+### Actual installed-app and real-provider hand-off
+
+A clean Chrome 155 predecessor installation was recorded at
+`2026-10-07T17:04:45.013Z`. Native **REFRESH APP** activated a genuinely waiting
+update in that same tab during `17:22:57.791Z-17:23:49.286Z`:
+
+```text
+before: /assets/index-D2f4i2LA.js
+after:  /assets/index-B2IqXefs.js
+```
+
+Preferences were byte-identical immediately after update, including Dark,
+Auto globe, layers, ship filters, disabled clustering and trail settings.
+History settings remained absent; `livetrafficstan-history` stayed version 2,
+and root scope/controller/manifest identity remained. No historical rows were
+seeded or claimed verified. Both predecessor/current shell caches remained.
+
+Eight Light/Dark production layouts at 1280x900, 390x844, 390x568 and 315x517
+kept real vector features, one canvas, reachable Center and no horizontal
+overflow. The changed behavior then passed without fixture routing, provider
+blocking or fetch/WebSocket/clock replacement:
+
+- The eligible local view rendered four real aircraft and 32 ships.
+- At zoom 7.7 the context source sampled two aircraft and five ships at
+  unchanged observed coordinates. The settled Light-style render confirmed
+  those same counts; the regional screenshot also shows the bounded sample.
+- At zoom 5.6, the settled narrow view retained one aircraft and one ship
+  after the 21-second paused dwell. The visible compact label says last-local
+  sample and not wider live coverage.
+- A trusted sample click opened no selection/details. Samples had no
+  interpolation or trail. At zoom 3 both source and rendered traffic were zero.
+- Native touch Center restored eligible traffic: four aircraft and 45 ships
+  in that later window, the saved clustering/interpolation behavior and the
+  same canvas. These time-qualified counts are not coverage guarantees.
+- The paused dwell added no aircraft, marine REST, WebSocket or catalog
+  request. ORBITS stayed off with zero catalog requests. No browser exception
+  occurred.
+
+An immediate source read can precede MapLibre's worker/render commit; the
+receipt preserves those intermediate counts and uses settled rendering,
+not source membership alone, for visible-marker claims.
+
+![Actual production regional last-local sample](https://github.com/user-attachments/assets/95632d6a-689f-400b-84f8-796dfd1ece1b)
+
+![Actual 315 x 517 production hand-off with reachable Center](https://github.com/user-attachments/assets/8f0670b0-aa07-4c4c-b050-42dff8a3b9dc)
+
+The initial browser window received two aircraft `503` responses followed by
+`200` recovery through the existing lifecycle, all carrying the exact new
+release header. Uninterrupted provider availability, worldwide coverage and
+physical iOS/Android acceptance are not claimed.
+
+### Preserved inputs and compatible rollback
+
+Private OCI aircraft delivery, aircraft photos, plausible routes, curated
+orbits, Starlink and marine supplementation remain enabled. No provider,
+backend, credential, data format, stored preference or private-history schema
+changes. Both origins and atomic secret delivery remain.
+
+The compatible predecessor is application
+`c925546dc1d722658e4a80a3052dddd1d03ab824` /
+Worker `66c72f1d-cb58-497d-87d4-8b3a8c9145bc`. Restoring it with the preserved
+inputs returns to the prior hide-all wide-view display without clearing user
+state or expanding queries. A new rollback exercise is not claimed.
+[#370](https://github.com/vasilyevstan/LiveTrafficStan/issues/370) carries the
+final publication receipt. The globe/control receipts below remain historical.
+
+## Historical production: smooth automatic globe (#163)
+
+At this earlier release, both production origins served
 application `c925546dc1d722658e4a80a3052dddd1d03ab824` /
 Worker `66c72f1d-cb58-497d-87d4-8b3a8c9145bc`. Exact-main Validation
 [37549709206](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37549709206)

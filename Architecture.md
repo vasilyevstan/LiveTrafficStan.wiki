@@ -100,6 +100,23 @@ existing map, provider and worker lifecycles.
 10. Apply local vessel filters and optional separate clustering.
 11. Publish one aircraft and one vessel GeoJSON source.
 
+The #370 zoom-out hand-off is a deliberate display-only exception to the
+former hide-all wide-view rule. App keeps only the last eligible footprint,
+zoom and navigation revision; recent normalized observations remain owned by
+the existing providers. There is no second observation cache or acquisition
+lifecycle. `trafficZoomContext.ts` filters the old footprint and age, then
+samples actual positions deterministically through the existing projection/
+render path: at most twelve per kind, with 64 CSS px separation.
+
+The render-only `zoomContext` property drives native zoom paint and disables
+selection/interpolation. Context temporarily disables source clustering
+without changing the saved preference. Existing sources, diff updates,
+settled movement/resize, style rehydration and one MapLibre instance remain.
+Live queries, counts/search, details, metadata/photos, trails and history
+never consume the sample. Navigation invalidates it; HISTORY/offline hide
+it without refreshing timestamps. The two-minute-or-shorter expiry and
+zoom-7-to-3 fade are centralized in `src/config/appConfig.ts`.
+
 Incremental source updates retain stable application IDs, add or replace
 current properties, and remove only keys absent from the next feature.
 Selection-driven updates therefore preserve marker artwork, heading, scale,

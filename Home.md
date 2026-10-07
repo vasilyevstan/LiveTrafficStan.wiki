@@ -215,8 +215,11 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production includes smooth globe #163 and the separate browser-zoom
-controls repair #359. [Release Operations](Release-Operations) records the
+Current production adds the sampled zoom-out hand-off #370 while retaining
+smooth globe #163 and the separate browser-zoom controls repair #359.
+A labelled, read-only last-local aircraft/ship sample fades through wider
+zooms without changing the 100 km live-query limit or enabling ORBITS.
+[Release Operations](Release-Operations) records the
 exact running application/Worker, real installed-app update and production
 rendering; earlier receipts below remain historical.
 

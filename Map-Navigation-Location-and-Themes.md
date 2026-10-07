@@ -9,18 +9,44 @@ The settled visible MapLibre canvas is the traffic footprint:
 - providers receive a conservative enclosing circle;
 - normalized results are filtered to the actual unwrapped viewport polygon;
 - safe views requiring at most 100 km are eligible;
-- wider or unsafe views hide traffic/trails and pause providers;
+- wider or unsafe views hide live traffic/trails and pause providers;
 - initial load and **Center** frame session Home as a 30 km local view without
   changing the provider contract.
 
 At exactly 100 km, ADSB.lol's integer transport unit requires 54 NM
-(100.008 km). Eligibility and display remain bounded to 100 km and the exact
+(100.008 km). Eligibility and live display remain bounded to 100 km and the exact
 polygon.
 
 When a retained share or local state opens in HISTORY, an over-wide camera, or
 excessive tilt, **Resume live** exits HISTORY and fits the existing 30 km Home
 bounds through the normal navigation path. It does not clamp an unsafe view,
 create a scheduler, reconnect MQTT, or reset aircraft cadence/Retry-After.
+
+## Smoother zoom-out with a last-local sample
+
+Zooming out from a recent eligible view can retain a small **Last local
+sample** while live updates remain paused. At most twelve aircraft and twelve
+ships are selected deterministically, separated by at least 64 CSS pixels
+within each kind, at their real observed positions rather than cluster
+centroids. Native opacity fades from 85% of normal freshness opacity at
+zoom 7 to zero at zoom 3. Observations expire within two minutes or their
+existing shorter provider expiry.
+
+This is read-only local context, **not wider live coverage**. It makes no
+additional request and does not enter live counts/search, selection, details,
+photos, metadata, trails or history. Existing layer preferences, ship filters,
+themes and Auto/Flat remain effective. Normal interaction and the saved
+clustering preference return on zoom-in or Center.
+
+An initial wide view has no inherited sample. Committed navigation clears its
+footprint; HISTORY and offline mode hide it. Returning from History does not
+reset observation age or turn playback records into live context. ORBITS
+remains opt-in and only draws actual modeled positions; the app does not
+invent a nearby satellite to fill an empty area.
+
+See [Release Operations](Release-Operations) and
+[#370](https://github.com/vasilyevstan/LiveTrafficStan/issues/370) for delivery
+and the distinction between fixture and real-provider evidence.
 
 ## Smooth automatic globe and Flat
 

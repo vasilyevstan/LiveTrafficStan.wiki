@@ -6,6 +6,17 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+[#370](https://github.com/vasilyevstan/LiveTrafficStan/issues/370) delivers the
+requested smoother zoom-out hand-off through implementation #371 and normal
+release #372, with required tree-neutral ancestry #373. A bounded, fading
+last-local sample preserves a few actual aircraft/ships while wider live
+queries remain paused. It is read-only context, not global coverage or
+automatic ORBITS enablement. The running application is
+`14f5b2605170d0fbdb0721f6424f2dd940bb8098`; [Release Operations](Release-Operations)
+records both-origin smoke, actual installed-app update, real-provider rendered
+counts, compact/native input, compatible rollback and the separate
+Wiki publication. Earlier accepted work below is not reopened.
+
 [#354](https://github.com/vasilyevstan/LiveTrafficStan/issues/354) completes
 the requested **TrackStan** wordmark, browser/install name and current
 documentation identity. The neutral radar artwork and compatibility

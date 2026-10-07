@@ -11,6 +11,18 @@ over-100-km footprint does. Zoom in, reduce tilt or use Center; no global live
 coverage is implied. Enabled orbital ground subpoints/tracks may remain,
 while map/crossing counts truthfully say unavailable.
 
+Zoom-out from a recent local view can leave a labelled **Last local sample**:
+at most twelve observed aircraft and twelve ships, faded between zoom 7 and
+3 and expired within two minutes or the existing shorter provider expiry.
+It is non-interactive context, not wider live reception; live counts, details
+and trails do not include it. Initial wide startup, explicit navigation,
+HISTORY and offline mode cannot display an inappropriate inherited sample.
+History return does not refresh observation age.
+
+ORBITS stays opt-in and has no artificial minimum-zoom gap to fill. Real
+modeled objects can be outside a particular local view; zooming out does not
+enable the layer or fetch its catalog automatically.
+
 Theme/fallback installation must preserve projection and valid camera
 ownership. Finite unprojected coordinates alone do not prove a safe surface,
 and a broad feature query is not rendered/back-side picking proof. Flat can
@@ -61,8 +73,9 @@ background; reconnect retries the configured style in the same canvas.
 ## Traffic disappeared after zooming out, rotation, or pitch
 
 This is often expected. If the full canvas needs more than a 100 km enclosing
-query or has unsafe projection geometry, LiveTrafficStan hides traffic/trails,
-pauses acquisition, and shows zoom/tilt guidance.
+query or has unsafe projection geometry, TrackStan hides live traffic/trails,
+pauses acquisition, and shows zoom/tilt guidance. The bounded last-local
+sample described above is a separate display-only zoom-out aid.
 
 Zoom in or reduce tilt. Do not expect clamped partial coverage.
 
