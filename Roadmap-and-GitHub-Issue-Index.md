@@ -6,6 +6,22 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Open-Issue review after #369 - 2026-10-07 UTC
+
+Only three Issues remain open. None has enough completion evidence to close:
+
+| Priority | Issue | Disposition and smallest next action |
+| --- | --- | --- |
+| Next code fix | [#297](https://github.com/vasilyevstan/LiveTrafficStan/issues/297) malformed coordinate tokens | Reproduced in current source: repeated dots/signs fall through to place search. Fix the parser and add regression/zero-Photon browser coverage while preserving valid coordinates and names. |
+| Evidence follow-up | [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) Tallinn/Gulf Class B yacht metadata | Three-source global supplementation is delivered. Only the original local Class B plus transmitted yacht type/dimension observation remains; no guaranteed vessel or coverage, and no provider/filter rewrite. |
+| External prerequisite | [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46) airport boards | Free-source research is complete. Project free subscription/key, actual no-overage limits and authenticated EETN feed/board proof remain missing; do not re-run broad provider research or ship placeholders. |
+
+The parser reproduction used the real module locally without contacting
+Photon. Secret inventory was name-only. #296's stale running-release and
+deferred-flags/context wording was corrected while retaining its actual
+unproved regional criterion. #369 is delivered and closed; no unrelated
+application feature was implemented as part of this review.
+
 [#369](https://github.com/vasilyevstan/LiveTrafficStan/issues/369) adds the
 approved first reviewed open-data context: exact COSMOS 1953 launch/class/
 vehicle facts from revision-pinned Wikidata CC0, clearly separated from the
@@ -14,7 +30,7 @@ preserve the community label; N2YO is an explicit external reference only.
 Implementation #374 and promotion #375, with required zero-content ancestry
 #376, retain all orbital/provider contracts. This is not a bulk all-satellite
 import. [Release Operations](Release-Operations) records the actual application
-and public browser evidence. The requested open-Issue review follows delivery.
+and public browser evidence. The requested open-Issue review is recorded above.
 
 [#370](https://github.com/vasilyevstan/LiveTrafficStan/issues/370) delivers the
 requested smoother zoom-out hand-off through implementation #371 and normal
