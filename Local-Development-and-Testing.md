@@ -18,6 +18,37 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
+## Smooth globe acceptance (#163)
+
+The production-input candidate passed the required local gates with 1,219
+tests in 147 files. Regressions cover projection idempotence, nonmutating
+styles, 32-point sampling, outward guards, finite limb snaps, poles, legacy
+preferences/shares, negative camera zoom and accessible controls.
+
+Normal Chrome 155 covered twelve integrated geometry states, native styles/
+fallback/startup cancellation, newer manual-camera ownership, actual front/
+back picking, keyboard/touch Settings, reset and reduced motion. A moving-only
+window recorded 108 frames / 42 intermediate projection states, median
+16.6 ms, p95 18.5 ms and maximum 19 ms; these are local run measurements,
+not universal performance guarantees.
+
+The dedicated worker used a bounded current public cached production catalog
+routed into the local origin through CDP, with native clocks. Traffic was
+blocked for that focused run. One worker survived projection/theme/navigation;
+hidden/off terminated it and resume/re-enable created a fenced worker without
+another catalog request. Default/off startup made zero orbital requests;
+explicit restored/shared opt-in keeps its existing behavior.
+
+The existing native location, eight Light/Dark responsive layouts and browser
+magnification regressions also passed. These local/fixture results are not
+production or physical-phone acceptance. The canonical
+[full evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#smooth-globe-acceptance-163),
+[#363 visuals](https://github.com/vasilyevstan/LiveTrafficStan/pull/363#issuecomment-6027597006)
+and [actual release receipt](Release-Operations) keep those distinctions.
+Failed observer attempts remain separate; wait boundedly for an actual native
+API response rather than assuming a completed screenshot implies network
+completion.
+
 ## Native browser magnification acceptance (#359)
 
 The controls repair passed required local gates, including 1,206 tests in

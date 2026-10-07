@@ -22,6 +22,31 @@ excessive tilt, **Resume live** exits HISTORY and fits the existing 30 km Home
 bounds through the normal navigation path. It does not clamp an unsafe view,
 create a scheduler, reconnect MQTT, or reset aircraft cadence/Retry-After.
 
+## Smooth automatic globe and Flat
+
+Map zoom drives MapLibre's native continuous projection: spherical through
+zoom 11, interpolated between 11 and 12, and flat at 12 or above. The same
+canvas, camera and provider controllers remain. There is no second renderer,
+custom animation loop, terrain/cloud layer or 3-D orbital altitude.
+
+**Settings -> Appearance -> AUTO GLOBE / FLAT** is separate from the
+Auto/Light/Dark theme. Auto globe is the default for new and older saved
+preferences; Flat remains a persistent alternative. Explicit share links
+allow `projection=auto|flat`; older links inherit the saved/default choice.
+Coordinates and Home are not saved. Native negative polar globe cameras can
+be shared; explicitly choosing Flat may apply Mercator's own constraints.
+
+Public surface round trips and pole bounds reject sky, visible limbs and
+included poles. The separate one-pixel safety guard does not enlarge the
+actual display polygon or weaken the 100 km traffic contract. Enabled orbital
+ground subpoints and tracks can remain visible while unsafe map/crossing
+counts are unavailable. A marker behind Earth is not selectable through it.
+
+Theme, custom-style and fallback changes reapply projection before native
+camera migration. Initial shared cameras wait for that initialization, but
+cannot override newer manual navigation. The release and actual browser
+evidence are in [Release Operations](Release-Operations).
+
 ## Browser magnification is not map zoom
 
 Native page pinch can shrink the visible viewport and pan its left/top
@@ -97,10 +122,11 @@ The default maps now receive atlas paint: blue water, visible forest/parks,
 warm roads and readable building/harbour footprints. This uses existing vector
 geometry and leaves marker artwork, labels/placement, attribution, controls,
 camera and provider timing intact. Wood is available from zoom 5. Custom and
-offline styles remain unchanged; deliberately sharing a stock URL between
+offline styles keep their original paint; the separate projection still
+applies. Deliberately sharing a stock URL between
 themes resets its original paint when leaving the atlas-owning theme through
 the existing generation-fenced loader. No imagery, terrain, 3D geometry or
-globe projection is added by this first pass.
+globe projection was added by that atlas pass; #163 supplies projection separately.
 
 ## Traffic visual grammar
 
@@ -363,9 +389,14 @@ the existing orbital symbol layer when the active style exposes a usable font.
 
 ![Production orbital map labels and compact counts](https://github.com/user-attachments/assets/7856dd36-aca9-4d25-981f-5d75bdfea302)
 
-The explicit whole-world share view for this release is:
+The historical pre-globe orbital release used this whole-world share link:
 
 <https://livetrafficstan.syntal.workers.dev/?release=bba0bf4f#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&orbits=1>
+
+On the current application, older links inherit the saved/default projection.
+For explicit complete Flat-world behavior, use:
+
+<https://trackstan.xyz/#v=1&lat=0&lon=0&zoom=0&bearing=0&pitch=0&projection=flat&orbits=1>
 
 Aircraft and ships still obey the unchanged 100 km traffic query limit.
 Zooming out can therefore show **Aircraft and ships paused** while orbital
@@ -379,8 +410,9 @@ fetching or rebuilding the map. Settled camera movement, resize, and ordinary
 propagation ticks retain selection; hiding ORBITS, HISTORY, committed
 navigation, expiry, or another mutually exclusive selection clears it.
 
-The optional globe remains separate. Current production uses the same single
-Mercator MapLibre instance from whole-world to street-level zoom.
+Smooth globe #163 now uses native interpolation on that same MapLibre
+instance. Flat preserves the earlier whole-world behavior; an unsafe globe
+footprint is not relabeled as a whole-world crossing query.
 
 The released 30 km fit was measured exactly on desktop and 390x568 mobile:
 initial load and Center after manual movement had zero zoom delta from

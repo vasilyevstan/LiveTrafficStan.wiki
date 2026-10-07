@@ -136,7 +136,13 @@ the distinction and the nondestructive reset-zoom recovery.
 - Selected live details and mobile playback reserve separate space. Historical
   details temporarily replace the mobile tool rail; closing restores the
   same rail/disclosure state, while playback remains reachable.
-- Versioned preferences and explicit rounded share links that never
+- Smooth automatic globe on the same map, with native interpolation to a
+  flat local view between map zoom 11 and 12. **Settings -> Appearance ->
+  AUTO GLOBE / FLAT** supplies the separate persistent/shared preference.
+  Browser magnification is not map zoom; no new toolbar control or renderer
+  is added. Unsafe limb/pole footprints pause traffic and leave orbital
+  map/crossing counts unavailable rather than inventing global coverage.
+- Versioned preferences, including projection, and explicit rounded share links that never
   automatically save Home, search text, selection, or history.
 - An installable shell that caches only versioned application files, supports
   explicit updates and two-generation handover, and truthfully distinguishes
@@ -209,7 +215,12 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production adds dynamic photos, recognizable ships, expanded orbital
+Current production includes smooth globe #163 and the separate browser-zoom
+controls repair #359. [Release Operations](Release-Operations) records the
+exact running application/Worker, real installed-app update and production
+rendering; earlier receipts below remain historical.
+
+Production also adds dynamic photos, recognizable ships, expanded orbital
 context and compact source credits while retaining Digitraffic, AISStream and
 Open Waters, normal yacht filtering and vessel country flags. Aircraft markers
 now also have small, upright registration-allocation country flags, reusing
@@ -264,7 +275,7 @@ The accepted aircraft-flag release remains historical and rollback evidence:
 - map treatment: blue water, forests/parks, warm roads and clearer harbour/
   building footprints in both themes, using the existing vector data.
   Custom/fallback styles, traffic artwork and compact controls are preserved;
-  this does not add terrain, globe mode or geometric 3D buildings;
+  that atlas pass did not add terrain, globe mode or geometric 3D buildings;
 - orbital KV/Cron: namespace `59178d55418247c4bab473b52a5dc07d`,
   schedule `17 */2 * * *`;
 - immutable schema-2 bootstrap:

@@ -1,5 +1,26 @@
 # Troubleshooting and Provider Failure Modes
 
+## Globe, Flat and wide-view pauses
+
+**Settings -> Appearance -> AUTO GLOBE / FLAT** is separate from theme.
+Map zoom drives the smooth 11-12 globe/Mercator transition; browser page
+magnification does not change projection.
+
+A globe limb, pole or unsafe surface pauses aircraft/ships just as an
+over-100-km footprint does. Zoom in, reduce tilt or use Center; no global live
+coverage is implied. Enabled orbital ground subpoints/tracks may remain,
+while map/crossing counts truthfully say unavailable.
+
+Theme/fallback installation must preserve projection and valid camera
+ownership. Finite unprojected coordinates alone do not prove a safe surface,
+and a broad feature query is not rendered/back-side picking proof. Flat can
+constrain a negative polar camera that Mercator cannot represent.
+
+Older saved preferences remain usable. Pre-globe application versions ignore
+the stored projection field but reject new projection-bearing share links;
+use a current application for those links. Do not clear site data or private
+history to change projection or recover from browser magnification.
+
 ## Controls disappeared during browser magnification
 
 First use the browser's reset zoom: Cmd+0 on macOS or Ctrl+0 on Windows/Linux.

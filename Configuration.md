@@ -72,12 +72,34 @@ media type, byte count, dimensions, and SHA-256 required before Blob display.
 
 ## Checked-in operational defaults
 
+### Projection
+
+`auto | flat` is an additive field in `livetrafficstan.preferences.v1`.
+Missing/invalid values use automatic globe. It is independent of theme;
+reset restores Auto globe without changing private-history storage.
+Explicit `projection=auto|flat` share fields override saved values for that
+view, while older fragments inherit the saved/default choice.
+
+`MAP_PROJECTION_CONFIG` in `src/config/appConfig.ts` selects native
+`{ type: 'globe' }` and owns a one-CSS-pixel outward surface guard with
+0.01 px round-trip tolerance. Native zoom 11-12 interpolation needs no
+environment variable, custom animation or provider setting. Flat uses
+Mercator throughout. The guard is not part of the actual display polygon.
+
+Shared camera validation accepts zoom -6 through 22 to accommodate native
+polar latitude adjustment (about -5.52 at latitude 85). The engine's minimum
+zoom is not changed. Projection initializes before a shared camera is replayed,
+and newer navigation/manual input cancels that replay. Choosing Flat may
+constrain a camera Mercator cannot represent.
+
 ### Viewport
 
 - Settle delay: 350 ms.
 - Privacy rounding: three decimals.
 - Initial/Home/Center framing: 30 km.
 - Maximum eligible enclosing radius: 100 km.
+- Globe limb/sky/pole geometry fails closed before radius or whole-world
+  classification; orbital current points remain separate from crossing counts.
 - Touch fallback: 8 CSS pixels after exact miss.
 
 ### Browser location and Center

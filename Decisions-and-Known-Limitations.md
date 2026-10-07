@@ -381,8 +381,10 @@ deleting preferences or IndexedDB history.
   retained compatibility representation has 150 systematic records. Neither
   is complete constellation coverage, live telemetry, operational status, or
   optical visibility.
-- The current map remains Mercator. Optional projection-aware globe work is
-  separate in #163 and must not weaken aircraft/marine viewport truthfulness.
+- The map now uses native automatic globe interpolation, with Flat available
+  separately in Appearance. Limb/pole/sky footprints remain unsafe, the traffic
+  100 km limit is unchanged, and unavailable orbital crossing geometry is not
+  replaced with a guessed world count. No terrain or 3-D orbital altitude is added.
 - Photon sees explicitly submitted search text and normal network metadata.
 - Static aircraft metadata may be missing, ambiguous, or older than live data.
 - Airports and ports are contextual subsets, not operational truth.

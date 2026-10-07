@@ -11,6 +11,7 @@ The current minimal interface retains the familiar radar-inspired buttons:
 - small red dots only for valid below-one-knot stopped/slow reports;
 - a neutral selected-object halo that does not imply motion or altitude;
 - explicit Auto, Light, and Dark controls;
+- separate Auto globe/Flat controls inside Appearance, not another dock button;
 - a compact floating status card, Settings navigation, a right desktop rail,
   and the unchanged mobile bottom dock;
 - Center, Aircraft, Ships, ORBITS, More and Settings buttons remain directly
@@ -64,6 +65,20 @@ The first water color failed the actual blue-vessel 3:1 contrast test and was
 corrected, not waived. Paired real-vector screenshots and actual production
 evidence supplement the paint tests. Installed Impeccable colorize/craft
 guidance and its detector were used directly, without adding a framework.
+
+## Globe interaction
+
+Automatic projection uses native zoom interpolation rather than an abrupt
+renderer swap. Existing camera actions retain reduced-motion behavior; no
+custom animation loop is added. **AUTO GLOBE / FLAT** has its own accessible
+group and pressed states, independently of theme.
+
+Both projection buttons measured 40 px high at 390x568 and 315x517, with
+147.5 px and 110 px widths respectively in the local accepted layouts.
+Native keyboard/touch reached them in the existing single-scroll Settings
+panel without horizontal overflow. The main dock and enlarged browser text
+are unchanged. Production evidence is separate in
+[Release Operations](Release-Operations).
 
 ## Responsive behavior
 

@@ -1,8 +1,126 @@
 # Release Operations
 
-## Current production: browser zoom controls (#359)
+## Current production: smooth automatic globe (#163)
 
 Both <https://trackstan.xyz> and the retained workers.dev origin serve
+application `c925546dc1d722658e4a80a3052dddd1d03ab824` /
+Worker `66c72f1d-cb58-497d-87d4-8b3a8c9145bc`. Exact-main Validation
+[37549709206](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37549709206)
+and serialized deployment
+[37549847306](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37549847306)
+passed. Wrangler reported the installed version at
+`2026-10-07T00:03:57.533Z`; this is deployment-log time, not a separately
+queried exact publication timestamp. Full exact-release smoke passed in the
+workflow on workers.dev and separately on trackstan.xyz.
+
+Feature #363 supplied accepted implementation
+`90198f9f9ed87dc8f77b5342d1dbd03b545482dc`. Required zero-tree #365 resolved
+an actual squash-ancestry conflict. Documentation-only #366 corrected obsolete
+Mercator-only wording in the dedicated orbital guide before normal promotion
+#364. Final dev `6faa7bcaed86a9cd8c400a52b4b264e1b11f364e` and running main
+share complete tree `5631b0fb742661b0b7ab4253e1dc28b91ebbab89`.
+Feature CI `37548093022`, ancestry CI `37548665761`, docs CI `37549248240`,
+final dev/PR CI `37549563857` / `37549568128` and exact-main CI passed.
+No source re-review was invented for unchanged runtime code.
+
+The application uses native MapLibre globe/Mercator interpolation at zoom
+11-12 on the same map. Auto globe is the approved default; Flat is a separate
+Appearance preference. Public surface/pole guards keep unsafe geometry out of
+traffic queries and orbital crossing counts without weakening the existing
+100 km bound. No backend, provider, credential, dependency or data-format
+migration is involved.
+
+The accepted production-input bundle is `index-D2f4i2LA.js` /
+`index-B1F3hO29.css`, shell `fd125b48a0f5ce24e66f` (11 URLs / 3,479,905
+bytes). Required local gates passed with 1,219 tests in 147 files.
+[Local Development and Testing](Local-Development-and-Testing) records
+native geometry, poles, antimeridian, tilt, style failure, negative camera,
+back-side pixels/picking, physical-worker lifecycle and reduced-motion
+evidence. Those qualified local fixtures are not the production proof below.
+
+### Actual installed-app and production browser evidence
+
+A genuine visible predecessor tab was established before deployment at
+`2026-10-06T23:46:42.815Z`, with an aircraft `200` carrying the previous
+`bff3a17b...` release header. During the update run beginning
+`2026-10-07T00:05:55.339Z`, **REFRESH APP** activated a genuinely waiting
+worker and reloaded that same tab:
+
+```text
+before: /assets/index-2mBQ3GGV.js
+after:  /assets/index-D2f4i2LA.js
+```
+
+The complete legacy Dark/metric/layer/filter/trail preference value was
+unchanged immediately after update; its absent projection field resolved to
+Auto globe without overwriting it. History settings remained absent,
+`livetrafficstan-history` remained version 2, and root install scope/controller/
+manifest identity remained unchanged. No historical rows were seeded or
+validated. The actual predecessor shell `6920937cff508c7ba3d6` and current
+shell `fd125b48a0f5ce24e66f` remained after activation; the older third shell
+was removed.
+
+Eight real production Light/Dark layouts at 1280x900, 390x844, 390x568 and
+315x517 passed with rendered vector features, one retained canvas, reachable
+Center and no horizontal overflow. The later globe observer initially read
+a missing/wrong viewport field. Both observer failures are preserved; the
+already completed update/layout evidence was reused, not rerun or described
+as a second update.
+
+The corrected native production continuation at
+`00:11:33.546Z-00:11:46.934Z` used that same updated tab, with no fixture
+transport, clock replacement or provider interception. It confirmed:
+
+- real Auto globe/Flat controls and a visible spherical vector Earth;
+- 108 recorded transition frames, including eight intermediate native
+  projection states during the 12.25-to-2 camera animation; this production
+  window is distinct from the earlier local smoothness measurement;
+- truthful aircraft/ship pause and unavailable orbital map/crossing counts
+  at globe scale, not a zero/full-world claim;
+- one actual same-origin catalog `200` with the new release header: 464
+  accepted records and 443 safe modeled positions in that window; those
+  counts are not a claim that every modeled point is front-side visible;
+- actual native selection of ACS3 / NORAD `59588`, retained across Light
+  theme restoration in the same canvas, with its reviewed purpose and
+  explicit unavailable-image wording;
+- trusted touch on both 110x40 px projection buttons at 315x517, no horizontal
+  overflow, and native Center restoration to eligible Home framing
+  (62.047 km full-canvas enclosing radius in the measured desktop view);
+- one catalog request, zero browser CelesTrak/geocoder requests, and no
+  runtime exception. Default/off startup remained request-free.
+
+![Actual production globe with selected ACS3 and truthful wide-view states](https://github.com/user-attachments/assets/2ce4e926-8805-4a78-8b33-50203d9879e6)
+
+The initial production window included aircraft `200` and `503`, while the
+final continuation received `200`; truthful partial operation was preserved.
+This release does not promise uninterrupted availability or repeat unrelated
+photo/provider-coverage acceptance. Normal Chrome 155.0.8059.39 and emulated
+sizes/native input are not physical iOS/Android acceptance.
+
+### Preserved inputs and compatible rollback
+
+Private OCI aircraft delivery, aircraft photos, plausible routes, curated
+orbits, Starlink and marine supplementation all remain enabled. Both origins,
+DNS, bindings, credentials, atomic secrets-file delivery, production
+serialization, provider cadence/connections, Home, history and install
+identity are unchanged.
+
+The compatible predecessor is application
+`bff3a17b03b4ca651c9edb7c1c316e974351b725` /
+Worker `d7c9ea18-2a5b-4015-a7fa-d48a98d8517c` (#359). Flat is the immediate
+display alternative. Operational rollback restores that previous Worker
+without site-data clearing; older code ignores the added stored field but
+rejects new projection-bearing share fragments. Existing compatible rollback
+evidence is preserved, not relabeled as a new drill.
+
+Canonical documentation is in running main; this Wiki publication does not
+redeploy the application. The public [#163 delivery receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/163)
+links the exact publication. Airport-board #46 is the next separate requested
+reassessment; other improvement proposals remain unapproved.
+
+## Accepted browser zoom controls (#359; historical)
+
+Both <https://trackstan.xyz> and the retained workers.dev origin served
 application `bff3a17b03b4ca651c9edb7c1c316e974351b725` /
 Worker `d7c9ea18-2a5b-4015-a7fa-d48a98d8517c`.
 Exact-main Validation
@@ -67,7 +185,8 @@ defect. No extra rollback drill or data clearing was performed.
 Canonical documentation is in the running source; the
 [#359 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/359)
 records the delivery. Wiki publication is not another application deployment.
-Smooth globe #163 remains the next separate workstream, followed by #46.
+Smooth globe #163 was the next separate workstream and is now delivered above;
+#46 follows that completed delivery.
 
 ## Accepted TrackStan and primary Center release (historical)
 

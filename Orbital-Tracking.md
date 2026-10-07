@@ -78,6 +78,24 @@ Orbital objects remain modeled context, not traffic observations:
 - powered ascent, reentry, impact, conjunction, hazard, and operational status
   are outside this feature.
 
+## Globe and crossing geometry
+
+Smooth globe #163 adds native zoom interpolation and a separate persistent
+Flat preference to the same map, without changing acquisition, source
+contracts, SGP4, clocks, expiry or worker ownership.
+
+Safe local views in either projection use the existing polygon semantics.
+Visible globe limbs, sky or included poles fail closed before local/whole-world
+classification. Valid current modeled points and selected tracks can remain
+while map/crossing counts are unavailable; no guessed globe-wide crossing
+count is substituted. Flat retains the complete Mercator-world behavior.
+
+Markers represent modeled ground subpoints, not 3-D orbital altitude geometry
+or live observations. Native rendering and actual point/touch picking exclude
+back-side objects. The [navigation guide](Map-Navigation-Location-and-Themes)
+and [release receipt](Release-Operations) explain controls and separate real
+production evidence from the earlier local native fixtures.
+
 ## Curated source contract
 
 Schema/source-contract 2 uses the fixed ordered CelesTrak groups:

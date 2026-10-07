@@ -294,6 +294,25 @@ changes. After every style generation it reinstalls:
 
 Generation guards stop stale style callbacks and late async work.
 
+The independent Auto globe/Flat preference uses native zoom interpolation on
+this map. Both domain assessors share the existing 32-point full-canvas sample.
+Public pole bounds and project/unproject round trips on a separate one-pixel
+outward guard reject unsafe globe geometry; finite sky-to-limb coordinates
+are not surface proof. The actual display polygon and 100 km limit stay intact.
+Orbital current points/selection/tracks remain independent of unsafe crossing
+geometry and of traffic pause/freshness.
+
+Initial and replacement styles use the same loader. `transformStyle` sets
+projection before native camera migration; an unready superseded style is
+discarded so it cannot block replacement. Initial negative polar share cameras
+are replayed only while their original navigation and interaction generation
+still own the view. Theme/style/camera changes do not recreate providers,
+refetch orbital catalogs or reset their clocks/expiry.
+
+Native back-side clipping is assessed with actual pixels and point/touch
+input. Broad line/circle feature-query results can include clipped geometry
+and do not justify an additional speculative picking filter.
+
 Vessel features carry only an application-owned render image ID derived from
 the existing normalized AIS taxonomy and exact reviewed type overrides.
 All nine source-truthful vessel designs use recognizable hull/deck geometry.
@@ -499,11 +518,12 @@ curated/Starlink catalog flags.
 The existing style installer also applies atlas paint only to the exact
 default OpenFreeMap URL for the active theme. It reuses existing water,
 vegetation, road, building and label layers; wood is shown from zoom 5.
-Custom/fallback styles preserve their original contract. Leaving an atlas
+Custom/fallback styles preserve their original paint; the independently
+selected projection still applies. Leaving an atlas
 theme when both themes share its stock URL performs one full same-URL reset
 through the existing loader, so `style.load` rehydrates overlays correctly.
-No source, layer, image, provider, paint cache, parallel loader, terrain,
-globe projection or camera action is added.
+That atlas treatment adds no source, layer, image, provider, paint cache,
+parallel loader, terrain, projection change or camera action.
 
 The same single MapLibre lifecycle now renders roughly 22-37 CSS px
 maritime-blue vessel symbols with coarse cargo/passenger/tanker/tug line art,

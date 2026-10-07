@@ -19,9 +19,15 @@ Checked #356/#357 and required tree-neutral #358 deliver application
 actual existing-tab update, retained preferences/database identity and
 desktop/narrow Light/Dark production evidence.
 
-The request audit leaves optional globe #163, provider/account/terms-blocked
-airport boards #46, the original regional Class B observation in #296 and
-coordinate parser defect #297 separate. The Node 24 Wiki requirement was
+Smooth globe #163 follows the independently delivered controls repair #359.
+It uses the same map, native interpolation and a Flat alternative, with no
+worldwide live-traffic expansion. Its exact deployed source and browser/Wiki
+receipt are in [Release Operations](Release-Operations).
+
+The next requested work is a fresh provider/free-tier reassessment for airport
+boards #46, not an assumption that older access findings are permanent.
+The original regional Class B observation in #296 and
+coordinate parser defect #297 remain separate. The Node 24 Wiki requirement was
 already published; verification closed stale #320 without another runtime
 or CI change.
 
@@ -286,7 +292,7 @@ presence elsewhere still does not establish Digitraffic coverage.
 ## Delivered modeled orbital tracking
 
 - [#162 Orbital objects and visible-map crossings](https://github.com/vasilyevstan/LiveTrafficStan/issues/162):
-  the Mercator production map now has a default-off bounded CelesTrak layer,
+  the original Mercator-first release added a default-off bounded CelesTrak layer,
   local SGP4 propagation, current subpoints, next-90-minute local crossings,
   selected predicted track, exact SATCAT type, truthful clock/stale/offline
   states, protected two-hour snapshot scheduling, and no browser CelesTrak
@@ -313,8 +319,9 @@ presence elsewhere still does not establish Digitraffic coverage.
   protected rollback/restoration evidence. Physical iOS Safari, Android
   Chrome, and supported-device drag-FPS evidence remain unavailable and are
   not claimed.
-- [#163 Optional globe projection](https://github.com/vasilyevstan/LiveTrafficStan/issues/163)
-  remains a separate dependent workstream; Mercator remains the default.
+- [#163 Smooth automatic globe](https://github.com/vasilyevstan/LiveTrafficStan/issues/163)
+  now supplies native interpolation and a separate Flat preference, preserving
+  traffic bounds and truthful orbital counts for unsafe globe geometry.
 
 ## Delivered orbital purpose and imagery
 

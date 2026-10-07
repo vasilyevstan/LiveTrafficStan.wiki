@@ -188,7 +188,8 @@ V1.6.0 does not include:
 - live satellite telemetry, powered ascent, operational reentry, impact,
   conjunction, hazard, illumination, or naked-eye visibility prediction;
 - a full active/debris orbital catalog, a full Starlink constellation display,
-  or globe projection in the current Mercator orbital release;
+  terrain/cloud rendering or 3-D orbital altitude geometry; native automatic
+  globe and the Flat alternative are now delivered separately in #163;
 - inferred or broad orbital purpose/image coverage beyond the two exact
   current identities in the reviewed manifest;
 - a physical iOS Safari or Android Chrome acceptance claim for the curated
@@ -239,7 +240,7 @@ records actual source, browser and compatible-history rollback evidence.
 - atlas basemap: richer water, vegetation, roads and close-up footprints in
   both themes, without changing the compact controls, source data, traffic
   semantics or camera. Terrain, globe mode and geometric 3D buildings are
-  separate from this first pass;
+  separate from that atlas pass; native globe was delivered later in #163;
 - aircraft delivery: `oci-private-relay`;
 - orbital catalog: enabled, KV namespace
   `59178d55418247c4bab473b52a5dc07d`, Cron `17 */2 * * *`;
