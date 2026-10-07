@@ -408,5 +408,25 @@ and canonical
 - Reliable ADSB.lol production access: [#11](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
 - Airport/time-window boards: [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
 
+The 2026-10-07 airport-board reassessment identifies **AeroDataBox Basic via
+RapidAPI** as a genuine ongoing-free candidate for a small noncommercial,
+on-demand board. Its 400 monthly API units allow at most **200 uncached
+combined arrivals/departures loads across the entire app**, before other
+charged work. The similarly named API.Market Basic is a seven-day trial,
+not this ongoing-free path.
+
+The remaining dependency is a protected project free subscription/key,
+verified no-overage account limits and a bounded Tallinn (`EETN`) feed/board
+proof. Published applicable terms can authorize end use; a blanket bespoke
+permission or paid-plan gate is not imposed. Preserve linked attribution,
+minimal retention (standard maximum seven days), server-held credentials and
+no bulk/API redistribution. Board rows lack a general source-update timestamp
+and unique occurrence ID: retrieval time must not be relabeled as source age,
+and no association with live aircraft is inferred.
+
+No operational board is implemented. The [canonical evaluation](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/airport-board-evaluation.md)
+records the exact endpoints, current plan/terms sources, alternatives and
+remaining evidence. No automatic refresh or paid fallback is planned.
+
 No callsign inference, scraping, visible-aircraft-generated board, or client-side
 secret is used as a workaround.

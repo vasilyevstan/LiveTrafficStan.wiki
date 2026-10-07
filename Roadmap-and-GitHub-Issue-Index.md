@@ -24,8 +24,12 @@ It uses the same map, native interpolation and a Flat alternative, with no
 worldwide live-traffic expansion. Its exact deployed source and browser/Wiki
 receipt are in [Release Operations](Release-Operations).
 
-The next requested work is a fresh provider/free-tier reassessment for airport
-boards #46, not an assumption that older access findings are permanent.
+The requested fresh reassessment for airport boards #46 found AeroDataBox
+RapidAPI Basic's ongoing-free noncommercial plan. Pursue a small on-demand
+slice within its maximum 200 uncached combined-board calls/month shared by the
+whole app, not automatic refresh. The project subscription/key, actual
+zero-overage allowance and Tallinn feed/board proof remain outstanding; no
+operational board is claimed. See the [current provider evidence](Data-Providers-Licensing-and-Attribution).
 The original regional Class B observation in #296 and
 coordinate parser defect #297 remain separate. The Node 24 Wiki requirement was
 already published; verification closed stale #320 without another runtime
@@ -493,7 +497,9 @@ presence elsewhere still does not establish Digitraffic coverage.
 ## Explicitly blocked
 
 - [#46 Airport boards](https://github.com/vasilyevstan/LiveTrafficStan/issues/46):
-  no provider/account/terms/budget/sample set is authorized.
+  an ongoing-free candidate is documented; the protected project credential,
+  account-specific no-overage limits and authenticated Tallinn proof are
+  missing. No paid-plan or bespoke-permission gate is assumed.
 
 ## Roadmap principles
 
