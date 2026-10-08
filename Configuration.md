@@ -20,6 +20,7 @@ provider credential to the browser.
 | `VITE_MARINE_MQTT_ENDPOINT` | Fintraffic secure WebSocket MQTT | Live vessel updates |
 | `VITE_MARINE_REST_ENDPOINT` | Fintraffic location API | Vessel bootstrap and fallback |
 | `VITE_MARINE_SUPPLEMENT_ENABLED` | `false` | Exact `true` combines AISStream/Open Waters with Digitraffic through the fixed same-origin marine socket |
+| `VITE_AIRPORT_BOARDS_ENABLED` | `false` | Exact `true` exposes explicit airport-board loading through the fixed same-origin route |
 
 Default map URLs are centralized in `DEFAULT_MAP_STYLE_URLS`. The atlas
 treatment changes existing geography/label paint and exposes wood from zoom
@@ -47,6 +48,27 @@ browser flag, Worker `MARINE_SUPPLEMENT_ENABLED` and independent
 `AISSTREAM_API_KEY` and `OPENWATERS_AIS_TOKEN`; neither is a `VITE_` variable.
 The Open Waters account identity private key is not a Worker secret. The
 deployment installs required secrets atomically with the exact code.
+
+Airport boards use only `GET /api/airports/board?icao=<ICAO>`, with exactly one
+canonical four-uppercase-letter ICAO parameter. There is no browser endpoint,
+credential, direction, time-window or location override. Deployment input
+`airport_boards_enabled` sets the browser flag, Worker
+`AIRPORT_BOARDS_ENABLED` and independent `AIRPORT_BOARD_COORDINATOR` binding.
+Production is enabled; the checked-in default remains off. Protected
+`AERODATABOX_RAPIDAPI_KEY` is never a `VITE_` value and is installed atomically
+with the other selected secrets.
+
+`AIRPORT_BOARD_CONFIG`, re-exported by `appConfig.ts`, owns the fixed -60-minute
+offset/six-hour window, both directions, ten-second server/twelve-second client
+deadline, 1 MiB raw/512 KiB normalized bounds and 500 combined raw-row limit.
+One coordinator admits a single upstream sequence with at most 16 matching
+consumers. Its eight-airport complete-only memory LRU retains populated boards
+for five minutes and empty/unknown boards for one minute. Display expires at
+30 minutes; hidden/offline/HISTORY/close discards records. SQL retains only
+quota/reset/retry reservations. Actual provider billing countdowns and hard
+unit/request allowances survive recreation; no airport Cron or KV is added.
+See [Release Operations](Release-Operations) for the compatible disabled
+fallback and complete preserved-input deployment.
 
 The orbital browser route is fixed at `/api/orbits/catalog` and has no
 environment override. Production-only Worker variable

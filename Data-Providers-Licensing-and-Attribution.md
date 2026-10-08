@@ -430,30 +430,52 @@ See the repository
 and canonical
 [provider documentation](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md).
 
-## Explicit authorization blockers
+## Airport-board source and acceptance (#46)
 
-- Reliable ADSB.lol production access: [#11](https://github.com/vasilyevstan/LiveTrafficStan/issues/11)
-- Airport/time-window boards: [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
-
-The 2026-10-07 airport-board reassessment identifies **AeroDataBox Basic via
-RapidAPI** as a genuine ongoing-free candidate for a small noncommercial,
-on-demand board. Its 400 monthly API units allow at most **200 uncached
+The released noncommercial on-demand board uses **AeroDataBox Basic via
+RapidAPI**, not the similarly named seven-day API.Market trial.
+Its 400 monthly API units allow at most **200 uncached
 combined arrivals/departures loads across the entire app**, before other
-charged work. The similarly named API.Market Basic is a seven-day trial,
-not this ongoing-free path.
+charged work. This is an integrated end-user feature, not a public API
+substitute or redistributed database. Published Basic is ongoing free with no
+paid-overage entry; actual gateway free-plan/hard-limit headers and allowance
+were verified on 2026-10-08. The gateway also reported 1,600 requests per
+billing cycle. Both limits and their provider countdowns are enforced.
 
-The remaining dependency is a protected project free subscription/key,
-verified no-overage account limits and a bounded Tallinn (`EETN`) feed/board
-proof. Published applicable terms can authorize end use; a blanket bespoke
-permission or paid-plan gate is not imposed. Preserve linked attribution,
-minimal retention (standard maximum seven days), server-held credentials and
-no bulk/API redistribution. Board rows lack a general source-update timestamp
-and unique occurrence ID: retrieval time must not be relabeled as source age,
-and no association with live aircraft is inferred.
+The fixed source is
+`GET https://aerodatabox.p.rapidapi.com/flights/airports/icao/<ICAO>` with
+offset -60 minutes, duration 360 minutes, both directions,
+legs/cancellations/codeshares/cargo/private flights included and locations
+omitted. The server-held key is not exposed to the browser, URLs or logs.
+Published applicable terms permit the selected use alongside the separate
+ADSB.lol map; no invented bespoke-permission or paid-plan gate remains.
 
-No operational board is implemented. The [canonical evaluation](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/airport-board-evaluation.md)
-records the exact endpoints, current plan/terms sources, alternatives and
-remaining evidence. No automatic refresh or paid fallback is planned.
+Keep visible linked AeroDataBox attribution. The link uses an origin-only
+referrer, while the browser API request omits credentials/referrer. Standard
+retention is at most seven days and shorter when the purpose ends; the app
+uses five-minute populated/one-minute empty-or-unknown memory caching and
+discards active display by 30 minutes or on close/pause. No flight records
+enter SQL, persistent browser storage, fixtures or routine logs.
 
-No callsign inference, scraping, visible-aircraft-generated board, or client-side
-secret is used as a workaround.
+The bounded 17:21 UTC EETN access proof returned 17 arrivals/eight departures,
+including a delayed arrival, consuming two units and leaving 398/400. The
+documented free health request cost zero units and reported schedules/live
+updates OK; its separate ADS-B feed Down is not ADSB.lol map health.
+Actual deployed loads at 22:14 and 22:18 UTC returned 10/8 and 10/9 rows.
+These are time-qualified aggregates, not a coverage promise. Raw flights and
+real-flight screenshots were not archived.
+
+Rows lack a general source-update timestamp and unique occurrence ID.
+Retrieval and original request times remain distinct from event clocks.
+UTC/local time agreement, offsets, midnight/DST, operator/codeshare/unknown
+labels and exact-projection deduplication are validated; marketing/conflicting
+rows remain. Empty, unavailable, canceled/diverted, missing fields, quota and
+provider-failure semantics use explicitly invented deterministic fixtures,
+not a claim that every state appeared in live Tallinn. No callsign/proximity
+matching to map aircraft, scraping, automatic refresh or paid fallback exists.
+
+The [canonical evaluation](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/airport-board-evaluation.md)
+pins published sources and the full contract. [Release Operations](Release-Operations)
+records activation, real compatible rollback and restoration. Earlier
+ADSB.lol authorization/recovery evidence remains in
+[#11](https://github.com/vasilyevstan/LiveTrafficStan/issues/11).

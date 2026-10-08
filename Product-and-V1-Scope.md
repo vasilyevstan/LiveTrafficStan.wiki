@@ -61,7 +61,9 @@ platform.
     Separately labeled Starlink service context does not infer an individual
     mission or operational status.
 14. Optionally enable ports, airports, separate AIR/SEA clusters, or METAR/SPECI
-   observations.
+    observations. Select an airport and explicitly **Load board** for
+    AeroDataBox arrivals/departures. Switch direction locally; retry/reload
+    only when needed within the shared free allowance.
 15. Optionally enable private local history, enter a frozen historical range,
     scrub or play it at 0.5×/1×/2×/4×, and return to live in one action.
 16. Choose Metric or aviation/nautical presentation and save allowlisted
@@ -104,6 +106,10 @@ platform.
 - Local aircraft and vessel discovery; typed vessel filters.
 - Selected-aircraft static metadata with identity conflict protection.
 - Optional pinned airport and generalized port context.
+- Explicit on-demand AeroDataBox airport boards with reported status,
+  UTC/local event clocks, codeshare labels and visible attribution. Missing
+  source-update time and coverage remain explicit. Boards do not match or
+  change live traffic, and no flight archive or automatic refresh is added.
 - Optional separate AIR/SEA clustering.
 - Optional bounded AWC METAR/SPECI observations.
 - Strict same-origin aircraft and weather Worker routes plus static asset cache
@@ -171,9 +177,9 @@ V1.6.0 does not include:
 
 - login, accounts, analytics, or a user database;
 - continuous location tracking or persisted Home coordinates;
-- authoritative filed flight plans, date-specific schedules, diversion state,
-  arrival/departure status, or operational intent; the displayed route is
-  truthfully labeled **Plausible** standing-data context;
+- aircraft-to-board association or authoritative filed plans, schedules,
+  diversion state or operational intent inferred from the **Plausible**
+  standing-data route; separately reported airport-board rows are not that match;
 - broad, approximate, name/MMSI/fuzzy, sister-ship, class, or generic vessel
   photos beyond the eight-file exact-IMO reviewed manifest;
 - arrivals/departures boards without an authorized airport/time-window source;
@@ -182,7 +188,7 @@ V1.6.0 does not include:
 - account, cloud, shared, exported, or cross-device history;
 - automatic URL sharing, persisted Home, persisted camera, persisted search, or
   persisted selection;
-- cached live/provider responses or an offline OpenFreeMap basemap;
+- service-worker-cached live/provider responses or an offline OpenFreeMap basemap;
 - a claim that retained historical observations are live while offline;
 - a general application backend or open forward proxy;
 - live satellite telemetry, powered ascent, operational reentry, impact,
@@ -197,9 +203,10 @@ V1.6.0 does not include:
   emulation, not a physical-device pass;
 - a claim that public providers offer an availability SLA.
 
-The remaining external prerequisite is explicit:
-
-- [#46 airport-board authorization](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
+The former [#46 airport-board access dependency](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
+is resolved and the bounded feature is released. The requested In view drawer
+and removal of the independent Starlink switch remain a
+[separate plan](Roadmap-and-GitHub-Issue-Index), not part of this release.
 
 ## Data-integrity principles
 

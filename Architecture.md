@@ -15,6 +15,7 @@ Browser
   │    └─ same-origin /api/marine/stream
   ├─ Photon adapter → explicit named-place requests
   ├─ lazy immutable aircraft/airport/port data
+  ├─ explicit airport-board controller → same-origin /api/airports/board
   ├─ weather controller → same-origin /api/weather/metar
   ├─ bundled ICAO24/MMSI country-allocation tables
   ├─ selected route controller → direct ADSB.lol standing-data JSON
@@ -34,6 +35,7 @@ Vite development middleware or Cloudflare Worker
   │    ├─ fixed AISStream native stream
   │    └─ fixed Open Waters native stream + metadata-only REST
   ├─ fixed vessel-photo metadata route → Open Waters; direct Commons images
+  ├─ fixed airport-board route → independent quota coordinator → AeroDataBox
   ├─ exact validated METAR route → fixed AWC upstream
   ├─ fixed orbital catalog reader → default schema 1 / fixed-Accept schema 2
   ├─ protected two-hour Cron → SQLite coordinator → five fixed CelesTrak groups
@@ -44,6 +46,30 @@ MapLibre is intentionally not the owner of provider, selection, discovery,
 weather, or layer-preference state. React and application-domain modules retain
 plain values so style rehydration and optional data failures cannot recreate
 providers or lose user state.
+
+## On-demand airport boards
+
+The existing airport inspector consumes an application-owned board model,
+not raw provider records or traffic entities. Explicit Load/Reload alone
+starts work; selection, direction, theme and resize do not. Identity/revision
+fences reject obsolete A-to-B-to-A results. Close, changed selection, hidden,
+offline, HISTORY and unmount cancel the consumer and discard flight records.
+Boards never enter traffic freshness, trails, matching, preferences, private
+history or the service-worker cache.
+
+The fixed same-origin boundary accepts only canonical ICAO and forwards no
+browser credentials or arbitrary headers. `AirportBoardCoordinator`, singleton
+`airport-boards-v1`, is independent from the marine/orbital owners. SQL
+`airport_board_admission` persists only operational quota/reset/retry
+reservations; complete short-lived boards live in a bounded memory LRU.
+Provider hard limits and actual billing countdowns are verified by a free
+health request only when an explicit load needs quota bootstrap/revalidation.
+Reservations precede forwarding and uncertain spend is never refunded.
+There is no new host, periodic refresh, airport Cron, KV or flight archive.
+
+The airport-only compact toolbar, sticky name/Close and mobile height budget
+preserve the inherited inspector and one outer scroll owner. Other inspectors,
+map geometry, right-side controls and provider controllers are unchanged.
 
 ## Interface composition
 

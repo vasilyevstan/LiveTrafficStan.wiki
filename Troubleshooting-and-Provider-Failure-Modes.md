@@ -1,5 +1,33 @@
 # Troubleshooting and Provider Failure Modes
 
+## Airport board absent, empty, expired or unavailable
+
+Enable **More -> Layers -> AIRPORTS**, select an airport with a valid ICAO,
+then choose **Load board**. If an older installed tab lacks the control,
+use the ordinary **REFRESH APP** action; do not clear preferences or history.
+Deployment needs matching browser/Worker flags, binding and protected key.
+Plain Vite preview does not provide the authenticated backend.
+
+Loading is deliberate. Selecting an airport, switching arrivals/departures,
+resizing, changing theme or returning to the page does not load/retry a board.
+Close, hidden, offline and HISTORY discard records; active display expires at
+30 minutes. Reopening an airport cannot bypass the shared retry deadline.
+Wait for the displayed allowance/retry message and retry explicitly when
+eligible; do not repeatedly reload or add polling to evade the shared budget.
+
+"No arrivals/departures were returned" is a valid empty direction.
+"No board is available" is unknown coverage, not zero flights.
+The provider supplies no general row source-update time; retrieval time and
+flight-event clocks must not be called source freshness. The six-hour window
+is anchored to the displayed original request, including shared cached results.
+Reported status is not a map-aircraft match or an airport-wide availability SLA.
+
+Board failures are local to this inspector. An aircraft-only `503` also
+occurred before airport activation and is not evidence that a successful
+board broke traffic. Keep provider statuses separate. Operational rollback
+must use the compatible boards-off Worker in [Release Operations](Release-Operations),
+preserving coordinator quota state and all other production flags.
+
 ## Globe, Flat and wide-view pauses
 
 **Settings -> Appearance -> AUTO GLOBE / FLAT** is separate from theme.

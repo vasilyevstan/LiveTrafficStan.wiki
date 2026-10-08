@@ -319,12 +319,25 @@ one start per 20 seconds globally. Missing private configuration, admission
 pressure, Tunnel/OCI failure, and provider failure remain explicit
 aircraft-only states.
 
-### Evidence-backed external blocker
+### Airport boards are bounded explicit context
 
 Public Cloudflare deployment, aircraft photos, plausible routes, and the
 eight-file exact-IMO vessel-photo slice are proven. Reliable ADSB.lol delivery
-through the private relay is also proven. The remaining measurable external
-blocker is airport boards in #46.
+through the private relay is also proven. The former airport-board access
+dependency #46 was resolved on 2026-10-08 and the on-demand feature is released.
+
+Reuse the existing airport inspector and Worker, with one independent
+demand-driven coordinator. Globally reserve the actual free unit/request
+allowances and billing countdown before forwarding; canceled/uncertain spend
+is not refunded. Complete short-lived results remain in memory and only
+quota/reset/retry state persists. Do not add periodic refresh, a flight
+archive, general proxy or map-aircraft association.
+
+Source-update time is unavailable, not substituted by retrieval/event time.
+Cached window wording must retain the original request anchor. Real bounded
+Tallinn aggregates and synthetic exceptional-state fixtures are different
+evidence. The airport-only mobile height correction leaves other inspectors
+and the existing map/provider lifecycles unchanged.
 
 ### Strict edge boundary and rollback
 
@@ -401,7 +414,9 @@ deleting preferences or IndexedDB history.
 - Aircraft photos are production-enabled. Vessel photos cover eight reviewed
   exact-IMO hulls in selected details and stable fine-pointer hover only;
   broad vessel and yacht photo coverage is not claimed.
-- No airport arrival/departure boards until #46 is satisfied.
+- Airport boards depend on coverage and one shared free allowance, not a
+  per-user budget. Missing source-update time, optional clocks and coverage
+  remain explicit; there is no automatic refresh or board-to-aircraft match.
 - Private history is device/origin-local only; there is no export, account,
   cloud backup, synchronization, or shared history.
 - Offline startup has no external basemap and never presents cached live

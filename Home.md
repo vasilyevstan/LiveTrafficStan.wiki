@@ -102,6 +102,11 @@ the distinction and the nondestructive reset-zoom recovery.
 - Licensed selected-aircraft metadata, optional OurAirports context, optional
   Natural Earth port context, separate AIR/SEA clustering, and bounded
   NOAA/NWS Aviation Weather Center METAR/SPECI observations.
+- Production-enabled AeroDataBox arrivals/departures: enable **More -> Layers
+  -> AIRPORTS**, select an airport, then **Load board**. Both directions share
+  one six-hour window; loading is explicit, not polling. The free allowance
+  is shared across the app, not per visitor. Reported board rows remain
+  separate from map aircraft and static OurAirports facts.
 - Exact-first marker selection plus a touch-only unique-marker fallback.
 - Selected traffic retains its marker, neutral halo, details, trail, and exact
   camera through incremental source updates and theme changes.
@@ -186,6 +191,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Aircraft metadata | Mictronics aircraft database projection | Pinned ODC-By/DbCL static shards |
 | Country allocation | Pinned MID and ICAO24 projections | Bundled Apache-2.0/CC0 lookup; no runtime request |
 | Airports | OurAirports | Pinned public-domain large/medium projection |
+| Airport arrivals/departures | AeroDataBox RapidAPI Basic | Noncommercial on-demand display; shared free hard allowance, linked attribution, server-held credential, no flight archive |
 | Ports | Natural Earth | Pinned public-domain generalized projection |
 | METAR/SPECI | NOAA/NWS Aviation Weather Center | Same-origin proxy; generally U.S. public domain unless marked otherwise |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled snapshot; visible CelesTrak attribution; positions modeled locally with SGP4 |
@@ -215,7 +221,16 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production rejects malformed numeric coordinate attempts locally
+Current production includes on-demand airport boards (#46), delivered through
+#381/#382 at application `c0ed2bea4e6291bcb4054df28482fd564012c676`.
+The actual compatible disabled rollback and final enabled restoration passed;
+final Worker is `701561eb-4654-492d-b800-3eea5be8978b`. Native production
+acceptance returned real EETN arrivals and departures, retaining the installed
+app's preferences/history identity and one map. [Release Operations](Release-Operations)
+records exact Actions, measured desktop/mobile behavior and the aircraft-only
+availability caveat. Documentation/Wiki publication does not redeploy it.
+
+It also rejects malformed numeric coordinate attempts locally
 (#297): repeated dots/signs show an input error, make no Photon request and
 leave the view usable. Valid coordinates, ordinary named queries and session
 Home remain unchanged. The fix was delivered through #377/#378.
@@ -436,17 +451,20 @@ The protected rollback/restoration record is:
 - schema-2 restoration run `36808295755`, restored version
   `83b98933-a609-405e-b07c-3e4f4ded46e8`.
 
-The current map follow-up can be rolled back byte-exactly to source
+The historical map follow-up could be rolled back byte-exactly to source
 `538edd25afa49f62c13e93745b322099f662791d` and recorded version
-`83b98933-a609-405e-b07c-3e4f4ded46e8`.
+`83b98933-a609-405e-b07c-3e4f4ded46e8`. Do not use that pre-coordinator
+version as the current airport-board fallback; use the compatible disabled
+version in [Release Operations](Release-Operations).
 
 The public `X-LiveTrafficStan-Release` header identifies the running
 application source. Broader orbital purpose/image coverage remains separately
 tracked and must stay exact-identity reviewed; the application does not infer
 purpose, mission, operator, or imagery. Physical iOS Safari and Android Chrome
-were unavailable for this release evidence and are not claimed. Airport-board
-authorization remains explicitly blocked in
-[#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46).
+were unavailable for this release evidence and are not claimed. The former
+airport-board access dependency in
+[#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46) is resolved;
+the bounded feature and current receipt are described above.
 
 Version-controlled repository documents remain the canonical technical source:
 [`docs/`](https://github.com/vasilyevstan/LiveTrafficStan/tree/main/docs).

@@ -6,7 +6,14 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
-### Parser delivered; remaining work - 2026-10-08 UTC
+### Airport boards and parser delivered - 2026-10-08 UTC
+
+[#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46) is delivered
+through #381/#382 at application `c0ed2bea4e6291bcb4054df28482fd564012c676`,
+with real EETN board acceptance, compatible disabled rollback and final
+enabled restoration. The project access/no-overage dependency is resolved.
+Load boards explicitly from the airport inspector; no polling, aircraft
+matching, paid fallback or flight archive was introduced.
 
 [#297](https://github.com/vasilyevstan/LiveTrafficStan/issues/297) is delivered
 through #377/#378. Repeated dots/signs now produce a local input error rather
@@ -19,7 +26,18 @@ The remaining independent work is:
 | Priority | Issue | Disposition and smallest next action |
 | --- | --- | --- |
 | Evidence follow-up | [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) Tallinn/Gulf Class B yacht metadata | Three-source supplementation is delivered. The 2026-10-08 bounded observation completed, but all accepted events were synthesized and original class stayed unknown. The exact local conjunction remains unproved; no provider/filter rewrite or automatic retry. |
-| External prerequisite | [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46) airport boards | Free-source research is complete. Project free subscription/key, actual no-overage limits and authenticated EETN feed/board proof remain missing; do not re-run broad provider research or ship placeholders. |
+| Planned UI follow-up | In view drawer / automatic Starlink inclusion | Planning only; not included in the airport release. Preserve existing providers, counts, selection lookups and pause/expiry safeguards. |
+
+The requested GPT-5.5/GPT-5.4 deliberation favors one collapsible **In view**
+surface below Settings on desktop and an entry in the existing mobile
+Settings/right-side panel rather than a seventh dock slot. Start with
+20-row pages, honest individual-aircraft/exact-NORAD counts and no fetching
+on open/filter/page; distinguish modeled points from predicted passes and
+unavailable geometry. Remove the independent Starlink switch in that future
+change and include its bounded sample whenever ORBITS is enabled, explicitly
+migrating legacy saved/shared opt-outs. ORBITS itself stays opt-in. Native
+desktop/mobile focus, touch, dense-view and magnification evidence remain
+future acceptance, not completed implementation.
 
 The approved #296 follow-up completed one seven-minute anonymous Open Waters
 observation at `16:16:58.760Z-16:23:58.768Z`. It ended with 92 unexpired
@@ -70,12 +88,12 @@ It uses the same map, native interpolation and a Flat alternative, with no
 worldwide live-traffic expansion. Its exact deployed source and browser/Wiki
 receipt are in [Release Operations](Release-Operations).
 
-The requested fresh reassessment for airport boards #46 found AeroDataBox
-RapidAPI Basic's ongoing-free noncommercial plan. Pursue a small on-demand
-slice within its maximum 200 uncached combined-board calls/month shared by the
-whole app, not automatic refresh. The project subscription/key, actual
-zero-overage allowance and Tallinn feed/board proof remain outstanding; no
-operational board is claimed. See the [current provider evidence](Data-Providers-Licensing-and-Attribution).
+The airport-board reassessment selected AeroDataBox RapidAPI Basic's
+ongoing-free noncommercial plan. The small on-demand slice is now released
+within its maximum 200 uncached combined-board calls/month shared by the
+whole app, with actual hard-limit verification and no automatic refresh.
+See the [current provider evidence](Data-Providers-Licensing-and-Attribution)
+and [release receipt](Release-Operations).
 The original regional Class B observation in #296 remains separate from the
 delivered coordinate parser correction #297. The Node 24 Wiki requirement was
 already published; verification closed stale #320 without another runtime
@@ -540,12 +558,14 @@ presence elsewhere still does not establish Digitraffic coverage.
   QUIC connector, service/VM restart recovery, and fail-closed Worker binding
   passed.
 
-## Explicitly blocked
+## Airport-board authorization resolved
 
-- [#46 Airport boards](https://github.com/vasilyevstan/LiveTrafficStan/issues/46):
-  an ongoing-free candidate is documented; the protected project credential,
-  account-specific no-overage limits and authenticated Tallinn proof are
-  missing. No paid-plan or bespoke-permission gate is assumed.
+[#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46) no longer has
+a missing-access blocker. Real arrival/departure/delayed-flight evidence and
+explicitly invented rare/error-state fixtures are distinguished in the
+accepted contract. The remaining #296 regional observation is a separate,
+unproved criterion, not a missing airport credential or a reason to undo
+delivered best-effort marine coverage.
 
 ## Roadmap principles
 

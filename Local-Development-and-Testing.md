@@ -18,6 +18,47 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
+## On-demand airport-board acceptance (#46)
+
+Accepted implementation `f2da4c5bca616bc19f40a3f9ab501cb127c0737e` passed
+155 suites/1,406 tests, lint/typecheck, required data checks, production-input
+build and normal/all-enabled Worker dry runs. Deterministic cases cover
+normalization and UTC/local agreement, empty versus unavailable, status/
+codeshare/duplicate semantics, input/body/row limits, global quota/reset/retry
+reservations across recreation, cancellation, A-to-B-to-A and failure
+isolation. The cached-window copy regression requires the original request
+time rather than pretending a cached board was freshly requested.
+
+Native local Chrome 155 at 20:48:48-20:49:05 UTC on 2026-10-08 used invented
+rows and a local-only MQTT fixture, with the real MapLibre/vector renderer,
+native fetch/clock and trusted keyboard/pointer/touch. Six Light/Dark layouts
+at 1280x900, 390x568 and 315x517 retained one canvas, 44 px controls, reachable
+credits, one inspector scroll owner and a 72 px mobile map gap. A quota error
+left the camera and 48 aircraft/48 vessels unchanged; empty/unknown, no
+automatic retry and actual close cancellation passed.
+
+Production used native fetch, WebSocket and clocks without provider fixtures.
+Normal **REFRESH APP** at 22:14:11-22:14:23 UTC retained preferences,
+history settings/database identity and root scope/controller while installing
+`/assets/index-xoDcN1BD.js`, shell `bb6eaa63cc2390ecd8a1`.
+One explicit EETN load returned ten arrivals/eight departures.
+After actual compatible rollback/restoration, 22:18:05-22:18:13 UTC acceptance
+returned ten arrivals/nine departures through one more explicit load.
+Both passes covered Light/Dark desktop and 390x568 mobile layouts; direction,
+theme, resize and scrolling added no board request.
+
+The final board returned `200` while aircraft independently returned `503`,
+also seen in the predecessor baseline; 22 vessels remained by the end.
+No continuous provider availability or physical iOS/Android pass is claimed.
+Reports retain aggregate evidence, not raw flights or real-flight screenshots.
+Rare/error states are the synthetic contract tests, not invented live
+Tallinn observations. Routine production smoke uses an invalid ICAO and
+cannot consume a board unit.
+
+See [Release Operations](Release-Operations) for the four exact Actions and
+Worker versions and the [canonical acceptance record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#on-demand-airport-boards-46)
+for fixture boundaries and observer-only corrections.
+
 ## Malformed-coordinate acceptance (#297)
 
 Nineteen new malformed-token cases first reproduced the old named-query

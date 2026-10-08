@@ -1,6 +1,55 @@
 # Release Operations
 
-## Current production: local malformed-coordinate rejection (#297)
+## Current production: on-demand airport boards (#46)
+
+Implementation [#381](https://github.com/vasilyevstan/LiveTrafficStan/pull/381)
+and checked promotion [#382](https://github.com/vasilyevstan/LiveTrafficStan/pull/382)
+deliver application **`c0ed2bea4e6291bcb4054df28482fd564012c676`**.
+Exact-main [Validation 37851146321](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37851146321)
+passed. The final running Worker is **`701561eb-4654-492d-b800-3eea5be8978b`**,
+reported at **2026-10-08T22:17:27.063Z**.
+
+| Stage | Actions run | Worker version |
+| --- | --- | --- |
+| Compatible boards-off baseline | [37851712441](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37851712441) | `6e6e4a72-be9e-402b-aa6a-0b4aef5cfbc6` |
+| Initial boards-on activation | [37851931661](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37851931661) | `7f7febad-898f-427d-9aa0-cdbb220610ba` |
+| Actual boards-off rollback | [37852222944](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37852222944) | `6e6e4a72-be9e-402b-aa6a-0b4aef5cfbc6` |
+| Final boards-on restoration | [37852403590](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37852403590) | `701561eb-4654-492d-b800-3eea5be8978b` |
+
+All four Actions passed their unchanged strict-SHA smoke. Final workers.dev
+and separate final trackstan.xyz smoke passed. Every stage preserved
+`aircraft_delivery=oci-private-relay`, aircraft photos, plausible routes,
+curated orbits, Starlink and marine supplementation. Production serialization,
+exact-current-main checks and protected atomic secret installation remained.
+
+Native Chrome 155 **REFRESH APP** at 22:14:11-22:14:23 UTC retained
+preferences, history settings/database identity and root install scope/
+controller, changing `/assets/index-BKUwtJ6p.js` to
+`/assets/index-xoDcN1BD.js` (shell `bb6eaa63cc2390ecd8a1`).
+A single explicitly loaded real EETN board returned ten arrivals/eight
+departures. Final restored acceptance at 22:18:05-22:18:13 UTC returned
+ten arrivals/nine departures through one more explicit load.
+Light/Dark at 1280x900 and 390x568 preserved one vector canvas, 44 px
+controls, reachable source credits and a 72 px mobile map gap. Direction,
+theme, resize and scrolling made no extra board requests.
+
+The final board remained `200` during an independent aircraft `503`, already
+observed in the predecessor baseline. No uninterrupted provider availability
+is claimed. [Testing evidence](Local-Development-and-Testing#on-demand-airport-board-acceptance-46)
+distinguishes real aggregates from invented regression fixtures and does not
+archive raw flights or real-flight screenshots.
+
+The primary rollback is the updated-source boards-off baseline above, not a
+version predating `AirportBoardCoordinator`. Retain the class identity and SQL
+quota/reset/retry state; do not delete/reset it. Restore with the ordinary
+deployment workflow and atomic secrets file, never standalone secret writes.
+The complete command and flag contract are in the
+[canonical deployment guide](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#airport-board-activation-and-rollback).
+Later documentation/Wiki commits do not redeploy the application or replace
+the running source SHA. The In view drawer and automatic Starlink inclusion
+are planned separately, not shipped here.
+
+## Historical predecessor: local malformed-coordinate rejection (#297)
 
 Implementation [#377](https://github.com/vasilyevstan/LiveTrafficStan/pull/377)
 and normal promotion [#378](https://github.com/vasilyevstan/LiveTrafficStan/pull/378)
