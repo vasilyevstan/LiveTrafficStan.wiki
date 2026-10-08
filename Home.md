@@ -215,7 +215,12 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production adds reviewed COSMOS 1953 community context (#369) without
+Current production rejects malformed numeric coordinate attempts locally
+(#297): repeated dots/signs show an input error, make no Photon request and
+leave the view usable. Valid coordinates, ordinary named queries and session
+Home remain unchanged. The fix was delivered through #377/#378.
+
+It retains reviewed COSMOS 1953 community context (#369) without
 a new tracking provider, metadata request or N2YO scrape. The nine official
 descriptions and two NASA images remain. It retains the sampled zoom-out hand-off #370,
 smooth globe #163 and the separate browser-zoom controls repair #359.

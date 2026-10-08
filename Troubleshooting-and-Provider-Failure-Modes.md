@@ -315,11 +315,17 @@ produce a fix within 20 seconds.
 - Do not expect continuous tracking or stored coordinates.
 - Late callbacks cannot override a newer explicit navigation.
 
-## Named-place search failed
+## Coordinate input and named-place search
 
 Coordinate entry remains local and available.
+Use decimal `latitude, longitude`, for example `59.437, 24.754`, within
+-90..90 and -180..180. Broken numeric attempts such as `59..450, 24.760`,
+`--59.450, 24.760` and `59.450, ++24.760` show a local input error with no
+Photon request or camera change. Correct the input; a geocoder outage cannot
+prevent valid local navigation. Ordinary place names with commas or numbers,
+such as `Paris, 75000`, remain explicit named searches.
 
-Check:
+If a named search fails, check:
 
 - explicit submit was used;
 - `VITE_GEOCODER_ENDPOINT` points to the intended Photon endpoint;

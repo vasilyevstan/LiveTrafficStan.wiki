@@ -18,7 +18,35 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
-## Reviewed satellite context acceptance (#369)
+## Malformed-coordinate acceptance (#297)
+
+Nineteen new malformed-token cases first reproduced the old named-query
+fall-through. The correction passes all 44 parser cases and the 1,280-test,
+149-file source suite, required data checks, lint/typecheck and production
+build. The valid decimal grammar, named queries, search controller and
+provider lifecycles remain unchanged.
+
+Native Chrome 155 local acceptance at 2026-10-08 `15:47:41Z-15:47:54Z` used
+1280x900 Light and 390x568 Dark. Repeated dots, doubled minus and doubled plus
+produced visible accessible errors at both sizes with zero Photon attempts,
+unchanged camera/view/navigation revision and one retained vector canvas.
+Native Enter, mouse and emulated touch worked. Corrected coordinates navigated
+locally; one explicit `Paris, 75000` fixture returned a selectable result,
+while typing alone made no request. Center preserved session Home.
+
+Production `15:59:30Z-15:59:42Z` separately exercised the real installed
+**REFRESH APP** path and the same six errors/corrected-navigation cases.
+Preferences, history settings, database identity and install scope/controller
+survived the update. Production traffic was native; Photon alone had a
+fail-closed guard so a regression could not send malformed test text outside
+the browser. No Photon request occurred. This is Chrome desktop/touch
+emulation, not physical iOS/Android certification.
+
+The [release receipt](Release-Operations) records exact application and Worker
+identities. Earlier observer attempts required native select-all and closing
+an expanded attribution disclosure, not production-code workarounds.
+
+## Reviewed satellite context acceptance (#369, predecessor)
 
 Required local gates passed with 1,252 tests in 149 files. The real
 network-free enrichment checker rejects missing/unknown context kind,

@@ -119,11 +119,18 @@ The location field accepts decimal `latitude, longitude` values or an
 explicitly submitted place query:
 
 - coordinate entry is validated locally and does not call Photon;
+- malformed numeric-only attempts such as `59..450, 24.760` or
+  `59.450, ++24.760` show a local error without changing the view or calling
+  Photon; correct the input rather than waiting for the geocoder;
 - named search sends the submitted text to Photon;
 - obsolete requests are canceled and late results cannot move the map;
 - results are keyboard reachable and Escape restores focus;
 - search failure leaves the current map and coordinate entry usable;
 - selecting a result does not replace session Home.
+
+Valid signed decimals and rounding remain supported. Names with commas or
+numbers, including `Paris, 75000` and `5th Avenue, New York`, remain named
+queries rather than coordinate errors.
 
 ## Auto, Light, and Dark
 

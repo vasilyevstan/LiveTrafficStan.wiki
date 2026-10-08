@@ -1,6 +1,54 @@
 # Release Operations
 
-## Current production: reviewed satellite context (#369)
+## Current production: local malformed-coordinate rejection (#297)
+
+Implementation [#377](https://github.com/vasilyevstan/LiveTrafficStan/pull/377)
+and normal promotion [#378](https://github.com/vasilyevstan/LiveTrafficStan/pull/378)
+delivered application `478d4b65d6c99606da77ac82f0105355547c2314`,
+Worker `e4806d80-c850-4390-a1cd-e085d7aae613`, at
+`2026-10-08T15:58:06Z` (deployment-log time).
+
+| Gate | Accepted evidence |
+| --- | --- |
+| Feature source | `2d07f0a7cc804168af3c3a0f9cd663876ffde1f5`; Validation 37804047849 passed |
+| Dev / accepted tree | `71001b06ea1cb261599da02a96266dc1c41680e6` / `c06acbf03ca4049ea65b66d101f0a556c63b30e4` |
+| Dev and promotion CI | 37804274354 and 37804459313 passed |
+| Exact-main validation | [37804694249](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37804694249), passed; main preserves the complete accepted tree |
+| Serialized deployment | [37804911930](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37804911930), passed including strict-SHA workers.dev smoke |
+| Custom domain | The unchanged full strict-SHA smoke also passed on `https://trackstan.xyz` |
+
+Only the parser's numeric-intent recognizer, deterministic cases and directly
+related documentation changed. No ancestry synchronization, administrator
+merge exception, deployment-policy change or new provider component was needed.
+All existing production inputs remain enabled.
+
+Native Chrome 155 **REFRESH APP** acceptance at `15:59:30Z-15:59:42Z` replaced
+`/assets/index-2GZGIX9_.js` with `/assets/index-BKUwtJ6p.js`
+(shell `1035773c46f9c64993a2`). Preferences, history settings, database identity,
+root scope and service-worker controller URL survived unchanged.
+
+At 1280x900 Light and 390x568 Dark, each of `59..450, 24.760`,
+`--59.450, 24.760` and `59.450, ++24.760` produced a visible accessible error
+with zero Photon attempts and identical view/camera/navigation revision.
+One MapLibre canvas remained, with 277 and 88 rendered vector features in the
+sampled layouts. Corrected coordinates navigated locally and Center returned
+to the original Home. Native keyboard, mouse and emulated touch worked.
+
+Traffic, clock, fetch and WebSocket were native. A Photon-only fail-closed
+guard would have intercepted an erroneous submission; none occurred.
+Named-search preservation was tested separately with a local fixture, not a
+live geocoder call. Production aircraft `503` had the exact new release header
+and remained truthful PARTIAL; uninterrupted provider availability and
+physical-device coverage are not claimed.
+
+Canonical docs shipped with the application; this Wiki publication does not
+redeploy it. Compatible rollback is predecessor application
+`e29c7d590579c7ab8a1a62426596ee2fd536e574` /
+Worker `04aaae4b-0f43-469c-9b47-69d6008c8550`. It would restore the input defect
+but requires no migration or deletion of preferences/history. No new rollback
+exercise was needed or claimed.
+
+## Historical predecessor: reviewed satellite context (#369)
 
 Both <https://trackstan.xyz> and the retained workers.dev origin pass full
 strict-SHA smoke at application `e29c7d590579c7ab8a1a62426596ee2fd536e574`,

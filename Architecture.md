@@ -298,7 +298,10 @@ There is no startup request and no recurring weather poller.
 
 ## Search and location
 
-Coordinate navigation is local. Photon search is typed, cancellable, bounded,
+Coordinate navigation is local. The valid decimal grammar remains strict;
+numeric-only comma-separated attempts with broken dots, signs, spacing or
+exponents are rejected locally before the named-query path. Names containing
+commas/numbers remain queries. Photon search is typed, cancellable, bounded,
 explicit-submit, and cached in memory. One-shot location is rounded before
 application use and guarded by navigation revision so late success cannot
 override an explicit move.

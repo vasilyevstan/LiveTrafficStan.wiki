@@ -6,21 +6,27 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
-### Open-Issue review after #369 - 2026-10-07 UTC
+### Parser delivered; remaining work - 2026-10-08 UTC
 
-Only three Issues remain open. None has enough completion evidence to close:
+[#297](https://github.com/vasilyevstan/LiveTrafficStan/issues/297) is delivered
+through #377/#378. Repeated dots/signs now produce a local input error rather
+than a Photon lookup. Actual production acceptance confirms zero geocoder
+attempts, preserved camera/Home and working corrected navigation; canonical
+docs and the Wiki record the change. See [Release Operations](Release-Operations).
+
+The remaining independent work is:
 
 | Priority | Issue | Disposition and smallest next action |
 | --- | --- | --- |
-| Next code fix | [#297](https://github.com/vasilyevstan/LiveTrafficStan/issues/297) malformed coordinate tokens | Reproduced in current source: repeated dots/signs fall through to place search. Fix the parser and add regression/zero-Photon browser coverage while preserving valid coordinates and names. |
 | Evidence follow-up | [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) Tallinn/Gulf Class B yacht metadata | Three-source global supplementation is delivered. Only the original local Class B plus transmitted yacht type/dimension observation remains; no guaranteed vessel or coverage, and no provider/filter rewrite. |
 | External prerequisite | [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46) airport boards | Free-source research is complete. Project free subscription/key, actual no-overage limits and authenticated EETN feed/board proof remain missing; do not re-run broad provider research or ship placeholders. |
 
-The parser reproduction used the real module locally without contacting
-Photon. Secret inventory was name-only. #296's stale running-release and
-deferred-flags/context wording was corrected while retaining its actual
-unproved regional criterion. #369 is delivered and closed; no unrelated
-application feature was implemented as part of this review.
+The approved #296 follow-up first reuses sufficient retained evidence, or runs
+one bounded Tallinn/Gulf native-message observation of at most seven minutes.
+Class B, transmitted sailing/pleasure type and length at least 8 m must belong
+to the same exact MMSI. A yacht count or position-owner label is insufficient.
+A negative window remains an incomplete observation, not proof of no coverage.
+This work does not block the delivered parser correction.
 
 [#369](https://github.com/vasilyevstan/LiveTrafficStan/issues/369) adds the
 approved first reviewed open-data context: exact COSMOS 1953 launch/class/
@@ -67,8 +73,8 @@ slice within its maximum 200 uncached combined-board calls/month shared by the
 whole app, not automatic refresh. The project subscription/key, actual
 zero-overage allowance and Tallinn feed/board proof remain outstanding; no
 operational board is claimed. See the [current provider evidence](Data-Providers-Licensing-and-Attribution).
-The original regional Class B observation in #296 and
-coordinate parser defect #297 remain separate. The Node 24 Wiki requirement was
+The original regional Class B observation in #296 remains separate from the
+delivered coordinate parser correction #297. The Node 24 Wiki requirement was
 already published; verification closed stale #320 without another runtime
 or CI change.
 
