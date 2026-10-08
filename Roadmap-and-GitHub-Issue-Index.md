@@ -18,15 +18,18 @@ The remaining independent work is:
 
 | Priority | Issue | Disposition and smallest next action |
 | --- | --- | --- |
-| Evidence follow-up | [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) Tallinn/Gulf Class B yacht metadata | Three-source global supplementation is delivered. Only the original local Class B plus transmitted yacht type/dimension observation remains; no guaranteed vessel or coverage, and no provider/filter rewrite. |
+| Evidence follow-up | [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) Tallinn/Gulf Class B yacht metadata | Three-source supplementation is delivered. The 2026-10-08 bounded observation completed, but all accepted events were synthesized and original class stayed unknown. The exact local conjunction remains unproved; no provider/filter rewrite or automatic retry. |
 | External prerequisite | [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46) airport boards | Free-source research is complete. Project free subscription/key, actual no-overage limits and authenticated EETN feed/board proof remain missing; do not re-run broad provider research or ship placeholders. |
 
-The approved #296 follow-up first reuses sufficient retained evidence, or runs
-one bounded Tallinn/Gulf native-message observation of at most seven minutes.
-Class B, transmitted sailing/pleasure type and length at least 8 m must belong
-to the same exact MMSI. A yacht count or position-owner label is insufficient.
-A negative window remains an incomplete observation, not proof of no coverage.
-This work does not block the delivered parser correction.
+The approved #296 follow-up completed one seven-minute anonymous Open Waters
+observation at `16:16:58.760Z-16:23:58.768Z`. It ended with 92 unexpired
+regional positions, but none established original AIS class. Native transport,
+generated message IDs and source attribution do not turn synthesized events
+into Class A/B proof. Transmitted Class B, sailing/pleasure type and length at
+least 8 m must still belong to the same exact MMSI. The
+[receipt and acceptance method](Local-Development-and-Testing#tallinn-class-b-evidence-follow-up-296)
+record the missing evidence without claiming no coverage or a missing project
+key. No application deployment was needed; the parser correction stays live.
 
 [#369](https://github.com/vasilyevstan/LiveTrafficStan/issues/369) adds the
 approved first reviewed open-data context: exact COSMOS 1953 launch/class/

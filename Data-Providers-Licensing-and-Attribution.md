@@ -83,6 +83,18 @@ capacity on exhaustion. The actual source/use decisions and bounded comparison
 receipts are in the
 [canonical marine evaluation](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/marine-provider-evaluation.md).
 
+The 2026-10-08 Tallinn follow-up used one documented anonymous native stream
+for seven minutes, without private-key access, REST or a direct-provider
+comparison. It ended with 92 unexpired regional positions, but all 1,479
+accepted events were marked synthesized. Original Class A/B therefore remains
+unknown; generated message IDs and source attribution cannot establish it.
+No same-MMSI Class B/yacht type/dimensions conjunction was proved, so
+[#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) remains open.
+This is missing evidence, not a claim of no reception or a missing production
+credential. No provider/filter change, retry loop or application deployment
+was made. The [dated receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/marine-provider-evaluation.md#tallinn-follow-up-2026-10-08)
+retains the exact window, counts, limits and caveats.
+
 ## Bundled immutable datasets
 
 ### Aircraft metadata

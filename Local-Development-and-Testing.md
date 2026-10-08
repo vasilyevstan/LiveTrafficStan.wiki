@@ -46,6 +46,32 @@ The [release receipt](Release-Operations) records exact application and Worker
 identities. Earlier observer attempts required native select-all and closing
 an expanded attribution disclosure, not production-code workarounds.
 
+## Tallinn Class B evidence follow-up (#296)
+
+One anonymous Open Waters native-stream observation ran on 2026-10-08 at
+`16:16:58.760Z-16:23:58.768Z`, within 35 km of the public Tallinn center.
+It reused the application normalizer, dimension and freshness helpers with
+bounded frames, bytes and in-memory records, then closed without reconnecting.
+No REST, direct-provider comparison or protected-key access was needed.
+
+The 1,484 messages / 1,159,453 decoded bytes yielded 1,479 accepted
+observations and four validation/freshness rejections. All accepted events
+were synthesized. The final 92 unexpired positions, including 53 fresh within
+two minutes, therefore had unknown original AIS class. No provider error or
+recognized warning occurred, but no qualifying Class B yacht specimen existed
+for rendered correlation. A completed observation is not a completed criterion.
+
+Require nonsynthesized type 18/19 and compatible transmitted type 36/37 plus
+length at least 8 m for the same exact MMSI; then correlate actual rendering
+and native selection while the position remains valid. Generated message IDs,
+source labels, a visible yacht or REST `seen` cannot supply missing class
+evidence. [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296)
+stays open without automatic retries, changed filters or a coverage-failure
+claim. Only aggregates/schema names were retained; no live records were
+archived. The [canonical method and receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#tallinn-class-b-evidence-follow-up-296)
+pin the observer hash and distinguish this documentation-only result from the
+unchanged #378 application/Worker.
+
 ## Reviewed satellite context acceptance (#369, predecessor)
 
 Required local gates passed with 1,252 tests in 149 files. The real
