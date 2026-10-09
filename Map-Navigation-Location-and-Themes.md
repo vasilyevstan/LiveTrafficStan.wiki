@@ -22,6 +22,28 @@ excessive tilt, **Resume live** exits HISTORY and fits the existing 30 km Home
 bounds through the normal navigation path. It does not clamp an unsafe view,
 create a scheduler, reconnect MQTT, or reset aircraft cadence/Retry-After.
 
+## In view without another mobile dock slot
+
+Open **In view** below Settings in the desktop rail. On phones, open Settings
+and choose its In view entry; the dock retains six slots. It starts collapsed
+and is an exclusive peer of More/Settings, with one outer scroll owner and no
+nested result scrolling. Close/Escape restores the actual desktop or mobile
+trigger. Changed targets are at least 44 px in both dimensions; the narrow
+315x517 layout retains a 44 px map-drag strip.
+
+Aircraft and Orbits categories use local search and 20-row pages. Aircraft
+totals count current filtered individuals, not clusters, HISTORY records or
+last-local samples. Orbital totals count exact-NORAD modeled positions in the
+safe current footprint, with shown/total, partial-source and unavailable-geometry
+qualifications. They do not count future passes or claim the whole constellation.
+Selected outside-view/filter context remains separate.
+
+Opening, search and paging do not fetch or move the camera. Row selection
+uses normal highlights/details and may perform its established selected-object
+lookups. Detail close restores the row or visible search after expiry. The
+existing More action still opens full discovery. ORBITS remains opt-in and now
+includes the bounded Starlink sample without a second switch.
+
 ## Smoother zoom-out with a last-local sample
 
 Zooming out from a recent eligible view can retain a small **Last local

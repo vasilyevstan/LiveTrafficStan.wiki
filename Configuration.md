@@ -79,11 +79,16 @@ starts off until explicitly enabled or shared with `orbits=1`.
 
 The Starlink browser route is fixed at `/api/orbits/starlink` and also has no
 environment override. Protected
-`ORBITAL_STARLINK_CATALOG_ENABLED=true` requires
+`STARLINK_CATALOG_ENABLED=true` requires
 `ORBITAL_CATALOG_ENABLED=true`, reuses the same KV namespace, named coordinator,
 and Cron, and activates a second 12-hour source row rather than another
-scheduler. The STARLINK preference remains default-off and effective only
-while parent ORBITS is effective.
+scheduler. There is no independent STARLINK visibility preference: the sample
+follows ORBITS, which remains off by default. The source flag is still an
+independent server-side deployment choice, not a browser switch.
+
+In view starts collapsed below desktop Settings and opens from Settings on
+mobile. It uses the existing `orbital.discovery.pageSize` of 20, ordinary local
+search and no new request, timeout, acquisition or persistence setting.
 
 Orbital enrichment has no environment flag, endpoint override, credential,
 Worker route, or provider scheduler. Schema-2 manifest `2026-10-07-v1`, its nine
@@ -283,7 +288,7 @@ Neither Home nor search coordinates are automatically persisted.
   a usable font.
 - Starlink endpoint: literal same-origin `GET /api/orbits/starlink`; there is
   no endpoint override or browser-selected provider.
-- Browser Starlink preference: schema 2 first, schema 1 at lower quality;
+- Browser Starlink schema preference: schema 2 first, schema 1 at lower quality;
   missing/legacy/wildcard requests remain schema 1.
 - Starlink response limit: 512 KiB / 512 complete records.
 - Schema 1: exact retained 150-record
@@ -305,6 +310,12 @@ only:
 - aircraft, vessel, orbital, port, airport, cluster, and weather visibility;
 - structured vessel filters without search text;
 - selected-trail visibility and 5/15/30/60-minute duration.
+
+Legacy `layers.starlinkVisible` is ignored when v1 preferences are hydrated.
+The existing hook does not rewrite that record at startup; the next ordinary
+preference save omits the retired field. Valid old `starlink=0/1` share fields
+are accepted but ignored, and new links omit them. Unrelated preferences,
+navigation and private-history consent/data are retained.
 
 The legacy `livetrafficstan.theme` key is safely migrated/mirrored for rollback.
 Missing, invalid, inaccessible, unsupported, old-version, or overlong data

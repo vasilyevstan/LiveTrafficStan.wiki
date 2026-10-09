@@ -15,12 +15,17 @@ restores compact rendered/pass counts and makes exact reviewed Hubble and ISS
 objects recognizable on the map.
 Issue
 [#257](https://github.com/vasilyevstan/LiveTrafficStan/issues/257)
-adds a separate default-off bounded Starlink child that validates the complete
+introduced a separate default-off bounded Starlink child that validates the complete
 official paired population but publishes only a deterministic 150-record
 inclination/RAAN systematic sample.
 Issue
 [#271](https://github.com/vasilyevstan/LiveTrafficStan/issues/271)
 retains that predecessor and adds the 512-record shell-balanced representation.
+
+Issue [#386](https://github.com/vasilyevstan/LiveTrafficStan/issues/386) removes
+the independent Starlink switch: its bounded sample now follows ORBITS, which
+remains opt-in. The new In view panel deduplicates current-footprint NORADs and
+keeps shown/total, unavailable geometry and source-split future passes distinct.
 
 Issue [#369](https://github.com/vasilyevstan/LiveTrafficStan/issues/369) adds
 reviewed COSMOS 1953 community facts in schema-2 manifest `2026-10-07-v1`.
@@ -134,9 +139,12 @@ and is the sole rank used by map tiers.
 
 ## Bounded Starlink child
 
-STARLINK appears inside **Operations -> More -> Orbits** and starts off
-independently. It becomes effective only while ORBITS, Live mode, and page
-visibility are effective. The browser reads literal same-origin
+Starlink source/sample context remains inside **Operations -> More -> Orbits**,
+without a separate on/off button. The sample follows ORBITS while Live mode
+and page visibility are effective. Legacy saved `starlinkVisible` is ignored
+on hydration and omitted on the next ordinary save; valid old `starlink=0/1`
+share fields are ignored without losing unrelated state. Existing version-1
+storage is not rewritten at startup. The browser reads literal same-origin
 `GET /api/orbits/starlink`; it never contacts CelesTrak or sends camera,
 search, selection, Home, geolocation, cookie, credential, or arbitrary header
 state.
@@ -166,6 +174,17 @@ borrow curated purpose, image, tooltip, halo, or selection. Exact payloads use
 the flat-panel spacecraft image; `R/B`, `DEB`, and `UNK` retain their exact
 type silhouettes. The list exposes 20 rows per page and uses Operations More
 as the only vertical scroll owner.
+
+**In view** is a separate collapsed peer below desktop Settings, opened from
+Settings on mobile. Its Aircraft and Orbits categories reuse local search,
+20-row paging and ordinary selection without camera movement or acquisition.
+Aircraft totals count current filtered individuals, not clusters or fading
+context. Orbital rows combine safe current-footprint positions by exact NORAD,
+preserving one complete owning source object and its clocks. Shown totals are
+unique; source counts may overlap, and future passes stay source-split.
+Selected outside-view/filter context does not inflate totals. Unsafe geometry
+reports counts unavailable rather than zero. Each open panel has one outer
+scroll owner; More remains the full catalog/crossing path.
 
 A second SQLite row in the existing named coordinator permits at most one
 actual Starlink GP start per 12 hours after curated work. On first activation,

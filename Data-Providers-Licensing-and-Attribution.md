@@ -292,7 +292,7 @@ bundle. The browser uses pinned `satellite.js` 7.1.0 SGP4 to model positions.
 No viewport, Home, geolocation, selection, cookie, or browser credential is
 sent to the provider.
 
-The separate default-off Starlink child uses the official fixed
+The bounded Starlink sample follows default-off ORBITS and uses the official fixed
 `GROUP=starlink` GP and SATCAT JSON pair. Each admitted refresh must validate
 the complete same-window population before deriving both public
 representations. Schema 1 remains the 150-record
@@ -307,7 +307,9 @@ the retained schema-1 bytes have digest
 Both share one protected Cron/coordinator/KV infrastructure, one complete
 normalization, and one final bundle write. The browser route remains literal
 same-origin `GET /api/orbits/starlink`. Camera, search, paging, selection,
-theme, and child enable state never become provider input. Neither sample is
+theme, and layer enable state never become provider input. The In view panel
+adds no acquisition; independent source clocks/failures and all attribution
+remain intact. Neither sample is
 represented as the whole constellation or as optical/live telemetry.
 
 CelesTrak publishes a public nonprofit orbital-data service but does not

@@ -47,6 +47,24 @@ weather, or layer-preference state. React and application-domain modules retain
 plain values so style rehydration and optional data failures cannot recreate
 providers or lose user state.
 
+## In view is derived presentation, not another data owner
+
+`domain/inView.ts` derives current filtered aircraft availability and combines
+complete curated/Starlink position sets within the safe orbital footprint.
+Exact-NORAD deduplication keeps an eligible selected owner, otherwise the
+deterministic preferred source; it never splices elements, positions or clocks.
+Shown count is a union of matching shown identities, not a sum of source counts.
+Selected exceptions and future passes remain separate from in-view totals.
+
+`InViewPanel` is presentational. It reuses discovery/search/pagination helpers,
+20-row pages and ordinary selection/enrichment callbacks. `TrafficControls`
+owns the native exclusive disclosure, desktop/mobile entry and focus return.
+One outer panel scrolls; opening/search/paging add no provider or camera work.
+The retired Starlink visibility field is ignored by the v1 allowlist, while
+the parent ORBITS preference feeds both independent existing controllers.
+Provider cadence, clocks, worker ownership, pause reasons, history and the
+single MapLibre instance remain unchanged.
+
 ## On-demand airport boards
 
 The existing airport inspector consumes an application-owned board model,

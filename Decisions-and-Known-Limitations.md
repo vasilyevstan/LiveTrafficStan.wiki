@@ -294,8 +294,10 @@ PWA shell.
 
 ### Starlink is a separate bounded child, not a full-catalog expansion
 
-The curated 462-object catalog remains unchanged. The separate default-off
-STARLINK child validates one complete official GP/SATCAT `starlink` pair,
+The curated catalog contract remains unchanged. The bounded STARLINK channel
+follows the default-off ORBITS preference; #386 removes its independent
+visibility switch without coupling source failure or clocks. It validates one
+complete official GP/SATCAT `starlink` pair,
 derives the retained 150-record inclination/RAAN representation and the current
 512-record shell/RAAN/common-time-phase representation, and publishes both in
 one aligned bundle. Schema 2 has exact 128-record quotas in four reviewed
@@ -304,6 +306,15 @@ while sharing one physical orbital worker. The child has an independent
 12-hour coordinator row but no second Cron, browser provider request,
 viewport-driven acquisition, fallback group, partial publication, or claim of
 whole-constellation coverage.
+
+The In view surface is a collapsed desktop peer below Settings and a mobile
+Settings entry, not a seventh dock slot or permanent attribution-covering card.
+It reuses local search, 20-row paging, ordinary selection and one outer scroll
+owner. Aircraft counts individuals; orbital counts exact current-footprint
+NORAD identities with whole-source ownership and shown/total qualifications.
+Future passes stay separate. Opening/filtering/paging adds no request or camera
+movement. Legacy independent opt-outs are ignored on hydration/valid share
+parse and omitted on ordinary saves/new links without resetting other state.
 
 ### Private relay preserves the Cloudflare failure boundary
 

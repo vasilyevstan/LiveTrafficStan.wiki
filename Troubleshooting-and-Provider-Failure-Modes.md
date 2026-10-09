@@ -590,10 +590,22 @@ compatibility export.
 
 ## STARLINK is unavailable or shows fewer objects than expected
 
-STARLINK is a default-off child of ORBITS. No `/api/orbits/starlink` request or
-Starlink worker channel should exist until both toggles, Live mode, and page
-visibility are effective. Turning ORBITS off remembers the child preference
-but clears Starlink selection/track and disposes its worker channel.
+The bounded Starlink sample follows ORBITS; there is no separate STARLINK
+on/off button. No `/api/orbits/starlink` request or Starlink worker channel
+should exist unless ORBITS, Live mode and page visibility are effective.
+Turning ORBITS off clears selection/track and disposes the channel.
+Legacy `starlinkVisible=false` or valid shared `starlink=0` cannot suppress
+the sample. The inert stored field may remain immediately after hydration;
+the next ordinary preference save removes it. Do not clear site data.
+
+For current objects, open In view below desktop Settings or from Settings on
+mobile. Its aircraft total counts individuals rather than cluster symbols;
+fading last-local context and HISTORY do not enter it. Orbital rows deduplicate
+exact NORAD identities within the safe footprint and preserve whole-source
+ownership/clocks. Shown/total, partial, offline, selected-outside and unsafe
+geometry remain distinct. Counts unavailable is not zero satellites, and the
+bounded sample is not the entire constellation. Search/paging are local;
+ordinary row selection can still initiate its normal selected-object lookups.
 
 The layer is intentionally bounded, not the complete constellation. Schema 1
 is the retained 150-record systematic predecessor. Schema 2 contains exactly

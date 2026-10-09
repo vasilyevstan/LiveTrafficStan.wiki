@@ -18,6 +18,49 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
+## In view and automatic Starlink (#386)
+
+The accepted implementation passed 1,458 tests in 157 suites plus all required
+lint/type/data/build gates. Deterministic coverage includes exact-NORAD
+ownership/clock preservation, viewport/filter/expiry states, 20-row paging,
+stable focus/removal, truthful partial/offline/HISTORY states and legacy
+preference/share migration. Opening/search/paging must not acquire data or move
+the camera; ordinary selected-object lookups remain permitted.
+
+Local Chrome used real MapLibre/vector tiles/controllers/SGP4 with synthetic
+inputs: 48 aircraft represented by 12 clusters, and 48 curated + 512 Starlink
+objects with 40 overlaps, yielding 520 unique objects/200 shown and 26 pages.
+Twelve category/theme/size captures cover 1280x900, 390x568 and 315x517.
+They retain one canvas/outer scroll owner, six dock slots, 44 px targets in
+both dimensions and a 44 px mobile drag strip. At the narrowest size categories
+are 85x44 px and the footer 225x44 px. Current paired HISTORY/off/on checks
+stop/resume one physical worker, without another catalog read.
+
+Production normal REFRESH APP at 07:47 UTC on 2026-10-09 retained unrelated
+preferences, history settings/database identity and root install identity.
+The 07:57:24-07:58:03 UTC receipt reuses that transition/eight general layouts
+and measures twelve In view layouts using real network data: 951 unique
+modeled positions, 384 shown and 48 pages, with one `200` per catalog after
+ORBITS enable and zero startup reads. Aircraft independently returned `503`
+then `200`; successful empty and unavailable states were not conflated.
+Time-dependent real counts are not fixture expectations.
+
+Browser focus was explicitly emulated after native activation left the
+retained production tab hidden. Renderer, trusted mouse/touch input, fetch,
+WebSocket and clocks remained real, but this is not a fresh native-visibility
+or physical-device pass. Accepted prior hidden-worker evidence is reused for
+unchanged lifecycle code, supplemented by current deterministic/local paired
+pause tests. The retained receipts record every reuse and observer failure.
+
+Existing v1 preference hydration intentionally does not rewrite storage.
+Verify that the inert old Starlink opt-out cannot suppress the sample and is
+removed on the next ordinary save; do not invent a startup-write requirement.
+Restore desktop dimensions before desktop-only focus/whole-world checks:
+correct focus to the mobile Settings entry is not a desktop-focus defect.
+These observer corrections required no application change or redeployment.
+See [the canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#in-view-and-automatic-starlink-inclusion-386)
+and [Release Operations](Release-Operations).
+
 ## On-demand airport-board acceptance (#46)
 
 Accepted implementation `f2da4c5bca616bc19f40a3f9ab501cb127c0737e` passed

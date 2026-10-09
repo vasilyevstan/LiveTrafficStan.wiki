@@ -144,13 +144,18 @@ platform.
   NASA photographs validated before session Blob display, visible
   source/credit/rights context, no hover fetch, and truthful unavailable
   fallback for all unreviewed objects.
-- A separate default-off Starlink child with an immutable 11,125-record source
+- A bounded Starlink sample included whenever default-off ORBITS is enabled,
+  without a separate switch, with an immutable 11,125-record source
   inventory, a deterministic 512-record shell-balanced representation with
   four exact 128-record inclination quotas, and a retained 150-record
   systematic compatibility representation. It keeps owner-qualified selection
   IDs, separate MapLibre sources/layers, one shared physical orbital worker,
   complete local paging, a 12-hour coordinator row, and zero
   browser-to-CelesTrak requests.
+- A collapsed In view panel below desktop Settings, opened from Settings on
+  mobile without another dock slot. Current aircraft and exact-NORAD orbital
+  rows use local search, 20-row pages, honest shown/total/unavailable states and
+  ordinary selection; panel actions do not fetch or move the camera.
 - Resume Live recovery for retained HISTORY, over-wide, or tilted views, plus
   valid AIS-length vessel scaling after normalization of all nine silhouette
   contours to the same source span.
@@ -204,9 +209,10 @@ V1.6.0 does not include:
 - a claim that public providers offer an availability SLA.
 
 The former [#46 airport-board access dependency](https://github.com/vasilyevstan/LiveTrafficStan/issues/46)
-is resolved and the bounded feature is released. The requested In view drawer
-and removal of the independent Starlink switch remain a
-[separate plan](Roadmap-and-GitHub-Issue-Index), not part of this release.
+is resolved and the bounded feature is released. The separate #386 In view
+drawer and automatic Starlink inclusion are also delivered; see
+[Release Operations](Release-Operations) for the actual runtime SHA, preserved
+inputs and qualified browser evidence.
 
 ## Data-integrity principles
 

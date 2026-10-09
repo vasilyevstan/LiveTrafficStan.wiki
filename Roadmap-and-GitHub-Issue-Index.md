@@ -6,6 +6,26 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### In view and automatic Starlink delivered - 2026-10-09 UTC
+
+[#386](https://github.com/vasilyevstan/LiveTrafficStan/issues/386) is implemented
+through #387/#388 and deployed at application
+`a342b3095048f4073d453555e0b5538ff3a063dc`, Worker
+`796febd2-9983-4ed4-b8b9-9a7812170c8a`.
+The accepted two-model deliberation led to a collapsed In view surface below
+desktop Settings and a mobile Settings entry rather than a seventh dock slot.
+Aircraft/Orbits categories use local search, 20-row pages and honest individual/
+exact-NORAD shown/total counts without panel-induced fetching or camera moves.
+The bounded Starlink sample follows opt-in ORBITS; old saved/shared opt-outs
+cannot suppress it or reset unrelated state.
+
+Qualified production update, twelve In view layouts, one-map continuity,
+44 px targets and both catalog routes are accepted. Browser-focus emulation,
+reused lifecycle evidence and time-dependent real counts are explicit in
+[Testing](Local-Development-and-Testing#in-view-and-automatic-starlink-386)
+and [Release Operations](Release-Operations). This is delivered behavior,
+not another implementation plan.
+
 ### Airport boards and parser delivered - 2026-10-08 UTC
 
 [#46](https://github.com/vasilyevstan/LiveTrafficStan/issues/46) is delivered
@@ -26,18 +46,7 @@ The remaining independent work is:
 | Priority | Issue | Disposition and smallest next action |
 | --- | --- | --- |
 | Evidence follow-up | [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) Tallinn/Gulf Class B yacht metadata | Three-source supplementation is delivered. The 2026-10-08 bounded observation completed, but all accepted events were synthesized and original class stayed unknown. The exact local conjunction remains unproved; no provider/filter rewrite or automatic retry. |
-| Planned UI follow-up | In view drawer / automatic Starlink inclusion | Planning only; not included in the airport release. Preserve existing providers, counts, selection lookups and pause/expiry safeguards. |
-
-The requested GPT-5.5/GPT-5.4 deliberation favors one collapsible **In view**
-surface below Settings on desktop and an entry in the existing mobile
-Settings/right-side panel rather than a seventh dock slot. Start with
-20-row pages, honest individual-aircraft/exact-NORAD counts and no fetching
-on open/filter/page; distinguish modeled points from predicted passes and
-unavailable geometry. Remove the independent Starlink switch in that future
-change and include its bounded sample whenever ORBITS is enabled, explicitly
-migrating legacy saved/shared opt-outs. ORBITS itself stays opt-in. Native
-desktop/mobile focus, touch, dense-view and magnification evidence remain
-future acceptance, not completed implementation.
+| Documentation follow-up | [#389](https://github.com/vasilyevstan/LiveTrafficStan/issues/389) Enrichment record/image counts | Correct the pre-existing Wiki distinction between reviewed context records and the two photographs. No new enrichment, provider or deployment scope. |
 
 The approved #296 follow-up completed one seven-minute anonymous Open Waters
 observation at `16:16:58.760Z-16:23:58.768Z`. It ended with 92 unexpired

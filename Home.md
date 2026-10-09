@@ -99,6 +99,10 @@ the distinction and the nondestructive reset-zoom recovery.
   the seven additions are description-only. Starlink has separately labeled
   general service context, not an inferred individual purpose or status.
 - Local current-aircraft and vessel search plus typed vessel filters.
+- A collapsed **In view** panel below desktop Settings, opened from Settings on
+  mobile without another dock slot. Aircraft and Orbits use local search and
+  20-row pages, honest individual/exact-NORAD counts and normal selection.
+  The bounded Starlink sample follows ORBITS, which remains opt-in.
 - Licensed selected-aircraft metadata, optional OurAirports context, optional
   Natural Earth port context, separate AIR/SEA clustering, and bounded
   NOAA/NWS Aviation Weather Center METAR/SPECI observations.
@@ -221,14 +225,19 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production includes on-demand airport boards (#46), delivered through
-#381/#382 at application `c0ed2bea4e6291bcb4054df28482fd564012c676`.
-The actual compatible disabled rollback and final enabled restoration passed;
-final Worker is `701561eb-4654-492d-b800-3eea5be8978b`. Native production
-acceptance returned real EETN arrivals and departures, retaining the installed
-app's preferences/history identity and one map. [Release Operations](Release-Operations)
-records exact Actions, measured desktop/mobile behavior and the aircraft-only
-availability caveat. Documentation/Wiki publication does not redeploy it.
+Current production is the #386 In view/automatic-Starlink release through
+#387/#388: application `a342b3095048f4073d453555e0b5538ff3a063dc`, Worker
+`796febd2-9983-4ed4-b8b9-9a7812170c8a`. Exact-main CI, deployment and both-origin
+smoke passed. The qualified installed update and twelve In view layouts
+retain unrelated saved state, one map, six mobile slots and 44 px targets.
+Real orbital counts, the browser-focus qualification and aircraft-only
+availability are recorded in [Release Operations](Release-Operations).
+Documentation/Wiki publication does not redeploy it.
+
+On-demand airport boards (#46) remain enabled. Their #381/#382 activation,
+actual compatible disabled rollback, final restoration and real EETN board
+acceptance are preserved as historical/rollback evidence, not replaced by
+this frontend-only change.
 
 It also rejects malformed numeric coordinate attempts locally
 (#297): repeated dots/signs show an input error, make no Photon request and

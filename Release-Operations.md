@@ -1,12 +1,58 @@
 # Release Operations
 
-## Current production: on-demand airport boards (#46)
+## Current production: In view and automatic Starlink inclusion (#386)
+
+Implementation [#387](https://github.com/vasilyevstan/LiveTrafficStan/pull/387)
+and checked release [#388](https://github.com/vasilyevstan/LiveTrafficStan/pull/388)
+deliver application **`a342b3095048f4073d453555e0b5538ff3a063dc`**, Worker
+**`796febd2-9983-4ed4-b8b9-9a7812170c8a`**, published on
+**2026-10-09 at 07:37:32.405 UTC**.
+[Exact-main Validation 37899681346](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37899681346)
+and [deployment 37899985158](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37899985158)
+passed, as did strict smoke on workers.dev and trackstan.xyz. No ancestry
+synchronization or protection change was needed.
+
+The small In view panel sits below desktop Settings and opens from mobile
+Settings without adding a dock slot. It lists current aircraft and unique
+exact-NORAD modeled objects in 20-row pages. The bounded Starlink sample follows
+ORBITS; ORBITS remains opt-in. All existing private-aircraft/photo/route,
+curated/Starlink, marine and airport-board deployment inputs remain enabled.
+There is no backend/schema/provider/cadence change.
+
+Normal REFRESH APP at 07:47 UTC changed `index-xoDcN1BD.js` to
+`index-DF3lrFa8.js`, retaining unrelated preferences, history settings/database
+identity and root install scope/controller. The final 07:57:24-07:58:03 UTC
+receipt reuses that transition/eight general layouts and measures twelve
+In view Light/Dark desktop/mobile layouts. One canvas/outer scroll owner,
+six dock slots, 44 px targets and a 44 px mobile drag strip remain.
+Real catalogs yielded 951 unique modeled objects, 384 shown, reachable over
+48 pages; one read per route followed ORBITS enable, with zero startup reads.
+Aircraft independently returned `503` then `200`; continuous availability is
+not claimed. These counts are time-qualified, not fixed coverage targets.
+
+**Qualification:** browser focus emulation was required when the retained tab
+stayed natively hidden despite activation. Renderer, trusted input, network and
+clocks remained real. No physical-device or fresh native hidden-state pass is
+claimed; unchanged prior hidden-worker evidence and current deterministic/local
+HISTORY/off/on evidence are reused. Version-1 hydration correctly ignores the
+retired opt-out without a startup rewrite; a normal preference save removes it.
+Observer corrections did not change or redeploy the application.
+
+The compatible predecessor is the airport application/Worker below. No new
+disabled baseline or duplicate rollback rehearsal was necessary. Existing
+recorded-version rollback preserves all inputs and atomic secrets; the old UI
+uses its default for an already removed Starlink field. Later documentation
+commits do not replace the running application SHA or trigger a redeployment.
+See [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#in-view-production-receipt-2026-10-09)
+and [qualified acceptance](Local-Development-and-Testing#in-view-and-automatic-starlink-386).
+
+## Historical predecessor: on-demand airport boards (#46)
 
 Implementation [#381](https://github.com/vasilyevstan/LiveTrafficStan/pull/381)
 and checked promotion [#382](https://github.com/vasilyevstan/LiveTrafficStan/pull/382)
-deliver application **`c0ed2bea4e6291bcb4054df28482fd564012c676`**.
+delivered application **`c0ed2bea4e6291bcb4054df28482fd564012c676`**.
 Exact-main [Validation 37851146321](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37851146321)
-passed. The final running Worker is **`701561eb-4654-492d-b800-3eea5be8978b`**,
+passed. The final restored Worker was **`701561eb-4654-492d-b800-3eea5be8978b`**,
 reported at **2026-10-08T22:17:27.063Z**.
 
 | Stage | Actions run | Worker version |
@@ -46,8 +92,8 @@ deployment workflow and atomic secrets file, never standalone secret writes.
 The complete command and flag contract are in the
 [canonical deployment guide](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#airport-board-activation-and-rollback).
 Later documentation/Wiki commits do not redeploy the application or replace
-the running source SHA. The In view drawer and automatic Starlink inclusion
-are planned separately, not shipped here.
+that release's source SHA. In view and automatic Starlink inclusion were not
+part of the airport milestone; their separate release is recorded above.
 
 ## Historical predecessor: local malformed-coordinate rejection (#297)
 
