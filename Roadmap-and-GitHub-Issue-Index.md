@@ -6,6 +6,21 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Ranked ships delivered - 2026-10-09 UTC
+
+[#393](https://github.com/vasilyevstan/LiveTrafficStan/issues/393) extends
+In view through #394/#395, with necessary tree-neutral #396. Application
+`28235e72acd9cc9c8b9ac47765dbf45160d59592`, Worker
+`f61304d4-f235-4f73-bfbc-5aa7a62944b7`, is deployed and accepted.
+Ships lists at most 20 Longest or Deepest draught matches, using the existing
+filtered observations and ordinary selection without changing map coverage
+or acquisition. Unknowns remain explicit; ship search stays in More / Find.
+The installed update retained state, and the qualified real-provider batch
+accepted both rankings across twelve desktop/mobile Light/Dark layouts.
+See [Release Operations](Release-Operations) and
+[Testing](Local-Development-and-Testing#ranked-ships-in-in-view-393).
+The independent #296/#389 follow-ups below are not included.
+
 ### In view and automatic Starlink delivered - 2026-10-09 UTC
 
 [#386](https://github.com/vasilyevstan/LiveTrafficStan/issues/386) is implemented

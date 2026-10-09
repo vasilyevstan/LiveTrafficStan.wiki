@@ -178,6 +178,9 @@ as the only vertical scroll owner.
 **In view** is a separate collapsed peer below desktop Settings, opened from
 Settings on mobile. Its Aircraft and Orbits categories reuse local search,
 20-row paging and ordinary selection without camera movement or acquisition.
+The independent Ships category caps a Longest/Deepest draught shortlist at
+20 from current filtered marine observations; its ranking and reported
+measurements do not affect orbital counts, clocks, catalogs or selection.
 Aircraft totals count current filtered individuals, not clusters or fading
 context. Orbital rows combine safe current-footprint positions by exact NORAD,
 preserving one complete owning source object and its clocks. Shown totals are

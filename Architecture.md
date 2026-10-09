@@ -49,7 +49,7 @@ providers or lose user state.
 
 ## In view is derived presentation, not another data owner
 
-`domain/inView.ts` derives current filtered aircraft availability and combines
+`domain/inView.ts` derives current filtered aircraft/ship availability and combines
 complete curated/Starlink position sets within the safe orbital footprint.
 Exact-NORAD deduplication keeps an eligible selected owner, otherwise the
 deterministic preferred source; it never splices elements, positions or clocks.
@@ -57,9 +57,18 @@ Shown count is a union of matching shown identities, not a sum of source counts.
 Selected exceptions and future passes remain separate from in-view totals.
 
 `InViewPanel` is presentational. It reuses discovery/search/pagination helpers,
-20-row pages and ordinary selection/enrichment callbacks. `TrafficControls`
+20-row aircraft/orbit pages and ordinary selection/enrichment callbacks.
+Ships caps the entire shortlist at 20 using the existing vessel result bound.
+Longest and Deepest draught use only positive finite reported measurements;
+the other measurement and exact MMSI break ties without mutating input or
+splicing observations. Full filtered, rankable and listed counts stay distinct.
+Current More / Find search and filters still constrain the candidates.
+Missing measurements and selected-outside-shortlist context are explicit.
+The rank controls replace the search-row space; removed-row focus returns
+to the active ranking control. Partial marine errors retain useful live data.
+`TrafficControls`
 owns the native exclusive disclosure, desktop/mobile entry and focus return.
-One outer panel scrolls; opening/search/paging add no provider or camera work.
+One outer panel scrolls; opening/search/ranking/paging add no provider or camera work.
 The retired Starlink visibility field is ignored by the v1 allowlist, while
 the parent ORBITS preference feeds both independent existing controllers.
 Provider cadence, clocks, worker ownership, pause reasons, history and the

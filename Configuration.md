@@ -87,8 +87,11 @@ follows ORBITS, which remains off by default. The source flag is still an
 independent server-side deployment choice, not a browser switch.
 
 In view starts collapsed below desktop Settings and opens from Settings on
-mobile. It uses the existing `orbital.discovery.pageSize` of 20, ordinary local
-search and no new request, timeout, acquisition or persistence setting.
+mobile. Aircraft/Orbits use the existing `orbital.discovery.pageSize` of 20
+and ordinary local search. Ships caps the entire Longest/Deepest draught
+shortlist at the existing `VESSEL_RESULT_LIMIT` of 20. Ranking is component-local,
+not a saved preference or map filter; ship search remains in More / Find.
+There is no new request, timeout, acquisition or persistence setting.
 
 Orbital enrichment has no environment flag, endpoint override, credential,
 Worker route, or provider scheduler. Schema-2 manifest `2026-10-07-v1`, its nine

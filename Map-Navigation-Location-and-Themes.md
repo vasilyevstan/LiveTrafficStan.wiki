@@ -38,9 +38,18 @@ safe current footprint, with shown/total, partial-source and unavailable-geometr
 qualifications. They do not count future passes or claim the whole constellation.
 Selected outside-view/filter context remains separate.
 
-Opening, search and paging do not fetch or move the camera. Row selection
+**Ships** is a shortlist, not another complete vessel list. Choose **Longest**
+or **Deepest draught** for up to 20 current filtered observations, with both
+reported measurements on each row. Full in-view, rankable and listed counts
+remain distinct. Unknown measurements are excluded from the ranking requiring
+them, not guessed as zero. Reported draught is not water depth. Use
+**More -> Find** for existing ship search and filters; ranking leaves the map
+population unchanged. A selected ship outside the shortlist stays separate.
+
+Opening, search, ranking and paging do not fetch or move the camera. Row selection
 uses normal highlights/details and may perform its established selected-object
-lookups. Detail close restores the row or visible search after expiry. The
+lookups. Detail close restores the row or an existing visible fallback after
+expiry; a focused ship leaving the shortlist returns to the ranking control. The
 existing More action still opens full discovery. ORBITS remains opt-in and now
 includes the bounded Starlink sample without a second switch.
 

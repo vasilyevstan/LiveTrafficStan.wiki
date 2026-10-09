@@ -316,6 +316,14 @@ Future passes stay separate. Opening/filtering/paging adds no request or camera
 movement. Legacy independent opt-outs are ignored on hydration/valid share
 parse and omitted on ordinary saves/new links without resetting other state.
 
+Ships reuses the existing 20-vessel bound for the entire shortlist, with
+separate Longest and Deepest draught rankings rather than an invented combined
+size score or threshold. The controls occupy the existing search-row space;
+More / Find remains the ship search/filter surface, avoiding another control
+row on the smallest screens. Full filtered, rankable and listed counts stay
+distinct. Missing measurements remain unknown, and a selected ship outside
+the shortlist does not force an extra row or change the map population.
+
 ### Private relay preserves the Cloudflare failure boundary
 
 Shared Cloudflare Worker egress was not a reliable ADSB.lol transport and

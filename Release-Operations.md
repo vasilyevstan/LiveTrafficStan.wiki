@@ -1,6 +1,54 @@
 # Release Operations
 
-## Current production: In view and automatic Starlink inclusion (#386)
+## Current production: ranked ships in In view (#393)
+
+Implementation [#394](https://github.com/vasilyevstan/LiveTrafficStan/pull/394)
+and checked release [#395](https://github.com/vasilyevstan/LiveTrafficStan/pull/395)
+deliver application **`28235e72acd9cc9c8b9ac47765dbf45160d59592`**, Worker
+**`f61304d4-f235-4f73-bfbc-5aa7a62944b7`**, published on
+**2026-10-09 at 14:08:45.521 UTC**.
+[Exact-main Validation 37941701838](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37941701838)
+and [deployment 37941881006](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/37941881006)
+passed, as did strict smoke on both origins.
+Three actual documentation history conflicts required tree-neutral #396;
+its checked merge preserved the accepted application tree and immediately
+restored/verified the narrowly changed dev merge-method policy.
+
+Ships adds a total cap of 20 Longest or Deepest draught results, not pagination
+through every vessel. Existing filters apply, reported dimensions stay
+explicit, unknowns are not inferred and ranking leaves the map unchanged.
+More / Find retains ship search. The current private aircraft, photos/routes,
+curated/Starlink, marine and airport-board inputs remain enabled; no provider,
+Worker, schema, dependency or saved-preference change was introduced.
+
+Normal REFRESH APP at 14:09:59-14:10:03 UTC replaced `index-DF3lrFa8.js`
+with `index-CzqaQytu.js`, retaining raw preferences, history/database and
+install identity. CSS remains `index-Dcf5hrs3.css`; shell is
+`21cd527e5891f9b89f55`. A later observer incorrectly toggled already-disabled
+clustering; the completed update was retained and only that observer
+assumption was corrected.
+
+Real production acceptance at 14:12:54-14:13:21 UTC passed twelve Light/Dark
+rankings/layouts at 1280x900, 390x568 and 315x517. The initial view contained
+38 length-qualified /34 draught-qualified ships, 20 listed, with maxima
+333 m /10.3 m. The narrow view correctly listed its 19 usable draughts.
+These are time-qualified observations, not promised coverage or fixed counts.
+One canvas/outer scroll owner, six slots, 44 px targets/map strip and ordinary
+keyboard/touch selection remain. The selected photo lookup returned `200`
+without moving the camera; this is not a new image-rendering claim.
+ORBITS stayed opt-in, both routes were read once after enable, and no board
+request occurred. Aircraft returned `200` then an independent `503` also
+seen in the predecessor. Native fetch/WebSocket/clocks and explicit focus
+emulation are distinguished from physical-device/OS-visibility evidence.
+
+The #386 application/Worker below is the compatible rollback; preserve all
+inputs and atomic secrets. No new disabled baseline or rollback exercise was
+necessary. Receipt/Wiki commits do not replace the running source or trigger
+deployment. See the
+[canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#ranked-ships-production-receipt-2026-10-09)
+and [qualified acceptance](Local-Development-and-Testing#ranked-ships-in-in-view-393).
+
+## Historical predecessor: In view and automatic Starlink inclusion (#386)
 
 Implementation [#387](https://github.com/vasilyevstan/LiveTrafficStan/pull/387)
 and checked release [#388](https://github.com/vasilyevstan/LiveTrafficStan/pull/388)

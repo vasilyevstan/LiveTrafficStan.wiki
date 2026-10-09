@@ -156,6 +156,9 @@ platform.
   mobile without another dock slot. Current aircraft and exact-NORAD orbital
   rows use local search, 20-row pages, honest shown/total/unavailable states and
   ordinary selection; panel actions do not fetch or move the camera.
+  Ships uses a separate capped top-20 Longest/Deepest draught shortlist,
+  not every vessel. Existing filters apply, missing measurements are not
+  inferred, and ranking does not cap or otherwise change the map population.
 - Resume Live recovery for retained HISTORY, over-wide, or tilted views, plus
   valid AIS-length vessel scaling after normalization of all nine silhouette
   contours to the same source span.

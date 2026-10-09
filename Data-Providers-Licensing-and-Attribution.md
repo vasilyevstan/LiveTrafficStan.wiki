@@ -309,7 +309,10 @@ normalization, and one final bundle write. The browser route remains literal
 same-origin `GET /api/orbits/starlink`. Camera, search, paging, selection,
 theme, and layer enable state never become provider input. The In view panel
 adds no acquisition; independent source clocks/failures and all attribution
-remain intact. Neither sample is
+remain intact. Ship rankings use only current filtered marine observations
+and positive finite reported length/draught, with no new data source or
+inference. Counts are received observations, not complete coverage; reported
+draught is not charted depth or navigation advice. Neither orbital sample is
 represented as the whole constellation or as optical/live telemetry.
 
 CelesTrak publishes a public nonprofit orbital-data service but does not

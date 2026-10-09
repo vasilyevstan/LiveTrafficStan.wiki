@@ -102,6 +102,9 @@ the distinction and the nondestructive reset-zoom recovery.
 - A collapsed **In view** panel below desktop Settings, opened from Settings on
   mobile without another dock slot. Aircraft and Orbits use local search and
   20-row pages, honest individual/exact-NORAD counts and normal selection.
+  Ships adds a capped 20-result **Longest / Deepest draught** shortlist from
+  the same filtered observations, with reported measurements and explicit
+  unknowns. Ranking leaves the map unchanged; ship search stays in More / Find.
   The bounded Starlink sample follows ORBITS, which remains opt-in.
 - Licensed selected-aircraft metadata, optional OurAirports context, optional
   Natural Earth port context, separate AIR/SEA clustering, and bounded
@@ -225,12 +228,13 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production is the #386 In view/automatic-Starlink release through
-#387/#388: application `a342b3095048f4073d453555e0b5538ff3a063dc`, Worker
-`796febd2-9983-4ed4-b8b9-9a7812170c8a`. Exact-main CI, deployment and both-origin
-smoke passed. The qualified installed update and twelve In view layouts
-retain unrelated saved state, one map, six mobile slots and 44 px targets.
-Real orbital counts, the browser-focus qualification and aircraft-only
+Current production is the #393 ranked-ships extension through #394/#395:
+application `28235e72acd9cc9c8b9ac47765dbf45160d59592`, Worker
+`f61304d4-f235-4f73-bfbc-5aa7a62944b7`. Exact-main CI, deployment and both-origin
+smoke passed. The installed update retained raw preferences/history/install
+identity. Twelve real-ship layouts retain one map, six mobile slots, 44 px
+targets and the existing scroll owner. Reported length/draught, count
+qualifications, the browser-focus workaround and independent aircraft
 availability are recorded in [Release Operations](Release-Operations).
 Documentation/Wiki publication does not redeploy it.
 

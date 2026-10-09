@@ -18,6 +18,60 @@ npm run dev
 Open <http://localhost:5173>. Vite supplies fixed local aircraft and METAR proxy
 middleware, so no browser-exposed provider credential is required.
 
+## Ranked ships in In view (#393)
+
+The accepted candidate passed 1,478 tests in 157 suites, required lint/type/
+data/build gates and the Worker dry run. Its first native batch passed at
+2026-10-09 13:21:50-13:22:27 UTC: both rankings at 1280x900, 390x568 and 315x517
+in Light/Dark, twelve captures in `issue393-local-browser`.
+
+Forty-eight synthetic ships yield 48 length-qualified and 36
+draught-qualified observations, with 20 correctly ordered/formatted results.
+Local MQTT metadata proves retained-row focus and ranking-control fallback
+when a row leaves the shortlist. More / Find preserves the same candidate
+pool; unknown draught, empty filters, hidden/offline/HISTORY and zoom-out
+pause are distinct. Keyboard/touch selection preserves the ordinary
+inspector/halo/photo request and camera (local photo 404, not live-photo proof).
+Startup catalog requests remain zero and enabling ORBITS reads each once.
+
+All targets measure at least 44 px in both dimensions, with one canvas/
+outer scroll owner, six mobile slots and a 44 px map-drag strip. Close/Escape
+and magnification passed. The first row is partly visible at 315x517 and
+continues in the existing scroll owner. The scoped finish reviewer inspected
+all twelve captures and returned ship; one detector pass returned no findings.
+Styles and visual-system files were preserved, not redesigned.
+
+Explicit browser focus emulation and synthetic protocol fixtures qualify
+this evidence; it is not a physical-device, native OS-visibility or real
+provider-coverage receipt. Deployed acceptance is recorded separately.
+The application candidate is `index-CzqaQytu.js`, with unchanged
+`index-Dcf5hrs3.css`.
+
+**Production:** application `28235e72acd9cc9c8b9ac47765dbf45160d59592` /
+Worker `f61304d4-f235-4f73-bfbc-5aa7a62944b7` passed both-origin strict smoke.
+Normal REFRESH APP at 14:09:59-14:10:03 UTC preserved raw preferences, history/
+database and install identity. Its retained receipt ends in a later observer
+failure: clustering was already disabled, so a blind toggle enabled it.
+Reading/restoring actual state corrected the observer, not the application;
+the successful update was not repeated or reset.
+
+The same owned installation/profile then passed real-provider acceptance at
+14:12:54.576-14:13:21.367 UTC in
+`issue393-production-browser/in-view-report.json`. Its twelve layouts are
+under `inView.layouts`; the unrelated generic matrix is intentionally skipped.
+The initial view had 38 length-qualified /34 draught-qualified ships, 20
+listed and maxima 333 m /10.3 m. The narrower footprint had only 19 usable
+draughts and listed 19 correctly. Counts vary with time and reception.
+Ordering, formatted measurements, ordinary inspector/halo/photo lookup
+(`200`), keyboard/touch, Close/Escape, magnification and one-map continuity
+passed without camera movement. Targets/map strip remain 44 px, with six
+mobile slots and one outer scroll owner. Each catalog was read once after
+ORBITS enable, no board request occurred, and aircraft starts were at least
+20,000.2 ms apart. Aircraft `200` then `503` remained independent.
+Fetch/WebSocket/clocks were native; focus emulation is explicit, not new
+physical-device or native hidden-state proof. No application edit, rebuild
+or redeploy followed local acceptance.
+
 ## In view and automatic Starlink (#386)
 
 The accepted implementation passed 1,458 tests in 157 suites plus all required

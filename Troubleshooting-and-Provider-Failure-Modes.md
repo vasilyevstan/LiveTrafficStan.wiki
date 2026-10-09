@@ -607,6 +607,14 @@ geometry remain distinct. Counts unavailable is not zero satellites, and the
 bounded sample is not the entire constellation. Search/paging are local;
 ordinary row selection can still initiate its normal selected-object lookups.
 
+Ships deliberately shows at most 20 Longest or Deepest draught matches.
+Its ranked population can be smaller than in view because the selected
+measurement is unreported or invalid. Unknown is not zero; a view with ships
+but no usable draught is not an empty view. More / Find retains ship search
+and filters, and the rest of the map population is not removed by ranking.
+Reported draught is not water depth or clearance. Hidden/offline/partial,
+HISTORY and ineligible-view states retain their distinct qualifications.
+
 The layer is intentionally bounded, not the complete constellation. Schema 1
 is the retained 150-record systematic predecessor. Schema 2 contains exactly
 512 records with `128/128/128/128` fixed inclination-shell quotas. Use the
