@@ -94,11 +94,19 @@ health request only when an explicit load needs quota bootstrap/revalidation.
 Reservations precede forwarding and uncertain spend is never refunded.
 There is no new host, periodic refresh, airport Cron, KV or flight archive.
 
-The airport-only compact toolbar, sticky name/Close and mobile height budget
+The airport-only compact toolbar, sticky name and mobile height budget
 preserve the inherited inspector and one outer scroll owner. Other inspectors,
 map geometry, right-side controls and provider controllers are unchanged.
 
 ## Interface composition
+
+All six object kinds use the shared `DetailsPanel` aside with their original
+title linkage, refs, modifiers and App close callbacks. Its zero-height sticky
+anchor holds a 44 px, icon-only, object-labelled X; every other direct child
+reserves a 58 px right gutter so body content cannot scroll beneath it.
+The themed opaque button stays above the airport sticky heading without
+introducing another scroll owner. Unhandled focused Escape invokes the same
+close callback; background updates do not refocus the panel.
 
 The existing shell viewport effect publishes visible width, height and
 left/top offsets. The interface and native MapLibre control container use

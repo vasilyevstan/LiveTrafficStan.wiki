@@ -1,6 +1,37 @@
 # Release Operations
 
-## Current production: ranked ships in In view (#393)
+## Current production: persistent inspector X (#400)
+
+Implementation #401 and checked release #402 deliver application
+**`66743c394f6f89d613f6b06d373180435736db70`**, Worker
+**`0ebf42fc-4ee2-428b-9496-a374f4422408`**, published
+**2026-10-09 at 23:49:10.613 UTC**.
+[Exact-main Validation 38006039275](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38006039275)
+and [deployment 38006173321](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38006173321)
+passed, as did strict smoke on both origins. No ancestry/protection change,
+provider protocol, dependency, binding or credential change was needed.
+Every existing production feature input remains enabled.
+
+Normal REFRESH APP and native real-ship acceptance at 23:51:01-23:51:23 UTC
+loaded `index-CcHJFLWJ.js`, CSS `index-ZvZI8BV2.css`, shell
+`d042b07d8ef4d660975f`, retaining raw preferences/history/install identity.
+Six Light/Dark desktop/mobile layouts plus 2x magnification retained the
+44 px X at top/middle/bottom, zero content overlap, one scroll owner/canvas,
+unchanged camera and visible focus return. All six object kinds were already
+accepted in 36 local fixture layouts and reviewed with GPT-5.5 / Opus 4.8.
+Native transport/clocks and explicit focus emulation are qualified; selection
+used the application callback, not marker picking. No airport-board request
+occurred; ordinary vessel-photo lookup returned 200 and independent aircraft
+503 stayed truthful. [Testing](Local-Development-and-Testing#persistent-inspector-close-400)
+and the [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#persistent-inspector-close-production-receipt-2026-10-09)
+preserve the complete evidence.
+
+The ranked-ships application/Worker below is the compatible rollback; preserve
+all inputs and atomic secrets. This UI-only release adds no migration or
+duplicate rollback drill. Later documentation does not redeploy it.
+Journey paths and water depths remain separate approved implementation work.
+
+## Historical production: ranked ships in In view (#393)
 
 Implementation [#394](https://github.com/vasilyevstan/LiveTrafficStan/pull/394)
 and checked release [#395](https://github.com/vasilyevstan/LiveTrafficStan/pull/395)

@@ -6,6 +6,17 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Persistent inspector X delivered - 2026-10-09 UTC
+
+[#400](https://github.com/vasilyevstan/LiveTrafficStan/issues/400) is deployed
+through #401/#402 at application `66743c394f6f89d613f6b06d373180435736db70`,
+Worker `0ebf42fc-4ee2-428b-9496-a374f4422408`. The X remains visible and clear
+of body content while scrolling all six object kinds. Required source checks,
+requested two-model review, native local/production acceptance, installed
+state preservation and both-origin smoke are recorded in
+[Release Operations](Release-Operations). The approved captured journey paths
+and default-on water depths are not included and remain to be implemented.
+
 ### Ranked ships delivered - 2026-10-09 UTC
 
 [#393](https://github.com/vasilyevstan/LiveTrafficStan/issues/393) extends

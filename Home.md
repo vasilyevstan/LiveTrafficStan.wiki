@@ -228,14 +228,15 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production is the #393 ranked-ships extension through #394/#395:
-application `28235e72acd9cc9c8b9ac47765dbf45160d59592`, Worker
-`f61304d4-f235-4f73-bfbc-5aa7a62944b7`. Exact-main CI, deployment and both-origin
-smoke passed. The installed update retained raw preferences/history/install
-identity. Twelve real-ship layouts retain one map, six mobile slots, 44 px
-targets and the existing scroll owner. Reported length/draught, count
-qualifications, the browser-focus workaround and independent aircraft
-availability are recorded in [Release Operations](Release-Operations).
+Current production is the #400 persistent-inspector-X release through
+#401/#402: application `66743c394f6f89d613f6b06d373180435736db70`, Worker
+`0ebf42fc-4ee2-428b-9496-a374f4422408`. The top-right icon-only close control
+stays visible throughout every object's details, without covering the content.
+Focused Escape uses the existing close/focus-return path. Exact-main CI,
+deployment and both-origin smoke passed; the normal installed update retained
+raw preferences/history/install identity. The native real-ship and all-kind
+fixture evidence, qualifications and independent aircraft availability are
+recorded in [Release Operations](Release-Operations).
 Documentation/Wiki publication does not redeploy it.
 
 On-demand airport boards (#46) remain enabled. Their #381/#382 activation,

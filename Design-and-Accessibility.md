@@ -147,7 +147,10 @@ vector-tile proof; verify actual rendered vector features and basemap content.
 - Escape and Close restore focus to the originating control where practical.
 - If a closing panel hides the origin, focus returns to its visible More
   summary.
-- Detail panels have labelled headings and explicit Close buttons.
+- Detail panels have labelled headings and a top-right, icon-only X with an
+  object-specific accessible label and a 44 px target. It remains visible
+  throughout scrolling; a gutter keeps all body text clear of it. Focused,
+  unhandled Escape uses the same close callback and existing focus return.
 - Vessel-photo images have descriptive alt text, and their source and license
   links remain ordinary keyboard-reachable links beside the image.
 - Reviewed orbital images have object-specific alt text; purpose, source,

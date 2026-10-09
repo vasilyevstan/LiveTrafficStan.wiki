@@ -1,5 +1,27 @@
 # Local Development and Testing
 
+## Persistent inspector close (#400)
+
+The source passed 158 suites /1,484 tests and all existing data/build gates.
+The local Chrome confirmation at 2026-10-09 23:30:08-23:31:49 UTC covered six
+object kinds, three sizes and both themes (36 layouts), plus 2x magnification.
+Top/middle/bottom checks measured a 44 px X, no body-text/link intersection,
+one scroll owner/canvas, no overflow and preserved camera/focus. The all-body
+gutter resolves GPT-5.5's initial obstruction finding; Claude Opus 4.8 found
+no high-confidence lifecycle regression. Fixtures/callback selection and
+focus emulation are explicitly distinguished from live transport/marker proof.
+
+Production REFRESH APP and actual received-ship acceptance at 23:51:01-
+23:51:23 UTC retained raw preferences, history/database and install identity.
+Six Light/Dark layouts at 1280x900, 390x568 and 315x517 plus 2x magnification
+passed the same scroll/target/content/camera/focus invariants with native
+fetch/WebSocket/clocks. Trusted wheel, pointer/touch and Escape were used;
+selection setup remained callback-based and focus emulation explicit.
+No airport-board request occurred. The ordinary vessel-photo lookup returned
+200; independent aircraft 503 was not hidden or attributed to this UI change.
+Both origins passed strict-SHA smoke. See [Release Operations](Release-Operations)
+for the exact application/Worker and compatible predecessor.
+
 ## Requirements
 
 - Node.js 24+ as required by `package.json`; repository CI uses Node 24.

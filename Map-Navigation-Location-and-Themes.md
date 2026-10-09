@@ -1,5 +1,14 @@
 # Map Navigation, Location, and Themes
 
+## Closing object details
+
+Aircraft, ship, orbital, port, airport and weather inspectors have a top-right
+X rather than a visible Close word. Its labelled 44 px target remains visible
+while the single inspector scroll area moves; body text and links stay clear.
+Click/touch or unhandled Escape inside the inspector closes it without moving
+the map, using the existing visible origin-row/More/Settings focus fallback.
+Settings and In view remain separate disclosures.
+
 ## Viewport traffic model
 
 The settled visible MapLibre canvas is the traffic footprint:
