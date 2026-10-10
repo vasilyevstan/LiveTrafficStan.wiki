@@ -13,6 +13,8 @@ data retain their own terms and attribution.
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Supplemental marine | AISStream | Private server-side API key; documented service use, not a blanket MIT data license; source attribution in UI |
 | Supplemental marine | Open Waters AIS | Private server-side personal token; normalized native stream and REST metadata; original-source licenses and credits retained |
+| Captured ship history / coded voyage | Open Waters AIS / Digitraffic Portnet | Explicit anonymous bounded browser GETs; original root credits and Digitraffic CC BY 4.0; session-only |
+| Shipping-network illustration | Searoute / Eurostat / ORNL; Natural Earth land exclusion | On-demand pinned source-form graph; MPL/provenance notices remain separate from Apache application code |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled curated snapshot plus a separate bounded Starlink sample; visible CelesTrak attribution; positions modeled locally with SGP4 |
@@ -48,6 +50,33 @@ them. Any reported speed includes stopped and unknown-speed yachts. Finite
 non-future positions become stale after two minutes and expire after ten;
 invalid reports stay excluded. Class B supplementation does not itself
 establish yacht type, length or reception of a particular boat.
+
+## Captured journey sources
+
+History uses `https://ais.openwaters.io/v1/vessels/{mmsi}/track`, ending at
+the captured report clock, with aligned RFC3339 observation times, documented
+gap indexes, truncation and root attribution validated. It is a bounded
+on-demand history view, not a second live stream or a device-history import.
+Portnet uses exact MMSI/compatible IMO and actual unambiguous recent event
+clocks; current coded coordinates can come only from the exact referenced
+port/area. Regional absence does not mean no voyage, and old or future port
+calls do not establish a current departure.
+
+The graph is pinned to `johnx25bd/searoute`
+`4fc696c55c4c31bdc4c8286ba76e3261d7bc5a0e`. Original and modified source-form
+GeoJSON, full MPL-2.0 and Eurostat/EUPL/ORNL provenance notices are co-located.
+GeoCommons public download/view access was verified, but no separate formal
+data-license instrument was found; no blanket public-domain claim is made.
+Pinned public-domain Natural Earth 1:10m land v5.1.2 excludes 821 known
+land-crossing/inland edges, retaining 6,825 in the 467,117-byte runtime graph.
+The deterministic offline filter adds no bridges or moved nodes. Small islands
+and detailed shorelines may be missing; canals may be conservatively excluded.
+Bounded snapping leaves explicit unconnected endpoint gaps. Nothing here
+establishes a safe or actual voyage, canal access or draught clearance.
+
+The [canonical source contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md)
+and [co-located NOTICE](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/public/marine-routes/searoute-4fc696c5/NOTICE)
+retain full revisions, hashes, notices and reproduction inputs.
 
 ## Complementary global marine sources
 

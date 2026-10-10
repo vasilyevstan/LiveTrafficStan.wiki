@@ -3,6 +3,25 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Captured journey bounds
+
+`JOURNEY_CONFIG` in `src/config/appConfig.ts` owns geometry, acquisition and
+camera bounds; no new deployment flag or credential is needed.
+
+| Source | Bound |
+| --- | --- |
+| Open Waters history | One explicit anonymous GET; up to 24 hours/1,000 positions; 256 KiB/10 s; eight fulfilled entries for five minutes |
+| Digitraffic Portnet | One exact-MMSI call query and at most two coded-port reads; 512 KiB per response, one total 10 s deadline; eight fulfilled contexts for five minutes |
+| Water network | One fulfilled SHA-verified graph; 640 KiB/5 s; 5 km snap ceiling with no endpoint connector; 512 points per section |
+| Captured overview | At most 4,096 total points; one fit, bearing bounded to 60 degrees; explicit unsupported geometry |
+
+Rate limits/backoff are explicit, failures are not cached, and there is no
+automatic retry/pagination/polling. History/context URLs reveal the requested
+public vessel identity/window, not browser-derived Home. Imported observations
+are never written to optional device history. See the
+[canonical table](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md)
+for every normalization and graph limit.
+
 ## Environment variables
 
 | Variable | Default | Purpose |

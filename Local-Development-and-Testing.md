@@ -1,5 +1,33 @@
 # Local Development and Testing
 
+## Captured journeys (#406)
+
+The accepted source passed 171 suites /1,535 tests and required data/build
+gates. Twelve native Light/Dark desktop/mobile aircraft/ship fixtures covered
+actual one-shot geometry rotation, received gaps, explicit endpoint gaps,
+globe/dateline/polar, active-fit Hide/X, Return/Home, theme, HISTORY and
+orbital ownership. One graph load was reused; error/empty/pending-close and
+no-auto-retry behavior were measured. Attached-window aircraft spacing was at
+least 20,000.631 ms, without claiming unobserved resume intervals. GPT-5.5's
+button/rotation findings and Opus 4.8's notice finding were resolved.
+
+Production normal REFRESH APP at 2026-10-10 01:37:17-01:37:31 UTC retained raw
+preferences/history/install identity. One real AURELIE capture used one
+history GET and one Portnet GET, both 200; 53 received points formed ten
+separate observed segments. Missing/currently unsupported endpoints stayed
+unknown, with no graph request or invented ship connector. Six theme/size
+captures reused that snapshot and retained one map, 44 px X, source-tail
+scrolling and Return. Resize/theme did not refetch or refit. Aircraft 200
+yielded one object without an eligible airline callsign; this window is not
+a real-aircraft journey claim. No board or geocoder request occurred.
+
+Native renderer, transport/clocks and trusted controls are distinguished from
+callback selection, synthetic local fixtures and explicit focus emulation,
+not physical-device/native-visibility/marker-picking proof. The
+[canonical acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#captured-journeys-406)
+includes offline shoreline-filter reproduction; [Release Operations](Release-Operations)
+records exact source, Worker and rollback.
+
 ## Persistent inspector close (#400)
 
 The source passed 158 suites /1,484 tests and all existing data/build gates.

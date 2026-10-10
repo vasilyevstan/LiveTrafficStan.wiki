@@ -9,6 +9,19 @@ Click/touch or unhandled Escape inside the inspector closes it without moving
 the map, using the existing visible origin-row/More/Settings focus fallback.
 Settings and In view remain separate disclosures.
 
+## Show path and returning locally
+
+Live aircraft and ships offer **Show path**, opening an explicitly captured,
+not-live overview with observed versus estimated sections and two phase colors.
+It fits once with a bounded useful rotation; unsupported geometry is explained.
+Hide/X clears without moving, Return restores the saved local camera rather
+than Home, and manual movement never triggers another fit. Resize can crop
+the path: that is not permission for an unsolicited refit. Use Return then a
+new explicit capture when a different framing is wanted.
+The ordinary 100 km live-traffic cutoff still applies independently of the
+snapshot. See [aircraft/ship journeys](Aircraft-Plausible-Routes#captured-aircraft-and-ship-journeys)
+for partial coverage, coded ports and the non-navigation limitation.
+
 ## Viewport traffic model
 
 The settled visible MapLibre canvas is the traffic footprint:

@@ -1,6 +1,49 @@
 # Release Operations
 
-## Current production: persistent inspector X (#400)
+## Current production: captured journeys (#406)
+
+Implementation #407 and checked release #408 deliver application
+**`dc1144f182408687ff3fb06249b3c66398e57f74`**, Worker
+**`0253b0ed-57f5-4cac-b85f-1e1708a9b307`**, published
+**2026-10-10 at 01:35:18.396 UTC**.
+[Exact-main Validation 38013588767](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38013588767)
+and [deployment 38013676975](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38013676975)
+passed, including both-origin strict smoke. The reviewed source
+`abf36a02fbfb06cbd3235eaec38bc615eea4fd4e` and checked dev
+`7aec342fe722cfcca2c8d64e49decccd486290a1` had identical trees; no ancestry
+repair or protection exception was needed. Every production feature input,
+atomic secret and technical gate remains.
+
+Normal REFRESH APP and real-provider acceptance at **01:37:17-01:37:31 UTC**
+loaded `index-62M7Yu4v.js`, `index-G89IhxQ2.css`, shell
+`f39708f7820a3d662081`, preserving raw preferences/history/install identity.
+One real AURELIE history GET and one Portnet GET returned 200; 53 received
+points formed ten gap-separated observed segments. Missing current endpoints
+stayed unknown, with no graph request or invented connector. Six native
+desktop/mobile Light/Dark captures reused the same snapshot without refit or
+new history work and retained one map, 44 px X, source-tail scrolling and
+Return. Aircraft 200 supplied one object without an eligible airline callsign;
+no real-aircraft journey is claimed. No board or geocoder request occurred.
+
+[Testing](Local-Development-and-Testing#captured-journeys-406) distinguishes
+the real-provider result from accepted aircraft/ship fixtures, model reviews,
+native input and explicit focus-emulation/callback-selection qualifications.
+The #400 application/Worker below is the compatible predecessor; preserve all
+inputs and atomic secrets on the existing protected rollback path. No new
+binding, schema, dependency, migration or rollback exercise was needed.
+Later receipt/Wiki commits do not redeploy this application. Depths remains
+separate approved work. The [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#captured-journey-production-receipt-2026-10-10)
+is authoritative.
+
+Canonical receipt #409/#410 publishes documentation-only main
+`9e1f8f79b3e470c4c395fcffab3c1f4bd76ee1ee`. Three actual squash-history
+documentation conflicts required tree-neutral #411; its exact-head check
+38014522861 and final dev/promotion checks 38014671645 /38014673598 passed.
+Accepted content stayed unchanged; the narrow dev merge-method exception
+was immediately restored/verified, with repository settings never changed.
+This later documentation SHA is not the running application above.
+
+## Historical production: persistent inspector X (#400)
 
 Implementation #401 and checked release #402 deliver application
 **`66743c394f6f89d613f6b06d373180435736db70`**, Worker
@@ -29,7 +72,7 @@ preserve the complete evidence.
 The ranked-ships application/Worker below is the compatible rollback; preserve
 all inputs and atomic secrets. This UI-only release adds no migration or
 duplicate rollback drill. Later documentation does not redeploy it.
-Journey paths and water depths remain separate approved implementation work.
+Journeys and depths were not part of that inspector-only milestone.
 
 Canonical receipt #403/#404 publishes documentation-only main
 `2c86bb3355f9dc5e0b79964e3a32e83ee2a20387`. Its actual three-file

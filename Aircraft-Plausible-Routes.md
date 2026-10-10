@@ -1,4 +1,40 @@
-# Aircraft Plausible Routes
+# Aircraft Routes and Captured Journeys
+
+## Captured aircraft and ship journeys
+
+Choose **Show path** in live aircraft or ship details. The resulting inspector
+is a **Captured route overview, not live**: position/report time, source
+credits, received coverage and missing sections stay visible. The past and
+remaining phases use separate colors; solid lines are received observations,
+dashed lines are estimates. The first received point is never called departure.
+
+The path fits once, using bounded actual-geometry rotation where useful.
+**Hide path** or the pinned X removes it without moving the map and stops
+its pending fit. **Return to local view** restores the pre-fit camera, not
+Home. Manual movement explores the snapshot without refitting; new selection,
+committed navigation and HISTORY clear it. A wide fit still pauses ordinary
+live traffic beyond the existing 100 km contract. Unsafe polar/globe fits
+explain the limitation rather than changing the projection.
+
+Aircraft reuse the accepted ordered airport coordinates below; Show path
+does not repeat their lookup. Ambiguous legs retain useful observed sections
+without inventing a complete flight. Ships make an explicit bounded anonymous
+Open Waters track request and exact coded Digitraffic Portnet lookup. Old,
+future, inconsistent or ambiguous port events cannot establish a current
+voyage. Unsupported endpoints or network coverage stay unknown.
+
+The on-demand shipping graph is pinned, shoreline-filtered and separately
+licensed. Its illustrated sections stop at supported nodes, leaving any shore
+gap open; they do not prove the actual voyage, detailed coast, draught
+clearance, canal permission or navigability. Neither graph nor history is a
+new live feed or an optional device-history import.
+
+[Configuration](Configuration#captured-journey-bounds),
+[source rights](Data-Providers-Licensing-and-Attribution#captured-journey-sources),
+[acceptance](Local-Development-and-Testing#captured-journeys-406) and
+[production receipt](Release-Operations) retain the bounds and qualifications.
+
+## Plausible standing-route context
 
 TrackStan can show optional callsign-based route context for one selected
 live aircraft. The source is ADSB.lol's projection of VRS Standing Data. The

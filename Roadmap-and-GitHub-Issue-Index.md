@@ -6,6 +6,19 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Captured journeys delivered - 2026-10-10 UTC
+
+[#406](https://github.com/vasilyevstan/LiveTrafficStan/issues/406) is deployed
+through #407/#408 at application `dc1144f182408687ff3fb06249b3c66398e57f74`,
+Worker `0253b0ed-57f5-4cac-b85f-1e1708a9b307`. Captured aircraft/ship paths
+use two phases, explicit observations/estimates, truthful partial coverage
+and one safe camera fit. Required source/CI gates, both requested model
+reviews, native fixture acceptance, one real bounded ship capture and retained
+installation state are recorded in [Release Operations](Release-Operations).
+No complete current voyage or real-aircraft capture is invented from the
+limited production window. Default-on water depths remain the next approved
+independent work; #296/#389 remain outside this release.
+
 ### Persistent inspector X delivered - 2026-10-09 UTC
 
 [#400](https://github.com/vasilyevstan/LiveTrafficStan/issues/400) is deployed
@@ -14,8 +27,8 @@ Worker `0ebf42fc-4ee2-428b-9496-a374f4422408`. The X remains visible and clear
 of body content while scrolling all six object kinds. Required source checks,
 requested two-model review, native local/production acceptance, installed
 state preservation and both-origin smoke are recorded in
-[Release Operations](Release-Operations). The approved captured journey paths
-and default-on water depths are not included and remain to be implemented.
+[Release Operations](Release-Operations). Journeys and default-on water depths
+were not included in that inspector-only release.
 
 ### Ranked ships delivered - 2026-10-09 UTC
 

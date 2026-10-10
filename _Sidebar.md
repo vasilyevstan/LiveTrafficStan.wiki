@@ -4,7 +4,7 @@
 - [Product and V1.6.0 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
 - [Orbital Tracking](Orbital-Tracking)
-- [Aircraft Plausible Routes](Aircraft-Plausible-Routes)
+- [Aircraft Routes and Captured Journeys](Aircraft-Plausible-Routes)
 - [Vessel Reference Photos](Vessel-Reference-Photos)
 - [Architecture](Architecture)
 - [Infrastructure and Hosting](Infrastructure-and-Hosting)

@@ -1,5 +1,22 @@
 # Troubleshooting and Provider Failure Modes
 
+## Show path is partial or cannot fit
+
+The inspector deliberately says captured/not-live. The first received point
+is not departure; history gaps, unknown coded endpoints and missing graph
+coverage remain visible. Portnet may return old, future or inconsistent calls:
+those cannot establish a current voyage. A nearby port or raw destination
+string is not substituted, and a failed water route never becomes a straight
+ship line. Source failure is distinct from an empty history result.
+
+A wide fit pauses ordinary live traffic under the unchanged 100 km rule.
+Hide/X removes the overlay without moving; Return restores the prior local
+camera. Manual movement and resize do not refit. Polar, excessive-span or
+globe-occluded geometry may remain explicitly unframed. New selection,
+navigation or HISTORY clears stale captured context. A source failure does
+not reset aircraft, marine or orbital acquisition; retry is explicit and
+respects the displayed cooldown. See [journey behavior](Aircraft-Plausible-Routes#captured-aircraft-and-ship-journeys).
+
 ## Airport board absent, empty, expired or unavailable
 
 Enable **More -> Layers -> AIRPORTS**, select an airport with a valid ICAO,

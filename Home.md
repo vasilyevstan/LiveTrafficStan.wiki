@@ -32,6 +32,11 @@ the distinction and the nondestructive reset-zoom recovery.
 
 ## What V1.6.0 provides
 
+- **Show path** captures a non-live aircraft/ship journey, with separate past
+  and remaining colors, observed gaps and explicit estimates. Fit once,
+  Hide/X without movement, or Return to the prior local camera. Ships use
+  bounded received history and supported water-network sections, never an
+  arbitrary straight shore connector. See [captured journeys](Aircraft-Plausible-Routes#captured-aircraft-and-ship-journeys).
 - ADSB.lol aircraft on one non-overlapping 20-second scheduler through the
   same-origin Worker, fixed Workers VPC Service, private Cloudflare Tunnel,
   and isolated OCI relay. Relay admission and provider failures remain
@@ -228,15 +233,16 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production is the #400 persistent-inspector-X release through
-#401/#402: application `66743c394f6f89d613f6b06d373180435736db70`, Worker
-`0ebf42fc-4ee2-428b-9496-a374f4422408`. The top-right icon-only close control
-stays visible throughout every object's details, without covering the content.
-Focused Escape uses the existing close/focus-return path. Exact-main CI,
-deployment and both-origin smoke passed; the normal installed update retained
-raw preferences/history/install identity. The native real-ship and all-kind
-fixture evidence, qualifications and independent aircraft availability are
-recorded in [Release Operations](Release-Operations).
+Current production is the #406 captured-journey release through #407/#408:
+application `dc1144f182408687ff3fb06249b3c66398e57f74`, Worker
+`0253b0ed-57f5-4cac-b85f-1e1708a9b307`. It retains the persistent inspector X,
+single map and 100 km live-traffic boundary. Exact-main CI, deployment and
+both-origin smoke passed; normal REFRESH APP preserved raw preferences,
+history/database and install identity. One real ship capture rendered 53
+received points in ten gap-separated segments; six theme/size captures reused
+it without another history request. Unknown endpoints stayed unknown.
+Qualified aircraft/ship fixtures and the real-provider limits are recorded
+in [Release Operations](Release-Operations).
 Documentation/Wiki publication does not redeploy it.
 
 On-demand airport boards (#46) remain enabled. Their #381/#382 activation,

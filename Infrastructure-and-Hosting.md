@@ -57,7 +57,15 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production identity:
+Current production is application `dc1144f182408687ff3fb06249b3c66398e57f74`,
+Worker `0253b0ed-57f5-4cac-b85f-1e1708a9b307`; see
+[the journey receipt](Release-Operations). Explicit journey history and
+Portnet reads run anonymously in the browser; only the pinned graph is a
+new static asset. No backend binding, secret, paid board call, polling path
+or persistent history store was added. The compatible rollback is the #400
+application/Worker recorded there, with every enabled input preserved.
+
+Historical naming/Center identity (before later releases):
 
 - application source:
   [`bc7c1822`](https://github.com/vasilyevstan/LiveTrafficStan/commit/bc7c18224c4c07b8814a4e33f4b643ff0ccceba4);
@@ -67,8 +75,8 @@ Current production identity:
 - full exact-release smoke passed on both origins; normal Chrome also
   verified the actual pre-rename REFRESH APP transition, retained preference
   value/database identity and eight desktop/narrow Light/Dark layouts;
-- current Worker version: `33866cbb-ad29-4361-af0c-ce0842e18a26`;
-- current history-compatible enabled-marine rollback:
+- that Worker's version: `33866cbb-ad29-4361-af0c-ce0842e18a26`;
+- its then-compatible enabled-marine rollback, not the current airport-board fallback:
   `2fffb5a1...` / `d4800a30-8303-4180-b591-c744aef9668b`;
 - historical same-source marine-disabled fallback:
   `9091ba27-073f-4bb5-acbb-f2ebe395525d`;

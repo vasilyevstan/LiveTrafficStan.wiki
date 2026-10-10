@@ -1,5 +1,18 @@
 # Architecture
 
+## Captured journey ownership
+
+Explicit Show path creates one bounded immutable session snapshot and uses
+the existing camera-intent/settled-report path for one fit. It is not a live
+entity, normal trail, count/search member, photo/metadata target or history
+record. Wide fits preserve the 100 km live cutoff; committed navigation,
+selection, HISTORY and obsolete asynchronous generations clear or fence it.
+Theme rehydration restores its separate source/layers without new acquisition.
+Marine history and exact coded ports fail independently; graph loading is
+on demand and never changes the live vessel's observed position. See
+[journey behavior](Aircraft-Plausible-Routes#captured-aircraft-and-ship-journeys)
+and [canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).
+
 ## Runtime shape
 
 ```text
@@ -19,6 +32,7 @@ Browser
   ├─ weather controller → same-origin /api/weather/metar
   ├─ bundled ICAO24/MMSI country-allocation tables
   ├─ selected route controller → direct ADSB.lol standing-data JSON
+  ├─ explicit captured journey → bounded history/coded ports and lazy water graph
   ├─ selected photo controller → direct Planespotters hex endpoint
   ├─ selected/hovered vessel photo → bundled IMO match or Open Waters IMO/MMSI
   ├─ ORBITS controller → same-origin complete catalog → dedicated SGP4 worker
