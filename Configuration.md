@@ -3,6 +3,34 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Modeled-depth bounds
+
+`BATHYMETRY_CONFIG` in `src/config/appConfig.ts` owns this browser-only
+context. No endpoint override, deployment flag, key, new binding or service.
+
+| Setting | Bound |
+| --- | --- |
+| Matched raster inputs | 256px PNGs; source zoom capped at 12; 512 KiB per input |
+| Composed tile cache | 32 fulfilled entries /30 minutes |
+| Automatic grid values | Zoom 10+; 160px separation; at most 12 candidates |
+| Numeric acquisition | At most two unresolved requests, including obsolete generations; one eight-second batch deadline |
+| Numeric body/cache | 16 KiB per value; 128 fulfilled entries /20 minutes |
+| Model range/query precision | Up to 12,000m; four decimal coordinate places |
+| Rate limiting | Source Retry-After; 60-second fallback; no timed polling/retry |
+
+`depthsVisible` defaults true without rewriting legacy stored preferences.
+Explicit saved false survives; strict share parameter `depths=0|1` overrides
+only when present, so an older link preserves saved off. No sample or Home
+coordinate is persisted by this feature. Unchanged open views do not refresh
+merely because a cache TTL expires.
+
+A whole viewport inside one configured European/Caribbean box uses EMODnet
+LAT values; other safe local views use GEBCO nominal MSL values. A regional
+coverage gap stays empty rather than silently mixing datums. The published
+World Base Layer shading has a different, older source vintage. Full boxes,
+source contracts and caveats are in the
+[canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md).
+
 ## Captured journey bounds
 
 `JOURNEY_CONFIG` in `src/config/appConfig.ts` owns geometry, acquisition and

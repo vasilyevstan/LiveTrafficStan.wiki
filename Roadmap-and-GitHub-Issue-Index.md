@@ -6,6 +6,20 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Modeled depths delivered - 2026-10-10 UTC
+
+[#412](https://github.com/vasilyevstan/LiveTrafficStan/issues/412) delivers
+default-on water-only shading and sparse automatic approximate metres in
+More / Layers, preserving the dock, map, traffic, Home and captured journeys.
+Initial #413/#414 and the real-source GEBCO correction #416/#417 publish
+application `7e0b4954740cee10875e617ba206af5c6ecbe791`, Worker
+`afd0d208-3d5e-42ca-af68-19b4fd357432`. Required gates, requested focused
+model reviews, qualified actual regional/global browser acceptance,
+normal installed updates and canonical/Wiki guidance are recorded in
+[Release Operations](Release-Operations). Numbers/shading retain different
+source vintages, LAT/MSL qualifications and explicit non-navigation limits.
+#296/#389 remain independent and unchanged.
+
 ### Captured journeys delivered - 2026-10-10 UTC
 
 [#406](https://github.com/vasilyevstan/LiveTrafficStan/issues/406) is deployed
@@ -16,8 +30,8 @@ and one safe camera fit. Required source/CI gates, both requested model
 reviews, native fixture acceptance, one real bounded ship capture and retained
 installation state are recorded in [Release Operations](Release-Operations).
 No complete current voyage or real-aircraft capture is invented from the
-limited production window. Default-on water depths remain the next approved
-independent work; #296/#389 remain outside this release.
+limited production window. Default-on water depths followed independently
+as recorded above; #296/#389 remain outside this release.
 
 ### Persistent inspector X delivered - 2026-10-09 UTC
 

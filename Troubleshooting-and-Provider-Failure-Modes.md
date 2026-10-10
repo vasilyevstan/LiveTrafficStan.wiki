@@ -1,5 +1,28 @@
 # Troubleshooting and Provider Failure Modes
 
+## Water shading or approximate numbers are unavailable
+
+Check **More -> Layers -> DEPTHS** and its separate status. Older installed
+tabs need normal **REFRESH APP**, not site-data/history deletion. Shading and
+numbers are independent: an unsupported browser image-composition API or
+failed tile pair can leave valid numbers usable, while no numeric coverage
+does not mean zero depth.
+
+Numbers require zoom 10+, sparse eligible rendered ocean cells and a complete
+validated source response. Inland water, missing vector water classification,
+regional gaps, null/NaN/land cells and unsafe geometry do not produce invented
+values. Regional boxes can over-cover the actual DTM; empty does not silently
+fall back to a different vertical datum. Shading has an older product vintage
+than the numeric grid.
+
+An imagery error remains explicit until an off/on or ordinary reactivation
+retry; automatic tile recovery is not silently advertised as a recovered
+status. Honor source Retry-After. Cached valid values can remain useful
+during backoff; toggling cannot bypass it, and no polling retry is added.
+Depth failure must not replace the basemap or reset traffic/orbital providers.
+The [source contract](Data-Providers-Licensing-and-Attribution#modeled-water-depth-sources)
+explains why approximate models must never be used for navigation or clearance.
+
 ## Show path is partial or cannot fit
 
 The inspector deliberately says captured/not-live. The first received point

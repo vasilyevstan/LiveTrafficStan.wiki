@@ -1,5 +1,27 @@
 # Architecture
 
+## Independent modeled depths
+
+`BathymetryRuntime` reuses the sole map's settled viewport and style hooks.
+Its persistent raster/value sources sit below operational overlays. Matching
+World Base Layer image/land-mask tiles are composed locally; rendered native
+ocean features gate sparse real grid-value candidates. No image-color
+inversion, negative-elevation land mask, second renderer or polling loop.
+
+`DepthValuesController` owns at most two unresolved reads across all
+generations, twelve stable cell candidates, one total batch deadline and
+bounded fulfilled-only TTL/LRU caching. Tile composition has its own bounded
+cache/decoder cleanup. Off/hidden/offline/unmount cancel owned work; late
+callbacks cannot restore obsolete values or caches. Retry-After survives
+toggles. Theme rehydration restores source/layer placement without resetting
+traffic, Home, journeys or orbital clocks.
+
+Optional depth errors are consumed before generic map fallback. Model values
+do not enter traffic entities, freshness, trails, details selection, device
+history or the shell cache; static context remains distinct in HISTORY.
+See [configuration](Configuration#modeled-depth-bounds) and the
+[canonical contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).
+
 ## Captured journey ownership
 
 Explicit Show path creates one bounded immutable session snapshot and uses
@@ -33,6 +55,7 @@ Browser
   ├─ bundled ICAO24/MMSI country-allocation tables
   ├─ selected route controller → direct ADSB.lol standing-data JSON
   ├─ explicit captured journey → bounded history/coded ports and lazy water graph
+  ├─ default-on depth context → matched ocean tiles and bounded real grid values
   ├─ selected photo controller → direct Planespotters hex endpoint
   ├─ selected/hovered vessel photo → bundled IMO match or Open Waters IMO/MMSI
   ├─ ORBITS controller → same-origin complete catalog → dedicated SGP4 worker

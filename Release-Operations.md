@@ -1,6 +1,70 @@
 # Release Operations
 
-## Current production: captured journeys (#406)
+## Current production: modeled depths (#412)
+
+Initial #413/#414 and the focused GEBCO correction #416/#417 deliver
+application **`7e0b4954740cee10875e617ba206af5c6ecbe791`**, Worker
+**`afd0d208-3d5e-42ca-af68-19b4fd357432`**, published
+**2026-10-10 at 03:42:39.462 UTC**.
+[Exact-main Validation 38021389170](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38021389170)
+and [deployment 38021460033](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38021460033)
+passed; both origins passed unchanged strict-SHA smoke. Production serves
+`index-BKn_3kdg.js`, `index-BXOYQznj.css`, shell `ce842a2282cfc65f42bd`.
+Reviewed source `aeacc104ec2fcb81d19edb95e6cef076f6b05d47` and checked dev
+`acb75a09e8fa9e06d004bac3a63ce7c5b81c9d8d` have identical trees.
+
+Default-on DEPTHS adds subdued water-only shading, sparse automatic values
+and a remembered More/Layers control. Imagery/grid vintages, metre units,
+LAT/MSL limitations and non-navigation context are explicit. No new backend,
+dependency, secret, binding, deployment input or history record. Preserve
+private aircraft, photos, plausible routes, both catalogs, supplemental
+marine and airport boards, with the existing atomic secret path.
+
+Local 176 suites /1,567 tests and required gates passed. GPT-5.5 accepted
+the unchanged UI/map source and native evidence; Opus 4.8 accepted the data/
+lifecycle scope and focused GEBCO fix. Real ancestry conflicts required
+tree-neutral #415 and an ancestry parent within #416. Each narrowly guarded
+dev merge-method exception was immediately restored and verified, without
+changing other protections/settings or repeating source reviews.
+
+At 03:19 UTC, actual EMODnet and matched imagery passed six desktop/mobile
+Light/Dark layouts and 2x magnification, with 6 /3-4 /1-2 labels, 44px targets/
+map strip, one map and approximately 58-92m regional values. Normal REFRESH APP
+retained raw preferences/history/install identity. Its global failure was a
+real 1x1 query defect, fixed rather than hidden.
+
+At 03:45 UTC, the corrected normal update retained raw state and six actual
+3x3-center, single-feature GEBCO requests rendered six Monterey values from
+57 to 2,037m. At most two value requests ran together; no board or geocoder
+request occurred. The later Center/global/Center camera-equality check passed.
+The final observer incorrectly included predecessor 1x1 requests, then made
+over-specific viewport/count/cache assumptions during completion. Failed
+reports remain with accepted measurements; no repeated update, source edit
+or deployment followed those observer issues. Native transport/clocks/
+renderer/trusted inputs and explicit focus emulation are distinguished from
+physical-device or new native-hidden-state claims. Full qualifications are
+in [Testing](Local-Development-and-Testing#modeled-water-depths-412).
+
+Immediate predecessor `f7e1caff624f2400f8d93382eae7af659bf7a870` /
+`75cee82a-3388-442b-9655-d59a305e45ab` retains regional depths but has that
+global-query defect. For complete depth removal, use the compatible journey
+application/Worker below through protected rollback, preserving all inputs.
+Older code can drop the unfamiliar depth preference on a normal save, but
+private history/install identity need no reset. No new rollback drill.
+Later documentation/Wiki commits do not replace this running application.
+The [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#modeled-depth-production-receipt-2026-10-10)
+is authoritative.
+
+Canonical #418/#419 publishes documentation-only main
+`45f185a1f556636b84315b395bd7a4cc96285019`; exact-main Validation
+[38023387814](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38023387814)
+passed. One actual testing-guide history conflict was resolved inside #418
+with accepted whole-tree equality, not a separate workstream. Its narrowly
+guarded dev merge-method exception was immediately restored and verified.
+The source/native evidence was reused; this publication did not deploy or
+replace the running application above.
+
+## Historical production: captured journeys (#406)
 
 Implementation #407 and checked release #408 deliver application
 **`dc1144f182408687ff3fb06249b3c66398e57f74`**, Worker
@@ -31,8 +95,8 @@ native input and explicit focus-emulation/callback-selection qualifications.
 The #400 application/Worker below is the compatible predecessor; preserve all
 inputs and atomic secrets on the existing protected rollback path. No new
 binding, schema, dependency, migration or rollback exercise was needed.
-Later receipt/Wiki commits do not redeploy this application. Depths remains
-separate approved work. The [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#captured-journey-production-receipt-2026-10-10)
+Later receipt/Wiki commits did not redeploy this application. Depths was
+separate work at that milestone. The [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#captured-journey-production-receipt-2026-10-10)
 is authoritative.
 
 Canonical receipt #409/#410 publishes documentation-only main

@@ -2,6 +2,27 @@
 
 ## Key decisions
 
+### Depths are explicitly approximate context
+
+The user approved default-on water shading and automatic close-zoom numbers,
+not a click-only query or another mobile dock slot. The full-width 44px
+DEPTHS control stays in More / Layers. Preserve the existing interface,
+traffic contrast and operational overlays.
+
+Use the published matching color/land-mask pair rather than assume a relief
+WMS is transparent. Unmatched vintages produced coastal fringes; real values
+come from separate validated grid queries, not image colors. Shading and
+numbers disclose their different vintages and LAT/MSL reference. Regional
+no-data stays unknown; neither a colored pixel nor a route illustration
+establishes safe passage, tide or clearance.
+
+Native acceptance exposed a receiver error that schema tests missed:
+store Window.fetch behind a closure when invoking it through a class
+property. The sibling bare-function call was already safe and was not
+rewritten. Correct measured defects without redesigning unrelated surfaces;
+retain observer-only failure qualifications rather than rerunning accepted
+work to manufacture a clean receipt.
+
 ### Public branding preserves compatibility
 
 TrackStan is the public wordmark, browser title and install name.
@@ -13,7 +34,7 @@ would create an unnecessary migration or new installed application.
 ### Static-first, application-owned models
 
 React and domain code own serializable state; adapters own raw provider
-protocols. There is no user database or general backend. Optional datasets are
+protocols. There is no user database or general backend. Bundled datasets are
 pinned, versioned, immutable, and loaded only when needed.
 
 ### Provider-safe viewport traffic

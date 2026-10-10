@@ -32,6 +32,11 @@ the distinction and the nondestructive reset-zoom recovery.
 
 ## What V1.6.0 provides
 
+- **DEPTHS** is on by default: subdued water-only model shading at ordinary
+  zoom and sparse automatic approximate metre labels close up. More / Layers
+  offers the remembered off switch. Sources, different imagery/grid vintages
+  and LAT/MSL limitations stay explicit; this is not navigation, tide or
+  clearance information. See [water depths](Map-Navigation-Location-and-Themes#modeled-water-depths).
 - **Show path** captures a non-live aircraft/ship journey, with separate past
   and remaining colors, observed gaps and explicit estimates. Fit once,
   Hide/X without movement, or Return to the prior local camera. Ships use
@@ -233,16 +238,17 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production is the #406 captured-journey release through #407/#408:
-application `dc1144f182408687ff3fb06249b3c66398e57f74`, Worker
-`0253b0ed-57f5-4cac-b85f-1e1708a9b307`. It retains the persistent inspector X,
-single map and 100 km live-traffic boundary. Exact-main CI, deployment and
-both-origin smoke passed; normal REFRESH APP preserved raw preferences,
-history/database and install identity. One real ship capture rendered 53
-received points in ten gap-separated segments; six theme/size captures reused
-it without another history request. Unknown endpoints stayed unknown.
-Qualified aircraft/ship fixtures and the real-provider limits are recorded
-in [Release Operations](Release-Operations).
+Current production is the #412 modeled-depth release and focused correction
+through #413/#414 and #416/#417: application
+`7e0b4954740cee10875e617ba206af5c6ecbe791`, Worker
+`afd0d208-3d5e-42ca-af68-19b4fd357432`. Actual regional and global source
+acceptance, both-origin strict smoke and normal installed updates are
+recorded in [Release Operations](Release-Operations). The updates preserve
+raw preferences/history/install identity; six regional theme/size layouts
+and six real global depth labels are qualified separately from fixtures.
+The persistent inspector X, captured aircraft/ship journeys, one map and
+100 km live-traffic boundary remain. Earlier journey, inspector and rollback
+receipts remain historical evidence rather than being overwritten.
 Documentation/Wiki publication does not redeploy it.
 
 On-demand airport boards (#46) remain enabled. Their #381/#382 activation,

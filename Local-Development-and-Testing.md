@@ -1,5 +1,48 @@
 # Local Development and Testing
 
+## Modeled water depths (#412)
+
+The final source passed 176 suites /1,567 tests, lint/typecheck, required
+data checks, production-input build and a secret-free deployment dry run.
+Tests cover strict actual grid/empty parsing, GEBCO center-pixel requests,
+unchanged EMODnet parameters, cap2/12, cell identity/spacing, cancellation,
+deadlines/backoff, fulfilled caches, ocean gating, legacy preferences/share
+semantics and optional-error/style isolation.
+
+Local native six-layout/2x evidence used real MapLibre/vector tiles and
+georeferenced replay imagery with synthetic numbers. Its 49 late
+`Invalid InterceptionId` fixture cleanup errors are retained as observer
+qualification, not application failures or fresh source coverage. GPT-5.5
+accepted UI/map and Opus 4.8 provider/lifecycle evidence.
+
+Actual 03:19 UTC production EMODnet/matched-image acceptance rendered 6
+desktop, 3-4 390x568 and 1-2 315x517 labels in Light/Dark, with 44px targets/
+map strip and one map. Twelve real regional responses yielded roughly
+58-92m. The normal installed update kept raw preferences/history/install
+identity. The same pass exposed a real global 1x1 query defect; a same-cell
+3x3-center control yielded -854, and the focused regression/fix retained
+one feature and all existing bounds. Opus accepted that delta; unchanged
+regional/UI evidence was reused rather than repeated.
+
+Corrected application `7e0b4954740cee10875e617ba206af5c6ecbe791` at 03:45 UTC
+passed another genuinely new normal update. Six real GEBCO center-pixel
+requests rendered depths 57, 67, 611, 711, 995 and 2,037m near Monterey.
+Both original production windows recorded zero application exceptions,
+cap2 and no board/geocoder work. Center/global/Center camera equality passed.
+
+The final observer wrongly included six predecessor-document 1x1 requests
+in its pixel assertion. Preserve that raw failed report and accepted
+new-document values. Do not assume CDP viewport overrides survive detach,
+freeze collision-placed label counts, or demand zero reads when a viewport
+is re-established: completion needed one ordinary additional cell read.
+No application change, repeated update/deploy or full layout rerun followed
+these observer assumptions. Native renderer/fetch/WebSocket/clocks and
+trusted input are qualified by explicit focus emulation, not new
+physical-device/native-hidden evidence.
+
+See [Release Operations](Release-Operations) and the
+[canonical acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#modeled-water-depths-412).
+
 ## Captured journeys (#406)
 
 The accepted source passed 171 suites /1,535 tests and required data/build

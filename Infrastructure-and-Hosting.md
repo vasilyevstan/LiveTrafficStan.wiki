@@ -57,13 +57,16 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production is application `dc1144f182408687ff3fb06249b3c66398e57f74`,
-Worker `0253b0ed-57f5-4cac-b85f-1e1708a9b307`; see
-[the journey receipt](Release-Operations). Explicit journey history and
-Portnet reads run anonymously in the browser; only the pinned graph is a
-new static asset. No backend binding, secret, paid board call, polling path
-or persistent history store was added. The compatible rollback is the #400
-application/Worker recorded there, with every enabled input preserved.
+Current production is application `7e0b4954740cee10875e617ba206af5c6ecbe791`,
+Worker `afd0d208-3d5e-42ca-af68-19b4fd357432`; see
+[the modeled-depth receipt](Release-Operations). Fixed anonymous EMODnet/
+GEBCO tile/value requests run directly in the browser, with three explicit
+static CSP origins and bounded tab-only caches. No Worker depth route,
+backend binding, secret, deployment flag, paid source or history store was
+added. Existing journey/history/Portnet behavior and every production input
+remain. The compatible depth-removal rollback is the accepted #406 journey
+application/Worker recorded there, not a reset of private history or install
+identity. Documentation-only publication does not redeploy this source.
 
 Historical naming/Center identity (before later releases):
 

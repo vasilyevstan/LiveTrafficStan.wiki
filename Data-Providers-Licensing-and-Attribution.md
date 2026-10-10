@@ -15,6 +15,7 @@ data retain their own terms and attribution.
 | Supplemental marine | Open Waters AIS | Private server-side personal token; normalized native stream and REST metadata; original-source licenses and credits retained |
 | Captured ship history / coded voyage | Open Waters AIS / Digitraffic Portnet | Explicit anonymous bounded browser GETs; original root credits and Digitraffic CC BY 4.0; session-only |
 | Shipping-network illustration | Searoute / Eurostat / ORNL; Natural Earth land exclusion | On-demand pinned source-form graph; MPL/provenance notices remain separate from Apache application code |
+| Modeled water depths | EMODnet World Base Layer / EMODnet DTM / GEBCO | Default-on direct anonymous tile/value requests; source/vintage/metres/datum and non-navigation caveats |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
 | Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled curated snapshot plus a separate bounded Starlink sample; visible CelesTrak attribution; positions modeled locally with SGP4 |
@@ -50,6 +51,49 @@ them. Any reported speed includes stopped and unknown-speed yachts. Finite
 non-future positions become stale after two minutes and expire after ten;
 invalid reports stay excluded. Class B supplementation does not itself
 establish yacht type, length or reception of a particular boat.
+
+## Modeled water-depth sources
+
+The matching `tiles.emodnet-bathymetry.eu/2020/baselayer` and
+`baselayer_land` Web Mercator products form World Base Layer v1. Actual land
+alpha is subtracted from the matching color tile. Its European data are
+EMODnet 2018 (about 100m), elsewhere GEBCO 2019 (about 500m); `2020` is the
+product release, not survey freshness. Opaque relief WMS images and an
+unmatched newer GEBCO/older mask were rejected.
+
+Numbers come from real single-value GetFeatureInfo queries, not shading colors.
+`ows.emodnet-bathymetry.eu/wms`, `emodnet:mean`, supplies the documented
+DTM2024 regional model in metres relative to LAT. Global
+`wms.gebco.net/mapserv`, `GEBCO_LATEST_2`, uses nominal MSL with coastal-source
+datum exceptions (`MSL*`); LATEST is mutable, observed as 2026 during source
+research. The numeric and image vintages are deliberately different.
+Missing, empty, land, null or NaN values are not zero-metre soundings.
+
+EMODnet retains a one-pixel virtual image. GEBCO uses its 3x3 virtual image's
+center pixel at the same one-cell geographic bounds, returning one feature.
+Actual western-ocean acceptance exposed empty results from GEBCO's 1x1
+request despite a valid cell; the center-pixel control returned -854. Its
+exact complete `Search returned no results.` text is valid no-data, while
+extra/truncated text remains invalid. No longitude workaround, extra request,
+larger cell extent or changed lifecycle bound was introduced.
+
+EMODnet harmonized-DTM documentation provides unrestricted availability;
+the actual EU catalogue records carry public access and the EC reuse notice.
+That is distinct from rights/access to original contributing surveys.
+GEBCO's primary grid page states public domain, not CC BY 4.0. Preserve
+requested attribution, source notices, no-warranty and non-navigation terms;
+Apache-2.0 applies to application code, not every source dataset.
+
+Default-on requests reveal the requested map area, which can coincide with
+Home. Fixed origins, omitted credentials/referrer, rejected redirects and
+bounded tab-only caches do not imply provider-retention guarantees. No
+sample coordinates, grids or model values enter application history or
+shell/backend caches. These models establish no tide, under-keel clearance,
+safe route or navigable channel.
+
+The [canonical source/rights record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md)
+links the primary EMODnet catalogue/DTM/World Base Layer records and GEBCO
+product terms, including the exact source-proof qualifications.
 
 ## Captured journey sources
 

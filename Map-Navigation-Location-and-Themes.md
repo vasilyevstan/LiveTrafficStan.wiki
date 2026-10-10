@@ -1,5 +1,26 @@
 # Map Navigation, Location, and Themes
 
+## Modeled water depths
+
+DEPTHS starts on. Use **More -> Layers -> DEPTHS** to hide or restore it;
+explicit off is remembered without changing other preferences or adding a
+seventh mobile dock slot. Ordinary zoom shows subdued water-only shading,
+with sparse approximate metre labels automatically from zoom 10. Labels
+depend on actual ocean features, source coverage and resolution; zooming
+closer does not create finer survey detail.
+
+The existing Sources/Layers copy identifies EMODnet/GEBCO, different shading
+and numeric vintages, LAT or nominal MSL/coastal exceptions, and the
+non-navigation limitation. This is model context, not live depth, tides,
+soundings, safe routing or clearance. It remains distinct from recorded
+observations in HISTORY.
+
+Toggling/theming does not move the camera, mutate Home, select an object or
+restart live/orbital providers. Depths has an independent error status.
+Anonymous default-on tile/value requests reveal the viewed map area; they
+do not carry credentials/referrer or add coordinate/history persistence.
+See [source rights and caveats](Data-Providers-Licensing-and-Attribution#modeled-water-depth-sources).
+
 ## Closing object details
 
 Aircraft, ship, orbital, port, airport and weather inspectors have a top-right
