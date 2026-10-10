@@ -6,6 +6,21 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Compact inspectors and north-up paths delivered - 2026-10-10 UTC
+
+[#420](https://github.com/vasilyevstan/LiveTrafficStan/issues/420) refines the
+fixed identity/Show path header, corner 44px X, full-width scroller and
+purposeful two-line default explanations with full native disclosures.
+Show path is north-up; Return restores the original camera and bearing.
+#421/#422 and focused #423/#425/#424 deliver application
+`d9fb33b00a9ce0e73123b7fe3d0b4c512ec30e47`, Worker
+`7dd064d4-f151-431e-8db7-6bf7772bc104`. Required gates, retained model reviews,
+real MEGASTAR/photo/path evidence and final twelve off/manual copy views
+are recorded in [Release Operations](Release-Operations), including the
+honest first production gaps and their correction. Installed state, source
+limits, provider inputs and all prior release evidence remain. #296/#389
+stay independent; no unrelated backlog work is implied.
+
 ### Modeled depths delivered - 2026-10-10 UTC
 
 [#412](https://github.com/vasilyevstan/LiveTrafficStan/issues/412) delivers

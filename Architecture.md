@@ -138,12 +138,19 @@ map geometry, right-side controls and provider controllers are unchanged.
 ## Interface composition
 
 All six object kinds use the shared `DetailsPanel` aside with their original
-title linkage, refs, modifiers and App close callbacks. Its zero-height sticky
-anchor holds a 44 px, icon-only, object-labelled X; every other direct child
-reserves a 58 px right gutter so body content cannot scroll beneath it.
-The themed opaque button stays above the airport sticky heading without
-introducing another scroll owner. Unhandled focused Escape invokes the same
-close callback; background updates do not refocus the panel.
+title linkage, refs, modifiers and App close callbacks. A compact fixed
+identity/action header holds Show path and reserves clearance for the
+corner-attached 44px, icon-only, object-labelled X. The body has its full
+width and one scroller, not the former all-content 58px gutter. Mobile body
+budgets compensate the header while retaining whole photos and the airport
+board's special budget. Unhandled focused Escape invokes the same close
+callback; background updates do not refocus the panel.
+
+Purposeful default helper/status summaries fit at most two rendered lines.
+Native disclosures retain full names, rights, privacy and route/count limits;
+current failures are not silently clipped. Show path uses one north-up fit;
+Return restores the immutable previous center, zoom and bearing without
+changing Home, projection or provider ownership.
 
 The existing shell viewport effect publishes visible width, height and
 left/top offsets. The interface and native MapLibre control container use

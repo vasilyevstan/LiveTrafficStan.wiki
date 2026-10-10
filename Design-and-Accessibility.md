@@ -148,9 +148,15 @@ vector-tile proof; verify actual rendered vector features and basemap content.
 - If a closing panel hides the origin, focus returns to its visible More
   summary.
 - Detail panels have labelled headings and a top-right, icon-only X with an
-  object-specific accessible label and a 44 px target. It remains visible
-  throughout scrolling; a gutter keeps all body text clear of it. Focused,
+  object-specific accessible label and a 44px target. It is corner-attached
+  to the compact fixed identity/action header and remains visible throughout
+  scrolling. Only the header reserves clearance; the body retains its full
+  width and one scroller. Show path shares the identity row. Focused,
   unhandled Escape uses the same close callback and existing focus return.
+- Default helper/status explanations use at most two rendered lines at
+  supported widths, including layer-off and ungranted-location states.
+  Full names, sources, privacy and limitations have labelled native
+  disclosures, not line-clamping; current failures remain visible.
 - Vessel-photo images have descriptive alt text, and their source and license
   links remain ordinary keyboard-reachable links beside the image.
 - Reviewed orbital images have object-specific alt text; purpose, source,

@@ -24,8 +24,10 @@ See [source rights and caveats](Data-Providers-Licensing-and-Attribution#modeled
 ## Closing object details
 
 Aircraft, ship, orbital, port, airport and weather inspectors have a top-right
-X rather than a visible Close word. Its labelled 44 px target remains visible
-while the single inspector scroll area moves; body text and links stay clear.
+X rather than a visible Close word. Its labelled 44px target is attached to
+the compact fixed header corner and remains visible while the full-width
+body's single scroller moves. Clearance belongs only to the header, not a
+wasted full-height gutter. Show path sits beside the aircraft/ship identity.
 Click/touch or unhandled Escape inside the inspector closes it without moving
 the map, using the existing visible origin-row/More/Settings focus fallback.
 Settings and In view remain separate disclosures.
@@ -34,9 +36,11 @@ Settings and In view remain separate disclosures.
 
 Live aircraft and ships offer **Show path**, opening an explicitly captured,
 not-live overview with observed versus estimated sections and two phase colors.
-It fits once with a bounded useful rotation; unsupported geometry is explained.
+It fits once north-up (bearing 0); unsupported geometry is explained and
+still turns north-up without forcing center, zoom or projection.
 Hide/X clears without moving, Return restores the saved local camera rather
-than Home, and manual movement never triggers another fit. Resize can crop
+than Home, including its prior bearing, and manual movement never triggers
+another fit. Resize can crop
 the path: that is not permission for an unsolicited refit. Use Return then a
 new explicit capture when a different framing is wanted.
 The ordinary 100 km live-traffic cutoff still applies independently of the

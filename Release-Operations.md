@@ -1,6 +1,58 @@
 # Release Operations
 
-## Current production: modeled depths (#412)
+## Current production: compact inspectors and north-up paths (#420)
+
+#421/#422 delivered the compact fixed identity/action header, persistent
+corner 44px X, full-width body and north-up Show path. Initial application
+`62826ef1240c5ee9b17001ceea7862f4a05f433f`, Worker
+`f7da9464-241d-4f26-9a1c-2eace0d72dde`, passed its checked deployment and
+real MEGASTAR inspector/photo/path acceptance. Its retained copy report
+honestly failed on two previously untested three-line off/manual hints.
+
+Focused #423, required exact-tree #425 and checked promotion #424 deliver
+application **`d9fb33b00a9ce0e73123b7fe3d0b4c512ec30e47`**, Worker
+**`7dd064d4-f151-431e-8db7-6bf7772bc104`**, published **10:44:52 UTC**.
+[Exact-main Validation 38045829573](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38045829573)
+and [deployment 38045908660](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38045908660)
+passed, with unchanged strict-SHA smoke on both origins. Assets are
+`index-BGCLjay2.js`, unchanged `index-vg9GFLql.css`, shell
+`c303246264f4bac339f0`. Accepted source `84bdc2aee804acb3d6fad3fac4aa64cf8bcdb919`,
+final dev `159770d7b2a6d3a5bce1feae422e12ebc263637a` and runtime have the
+same tree. One genuine testing-guide ancestry conflict required #425; its
+narrow dev merge-method exception was restored and deep-equality verified
+in finally without changing other protections or repository settings.
+
+Required local gates passed 176 suites /1,573 tests. Core 36-layout,
+104-copy-view, whole-photo, disclosure/map-drag, magnification and local
+aircraft/ship north-up evidence is reused. At 10:25:56 UTC, six real MEGASTAR
+views plus 2x and **38 -> 0 -> 38** passed; one history, three Portnet and one
+graph read returned 200 on capture. No complete-voyage or real-aircraft
+route claim is made. At **10:46:20-10:46:36 UTC**, another genuinely new normal
+REFRESH APP preserved raw preferences/history/database/install identity and
+twelve actual copy views passed, exactly two lines at 223/225px, with reachable
+full sample limits and zero catalog/journey requests or application exceptions.
+GPT-5.5 reviewed only the new copy delta; unchanged core/provider reviews
+were not repeated. Explicit focus emulation and callback/local-fixture
+qualifications remain; no physical-device guarantee.
+
+All production inputs and atomic secrets remain. No new provider, dependency,
+binding, migration, persistence or scheduler. An aircraft 503 was not hidden;
+later strict smoke passed, not an uninterrupted-availability claim.
+Compatible rollback is `62826ef...` / `f7da9464...` through the existing
+guarded workflow and unchanged inputs; no new drill or data reset.
+Later documentation/Wiki commits do not deploy or replace the running SHA.
+See the [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#compact-inspector-production-receipt-2026-10-10).
+
+Canonical #426/#427 publishes documentation-only main
+**`c0cd50b9514f6ee62e301b6eb39cebceba18abf7`**; exact-main
+[Validation 38046597043](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38046597043)
+passed. Its one actual testing-guide conflict was resolved inside #426
+without changing the accepted documentation tree; the narrow dev method
+exception was immediately restored and verified. All four canonical files
+were anonymously byte-verified. This publication did not deploy or replace
+application `d9fb33b...`; the prior receipts below remain historical.
+
+## Historical production: modeled depths (#412)
 
 Initial #413/#414 and the focused GEBCO correction #416/#417 deliver
 application **`7e0b4954740cee10875e617ba206af5c6ecbe791`**, Worker

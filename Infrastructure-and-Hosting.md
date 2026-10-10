@@ -57,9 +57,14 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production is application `7e0b4954740cee10875e617ba206af5c6ecbe791`,
-Worker `afd0d208-3d5e-42ca-af68-19b4fd357432`; see
-[the modeled-depth receipt](Release-Operations). Fixed anonymous EMODnet/
+Current production is application `d9fb33b00a9ce0e73123b7fe3d0b4c512ec30e47`,
+Worker `7dd064d4-f151-431e-8db7-6bf7772bc104`; see
+[the compact-inspector/north-up receipt](Release-Operations). This frontend
+refinement and its two-string correction retain every production input,
+provider boundary, atomic secret and existing compatible rollback.
+
+The earlier modeled-depth milestone remains historical in that receipt.
+Fixed anonymous EMODnet/
 GEBCO tile/value requests run directly in the browser, with three explicit
 static CSP origins and bounded tab-only caches. No Worker depth route,
 backend binding, secret, deployment flag, paid source or history store was

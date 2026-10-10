@@ -2,19 +2,22 @@
 
 ## Captured aircraft and ship journeys
 
-Choose **Show path** in live aircraft or ship details. The resulting inspector
-is a **Captured route overview, not live**: position/report time, source
+Choose **Show path** beside the live aircraft or ship identity. The resulting
+inspector is a **Captured route overview, not live**: position/report time, source
 credits, received coverage and missing sections stay visible. The past and
 remaining phases use separate colors; solid lines are received observations,
 dashed lines are estimates. The first received point is never called departure.
 
-The path fits once, using bounded actual-geometry rotation where useful.
+The path fits once north-up, using bearing 0 rather than rotation candidates.
 **Hide path** or the pinned X removes it without moving the map and stops
 its pending fit. **Return to local view** restores the pre-fit camera, not
-Home. Manual movement explores the snapshot without refitting; new selection,
+Home, including the original bearing. Manual movement explores the snapshot
+without refitting; new selection,
 committed navigation and HISTORY clear it. A wide fit still pauses ordinary
 live traffic beyond the existing 100 km contract. Unsafe polar/globe fits
-explain the limitation rather than changing the projection.
+explain the limitation and turn north-up without forcing center, zoom or
+projection. Default route summaries are concise; full source/coverage
+limitations remain in the labelled native disclosure.
 
 Aircraft reuse the accepted ordered airport coordinates below; Show path
 does not repeat their lookup. Ambiguous legs retain useful observed sections

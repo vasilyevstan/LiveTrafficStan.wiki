@@ -1,5 +1,15 @@
 # Troubleshooting and Provider Failure Modes
 
+## Inspector controls or explanations look oversized
+
+Use ordinary **REFRESH APP** for an older installed tab; do not clear site
+data, private history or preferences. The X belongs to a compact fixed
+header corner, with a full-width body scroller; Show path sits beside the
+identity. Default explanations fit at most two rendered lines. Open the
+labelled native source/privacy/limitations disclosure for full context;
+current failures are still shown. ORBITS-off help points to its main control,
+and Use location remains an explicit request with rounded, unsaved results.
+
 ## Water shading or approximate numbers are unavailable
 
 Check **More -> Layers -> DEPTHS** and its separate status. Older installed
@@ -33,8 +43,9 @@ string is not substituted, and a failed water route never becomes a straight
 ship line. Source failure is distinct from an empty history result.
 
 A wide fit pauses ordinary live traffic under the unchanged 100 km rule.
-Hide/X removes the overlay without moving; Return restores the prior local
-camera. Manual movement and resize do not refit. Polar, excessive-span or
+Show path uses a single north-up fit. Hide/X removes the overlay without
+moving; Return restores the prior local camera, including its bearing.
+Manual movement and resize do not refit. Polar, excessive-span or
 globe-occluded geometry may remain explicitly unframed. New selection,
 navigation or HISTORY clears stale captured context. A source failure does
 not reset aircraft, marine or orbital acquisition; retry is explicit and

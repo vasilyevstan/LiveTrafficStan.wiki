@@ -11,6 +11,11 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+Running application: **`d9fb33b00a9ce0e73123b7fe3d0b4c512ec30e47`**, Worker
+**`7dd064d4-f151-431e-8db7-6bf7772bc104`**. The
+[compact-inspector/north-up receipt](Release-Operations#current-production-compact-inspectors-and-north-up-paths-420)
+distinguishes this runtime from later documentation-only commits.
+
 The existing <https://livetrafficstan.syntal.workers.dev> address remains
 available. Preferences, permissions, installed apps and private history stay
 separate for each origin; no automatic migration or redirect is imposed.
@@ -37,9 +42,15 @@ the distinction and the nondestructive reset-zoom recovery.
   offers the remembered off switch. Sources, different imagery/grid vintages
   and LAT/MSL limitations stay explicit; this is not navigation, tide or
   clearance information. See [water depths](Map-Navigation-Location-and-Themes#modeled-water-depths).
+- Object inspectors have a compact fixed identity/action header, a persistent
+  corner-attached 44px X and one full-width body scroller. **Show path** sits
+  beside the identity, not in a separate tall row. Default helper/status
+  summaries use at most two rendered lines; full names, sources, privacy and
+  limitations remain reachable through labelled native disclosures.
 - **Show path** captures a non-live aircraft/ship journey, with separate past
   and remaining colors, observed gaps and explicit estimates. Fit once,
-  Hide/X without movement, or Return to the prior local camera. Ships use
+  north-up; Hide/X without movement, or Return to the prior local camera,
+  including its original bearing. Ships use
   bounded received history and supported water-network sections, never an
   arbitrary straight shore connector. See [captured journeys](Aircraft-Plausible-Routes#captured-aircraft-and-ship-journeys).
 - ADSB.lol aircraft on one non-overlapping 20-second scheduler through the
@@ -238,18 +249,15 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production is the #412 modeled-depth release and focused correction
-through #413/#414 and #416/#417: application
-`7e0b4954740cee10875e617ba206af5c6ecbe791`, Worker
-`afd0d208-3d5e-42ca-af68-19b4fd357432`. Actual regional and global source
-acceptance, both-origin strict smoke and normal installed updates are
-recorded in [Release Operations](Release-Operations). The updates preserve
-raw preferences/history/install identity; six regional theme/size layouts
-and six real global depth labels are qualified separately from fixtures.
-The persistent inspector X, captured aircraft/ship journeys, one map and
-100 km live-traffic boundary remain. Earlier journey, inspector and rollback
-receipts remain historical evidence rather than being overwritten.
-Documentation/Wiki publication does not redeploy it.
+Current production is the #420 compact-inspector/north-up refinement through
+#421/#422 and focused copy correction #423/#425/#424. The retained real
+MEGASTAR photo/path acceptance and final twelve off/manual-location copy
+views are recorded in [Release Operations](Release-Operations). Both normal
+installed updates preserve raw preferences/history/install identity.
+The earlier #412 depth source proofs, captured journeys, one map, provider
+inputs and 100 km live-traffic boundary remain. Their prior releases and
+rollback receipts stay historical rather than being overwritten.
+Documentation/Wiki publication does not redeploy the running application.
 
 On-demand airport boards (#46) remain enabled. Their #381/#382 activation,
 actual compatible disabled rollback, final restoration and real EETN board

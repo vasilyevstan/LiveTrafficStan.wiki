@@ -1,6 +1,45 @@
 # Local Development and Testing
 
+## Compact inspectors and concise menus (#420)
+
+The accepted core passed 36 six-kind/size/theme inspector layouts, 104
+default-copy views, whole-photo scrolling, persistent 44px X, focused Escape,
+2x and actual disclosure/map-drag acceptance. The header alone reserves X
+clearance; mobile body heights are 105px at 390x568 and 81px at 315x517.
+Aircraft **38 -> 0 -> 38** and ship **-27 -> 0 -> -27** restore the original
+center/zoom on Return. These are qualified local protocol fixtures with a
+real renderer/vector tiles, clocks and trusted input, not live coverage.
+
+Initial production at 10:25:56 UTC accepted six real MEGASTAR
+inspector/whole-photo views plus 2x and **38 -> 0 -> 38**. One history GET,
+three bounded Portnet reads and one graph asset returned 200 on explicit
+capture; six resize/theme views reused it. The retained 72-copy-view report
+then found three-line ORBITS-off and ungranted-location help. Enabled or
+other-permission fixtures had not exercised those states.
+
+The focused two-string correction passed all required gates, **176 suites /
+1,573 tests**, and twelve native local copy views at 10:34:40 UTC. Final
+production at **10:46:20-10:46:36 UTC** performed a genuinely new REFRESH APP
+from `index-aG8-cFcZ.js` to `index-BGCLjay2.js`, preserving raw preferences,
+history settings/database and install identity. Twelve desktop/mobile
+Light/Dark copy views use one line at 298/300px and exactly two at 223/225px.
+Full sample limits remain accessible, with zero catalog/journey requests or
+application/browser exceptions. An aircraft 503 remained visible; both
+later strict origin smokes passed.
+
+GPT-5.5 resolved the layout/camera findings and only the newly invalidated
+copy delta. Reuse unchanged provider/core evidence instead of repeating live
+capture. Native prompt permission, transport/clocks and trusted input are
+qualified by callback selection/local fixtures and explicit focus emulation,
+not physical-device or fresh native-hidden proof. Keep release-header
+evidence scoped to the updated document and retain predecessor responses.
+See the [canonical acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#compact-inspectors-and-concise-menus-420)
+and [Release Operations](Release-Operations).
+
 ## Modeled water depths (#412)
+
+This is historical source/renderer acceptance for the earlier depth release;
+the current compact refinement above preserves it.
 
 The final source passed 176 suites /1,567 tests, lint/typecheck, required
 data checks, production-input build and a secret-free deployment dry run.
@@ -45,6 +84,9 @@ See [Release Operations](Release-Operations) and the
 
 ## Captured journeys (#406)
 
+The original rotated-fit acceptance below is historical; current Show path
+uses the north-up/Return behavior measured for #420 above.
+
 The accepted source passed 171 suites /1,535 tests and required data/build
 gates. Twelve native Light/Dark desktop/mobile aircraft/ship fixtures covered
 actual one-shot geometry rotation, received gaps, explicit endpoint gaps,
@@ -72,6 +114,9 @@ includes offline shoreline-filter reproduction; [Release Operations](Release-Ope
 records exact source, Worker and rollback.
 
 ## Persistent inspector close (#400)
+
+The original all-body gutter below is historical and superseded by #420's
+header-only clearance and full-width body, not a current layout requirement.
 
 The source passed 158 suites /1,484 tests and all existing data/build gates.
 The local Chrome confirmation at 2026-10-09 23:30:08-23:31:49 UTC covered six
