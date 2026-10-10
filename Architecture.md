@@ -1,5 +1,22 @@
 # Architecture
 
+## Bearing-only orientation ownership
+
+App claims the incumbent explicit camera intent and publishes one consumed
+reset revision carrying the current view-request ID. It does not call
+`commitNavigation` or increment that coverage revision. `consumeNorthReset`
+fences obsolete work and uses the existing map's public
+`resetNorth({ duration })`, never rounded-center reconstruction or
+`resetNorthPitch`. Missing/stale commands are consumed without later replay;
+native errors reach the existing map-error channel.
+
+Keep HISTORY, valid selection, captured snapshot/Return, label and form input.
+Native settled reporting still derives the full-canvas footprint, so normal
+filtering may change counts. No new listener, scheduler, provider lifecycle,
+preference, persistence or device-heading API. See
+[the canonical contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md)
+and [navigation](Map-Navigation-Location-and-Themes#reset-north-without-returning-home).
+
 ## Independent modeled depths
 
 `BathymetryRuntime` reuses the sole map's settled viewport and style hooks.

@@ -11,10 +11,13 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-Running application: **`d9fb33b00a9ce0e73123b7fe3d0b4c512ec30e47`**, Worker
-**`7dd064d4-f151-431e-8db7-6bf7772bc104`**. The
-[compact-inspector/north-up receipt](Release-Operations#current-production-compact-inspectors-and-north-up-paths-420)
+Running application: **`2748f4dbd0cce5ad71b295ee25973ebddbf02907`**, Worker
+**`0d847e8a-c8d4-435a-8e0b-77cc7f80cae9`**. The
+[contextual Reset north receipt](Release-Operations#current-production-contextual-reset-north-428)
 distinguishes this runtime from later documentation-only commits.
+
+Canonical receipt #431/#432 is documentation-only main
+`02c7c5fe99c61c11a0a4d37167931a549429775c`, not a new application deployment.
 
 The existing <https://livetrafficstan.syntal.workers.dev> address remains
 available. Preferences, permissions, installed apps and private history stay
@@ -37,6 +40,10 @@ the distinction and the nondestructive reset-zoom recovery.
 
 ## What V1.6.0 provides
 
+- A contextual **Reset north** compass recovers bearing without returning
+  Home or changing location, zoom, tilt or projection. It preserves HISTORY
+  and captured paths; Center still returns to session Home.
+  See [orientation recovery](Map-Navigation-Location-and-Themes#reset-north-without-returning-home).
 - **DEPTHS** is on by default: subdued water-only model shading at ordinary
   zoom and sparse automatic approximate metre labels close up. More / Layers
   offers the remembered off switch. Sources, different imagery/grid vintages
@@ -249,14 +256,14 @@ and visible attribution.
 - [Release Operations](Release-Operations)
 - [Roadmap and GitHub Issue Index](Roadmap-and-GitHub-Issue-Index)
 
-Current production is the #420 compact-inspector/north-up refinement through
-#421/#422 and focused copy correction #423/#425/#424. The retained real
-MEGASTAR photo/path acceptance and final twelve off/manual-location copy
-views are recorded in [Release Operations](Release-Operations). Both normal
-installed updates preserve raw preferences/history/install identity.
-The earlier #412 depth source proofs, captured journeys, one map, provider
-inputs and 100 km live-traffic boundary remain. Their prior releases and
-rollback receipts stay historical rather than being overwritten.
+Current production adds #428's contextual compass through #429/#430.
+Its actual installed update and touch/keyboard bearing-only resets are
+recorded in [Release Operations](Release-Operations), retaining the failed
+immediate relay smoke and later unchanged strict passes. The earlier compact
+inspector, real MEGASTAR photo/path, off/manual copy, depth and journey
+acceptance remains historical and unchanged. One map, saved/install identity,
+provider inputs and the 100 km live-traffic boundary remain; prior rollback
+receipts are not overwritten.
 Documentation/Wiki publication does not redeploy the running application.
 
 On-demand airport boards (#46) remain enabled. Their #381/#382 activation,

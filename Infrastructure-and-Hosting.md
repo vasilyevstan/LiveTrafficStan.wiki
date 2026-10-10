@@ -57,11 +57,11 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production is application `d9fb33b00a9ce0e73123b7fe3d0b4c512ec30e47`,
-Worker `7dd064d4-f151-431e-8db7-6bf7772bc104`; see
-[the compact-inspector/north-up receipt](Release-Operations). This frontend
-refinement and its two-string correction retain every production input,
-provider boundary, atomic secret and existing compatible rollback.
+Current production is application `2748f4dbd0cce5ad71b295ee25973ebddbf02907`,
+Worker `0d847e8a-c8d4-435a-8e0b-77cc7f80cae9`; see
+[the contextual Reset north receipt](Release-Operations). This frontend-only
+action adds no backend flag, route or binding and retains every production input,
+provider boundary, atomic secret and compatible prior compact-inspector rollback.
 
 The earlier modeled-depth milestone remains historical in that receipt.
 Fixed anonymous EMODnet/

@@ -1,5 +1,36 @@
 # Local Development and Testing
 
+## Contextual compass / reset north (#428)
+
+Required gates passed **177 suites /1,601 tests**. Deterministic checks cover
+wrapped/nonfinite bearing, exact bearing-only native arguments, one-time
+consumption, stale/missing maps, reduced motion, surfaced failure and the
+visibility-only historical row. Existing intent/HISTORY/Return tests remain.
+
+Native local evidence includes six Light/Dark sizes, panels, keyboard/Space,
+reduced motion, 2x and three pitched globe/dateline/high-latitude cases.
+Raw center deltas remain below 2.51e-12 degrees longitude /9.4e-13 latitude;
+zoom/pitch and final bearing are zero. HISTORY/path/Return, map drag and
+newer-navigation fencing pass. Four final historical layouts measure 44px
+targets, 17px clearance, 152/101px body scrollers, usable X and full 70px
+height recovery. Rejected overlaps and observer-only recording/numeric/resume
+failures are retained, not called successful.
+
+Actual production touch at 390x568 and Enter at 1280x900 finished at
+20:50:31 UTC with exactly unchanged center/zoom/pitch, Auto globe, canvas
+focus and zero exceptions/catalog reads. The genuine REFRESH APP preserved
+raw saved state/install identity before observer setup. Its completed update
+was reused after credits obstruction; only the explicitly owned Flat setup
+was restored through trusted normal input before strict current-state checks.
+No storage edits, second update, source fix or redeploy.
+
+Local protocols/mode selection are qualified fixtures; production transport,
+clocks and reset input are native. Focus/device emulation does not prove a
+physical device or OS-hidden transition. Reuse unchanged provider/path proof
+instead of inventing another acceptance round. See
+[canonical testing](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#contextual-compass--reset-north-428)
+and [Release Operations](Release-Operations).
+
 ## Compact inspectors and concise menus (#420)
 
 The accepted core passed 36 six-kind/size/theme inspector layouts, 104

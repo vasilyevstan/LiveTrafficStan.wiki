@@ -1,5 +1,25 @@
 # Map Navigation, Location, and Themes
 
+## Reset north without returning Home
+
+After rotation, the contextual N/needle beside Center is **Reset north**.
+Click/tap, Enter or Space returns bearing to 0 without changing location,
+zoom, tilt or projection. Center still returns to session Home.
+
+The 44px action appears only more than 1 degree from reported settled north.
+It sits above Center's existing mobile slot, not in a seventh dock slot.
+With a historical inspector it occupies the otherwise hidden Center row;
+only while visible, that incumbent 70px row is reserved beneath the inspector.
+Reset gives all that height back. Keyboard focus returns to the map before
+the button disappears; an open native credits popup keeps normal precedence.
+
+HISTORY remains historical, and a captured path/its saved Return camera is
+retained. Ordinary rectangular-footprint filtering can change counts or valid
+selection after rotation. No location lookup, sensor, saved compass preference,
+forced poll or new camera/provider scheduler.
+See [the bounds](Configuration#compass--reset-north) and
+[actual delivery](Release-Operations#current-production-contextual-reset-north-428).
+
 ## Modeled water depths
 
 DEPTHS starts on. Use **More -> Layers -> DEPTHS** to hide or restore it;

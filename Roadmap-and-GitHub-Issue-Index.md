@@ -6,6 +6,21 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Contextual compass delivered - 2026-10-10 UTC
+
+[#428](https://github.com/vasilyevstan/LiveTrafficStan/issues/428) adds
+Reset north without Home or changing location/zoom/tilt, preserving HISTORY
+and captured Return. #429/#430 publish application `2748f4db...`, Worker
+`0d847e8a...`. Required source/CI checks, ordinary installed update and
+actual touch/keyboard resets are accepted in [Release Operations](Release-Operations).
+The failed immediate relay smoke, later strict passes and observer-only
+recoveries remain explicit. No new provider, persistence, dock slot or
+scheduler; #296/#389 and prior historical/rollback evidence stay independent.
+Canonical #431/#432 is documentation-only main `02c7c5fe...`, with the
+necessary zero-content ancestry #433 and original dev rules restored.
+The final Issue receipt records public Wiki verification separately from
+the unchanged running application.
+
 ### Compact inspectors and north-up paths delivered - 2026-10-10 UTC
 
 [#420](https://github.com/vasilyevstan/LiveTrafficStan/issues/420) refines the

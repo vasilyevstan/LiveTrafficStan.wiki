@@ -3,6 +3,20 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Compass / reset north
+
+`src/config/appConfig.ts` owns `navigation.northResetToleranceDegrees=1`
+and `navigation.northResetDurationMs=250`. Use wrapped settled bearing for
+visibility; retain native center/zoom/pitch/projection for execution.
+Reduced motion sets duration to zero. No environment flag, saved preference
+or sensor is added.
+
+The target is 44x44px. An open historical mobile inspector temporarily gives
+the compass its incumbent hidden 70px dock row, and recovers all that height
+after reset; all other hidden actions remain hidden. Native credits retain
+normal precedence. See [navigation](Map-Navigation-Location-and-Themes#reset-north-without-returning-home)
+and the [canonical settings](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#compass--reset-north).
+
 ## Modeled-depth bounds
 
 `BATHYMETRY_CONFIG` in `src/config/appConfig.ts` owns this browser-only

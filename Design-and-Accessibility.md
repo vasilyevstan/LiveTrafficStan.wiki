@@ -49,6 +49,18 @@ existing dock rather than adding another toolbar: 62x52.8 px on desktop and
 at least 51.8x56 px at the measured narrow widths. The mobile dock remains
 70 px high, and native keyboard/touch activation reuses session Home.
 
+## Contextual orientation
+
+The contextual Reset north companion retains the incumbent N/needle,
+themed surface/stroke and focus treatment, with a 44x44px target. It appears
+beside Center on desktop, above its existing mobile slot and in the hidden
+historical dock row. The inspector reserves that row only while useful:
+four measured mobile views have 17px clearance, usable X/body scrolling and
+full 70px recovery after reset. No new dock slot, help paragraph or toolbar.
+Native 250ms reset is immediate for reduced motion. Focus transfers to the
+canvas only if the activated compass still owns it, before disappearance.
+See [orientation behavior](Map-Navigation-Location-and-Themes#reset-north-without-returning-home).
+
 ## Atlas basemap
 
 #304/#307 make the map itself more expressive without adding interface chrome.

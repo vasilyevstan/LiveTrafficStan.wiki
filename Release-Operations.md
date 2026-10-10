@@ -1,6 +1,63 @@
 # Release Operations
 
-## Current production: compact inspectors and north-up paths (#420)
+## Current production: contextual reset north (#428)
+
+#429/#430 deliver application **`2748f4dbd0cce5ad71b295ee25973ebddbf02907`**,
+Worker **`0d847e8a-c8d4-435a-8e0b-77cc7f80cae9`**, published
+**2026-10-10T20:43:13Z**. Assets: `index-2lX6Irkf.js`,
+`index-Cnzw5_2m.css`, shell `a19609ab669c520d5b30`. Implementation
+`64f64efac9f3c6290f3dbe010aeebad3787cf730`, dev
+`e0d5e59f93964a1f23eeafb834d308add4d6a655` and runtime have equal trees.
+Feature/dev/release-head checks 38084430995 /38084553059 /38084615840 and
+[exact-main Validation 38084708449](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38084708449)
+passed without ancestry/protection changes.
+
+[Deployment 38084765704](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38084765704)
+published but its Action **failed** on immediate private-aircraft `504`.
+The predecessor had already shown `200`/`503`. Unchanged full strict smokes
+subsequently passed on workers.dev at 20:44:35 and trackstan.xyz at 20:44:54,
+at this exact SHA. No redeploy, weaker assertion or infrastructure fix.
+Retain the failure and partial state; do not claim uninterrupted availability.
+
+The 44px contextual bearing-only compass preserves actual location,
+zoom/tilt/projection, HISTORY and captured paths/Return. Historical inspectors
+recover their full reserved 70px row after reset. Required **177 suites /
+1,601 tests**, qualified six-layout/globe/keyboard/2x/Return evidence and
+four corrected historical mobile views are recorded in
+[testing](Local-Development-and-Testing#contextual-compass--reset-north-428).
+
+Normal REFRESH APP began at 20:45:30, changing `index-BGCLjay2.js` to the
+accepted source and preserving raw preferences/history/database/root identity.
+After credits obstructed observer setup, the completed update was reused.
+Only the observer-owned Flat setup was restored through trusted Auto globe
+input before a strict recheck; no storage edits or second update.
+At **20:50:25-20:50:31 UTC**, actual touch 390x568 and Enter 1280x900 resets
+reached north with exactly unchanged center/zoom/pitch, Auto globe, one vector
+map, canvas focus and zero orbital reads/exceptions. Native transport/clocks
+are real; focus/device emulation remains qualified.
+
+All enabled OCI private-aircraft/photo/route/curated/Starlink/marine/board
+inputs and atomic secrets remain. No new provider, dependency, backend,
+persistence or scheduler. Compatible rollback is prior application
+`d9fb33b00a9ce0e73123b7fe3d0b4c512ec30e47` /
+Worker `7dd064d4-f151-431e-8db7-6bf7772bc104`; no new drill or data reset.
+Later canonical/Wiki publication does not replace the runtime source.
+Canonical #431/#432 publishes documentation-only main
+**`02c7c5fe99c61c11a0a4d37167931a549429775c`**; exact-main Validation
+[38086347914](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38086347914)
+passed. Three real documentation history conflicts required tree-neutral
+#433, retaining accepted tree `a5b116922ef247e7bb24ee9c1f550851939290ee`
+and final dev `11fa38dabd80164c2237f1da53d46310ce9abb70`. Its narrowly
+guarded dev merge-method exception was immediately restored and deep-equality
+verified; main rules and repository settings were unchanged. No source
+review or accepted native/provider evidence was repeated. The final #428
+receipt records this Wiki revision and public canonical/Wiki/runtime checks.
+See [the canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#compass-reset-north-production-receipt-2026-10-10)
+and [#428](https://github.com/vasilyevstan/LiveTrafficStan/issues/428).
+
+<a id="current-production-compact-inspectors-and-north-up-paths-420"></a>
+
+## Historical production: compact inspectors and north-up paths (#420)
 
 #421/#422 delivered the compact fixed identity/action header, persistent
 corner 44px X, full-width body and north-up Show path. Initial application
