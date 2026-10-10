@@ -31,6 +31,12 @@ all inputs and atomic secrets. This UI-only release adds no migration or
 duplicate rollback drill. Later documentation does not redeploy it.
 Journey paths and water depths remain separate approved implementation work.
 
+Canonical receipt #403/#404 publishes documentation-only main
+`2c86bb3355f9dc5e0b79964e3a32e83ee2a20387`. Its actual three-file
+squash-history conflict required tree-neutral #405; the accepted tree stayed
+unchanged and the narrow dev merge-method exception was restored and verified.
+This later documentation SHA is not the running application above.
+
 ## Historical production: ranked ships in In view (#393)
 
 Implementation [#394](https://github.com/vasilyevstan/LiveTrafficStan/pull/394)
