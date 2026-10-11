@@ -1,5 +1,45 @@
 # Local Development and Testing
 
+## Native workspace fullscreen (#434)
+
+Required local gates passed **178 suites /1,624 tests**. Actual native-operation
+logic is tested with minimal browser ports: absent/disabled flags/APIs,
+synchronous invocation/receivers, one pending lock, event/promise ordering,
+throw/rejection/retry, foreign owners, failed exit, late events and disposed/
+remounted lifetimes. Existing control/Escape/interface regressions preserve
+ordinary behavior outside workspace fullscreen.
+
+Qualified Chrome 155 acceptance asserts the actual app-shell fullscreenElement.
+Ten Light/Dark sizes cover 1280x900, 390x844, 390x568, 315x517 and 844x390,
+with 30 More/Settings/In view checks and at least 44x44px entry/exit targets.
+Four short historical inspectors, captured path/immutable Return, two
+pitched/rotated dateline globe views, real map drag, native API exit, actual
+entry rejection and synthetic exit-failure recovery retain one canvas and
+raw camera within 1e-8 degrees center /1e-6 zoom/pitch/bearing.
+Focus loss and short-landscape obstruction were corrected together.
+
+Accepted layouts are reused after an observer-only Escape timeout.
+CDP renderer Escape did not invoke Chrome's browser accelerator; macOS
+denied scoped OS keystrokes (1002), without any permission change/bypass.
+Unwrapped standard `document.exitFullscreen()` is proved, **not physical
+Escape**. Actual page scale was 2 before entry and 1 inside native fullscreen;
+further emulated scale changes stayed at 1. The nominal 2x screenshot is not
+2x-inside-fullscreen proof. Local traffic/route/MQTT and HISTORY/selection
+fixtures, device/focus emulation and lack of physical-device/OS-hidden proof
+remain explicit.
+
+Production **REFRESH APP** at 2026-10-11 13:40:36-13:40:46 UTC replaced
+`index-2lX6Irkf.js` with final `index-CNbqw4Sm.js`, preserving raw preferences,
+history settings/database and root scope/controller. Actual Light 390x568
+touch and Dark 1280x900 Space native entry/exit retained raw camera and one
+vector canvas, measured reachable 44x44px Exit and returned focus to the
+visible Settings summary. Fetch/WebSocket/clock were native with no response
+fixtures, runtime exceptions or orbital reads. The header's independent
+PARTIAL state is retained, not an uninterrupted availability claim.
+
+See [canonical testing](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#native-workspace-fullscreen-434)
+and [Release Operations](Release-Operations#current-production-native-workspace-fullscreen-434).
+
 ## Contextual compass / reset north (#428)
 
 Required gates passed **177 suites /1,601 tests**. Deterministic checks cover

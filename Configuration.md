@@ -3,6 +3,27 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Native workspace fullscreen
+
+No environment/deployment flag, duration setting, preference/share field,
+credential or new dependency is added. Availability requires a connected
+app-shell, callable standard request/exit methods and
+`document.fullscreenEnabled === true`. Active means live
+`document.fullscreenElement` is that exact shell. There is no vendor-prefix
+or CSS fallback; F11 and installed standalone mode are not app-owned state.
+
+Entry is in Settings / View, with a minimum 44x44px target. Active native
+ownership reveals one contextual Exit beside North. Mobile flyout clearance
+adds 52px for Exit, or 104px with exit-error status. Historical details reserve
+one incumbent 70px row for North OR Exit, or 122px with exit-error status,
+not one row per control. Other hidden historical actions stay hidden.
+Only fullscreen short-desktop/landscape rail targets are compacted.
+
+Browser exits and actual canvas resize remain native. No orientation lock,
+keyboard lock, automatic retry/reentry or provider/resize scheduler.
+See [navigation](Map-Navigation-Location-and-Themes#native-workspace-fullscreen)
+and [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#native-workspace-fullscreen).
+
 ## Compass / reset north
 
 `src/config/appConfig.ts` owns `navigation.northResetToleranceDegrees=1`
@@ -12,8 +33,8 @@ Reduced motion sets duration to zero. No environment flag, saved preference
 or sensor is added.
 
 The target is 44x44px. An open historical mobile inspector temporarily gives
-the compass its incumbent hidden 70px dock row, and recovers all that height
-after reset; all other hidden actions remain hidden. Native credits retain
+North OR native Exit its incumbent hidden 70px dock row once, and recovers
+all that height when neither remains; all other hidden actions remain hidden. Native credits retain
 normal precedence. See [navigation](Map-Navigation-Location-and-Themes#reset-north-without-returning-home)
 and the [canonical settings](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#compass--reset-north).
 

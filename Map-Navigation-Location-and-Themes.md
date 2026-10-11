@@ -1,5 +1,34 @@
 # Map Navigation, Location, and Themes
 
+## Native workspace fullscreen
+
+Choose **Settings -> View -> Enter fullscreen** to give the existing map
+workspace to the browser's standard Fullscreen API. Map, controls, inspectors,
+HISTORY, captured paths and attribution remain together. While this app-shell
+actually owns fullscreen, a 44px **Exit fullscreen** companion appears beside
+Reset north, outside the menus. It remains reachable with panels or a
+historical inspector open; no seventh mobile dock slot is added.
+
+The browser's own exits remain authoritative. Existing inspector, disclosure,
+search and hover Escape handlers defer while this exact workspace owns
+fullscreen; outside fullscreen their ordinary dismissal behavior remains.
+Entry preserves invocation focus through the committed Exit control; when
+Exit disappears while focused, focus returns to a visible Settings summary
+or the map without scrolling.
+
+This is native-only and session-only: no CSS substitute, automatic entry/
+reentry, install prompt, saved preference, orientation lock or new shortcut.
+Unsupported or disallowed capability shows a disabled action and explanation;
+rejected entry and failed exit have distinct local feedback. Capability,
+not a user-agent rule, decides availability.
+
+Fullscreen is not Home or navigation. It preserves raw camera, current view,
+HISTORY and captured Return. Actual canvas resize still changes the normal
+full-canvas footprint and may affect counts, eligibility or valid selection;
+the 100km rule, provider cadence/backoff and orbital deadlines are unchanged.
+See [configuration](Configuration#native-workspace-fullscreen) and
+[actual delivery and limitations](Release-Operations#current-production-native-workspace-fullscreen-434).
+
 ## Reset north without returning Home
 
 After rotation, the contextual N/needle beside Center is **Reset north**.
@@ -8,9 +37,9 @@ zoom, tilt or projection. Center still returns to session Home.
 
 The 44px action appears only more than 1 degree from reported settled north.
 It sits above Center's existing mobile slot, not in a seventh dock slot.
-With a historical inspector it occupies the otherwise hidden Center row;
-only while visible, that incumbent 70px row is reserved beneath the inspector.
-Reset gives all that height back. Keyboard focus returns to the map before
+With a historical inspector it occupies the otherwise hidden Center row.
+That incumbent 70px row is reserved once while North OR native Exit is present;
+resetting north gives it back when Exit is absent. Keyboard focus returns to the map before
 the button disappears; an open native credits popup keeps normal precedence.
 
 HISTORY remains historical, and a captured path/its saved Return camera is
@@ -18,7 +47,7 @@ retained. Ordinary rectangular-footprint filtering can change counts or valid
 selection after rotation. No location lookup, sensor, saved compass preference,
 forced poll or new camera/provider scheduler.
 See [the bounds](Configuration#compass--reset-north) and
-[actual delivery](Release-Operations#current-production-contextual-reset-north-428).
+[historical compass delivery](Release-Operations#current-production-contextual-reset-north-428).
 
 ## Modeled water depths
 
@@ -48,8 +77,9 @@ X rather than a visible Close word. Its labelled 44px target is attached to
 the compact fixed header corner and remains visible while the full-width
 body's single scroller moves. Clearance belongs only to the header, not a
 wasted full-height gutter. Show path sits beside the aircraft/ship identity.
-Click/touch or unhandled Escape inside the inspector closes it without moving
-the map, using the existing visible origin-row/More/Settings focus fallback.
+Click/touch closes it without moving the map, using the existing visible
+origin-row/More/Settings focus fallback. Unhandled Escape does the same
+outside workspace fullscreen; while fullscreen it is left to the browser.
 Settings and In view remain separate disclosures.
 
 ## Show path and returning locally
@@ -94,8 +124,8 @@ create a scheduler, reconnect MQTT, or reset aircraft cadence/Retry-After.
 Open **In view** below Settings in the desktop rail. On phones, open Settings
 and choose its In view entry; the dock retains six slots. It starts collapsed
 and is an exclusive peer of More/Settings, with one outer scroll owner and no
-nested result scrolling. Close/Escape restores the actual desktop or mobile
-trigger. Changed targets are at least 44 px in both dimensions; the narrow
+nested result scrolling. Close restores the actual desktop or mobile trigger; Escape does the same
+outside workspace fullscreen. Changed targets are at least 44 px in both dimensions; the narrow
 315x517 layout retains a 44 px map-drag strip.
 
 Aircraft and Orbits categories use local search and 20-row pages. Aircraft

@@ -1,5 +1,36 @@
 # Troubleshooting and Provider Failure Modes
 
+## Native fullscreen unavailable, declined or not exiting
+
+Use **Settings -> View -> Enter fullscreen**. An older installed tab needs
+ordinary **REFRESH APP**, not site-data/history deletion. Browser F11 and
+installed standalone mode are separate from app-owned native fullscreen.
+
+"Native fullscreen is unavailable here" means the standard capability/API
+check failed or is disallowed. Support varies by engine/device/embedded
+policy; modern desktop Safari and partial iPad support must not be confused
+with iPhone whole-element support. Actual capability, not user-agent
+classification, determines the disabled action. No CSS imitation or prefix
+shim is offered.
+
+"Fullscreen was declined. Try again" is an unsuccessful native entry.
+Retry explicitly through the visible action; the browser error cannot
+reliably identify a more specific policy reason. Pending activation cannot
+start another command, and no automatic retry/reentry is attempted.
+
+"Could not exit. Use the browser exit control" leaves the contextual Exit
+reachable. Use the browser-owned exit affordance, normally Escape; app
+handlers defer while this workspace owns native fullscreen. Another owner's
+fullscreen is never dismissed. The inspector X closes details, not
+fullscreen. Physical Escape was not verified because scoped macOS input
+was denied; native API exit and the browser-owned contract remain distinct.
+
+Actual fullscreen resize can change counts/eligibility without navigation or
+a provider reset. Native Chrome also reset measured pre-entry page scale 2
+to scale 1; do not mistake the nominal screenshot for enlarged fullscreen
+text or add app counter-scaling. See [navigation](Map-Navigation-Location-and-Themes#native-workspace-fullscreen)
+and [qualified testing](Local-Development-and-Testing#native-workspace-fullscreen-434).
+
 ## Inspector controls or explanations look oversized
 
 Use ordinary **REFRESH APP** for an older installed tab; do not clear site

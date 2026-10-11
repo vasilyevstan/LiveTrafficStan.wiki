@@ -1,6 +1,72 @@
 # Release Operations
 
-## Current production: contextual reset north (#428)
+## Current production: native workspace fullscreen (#434)
+
+#435/#436 deliver application **`96a71b9ce6959e3df7bcddb34b6401f6dee47929`**,
+Worker **`2c9aed04-3e82-4fef-8154-ac52ea6e2d03`**, published
+**2026-10-11T13:39:19Z**. Assets: `index-CNbqw4Sm.js`,
+`index-BQuWWmR1.css`, shell `0e0c9a6c27f167155e96`. Accepted implementation
+`e8e3f8b5ffb43d11d96efa78b1962e16f397daa2`, final dev
+`f535d46736453a4adfbd12e620ab1a44278f15c0` and runtime share complete tree
+`f28a524f0e9d8987a3cae8a1286f103e94542f80`.
+
+Feature/initial-dev checks 38143156406 /38143326003 passed. One actual
+hosting-documentation history conflict required tree-neutral #437 and
+38143616199. Its sole dev merge-method exception was immediately restored
+at 13:34:45 UTC; original configurable dev/main safeguards and repository
+merge/deletion settings were deep-equal. Exact-dev/release-PR checks
+38143734970 /38143739102 and
+[exact-main Validation 38143846768](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38143846768)
+passed. Serialized [deployment 38143961058](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38143961058)
+and both-origin unchanged full strict smokes passed.
+
+Standard native fullscreen owns the entire existing app-shell: Settings /
+View entry and a reachable 44px Exit beside North. HISTORY, captured paths,
+raw camera, one map, normal Escape outside fullscreen and the six dock slots
+remain. No CSS imitation, automatic reentry, prefix layer, persistence,
+orientation/keyboard lock, provider, dependency, endpoint/binding or new
+camera/resize controller. Actual resize still uses ordinary full-canvas
+filtering, the 100km cutoff, cadence/backoff, MQTT reuse and orbital deadlines.
+All enabled OCI private-aircraft/photo/route/curated/Starlink/marine/board
+inputs, atomic protected secrets and serialization remain.
+
+Required local **178 suites /1,624 tests** and ten qualified native local
+layouts, 30 panels, four historical inspectors, captured Return, two globe
+views, map drag, native exit/rejection and failed-exit recovery are accepted.
+Focus and short-landscape defects were corrected together, not waived.
+At **13:40:36-13:40:46 UTC**, ordinary installed REFRESH APP replaced
+`index-2lX6Irkf.js` with the final bundle and retained raw saved/history/root
+identity. Light 390x568 touch and Dark 1280x900 Space native entry/exit kept
+raw camera and one vector canvas, reachable 44x44px Exit and Settings focus
+return. Native transport/clock, zero exceptions/orbital reads and no response
+fixtures passed; independent visible PARTIAL remains qualified.
+
+Physical Escape is not claimed after macOS denied scoped input (1002).
+Native `document.exitFullscreen()` is proved. Chrome reset actual pre-entry
+scale 2 to native-fullscreen scale 1; the nominal 2x image is not enlarged
+fullscreen proof. Local protocol/mode fixtures and focus/device emulation
+remain explicit, not physical-device or OS-hidden evidence.
+See [testing](Local-Development-and-Testing#native-workspace-fullscreen-434).
+
+Compatible rollback is the compass application `2748f4db...` /
+Worker `0d847e8a...` below, with the same inputs and no saved-data reset.
+No new rollback drill or cosmetic redeployment. Canonical #438/#439
+publishes documentation-only main
+**`529c8726ab40a015a369ec9a55749de0229f0c6b`**; exact-main
+[Validation 38144874544](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38144874544)
+passed. #438 retains accepted documentation tree
+`debe4889317b9d73732c96b8c40912b5c49089ab` after its two real conflicts;
+the sole dev merge-method exception was restored at 13:49:30 UTC and
+deep-equality verified. No separate ancestry PR or repeated source/provider
+acceptance. All three canonical files were anonymously byte-verified at
+13:52:21 UTC. Final Wiki identity and public byte verification are recorded separately on
+[#434](https://github.com/vasilyevstan/LiveTrafficStan/issues/434), not as a
+new runtime SHA. See the
+[canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#native-workspace-fullscreen-production-receipt-2026-10-11).
+
+<a id="current-production-contextual-reset-north-428"></a>
+
+## Historical production: contextual reset north (#428)
 
 #429/#430 deliver application **`2748f4dbd0cce5ad71b295ee25973ebddbf02907`**,
 Worker **`0d847e8a-c8d4-435a-8e0b-77cc7f80cae9`**, published

@@ -11,13 +11,16 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-Running application: **`2748f4dbd0cce5ad71b295ee25973ebddbf02907`**, Worker
-**`0d847e8a-c8d4-435a-8e0b-77cc7f80cae9`**. The
-[contextual Reset north receipt](Release-Operations#current-production-contextual-reset-north-428)
+Running application: **`96a71b9ce6959e3df7bcddb34b6401f6dee47929`**, Worker
+**`2c9aed04-3e82-4fef-8154-ac52ea6e2d03`**. The
+[native workspace fullscreen receipt](Release-Operations#current-production-native-workspace-fullscreen-434)
 distinguishes this runtime from later documentation-only commits.
 
-Canonical receipt #431/#432 is documentation-only main
-`02c7c5fe99c61c11a0a4d37167931a549429775c`, not a new application deployment.
+Canonical receipt #438/#439 publishes documentation-only main
+`529c8726ab40a015a369ec9a55749de0229f0c6b`; exact-main Validation
+38144874544 passed. Documentation and Wiki publication do not redeploy the
+application; final public verification is recorded on
+[#434](https://github.com/vasilyevstan/LiveTrafficStan/issues/434).
 
 The existing <https://livetrafficstan.syntal.workers.dev> address remains
 available. Preferences, permissions, installed apps and private history stay
@@ -40,6 +43,11 @@ the distinction and the nondestructive reset-zoom recovery.
 
 ## What V1.6.0 provides
 
+- **Settings -> View -> Enter fullscreen** uses native browser fullscreen for
+  the whole map workspace. A contextual 44px Exit beside Reset north stays
+  reachable with panels, HISTORY and captured paths. No CSS imitation or
+  saved fullscreen preference; unsupported browsers show an unavailable
+  action. See [fullscreen](Map-Navigation-Location-and-Themes#native-workspace-fullscreen).
 - A contextual **Reset north** compass recovers bearing without returning
   Home or changing location, zoom, tilt or projection. It preserves HISTORY
   and captured paths; Center still returns to session Home.

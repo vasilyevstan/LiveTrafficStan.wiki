@@ -1,5 +1,33 @@
 # Architecture
 
+## Native workspace ownership, not navigation
+
+The feature-scoped `fullscreen.ts` helper and thin `useFullscreen` hook
+capture the existing `main.app-shell`. Standard native methods run directly
+from trusted activation with their original receiver. Live
+`document.fullscreenElement` ownership, not dimensions or a CSS class,
+determines active state. Missing/disabled capability is explicit.
+
+One immediate in-flight lock and revision/lifetime fences handle promise/
+event ordering, rejection, failed exit and obsolete callbacks. Native error
+events have no attempt ID: they reconcile ownership, while only the matching
+promise owns failure feedback. A foreign fullscreen owner is never exited
+or adopted; cleanup removes listeners and fences callbacks without automatic
+reentry. Post-commit focus restoration preserves invocation/exit ownership.
+Existing local Escape handlers defer only inside this owned workspace.
+
+No `commitNavigation`, coverage revision, camera reconstruction, Home change,
+map/style replacement, provider reset or second resize controller. MapLibre's
+existing container ResizeObserver handles actual native target resize;
+App's incumbent visual-viewport measurement also receives fullscreenchange.
+Ordinary settled full-canvas filtering and 100km eligibility still apply,
+including possible count/selection changes. Cadence, Retry-After, MQTT reuse
+and orbital deadlines remain authoritative.
+
+There is no backend, dependency, persistent/share field, prefix shim or CSS
+imitation. See [navigation](Map-Navigation-Location-and-Themes#native-workspace-fullscreen)
+and [canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).
+
 ## Bearing-only orientation ownership
 
 App claims the incumbent explicit camera intent and publishes one consumed

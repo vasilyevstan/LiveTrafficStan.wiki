@@ -49,14 +49,37 @@ existing dock rather than adding another toolbar: 62x52.8 px on desktop and
 at least 51.8x56 px at the measured narrow widths. The mobile dock remains
 70 px high, and native keyboard/touch activation reuses session Home.
 
+## Native fullscreen with a reachable exit
+
+The incumbent Operate interface stays intact. Entry is in Settings / View;
+while native app-shell ownership is active, a four-corner Exit companion sits
+beside North/Center rather than occupying another dock slot or inspector X.
+Both actions have targets at least 44x44px and the existing themed stroke/
+surface/focus treatment. The exit is outside disclosures and remains
+reachable with More, Settings, In view, captured paths and HISTORY.
+
+Only active fullscreen adds flyout clearance. Historical mobile details
+reserve the incumbent 70px companion row once for North OR Exit, not once
+per action. A fullscreen-only short-desktop/landscape rule keeps rail
+targets at least 44px; ordinary nonfullscreen layout is unchanged.
+Browser-owned credits/exit overlays retain normal precedence.
+
+Pending operations stay focusable but cannot duplicate a native command.
+Focus is restored after React's ownership commit, not before Exit exists.
+Failure feedback is local and concise; unsupported entry is genuinely
+unavailable, never a CSS fullscreen substitute. Browser Escape is not
+globally intercepted. See [navigation](Map-Navigation-Location-and-Themes#native-workspace-fullscreen)
+and [measured evidence and qualifications](Local-Development-and-Testing#native-workspace-fullscreen-434).
+
 ## Contextual orientation
 
 The contextual Reset north companion retains the incumbent N/needle,
 themed surface/stroke and focus treatment, with a 44x44px target. It appears
 beside Center on desktop, above its existing mobile slot and in the hidden
-historical dock row. The inspector reserves that row only while useful:
+historical dock row. The inspector reserves that row while North OR native
+Exit is present, once for both:
 four measured mobile views have 17px clearance, usable X/body scrolling and
-full 70px recovery after reset. No new dock slot, help paragraph or toolbar.
+full 70px recovery after reset when Exit is absent. No new dock slot, help paragraph or toolbar.
 Native 250ms reset is immediate for reduced motion. Focus transfers to the
 canvas only if the activated compass still owns it, before disappearance.
 See [orientation behavior](Map-Navigation-Location-and-Themes#reset-north-without-returning-home).

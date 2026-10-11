@@ -6,6 +6,27 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Native workspace fullscreen delivered - 2026-10-11 UTC
+
+[#434](https://github.com/vasilyevstan/LiveTrafficStan/issues/434) adds native
+whole-workspace fullscreen: Settings / View entry and a reachable contextual
+Exit beside North, including HISTORY and captured paths. #435/#436 publish
+application `96a71b9ce6959e3df7bcddb34b6401f6dee47929`, Worker
+`2c9aed04-3e82-4fef-8154-ac52ea6e2d03`; only the actual ancestry conflict
+required tree-neutral #437 with immediate rule restoration.
+
+Required source/CI checks, both strict origin smokes, retained installed
+state and actual native touch/Space entry/exit are accepted in
+[Release Operations](Release-Operations#current-production-native-workspace-fullscreen-434).
+Unsupported/declined/failed-exit states are explicit; no CSS imitation,
+saved preference, new provider, dock slot or lifecycle redesign.
+Physical Escape, page-scale, fixtures and device/focus-emulation limits remain
+truthful in [Testing](Local-Development-and-Testing#native-workspace-fullscreen-434).
+Canonical #438/#439 publishes docs-only main `529c8726...`, with exact-main
+CI 38144874544 passed and the two actual conflicts resolved inside #438.
+Wiki publication is documentation-only; #296/#389 and previous
+historical/rollback evidence stay independent.
+
 ### Contextual compass delivered - 2026-10-10 UTC
 
 [#428](https://github.com/vasilyevstan/LiveTrafficStan/issues/428) adds
@@ -19,7 +40,7 @@ scheduler; #296/#389 and prior historical/rollback evidence stay independent.
 Canonical #431/#432 is documentation-only main `02c7c5fe...`, with the
 necessary zero-content ancestry #433 and original dev rules restored.
 The final Issue receipt records public Wiki verification separately from
-the unchanged running application.
+the unchanged compass application at that milestone, now rollback evidence.
 
 ### Compact inspectors and north-up paths delivered - 2026-10-10 UTC
 
