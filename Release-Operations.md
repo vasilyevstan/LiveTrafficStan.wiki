@@ -1,6 +1,51 @@
 # Release Operations
 
-## Current production: native workspace fullscreen (#434)
+<a id="current-production-analytics-bootstrap-440"></a>
+
+## Current production: analytics bootstrap, ingestion blocked (#440)
+
+#446/#447 deliver application
+**`4307ae00359aa450db0aaabc2eb39dca408d3e1b`**, Worker
+**`22db54e1-5a7e-459b-b051-025a3cfc1cdc`**, at
+**2026-10-11T20:13:51Z**. Accepted application tree:
+`32145140f84d48e867548e5fd51ccbe7ee984d36`; JS `index-BHPYO_IB.js`,
+CSS `index-BQuWWmR1.css`, shell `127ee680f9aa937d06b3`
+(11 URLs /3,596,132 bytes).
+
+Required accepted gates passed 181 suites/1,672 tests. Feature/dev/release/
+main checks 38169891824 /38170568727 /38170627664 /38170813939 passed.
+[Serialized deployment 38171231016](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38171231016)
+and both strict origin smokes passed. OCI private-aircraft, photos, routes,
+curated/Starlink catalogs, marine supplement and airport boards remain
+enabled; atomic credentials/serialization/current-main fences are unchanged.
+No provider, map, install/history schema or camera lifecycle changed.
+
+The real hosted beacon's local blocked-before-transmission acceptance proves
+opaque selected-object INP, one page/map/script and no private sentinels.
+Ordinary production REFRESH APP loaded the new shell and retained genuine
+prior history/consent/root identity, with mixed-observer preference and
+active-row qualifications in [Testing](Local-Development-and-Testing#visitor-analytics-440).
+Root/index keep no-transform; primary has one manual beacon, backup none.
+
+[Read-only account statistics 38171783640](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38171783640)
+returned **5 views /5 visits, sampling interval 1**, for exact trackstan.xyz
+in `2026-10-10T20:20:30.164Z` through `2026-10-11T20:20:30.164Z`.
+Live schema/access and real dashboard-backed data are proven, not a UI login,
+unique people or every populated dimension.
+
+**Fresh manual ingestion remains blocked.** Normal headed and headless
+Chrome POSTs have the correct token/Origin/Referer but receive 404;
+the exact account-side cause is unknown. Those five existing views are not
+fresh-ingestion proof. Detailed
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) replaces the
+old local-access blocker, and #440 stays open. Do not retry denied writes,
+patch/proxy collection or repeat unchanged implementation evidence.
+Later canonical/Wiki commits are documentation-only, not a runtime redeploy.
+The fullscreen version below remains compatible rollback evidence.
+
+<a id="current-production-native-workspace-fullscreen-434"></a>
+
+## Historical production: native workspace fullscreen (#434)
 
 #435/#436 deliver application **`96a71b9ce6959e3df7bcddb34b6401f6dee47929`**,
 Worker **`2c9aed04-3e82-4fef-8154-ac52ea6e2d03`**, published

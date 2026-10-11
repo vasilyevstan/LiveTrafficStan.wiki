@@ -2,6 +2,42 @@
 
 ## Key decisions
 
+### Mobile search refinement is planned, not shipped
+
+[#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) records the
+requested UI specialist's source review and actual parent phone-size
+touch/scroll measurements. Default credits add 62px/82px; selected menu/body
+space falls to 158px/131px and 105px/81px. X remains a reachable 44px target,
+but task/search/attribution controls are smaller. Eligible local ship
+matching works; place search and ranked Ships shortlist are different scopes.
+
+Refine the existing Operate UI: native credits compact once with full links
+on demand; one expanded mobile task with compact retained inspector; one
+task/results outer scroller and 44px primary targets; direct shortlist-to-Find
+focus, active-filter/scope feedback and purposeful two-line default guidance.
+Fix owned Escape without changing fullscreen/panel behavior. Do not add a
+sheet system, global directory, autocomplete, provider or camera lifecycle.
+Preserve desktop, current matching/ranking/unknown dimensions, map geometry,
+selection/focus/scroll, Home/history and all source/privacy caveats.
+Touch Clear and actual OS-keyboard acceptance remain to be confirmed.
+
+### Analytics proof separates payload, transport and dashboard data
+
+Opaque React DOM/heading IDs retain exact model selection while preventing
+public object IDs from appearing in observed Web Vitals selectors. The
+manual hosted module is primary-only and `spa:false`, with no-transform
+preventing duplicate injection. It is a mutable normal-privilege vendor
+script, not aggregate-only transport or a safely SRI-pinned asset.
+
+Local payload/focus proof and a passing deployment are not ingestion proof.
+Actual normal headed POSTs receive 404 even though protected account reads
+show five old-window views/visits. Inspect network extra-info behind CORS
+errors; preserve the external
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) blocker.
+Current primary docs and observed parsing explicitly support module scripts;
+an inaccurate generated answer does not justify changing accepted source.
+Do not repeat unchanged reviews, denied writes or synthetic ingestion attempts.
+
 ### Depths are explicitly approximate context
 
 The user approved default-on water shading and automatic close-zoom numbers,

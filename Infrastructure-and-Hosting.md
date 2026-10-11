@@ -57,11 +57,24 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production is application `2748f4dbd0cce5ad71b295ee25973ebddbf02907`,
-Worker `0d847e8a-c8d4-435a-8e0b-77cc7f80cae9`; see
-[the contextual Reset north receipt](Release-Operations). This frontend-only
-action adds no backend flag, route or binding and retains every production input,
-provider boundary, atomic secret and compatible prior compact-inspector rollback.
+Current production is application `4307ae00359aa450db0aaabc2eb39dca408d3e1b`,
+Worker `22db54e1-5a7e-459b-b051-025a3cfc1cdc`; see
+[the analytics bootstrap/status receipt](Release-Operations#current-production-analytics-bootstrap-440).
+All enabled production inputs, provider boundaries and atomic protected
+secrets remain. The preceding native-fullscreen application is compatible
+historical rollback evidence, not the current runtime.
+
+Visitor analytics uses the official external manual module/collector, not a
+new Worker route/service. The exact primary origin gets one global/EU
+`spa:false` beacon; no-transform prevents duplicate account auto-injection.
+Fixed read/statistics account operations reuse the existing main-only,
+serialized workflow and export only public setup or exact-host aggregate
+totals. Account reads now work, but fresh normal native reports receive
+collector 404 with correct token/Origin/Referer. The existing five views/
+visits do not prove these rejected reports were ingested;
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) records the
+real external dependency. No broader credential, retry, custom collector,
+proxy, shared visitor store or deployment-policy project is added.
 
 The earlier modeled-depth milestone remains historical in that receipt.
 Fixed anonymous EMODnet/

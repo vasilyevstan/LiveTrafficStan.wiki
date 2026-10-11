@@ -1,5 +1,45 @@
 # Troubleshooting and Provider Failure Modes
 
+## Visitor analytics: existing counts, fresh collector 404 (#448)
+
+Use account **Web Analytics -> trackstan.xyz**, not Worker requests. The
+protected read returned five page views/five visits, sampling interval 1,
+in its recorded previous-24-hour window. Visits are not unique people;
+blockers/old browsers/networks can undercount. Primary-only `spa:false`
+does not turn controls into content pages.
+
+Fresh manual official reports currently receive HTTP 404 with the exact
+token, Origin and Referer in both normal headed and headless Chrome.
+`MissingAllowOriginHeader` is the browser-facing symptom; network extra-info
+reveals the real HTTP status. Valid OPTIONS, script download or old totals
+are not fresh POST acceptance.
+
+The referrer/CSP and service-worker POST/cross-origin bypass are correct
+under the measured contract; the exact account-side cause remains unknown.
+Use authorized **Manage site -> Enable with JS Snippet installation** /
+global-scope verification and Cloudflare support if the official report
+still fails. Do not repeat the denied manual-mode PUT, broaden/export
+credentials, change supported module parsing speculatively, or add a collector
+patch/proxy/custom POST. The detailed evidence/resolution is
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448).
+Keep no-transform even when disabling the manual bootstrap.
+
+## Mobile search and crowded panels
+
+Settings location is for **places/coordinates**, not ships. Current ship
+text search is **More -> Find -> Vessel discovery**, over received in-view
+ships and existing filters. Default non-yachts need known length >=50m;
+unknown dimensions, missing reception and expired data can exclude an object.
+In view -> Ships is a Longest/Deepest draught shortlist, not a global directory.
+Do not reset eligibility automatically to manufacture a result.
+
+The corner popup is attribution, not cookie consent. Its toggle closes it;
+all map/data/depth credits must remain available. The measured mobile
+refinement is planned in
+[#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449), not released.
+It preserves the existing pinned X, desktop and provider behavior while
+addressing panel competition, scrolling, targets, copy and owned Escape.
+
 ## Native fullscreen unavailable, declined or not exiting
 
 Use **Settings -> View -> Enter fullscreen**. An older installed tab needs

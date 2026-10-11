@@ -3,6 +3,30 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Fixed visitor analytics
+
+`WEB_ANALYTICS_CONFIG` contains a public installation token, enabled flag,
+exact `https://trackstan.xyz` origin and official hosted script. It is not a
+management credential or endpoint override. Ordinary production only:
+one manual module per document, `spa:false`, global/EU scope; local,
+preview, backup Workers and retirement builds remain unmeasured.
+
+Root/index no-transform suppresses the account's unchanged automatic injection.
+The official collector is the only added CSP connection host; script and
+collector remain network-only, outside installed caches. Disable through a
+checked `enabled=false` change **while keeping no-transform**.
+No provider, lifecycle, preference, credential, binding or history change.
+
+Protected fixed read/statistics operations reuse exact-main validation,
+main-only credentials and production serialization. Statistics exports only
+exact-host 24-hour totals/sample interval, not raw visitors. Reads now work,
+but fresh manual POSTs receive 404 with matching token/Origin/Referer; the
+precise external dependency is
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448).
+Do not speculate about token, script type, collector or permission changes.
+See [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#fixed-visitor-analytics)
+and [runtime status](Release-Operations#current-production-analytics-bootstrap-440).
+
 ## Native workspace fullscreen
 
 No environment/deployment flag, duration setting, preference/share field,

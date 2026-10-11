@@ -1,5 +1,50 @@
 # Local Development and Testing
 
+## Visitor analytics (#440)
+
+The accepted unchanged-source gates passed **181 suites /1,672 tests** plus
+lint/typecheck, required data checks and production-flags build. Actual hosted
+beacon capture blocked transmission and proved one document/map/script,
+opaque selected-aircraft INP attribution, absent private sentinels, native
+close-focus return, a 1.998-line mobile Sources row and zero backup beacon.
+Unit/static assertions alone are not vendor-payload or focus acceptance.
+
+Ordinary production REFRESH APP loaded `index-BHPYO_IB.js` and retained root
+service-worker/database identity, enabled history consent/epoch and readable
+real prior observations. 193 of 201 original full-row hashes still matched
+while active recording revised rows and counts; contents were not exported.
+A stale pre-mobile preference baseline was invalidated by another same-origin
+observer deliberately changing DEPTHS. That failed comparison is not exact
+update preference proof; a subsequent isolated current reload retained raw
+preferences. Do not freeze legitimate coordination/write revisions.
+
+Native normal headed Chrome has correct token/Origin/Referer and one official
+beacon, but underlying collector status is **404**, obscured by a CORS
+diagnostic. Headless agrees. OPTIONS success is not POST acceptance.
+Protected statistics reads prove live schema/access and five existing views/
+visits, not fresh manual ingestion. Keep
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) open and
+preserve that evidence. No physical phone or dashboard-UI-login claim.
+
+## Measured mobile/search plan (#449, not implemented)
+
+The requested UI expert supplied source analysis; parent native touch/swipe
+measurements cover 390x568/315x517 in both themes. Full default-DEPTHS credits
+are 62px/82px tall, combined default UI occludes 33.25%/43.16%, selected menu
+has 158px/131px and inspector body 105px/81px. X is already 44px; tasks,
+search/select and attribution are 36px/38px/24px.
+
+Eligible received ship-name matching worked in all four layouts without
+Photon. Escape genuinely closes the enclosing Settings; touch Clear remains
+unresolved activation evidence. Completed default-credit geometry is retained
+even though that run's later Clear assertion failed. Actual OS keyboard and
+physical-device behavior were not measured.
+[#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) requires one
+expanded mobile task/outer scroller, retained selection/scroll/focus, complete
+credits, 44px primary targets, truthful search scopes, prior matching/filter
+tests and unchanged desktop/provider behavior. See
+[the design direction](Decisions-and-Known-Limitations#mobile-search-refinement-is-planned-not-shipped).
+
 ## Native workspace fullscreen (#434)
 
 Required local gates passed **178 suites /1,624 tests**. Actual native-operation

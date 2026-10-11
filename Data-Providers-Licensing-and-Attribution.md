@@ -4,6 +4,36 @@ TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
+## Visitor analytics
+
+The official Cloudflare Web Analytics module is installed on trackstan.xyz
+only, globally including EU visitors; the backup remains unmeasured.
+`spa:false` counts document loads/performance, not map/menu/search actions.
+Cloudflare describes cookie-free, non-fingerprint measurement; the transmitted
+data are **per-page RUM**, including a page ID, timings/vitals, browser/device
+context and normal network metadata, not only aggregate counters.
+Opaque React result/heading IDs prevent selected-object identities appearing
+in observed INP selectors; models and selection retain exact IDs.
+
+The mutable hosted script has normal page-script privilege. There is no
+immutable SRI claim, vendor copy, collector patch/proxy, persistent visitor
+ID, custom event or session replay. Script-load failures receive a sanitized
+app warning; collector failures may produce native/vendor diagnostics and
+are not retried or suppressed. Analytics is independent from map/providers.
+
+Use account Web Analytics -> trackstan.xyz for page views/visits, referrers,
+countries, browsers/devices and performance. Visits are not unique people.
+Dashboard history is six months; unsampled received data seven days, older
+aggregation around 10%, with adaptive sampling and blockers undercounting.
+The public token does not authorize account/dashboard access.
+
+Verified account data show five views/five visits in the recorded 24-hour
+window, sampling interval 1. **Fresh manual reports still receive 404**;
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) is unresolved.
+Do not attribute those existing counts to rejected reports. Full vendor-trust,
+collection, source and retention references are in
+[canonical privacy guidance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#visitor-analytics).
+
 ## Runtime providers
 
 | Purpose | Source | Boundary and attribution |

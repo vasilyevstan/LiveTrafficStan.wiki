@@ -5,18 +5,18 @@ vessels with truthful traffic identity, motion, altitude, country, and speed
 presentation, plus an optional modeled orbital-object layer; optional search
 and static context; private local playback; and an installable application
 shell. It combines best-effort provider observations and licensed context
-with one persistent MapLibre map, without user accounts, analytics or
+with one persistent MapLibre map, without user accounts or
 persistent location tracking. Shared backend state contains operational
 quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-Running application: **`96a71b9ce6959e3df7bcddb34b6401f6dee47929`**, Worker
-**`2c9aed04-3e82-4fef-8154-ac52ea6e2d03`**. The
-[native workspace fullscreen receipt](Release-Operations#current-production-native-workspace-fullscreen-434)
+Running application: **`4307ae00359aa450db0aaabc2eb39dca408d3e1b`**, Worker
+**`22db54e1-5a7e-459b-b051-025a3cfc1cdc`**. The
+[analytics bootstrap/status receipt](Release-Operations#current-production-analytics-bootstrap-440)
 distinguishes this runtime from later documentation-only commits.
 
-Canonical receipt #438/#439 publishes documentation-only main
+The historical fullscreen canonical receipt #438/#439 publishes documentation-only main
 `529c8726ab40a015a369ec9a55749de0229f0c6b`; exact-main Validation
 38144874544 passed. Documentation and Wiki publication do not redeploy the
 application; final public verification is recorded on
@@ -43,6 +43,13 @@ the distinction and the nondestructive reset-zoom recovery.
 
 ## What V1.6.0 provides
 
+- A primary-only, global/EU Cloudflare Web Analytics bootstrap with
+  `spa:false`, opaque result DOM attribution and no custom events, persistent
+  visitor IDs or app dashboard. **Fresh manual ingestion is blocked by
+  collector 404** in [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448).
+  Real account reads show five existing views/five visits in the recorded
+  24-hour window; they are not fresh-report or unique-person proof.
+  See [privacy and metrics](Data-Providers-Licensing-and-Attribution#visitor-analytics).
 - **Settings -> View -> Enter fullscreen** uses native browser fullscreen for
   the whole map workspace. A contextual 44px Exit beside Reset north stays
   reachable with panels, HISTORY and captured paths. No CSS imitation or
