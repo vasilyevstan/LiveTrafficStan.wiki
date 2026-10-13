@@ -11,10 +11,16 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-Running application: **`4307ae00359aa450db0aaabc2eb39dca408d3e1b`**, Worker
-**`22db54e1-5a7e-459b-b051-025a3cfc1cdc`**. The
-[analytics bootstrap/status receipt](Release-Operations#current-production-analytics-bootstrap-440)
+Running source: **`7c188f184bdcb43c7016e46c2ae7a4f8e527f8ee`**, Worker
+**`0603e051-d438-4fa6-a5c0-25de8f09177d`**. The
+[orbital diagnostic/runtime receipt](Release-Operations#current-production-orbital-diagnostics-454)
 distinguishes this runtime from later documentation-only commits.
+
+**Orbital availability:** the persisted CelesTrak HTTP403 stops acquisition;
+expired curated/Starlink models are hidden. [#454](https://github.com/vasilyevstan/LiveTrafficStan/issues/454)
+records validation and [#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457)
+the external access/source-contract blocker. Independent traffic and analytics
+remain usable; satellites are not falsely described as restored.
 
 The historical fullscreen canonical receipt #438/#439 publishes documentation-only main
 `529c8726ab40a015a369ec9a55749de0229f0c6b`; exact-main Validation

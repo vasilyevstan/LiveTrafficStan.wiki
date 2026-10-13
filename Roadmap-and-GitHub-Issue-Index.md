@@ -6,11 +6,23 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Missing satellites: confirmed upstream stop (#454/#457)
+
+[#454](https://github.com/vasilyevstan/LiveTrafficStan/issues/454) validates the
+reported absence. All existing checks and real core-map/traffic/theme/
+fullscreen/discovery checks pass, but both catalogs crossed hard expiry
+after a persisted CelesTrak HTTP403. Read-only diagnostics #455/#456 are
+deployed as source `7c188f184bdcb43c7016e46c2ae7a4f8e527f8ee`, Worker
+`0603e051-d438-4fa6-a5c0-25de8f09177d`, without changing fences or cadence.
+[#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457) tracks
+provider access/source-contract recovery. Satellites are not restored;
+no fake freshness, manual acquisition, namespace rotation or proxy.
+
 ### Analytics collection accepted - 2026-10-13 UTC
 
 [#440](https://github.com/vasilyevstan/LiveTrafficStan/issues/440) has a checked
 primary-only, global/EU, opaque-ID manual client deployed through #446/#447.
-Current application is `4307ae00359aa450db0aaabc2eb39dca408d3e1b`,
+That analytics application was `4307ae00359aa450db0aaabc2eb39dca408d3e1b`,
 Worker `22db54e1-5a7e-459b-b051-025a3cfc1cdc`. Source/CI/deployment and
 strict origin checks passed with all production inputs retained.
 Authorized manual setup retained the token and verified `autoInstall:false`.

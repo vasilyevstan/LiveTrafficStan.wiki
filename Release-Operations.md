@@ -1,8 +1,33 @@
 # Release Operations
 
+<a id="current-production-orbital-diagnostics-454"></a>
+
+## Current production: orbital diagnostics, upstream acquisition blocked (#454)
+
+#455/#456 deploy source **`7c188f184bdcb43c7016e46c2ae7a4f8e527f8ee`**,
+Worker **`0603e051-d438-4fa6-a5c0-25de8f09177d`**, through serialized
+[38443144710](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38443144710).
+Exact head/dev/release/main checks and both origin smokes passed with every
+existing production input and safeguard retained. Client JS/CSS and shell
+remain identical to the analytics predecessor.
+
+Actual producer status at `2026-10-13T18:06:03Z` is **blocked/HTTP403** with
+the maximum-safe-integer fence; shared start `2026-10-12T14:17:53.618Z`,
+Starlink `14:17:58.562Z`. Existing catalog GETs now read bounded scalar state
+through the same actor's private GET, never reserving or resetting acquisition.
+Both held catalogs are over 24 hours old; C/S UNAVAILABLE is truthful.
+
+Whole-app checks pass **181 suites /1,678 tests**, all existing data/build
+checks and real desktop/mobile core-map/traffic/theme/fullscreen/discovery
+checks. [#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457)
+records the actual external access/source-contract dependency. No fresh
+satellite/selection, physical-phone, full gesture or WCAG acceptance is claimed.
+Do not bypass provider stop, expiry or clocks. The earlier analytics receipts
+below remain historical and their collection acceptance is unchanged.
+
 <a id="current-production-analytics-bootstrap-440"></a>
 
-## Current production: analytics collection accepted (#440)
+## Historical production: analytics collection accepted (#440)
 
 #446/#447 deliver application
 **`4307ae00359aa450db0aaabc2eb39dca408d3e1b`**, Worker

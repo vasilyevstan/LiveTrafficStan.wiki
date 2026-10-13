@@ -57,12 +57,15 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production is application `4307ae00359aa450db0aaabc2eb39dca408d3e1b`,
-Worker `22db54e1-5a7e-459b-b051-025a3cfc1cdc`; see
-[the analytics bootstrap/status receipt](Release-Operations#current-production-analytics-bootstrap-440).
+Current production source is `7c188f184bdcb43c7016e46c2ae7a4f8e527f8ee`,
+Worker `0603e051-d438-4fa6-a5c0-25de8f09177d`; see
+[the orbital diagnostic/runtime receipt](Release-Operations#current-production-orbital-diagnostics-454).
 All enabled production inputs, provider boundaries and atomic protected
 secrets remain. The preceding native-fullscreen application is compatible
-historical rollback evidence, not the current runtime.
+historical rollback evidence, not the current runtime. The read-only status
+addition preserves producer fences and all client assets; actual CelesTrak
+HTTP403/expired models remain an external blocker in
+[#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457).
 
 Visitor analytics uses the official external manual module/collector, not a
 new Worker route/service. The exact primary origin gets one global/EU
