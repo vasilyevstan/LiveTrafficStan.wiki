@@ -27,10 +27,13 @@ Dashboard history is six months; unsampled received data seven days, older
 aggregation around 10%, with adaptive sampling and blockers undercounting.
 The public token does not authorize account/dashboard access.
 
-Verified account data show five views/five visits in the recorded 24-hour
-window, sampling interval 1. **Fresh manual reports still receive 404**;
-[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) is unresolved.
-Do not attribute those existing counts to rejected reports. Full vendor-trust,
+After authorized manual setup on 2026-10-13, the same-token native official
+POST returned 204; a complete zero result was followed by **one view / one
+visit, sample interval 1**, in the documented exact-host window. The account
+now reports `autoInstall:false`.
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) preserves
+the resolved rejection and received-data evidence, not a unique-person count.
+Full vendor-trust,
 collection, source and retention references are in
 [canonical privacy guidance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#visitor-analytics).
 

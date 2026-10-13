@@ -30,10 +30,13 @@ preventing duplicate injection. It is a mutable normal-privilege vendor
 script, not aggregate-only transport or a safely SRI-pinned asset.
 
 Local payload/focus proof and a passing deployment are not ingestion proof.
-Actual normal headed POSTs receive 404 even though protected account reads
-show five old-window views/visits. Inspect network extra-info behind CORS
-errors; preserve the external
-[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) blocker.
+The initial normal headed POSTs received 404 despite positive older totals.
+After authorized manual setup, a native POST returned 204 and delayed
+exact-host statistics showed one new view/visit. Inspect network extra-info,
+correlate status with POST rather than OPTIONS, and keep collector acceptance
+separate from received data.
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) preserves
+the resolved history; recovery does not establish every internal cause.
 Current primary docs and observed parsing explicitly support module scripts;
 an inaccurate generated answer does not justify changing accepted source.
 Do not repeat unchanged reviews, denied writes or synthetic ingestion attempts.

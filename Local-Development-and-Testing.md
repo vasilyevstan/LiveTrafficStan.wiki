@@ -18,13 +18,16 @@ observer deliberately changing DEPTHS. That failed comparison is not exact
 update preference proof; a subsequent isolated current reload retained raw
 preferences. Do not freeze legitimate coordination/write revisions.
 
-Native normal headed Chrome has correct token/Origin/Referer and one official
-beacon, but underlying collector status is **404**, obscured by a CORS
-diagnostic. Headless agrees. OPTIONS success is not POST acceptance.
-Protected statistics reads prove live schema/access and five existing views/
-visits, not fresh manual ingestion. Keep
-[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) open and
-preserve that evidence. No physical phone or dashboard-UI-login claim.
+The initial native normal headed/headless samples returned POST 404 behind
+CORS diagnostics. After authorized setup on 2026-10-13, one same-token
+official POST returned **204** at `05:37:38Z`, with correct allow-origin,
+one map/script, `spa:false` and no collector error. OPTIONS success is not
+POST acceptance, and duplicate CDP events are not extra reports.
+Read 38352457075 verified `autoInstall:false` with complete zero totals;
+delayed read 38352961950 showed **one view / one visit, sample interval 1**.
+[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) preserves
+both receipts. No app/token/credential change, physical-phone or
+dashboard-UI-login claim; unchanged accepted evidence is reused.
 
 ## Measured mobile/search plan (#449, not implemented)
 

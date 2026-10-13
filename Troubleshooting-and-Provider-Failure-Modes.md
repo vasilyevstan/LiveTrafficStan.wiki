@@ -1,24 +1,28 @@
 # Troubleshooting and Provider Failure Modes
 
-## Visitor analytics: existing counts, fresh collector 404 (#448)
+## Visitor analytics: resolved collector 404 (#448)
 
 Use account **Web Analytics -> trackstan.xyz**, not Worker requests. The
-protected read returned five page views/five visits, sampling interval 1,
-in its recorded previous-24-hour window. Visits are not unique people;
+protected delayed read after accepted collection returned one page view /
+one visit, sampling interval 1, in its recorded previous-24-hour window.
+Visits are not unique people;
 blockers/old browsers/networks can undercount. Primary-only `spa:false`
 does not turn controls into content pages.
 
-Fresh manual official reports currently receive HTTP 404 with the exact
-token, Origin and Referer in both normal headed and headless Chrome.
-`MissingAllowOriginHeader` is the browser-facing symptom; network extra-info
-reveals the real HTTP status. Valid OPTIONS, script download or old totals
-are not fresh POST acceptance.
+The initial official reports received POST 404 despite the correct token,
+Origin and Referer; network extra-info exposed the failure behind CORS.
+After authorized manual setup on 2026-10-13, the same-token POST returned 204,
+the account reported `autoInstall:false`, and new exact-host data appeared
+after an initial complete zero result. No app redeployment was needed.
+Valid OPTIONS, script download or older totals are not fresh POST acceptance.
 
 The referrer/CSP and service-worker POST/cross-origin bypass are correct
-under the measured contract; the exact account-side cause remains unknown.
-Use authorized **Manage site -> Enable with JS Snippet installation** /
-global-scope verification and Cloudflare support if the official report
-still fails. Do not repeat the denied manual-mode PUT, broaden/export
+under the measured contract; the exact internal rejection condition remains
+unknown. For recurrence, verify **Manage site -> Enable with JS Snippet
+installation**, collection enabled/global scope and applicable rules; allow
+a bounded aggregation interval before checking totals. Use Cloudflare support
+with sanitized timestamp/CF-Ray if official reports still fail. Do not
+repeat the denied manual-mode PUT, broaden/export
 credentials, change supported module parsing speculatively, or add a collector
 patch/proxy/custom POST. The detailed evidence/resolution is
 [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448).

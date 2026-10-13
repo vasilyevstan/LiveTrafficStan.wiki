@@ -6,19 +6,20 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
-### Analytics client deployed; fresh ingestion blocked - 2026-10-11 UTC
+### Analytics collection accepted - 2026-10-13 UTC
 
 [#440](https://github.com/vasilyevstan/LiveTrafficStan/issues/440) has a checked
 primary-only, global/EU, opaque-ID manual client deployed through #446/#447.
 Current application is `4307ae00359aa450db0aaabc2eb39dca408d3e1b`,
 Worker `22db54e1-5a7e-459b-b051-025a3cfc1cdc`. Source/CI/deployment and
 strict origin checks passed with all production inputs retained.
-Read-only account statistics show five views/five visits in the recorded
-24-hour window, but fresh native manual POSTs receive 404 with correct
-token/Origin/Referer. #440 is not complete:
+Authorized manual setup retained the token and verified `autoInstall:false`.
+A native official POST returned 204; a complete zero result was followed
+by one view/visit, sample interval 1, in the documented exact-host window.
 [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) is the
-concrete external ingestion blocker, not missing personal approval.
-See [the qualified receipt](Release-Operations#current-production-analytics-bootstrap-440).
+resolved external collection blocker. #440's source/privacy/deployment and
+collection criteria are accepted; no app redeployment was required.
+See [the receipt](Release-Operations#current-production-analytics-bootstrap-440).
 
 ### Mobile menus, details and search: measured plan, not implemented
 

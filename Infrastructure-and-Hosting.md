@@ -69,11 +69,12 @@ new Worker route/service. The exact primary origin gets one global/EU
 `spa:false` beacon; no-transform prevents duplicate account auto-injection.
 Fixed read/statistics account operations reuse the existing main-only,
 serialized workflow and export only public setup or exact-host aggregate
-totals. Account reads now work, but fresh normal native reports receive
-collector 404 with correct token/Origin/Referer. The existing five views/
-visits do not prove these rejected reports were ingested;
+totals. After authorized manual setup on 2026-10-13, the same-token native
+POST returned 204, account mode was verified as `autoInstall:false`, and
+new exact-host data appeared after an initial zero result.
 [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) records the
-real external dependency. No broader credential, retry, custom collector,
+resolved external dependency. No app redeployment, broader credential,
+denied-write retry, custom collector,
 proxy, shared visitor store or deployment-policy project is added.
 
 The earlier modeled-depth milestone remains historical in that receipt.

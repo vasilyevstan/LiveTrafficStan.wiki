@@ -45,10 +45,11 @@ the distinction and the nondestructive reset-zoom recovery.
 
 - A primary-only, global/EU Cloudflare Web Analytics bootstrap with
   `spa:false`, opaque result DOM attribution and no custom events, persistent
-  visitor IDs or app dashboard. **Fresh manual ingestion is blocked by
-  collector 404** in [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448).
-  Real account reads show five existing views/five visits in the recorded
-  24-hour window; they are not fresh-report or unique-person proof.
+  visitor IDs or app dashboard. **Fresh collection is verified** after
+  authorized manual account setup: one official POST returned 204 and new
+  exact-host data appeared after aggregation.
+  [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) preserves
+  the resolved blocker; page views/visits are not unique-person counts.
   See [privacy and metrics](Data-Providers-Licensing-and-Attribution#visitor-analytics).
 - **Settings -> View -> Enter fullscreen** uses native browser fullscreen for
   the whole map workspace. A contextual 44px Exit beside Reset north stays

@@ -11,7 +11,8 @@ management credential or endpoint override. Ordinary production only:
 one manual module per document, `spa:false`, global/EU scope; local,
 preview, backup Workers and retirement builds remain unmeasured.
 
-Root/index no-transform suppresses the account's unchanged automatic injection.
+Root/index no-transform remains a duplicate-injection guard; the account's
+manual JS installation is now verified as `autoInstall:false`.
 The official collector is the only added CSP connection host; script and
 collector remain network-only, outside installed caches. Disable through a
 checked `enabled=false` change **while keeping no-transform**.
@@ -19,9 +20,10 @@ No provider, lifecycle, preference, credential, binding or history change.
 
 Protected fixed read/statistics operations reuse exact-main validation,
 main-only credentials and production serialization. Statistics exports only
-exact-host 24-hour totals/sample interval, not raw visitors. Reads now work,
-but fresh manual POSTs receive 404 with matching token/Origin/Referer; the
-precise external dependency is
+exact-host 24-hour totals/sample interval, not raw visitors. Authorized
+Manage site setup on 2026-10-13 retained the token; a fresh official POST
+returned 204 and delayed statistics showed one view/visit, sample interval 1.
+No app redeployment or credential change was required. The resolved history is
 [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448).
 Do not speculate about token, script type, collector or permission changes.
 See [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#fixed-visitor-analytics)

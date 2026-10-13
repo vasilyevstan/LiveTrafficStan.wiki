@@ -2,7 +2,7 @@
 
 <a id="current-production-analytics-bootstrap-440"></a>
 
-## Current production: analytics bootstrap, ingestion blocked (#440)
+## Current production: analytics collection accepted (#440)
 
 #446/#447 deliver application
 **`4307ae00359aa450db0aaabc2eb39dca408d3e1b`**, Worker
@@ -33,13 +33,22 @@ in `2026-10-10T20:20:30.164Z` through `2026-10-11T20:20:30.164Z`.
 Live schema/access and real dashboard-backed data are proven, not a UI login,
 unique people or every populated dimension.
 
-**Fresh manual ingestion remains blocked.** Normal headed and headless
-Chrome POSTs have the correct token/Origin/Referer but receive 404;
-the exact account-side cause is unknown. Those five existing views are not
-fresh-ingestion proof. Detailed
-[#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) replaces the
-old local-access blocker, and #440 stays open. Do not retry denied writes,
-patch/proxy collection or repeat unchanged implementation evidence.
+**Fresh manual collection is accepted as of 2026-10-13.** Following authorized
+Manage site setup, the same-token native official POST returned **204** at
+`05:37:38Z`, with correct allow-origin and CF-Ray `a49bfe576c221b5d-WAW`.
+One map/script and `spa:false` remained; no collector error, app/token/
+credential change or redeployment.
+[Read 38352457075](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38352457075)
+confirmed `autoInstall:false`, zero writes and complete zero totals.
+[Delayed read 38352961950](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38352961950)
+returned **one view / one visit, sample interval 1**, for exact trackstan.xyz
+in `2026-10-12T05:44:53.019Z` through `2026-10-13T05:44:53.019Z`.
+These are new received data after aggregation, not a unique-person count
+or per-event attribution among other visits.
+Detailed [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448)
+preserves the initial 404 and resolved blocker; internal backend cause is
+not established merely by recovery. Do not retry denied writes, patch/proxy
+collection or repeat unchanged implementation evidence.
 Later canonical/Wiki commits are documentation-only, not a runtime redeploy.
 The fullscreen version below remains compatible rollback evidence.
 
