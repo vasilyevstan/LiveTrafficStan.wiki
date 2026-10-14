@@ -13,6 +13,12 @@ passed, preserving every production input, atomic secrets and protections.
 JS is `index-81BCBiGX.js`, CSS remains `index-BQuWWmR1.css`, shell
 `e6d6eb3c98d628f725b8`. Later receipt-only commits do not redeploy this source.
 
+Canonical receipts #463/#464 publish documentation-only main
+`8a69c47d0f2924f1ec86eb7a5a929ac7331093fd`; exact-main Validation
+38523872700 passed, as did exact head/dev/promotion 38523405486 /
+38523626033 /38523716839. All five canonical files anonymously byte-match
+the accepted tree. This later documentation SHA is not the running app.
+
 The normal October 14 06:17Z event consumed the reviewed, exact-stop,
 single-use amendment in the same producer. Status became `idle`, recovery
 `verified`. Full public validators at 06:19:46Z separately prove KV publication:
