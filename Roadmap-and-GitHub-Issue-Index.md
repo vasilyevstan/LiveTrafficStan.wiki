@@ -6,17 +6,20 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
-### Missing satellites: confirmed upstream stop (#454/#457)
+### Delivered: fresh orbital and Starlink operation restored (#454/#457)
 
-[#454](https://github.com/vasilyevstan/LiveTrafficStan/issues/454) validates the
-reported absence. All existing checks and real core-map/traffic/theme/
-fullscreen/discovery checks pass, but both catalogs crossed hard expiry
-after a persisted CelesTrak HTTP403. Read-only diagnostics #455/#456 are
-deployed as source `7c188f184bdcb43c7016e46c2ae7a4f8e527f8ee`, Worker
-`0603e051-d438-4fa6-a5c0-25de8f09177d`, without changing fences or cadence.
-[#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457) tracks
-provider access/source-contract recovery. Satellites are not restored;
-no fake freshness, manual acquisition, namespace rotation or proxy.
+[#454](https://github.com/vasilyevstan/LiveTrafficStan/issues/454) and
+[#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457) record the
+HTTP403/expiry diagnosis and reviewed recovery. #460/#461/#462 deliver source
+`40486a29b5e15ea3be6c0b9fd06180cd68743e2f`; deployment 38521086886 passed.
+The ordinary October 14 06:17Z event published 461 curated records and the
+512-record Starlink sample from 11,100 paired source rows. Full public
+validators and native exact-NORAD selection passed for both sources.
+Required gates passed 181 suites /1,713 tests, with six qualified production
+Light/Dark layouts. The same producer, complete prior state, cadence,
+physical fences and 24-hour expiry remain. No provider replacement, forced
+attempt, reset, proxy or invented permanent-ban diagnosis was needed.
+See [the current receipt](Release-Operations#current-production-orbital-recovery-454).
 
 ### Analytics collection accepted - 2026-10-13 UTC
 

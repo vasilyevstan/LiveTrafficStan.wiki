@@ -428,6 +428,15 @@ minimum-necessary, attributed, value-added use with exact provenance. A
 provider-policy change that prohibits this model stops acquisition rather than
 adding a fallback.
 
+The October 14 [source review](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-data-source-evaluation.md#reviewed-recovery-of-the-october-12-stop)
+retained CelesTrak after checking current primary policy and alternatives.
+One HTTP403 is not proof of a permanent firewall entry. The exact completed
+stop received one same-producer amendment consumed by the normal scheduler;
+fresh complete publications and native selection then passed. No identity
+rotation, acquisition proxy, format switch, expiry extension or unqualified
+alternative source was added. Attribution, modeled-not-live caveats and
+the original noncommercial/minimum-necessary use boundary remain unchanged.
+
 Visible wording must distinguish modeled orbital elements from live telemetry,
 observations, optical visibility, powered ascent, reentry, impact,
 conjunction, and hazard claims.

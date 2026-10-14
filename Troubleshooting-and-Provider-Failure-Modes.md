@@ -637,6 +637,29 @@ an update, use **Refresh app** if an older shell serves the previous CSS.
 
 ## ORBITS is missing, stale, paused, or empty
 
+The October 12 persisted HTTP403 stop is **recovered**, not a current outage.
+The normal October 14 06:17Z event published fresh curated and Starlink data;
+full public validators and native exact-NORAD selection passed for both.
+See [the recovery receipt](Release-Operations#current-production-orbital-recovery-454).
+The earlier vendor rejection reason remains unknown, not proof of a
+permanent ban or an application policy violation.
+
+An older tab can retain the prior failure: use ordinary **REFRESH APP** when
+offered, or reload, then enable ORBITS and recheck if needed. Never delete
+site preferences, permissions or private history. **RECHECK ORBITS/STARLINK**
+reads only cached data and cannot trigger provider work. A healthy local
+view can have zero objects; current positions and the bounded sample vary.
+
+Read `X-LiveTrafficStan-Orbital-Refresh-*` on the existing cache routes.
+Recovery `verified` means validated source preparation; validate complete
+public bodies separately to prove publication. `admitted`, `held` and
+`blocked` are not success. The reviewed exact-stop amendment is consumed in
+the same actor with full prior state and deadlines preserved. Another denial
+reblocks; inconclusive work keeps the physical fence even under old rollback
+readers. No redeploy/reset can legitimately replenish it. For a new stop,
+retain its fixed source stage/status and deadlines for evidenced review,
+not denial bodies, arbitrary headers or IPs.
+
 ORBITS starts off. Use the primary **ORBITS** toggle beside **AIRCRAFT** and
 **SHIPS**, or open:
 

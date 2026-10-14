@@ -11,16 +11,18 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-Running source: **`7c188f184bdcb43c7016e46c2ae7a4f8e527f8ee`**, Worker
-**`0603e051-d438-4fa6-a5c0-25de8f09177d`**. The
-[orbital diagnostic/runtime receipt](Release-Operations#current-production-orbital-diagnostics-454)
+Running source: **`40486a29b5e15ea3be6c0b9fd06180cd68743e2f`**, Worker
+**`24cfe6e4-7b15-4f04-a051-6bfe585ca6d7`**. The
+[orbital recovery/runtime receipt](Release-Operations#current-production-orbital-recovery-454)
 distinguishes this runtime from later documentation-only commits.
 
-**Orbital availability:** the persisted CelesTrak HTTP403 stops acquisition;
-expired curated/Starlink models are hidden. [#454](https://github.com/vasilyevstan/LiveTrafficStan/issues/454)
-records validation and [#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457)
-the external access/source-contract blocker. Independent traffic and analytics
-remain usable; satellites are not falsely described as restored.
+**Orbital recovery verified on 2026-10-14:** the normal scheduled event
+published fresh curated data and the bounded 512-record Starlink sample.
+Real production markers and exact-NORAD selection passed for both sources.
+[#454](https://github.com/vasilyevstan/LiveTrafficStan/issues/454) and
+[#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457) record the
+same-producer, single-use reviewed recovery. No replacement or expiry
+extension was needed; positions remain modeled, not live/full-constellation.
 
 The historical fullscreen canonical receipt #438/#439 publishes documentation-only main
 `529c8726ab40a015a369ec9a55749de0229f0c6b`; exact-main Validation

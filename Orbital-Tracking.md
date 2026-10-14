@@ -2,6 +2,14 @@
 
 ## Scope and current production
 
+Fresh curated and Starlink operation was verified on October 14 through
+#460/#461/#462. A normal scheduled event published 461 curated records and
+the bounded 512-record sample from 11,100 paired Starlink rows; actual native
+markers opened exact identities from both new snapshots. The
+[current runtime receipt](Release-Operations#current-production-orbital-recovery-454)
+records the same-producer reviewed recovery, source clocks and digests.
+No replacement, identity reset, forced acquisition or expiry extension.
+
 Issue
 [#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162)
 established the default-off **ORBITS** layer. Issue
@@ -314,6 +322,14 @@ current shown/in-map counts.
 Successful empty, text-filtered empty, exact-filtered empty, zoom-hidden,
 no-safe-position, map-unavailable, provider-unavailable, expired, offline, and
 HISTORY-paused states remain distinct.
+
+Unavailable, clock-invalid and paused sources omit map/pass counts instead
+of claiming empty success or perpetual **Updating**. If validated cached
+data has expired while producer updates are stopped, the UI says **Source
+updates are paused; cached orbital data expired.** **RECHECK ORBITS** and
+**RECHECK STARLINK** only reread the same-origin cache; no browser action
+can restart CelesTrak. Ordinary safe retained positions may still be counted
+during refreshing/offline states.
 
 ## Raw settled zoom tiers
 

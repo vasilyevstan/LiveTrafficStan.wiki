@@ -1,8 +1,59 @@
 # Release Operations
 
+<a id="current-production-orbital-recovery-454"></a>
+
+## Current production: fresh orbital and Starlink recovery (#454/#457)
+
+#460, required tree-neutral #461 and checked release #462 deploy source
+**`40486a29b5e15ea3be6c0b9fd06180cd68743e2f`**, Worker
+**`24cfe6e4-7b15-4f04-a051-6bfe585ca6d7`**, through
+[38521086886](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38521086886).
+Exact release/main CI 38520644510 /38520823579 and both strict origin smokes
+passed, preserving every production input, atomic secrets and protections.
+JS is `index-81BCBiGX.js`, CSS remains `index-BQuWWmR1.css`, shell
+`e6d6eb3c98d628f725b8`. Later receipt-only commits do not redeploy this source.
+
+The normal October 14 06:17Z event consumed the reviewed, exact-stop,
+single-use amendment in the same producer. Status became `idle`, recovery
+`verified`. Full public validators at 06:19:46Z separately prove KV publication:
+
+| Catalog | Complete records | Retrieval/publication UTC | Canonical digest |
+| --- | --- | --- | --- |
+| Curated schema 2 | 461 | Retrieved `06:17:20.153Z`; published `06:17:25.469Z` | `c717cf0b0d96d53a3287e168ddf623b2d8cfc5996e0df005a6d18b1c0e47ea08` |
+| Starlink schema 2 | 512 from 11,100 paired rows | GP `06:17:26.625Z`; SATCAT/publication `06:17:27.136Z` | `cb691da325518118722027e226608e43692c8312a12fe95ba17ddf3572e12e39` |
+
+Preserved shared/actual-Starlink deadlines are 08:17:20.153Z /18:17:25.469Z
+on October 14, not guaranteed event times. Never force work because a Cron
+arrives before a strict deadline. Another denial reblocks; an inconclusive
+result retains the main active-attempt fence, including under older rollback
+readers. Redeployment cannot replenish authorization.
+
+Required gates passed **181 suites /1,713 tests** and existing data/build/
+dry-run checks. Six real production Light/Dark layouts retained one canvas
+through themes/resize and no horizontal overflow/runtime exceptions. Native
+map clicks selected **STARLINK-4109 /53268** and post-update **CZ-2D R/B /28738**
+against the exact new snapshots. One read per catalog in the initial batch;
+zero additional catalog reads in the curated follow-up. No interception,
+fixtures, changed clocks or direct CelesTrak browser requests.
+
+Ordinary reload had already loaded the new JavaScript before genuine
+**REFRESH APP** retained current raw preferences, root scope and database
+names. The new document legitimately replaces its map; this clean profile
+does not prove old historical-content retention. Failed projected-hit and
+old-document observer assumptions are preserved in
+[Testing](Local-Development-and-Testing#orbital-recovery-and-fresh-production-acceptance-454457).
+No physical-phone/full mobile-usability or permanent-source-availability
+claim is made. #449 remains the separate unimplemented mobile plan.
+
+The earlier HTTP403 reason remains unknown. Current policy review and normal
+successful access did not require a replacement, reset, identity rotation,
+expiry extension, credential change or forced acquisition. The full
+[canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#orbital-source-recovery-and-fresh-production-acceptance-2026-10-14)
+preserves prior failures and rollback evidence.
+
 <a id="current-production-orbital-diagnostics-454"></a>
 
-## Current production: orbital diagnostics, upstream acquisition blocked (#454)
+## Historical production: orbital diagnostics, upstream acquisition blocked (#454)
 
 #455/#456 deploy source **`7c188f184bdcb43c7016e46c2ae7a4f8e527f8ee`**,
 Worker **`0603e051-d438-4fa6-a5c0-25de8f09177d`**, through serialized

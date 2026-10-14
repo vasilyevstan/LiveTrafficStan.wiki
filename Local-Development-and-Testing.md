@@ -1,5 +1,38 @@
 # Local Development and Testing
 
+## Orbital recovery and fresh production acceptance (#454/#457)
+
+Required gates passed **181 suites /1,713 tests**, lint/typecheck, required
+data checks, Starlink bootstrap, enrichment, production-flags build and Worker
+dry run. Recovery regressions cover the exact completed-stop predicate,
+preserved deadlines, atomic reservation/receipt rollback, duplicate events/
+redeployments, another denial, held inconclusive work, outcome-write failure
+and older-reader physical fencing. Client tests cover complete 200/matching
+304 blocked hints, hard expiry and unavailable counts without false zero or
+perpetual Updating. Fixtures make no provider requests.
+
+The normal October 14 06:17Z event produced genuinely fresh 461-record
+curated and 512-record Starlink publications, validated completely at
+06:19:46Z. Native production input selected STARLINK-4109 /53268 and
+CZ-2D R/B /28738 against those current snapshots. Six Light/Dark device-metric
+layouts at 1280x900, 390x568 and 315x517 retain one canvas through themes/
+resize, no horizontal overflow and no runtime exceptions. One cache read
+per catalog in the initial batch; no catalog read in the curated follow-up.
+No intercepted responses, fixtures, clock modification or browser CelesTrak
+work. Queried feature totals are not whole/visible constellation counts;
+unsafe-globe UI footprint counts remain unavailable.
+
+The first curated observer did not establish an actual front-surface hit;
+its failure is retained. Genuine REFRESH APP then created a new document,
+invalidating the old observer reference. The narrow final check read that
+new map and selected an exact unobscured current hit without an app edit.
+Ordinary reload had already loaded new JavaScript; do not claim a controlled
+old-JavaScript upgrade. REFRESH APP retained exact current raw preferences,
+root scope and database names, not demonstrated historical observation
+contents in this clean profile. Device/focus emulation is not a physical
+phone, OS-keyboard or complete mobile-usability check; #449 remains open.
+See [the runtime receipt](Release-Operations#current-production-orbital-recovery-454).
+
 ## Visitor analytics (#440)
 
 The accepted unchanged-source gates passed **181 suites /1,672 tests** plus

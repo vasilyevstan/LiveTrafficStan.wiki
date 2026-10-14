@@ -57,15 +57,18 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production source is `7c188f184bdcb43c7016e46c2ae7a4f8e527f8ee`,
-Worker `0603e051-d438-4fa6-a5c0-25de8f09177d`; see
-[the orbital diagnostic/runtime receipt](Release-Operations#current-production-orbital-diagnostics-454).
+Current production source is `40486a29b5e15ea3be6c0b9fd06180cd68743e2f`,
+Worker `24cfe6e4-7b15-4f04-a051-6bfe585ca6d7`; see
+[the orbital recovery/runtime receipt](Release-Operations#current-production-orbital-recovery-454).
 All enabled production inputs, provider boundaries and atomic protected
 secrets remain. The preceding native-fullscreen application is compatible
-historical rollback evidence, not the current runtime. The read-only status
-addition preserves producer fences and all client assets; actual CelesTrak
-HTTP403/expired models remain an external blocker in
-[#457](https://github.com/vasilyevstan/LiveTrafficStan/issues/457).
+historical rollback evidence, not the current runtime. The exact completed
+HTTP403 received one reviewed amendment, atomically consumed in the same
+producer with full prior state and normal cadence preserved. The ordinary
+October 14 06:17Z event restored both fresh publications; actual markers and
+selection passed. Another denial reblocks, and inconclusive work remains
+physically fenced even under older rollback readers. No new service,
+credential, namespace reset or acquisition endpoint was introduced.
 
 Visitor analytics uses the official external manual module/collector, not a
 new Worker route/service. The exact primary origin gets one global/EU
