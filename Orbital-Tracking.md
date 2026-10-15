@@ -6,7 +6,7 @@ Fresh curated and Starlink operation was verified on October 14 through
 #460/#461/#462. A normal scheduled event published 461 curated records and
 the bounded 512-record sample from 11,100 paired Starlink rows; actual native
 markers opened exact identities from both new snapshots. The
-[current runtime receipt](Release-Operations#current-production-orbital-recovery-454)
+[orbital recovery receipt](Release-Operations#current-production-orbital-recovery-454)
 records the same-producer reviewed recovery, source clocks and digests.
 No replacement, identity reset, forced acquisition or expiry extension.
 
