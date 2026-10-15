@@ -147,8 +147,10 @@ and is the sole rank used by map tiers.
 
 ## Bounded Starlink child
 
-Starlink source/sample context remains inside **Operations -> More -> Orbits**,
-without a separate on/off button. The sample follows ORBITS while Live mode
+Desktop Starlink source/sample context remains inside **More -> Orbits**.
+Phones use **Layers -> ORBITS** to enable the sources and **Find -> Orbits**
+for complete loaded-catalog discovery, without a separate Starlink on/off
+button. The sample follows ORBITS while Live mode
 and page visibility are effective. Legacy saved `starlinkVisible` is ignored
 on hydration and omitted on the next ordinary save; valid old `starlink=0/1`
 share fields are ignored without losing unrelated state. Existing version-1
@@ -180,11 +182,11 @@ channels. Starlink has separate point/highlight/track sources and layers plus
 owner-qualified IDs `orbital:starlink:<NORAD>`, so a duplicate NORAD cannot
 borrow curated purpose, image, tooltip, halo, or selection. Exact payloads use
 the flat-panel spacecraft image; `R/B`, `DEB`, and `UNK` retain their exact
-type silhouettes. The list exposes 20 rows per page and uses Operations More
-as the only vertical scroll owner.
+type silhouettes. Lists expose 20 rows per page inside their single outer
+task-body scroll owner.
 
-**In view** is a separate collapsed peer below desktop Settings, opened from
-Settings on mobile. Its Aircraft and Orbits categories reuse local search,
+**In view** is a separate collapsed peer below desktop Settings, opened
+directly from the five-action phone dock. Its Aircraft and Orbits categories reuse local search,
 20-row paging and ordinary selection without camera movement or acquisition.
 The independent Ships category caps a Longest/Deepest draught shortlist at
 20 from current filtered marine observations; its ranking and reported
@@ -195,7 +197,8 @@ preserving one complete owning source object and its clocks. Shown totals are
 unique; source counts may overlap, and future passes stay source-split.
 Selected outside-view/filter context does not inflate totals. Unsafe geometry
 reports counts unavailable rather than zero. Each open panel has one outer
-scroll owner; More remains the full catalog/crossing path.
+scroll owner; desktop More retains its full catalog/crossing path, while
+phone Find -> Orbits searches the complete accepted loaded catalogs.
 
 A second SQLite row in the existing named coordinator permits at most one
 actual Starlink GP start per 12 hours after curated work. On first activation,
@@ -282,11 +285,17 @@ event remains eligible.
 
 ## User experience and truthful counts
 
-**ORBITS** remains a default-off primary Operations toggle beside
-**AIRCRAFT** and **SHIPS**. The collapsed panel keeps the primary summary and
-**VIEW** action visible. **VIEW** opens the existing Operations More
+**ORBITS** remains default-off beside AIRCRAFT and SHIPS in the desktop rail
+or phone Layers. The desktop collapsed panel keeps its primary summary and
+**VIEW** action visible. Desktop **VIEW** opens the existing Operations More
 disclosure and the Orbits task without creating another disclosure, fetching,
 selecting an object, or moving the camera.
+
+Phone **Find -> Orbits** is whole-loaded-catalog discovery, distinct from
+In view's current-footprint counts. If the catalog is not loaded, its
+explicit enable/load action is shown; typing does not fetch, enable a source
+or contact CelesTrak. Independent Find drafts never alter the map's orbital
+filters. See [all scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search).
 
 Orbits has separate **Nearby** and **Catalog** views:
 
