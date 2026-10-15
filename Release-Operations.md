@@ -1,8 +1,57 @@
 # Release Operations
 
+## Current production: mobile workspace and search (#449)
+
+#465, required tree-neutral #467 and checked dev-to-main #466 publish
+application **`b54962f3cce89ea4757e4b47c829b895ebadc863`**, Worker
+**`0b4841f3-8321-4c7e-9567-72f47dd6bf57`**, through
+[serialized deployment 38663282368](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38663282368)
+at **2026-10-15 01:02:12Z**. Exact feature/main Validation
+38661874237 /38662956655 and both strict origin smokes pass.
+All private-aircraft/photos/routes/curated/Starlink/marine/airport-board inputs,
+atomic secrets, production serialization and current-main fences remain.
+The owned gate inspection found no eligible pending environment approval.
+
+The actual documentation-history conflict was resolved with an exactly
+accepted tree, not a source redesign. The sole dev merge-method exception
+was immediately restored/deep-verified; main protections and disabled merged
+branch deletion remained. No unchanged-source review was repeated.
+
+The exact-main immutable OCI relay was activated first through the existing
+Run Command/deploy-release path, guarding prior
+`18082a1e78d5bb9b0c2565f1fe82ae675e1cc9a8`. Relay/server/unit/script
+checksums and exact health pass, both services are active, admission bytes
+are unchanged and the maintenance timer is disabled/inactive. Two startup
+connection-refused checks precede successful exact health, not rollback.
+No credential extraction, provider request, identity rotation, admission reset
+or new resource was part of physical activation.
+
+JS/CSS are `index-DZq1uJMn.js` /`index-BrInOiYK.css`.
+Native ordinary **REFRESH APP** at 01:03:33-01:03:37Z upgrades genuine
+predecessor JavaScript, retaining raw native-saved preferences, root SW
+scope/controller and history database name/version 2. Clean-profile
+database identity is not historical-observation-content proof.
+Required local gates pass **190 suites /1,863 tests**; seven real production
+cases pass with native input/clocks/transport and no fixture/interception.
+315x517 selected/task union is 61.24%, useful body 160px, with a 120x120
+hit-tested free map region. Identity-only ships and the sole qualified
+aircraft POST/navigation are accepted. Two total ship POSTs include one
+preserved observer wrong-class attempt, not a second intentional proof.
+Physical-phone/OS-keyboard limits and failed observers stay explicit in
+[Testing](Local-Development-and-Testing#mobile-workspace-and-scoped-search-449).
+
+Compatible rollback is application
+`40486a29b5e15ea3be6c0b9fd06180cd68743e2f`, Worker
+`24cfe6e4-7b15-4f04-a051-6bfe585ca6d7`, through the existing serialized
+workflow without resetting admission/user state. The extended relay is
+point-compatible. No unnecessary rollback drill or documentation redeploy.
+Later documentation commits/Wiki are not the running app; #449 records final
+anonymous byte verification. See the
+[canonical runtime receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#mobile-workspace-and-lookup-production-acceptance-2026-10-15).
+
 <a id="current-production-orbital-recovery-454"></a>
 
-## Current production: fresh orbital and Starlink recovery (#454/#457)
+## Historical production: fresh orbital and Starlink recovery (#454/#457)
 
 #460, required tree-neutral #461 and checked release #462 deploy source
 **`40486a29b5e15ea3be6c0b9fd06180cd68743e2f`**, Worker
@@ -49,7 +98,8 @@ does not prove old historical-content retention. Failed projected-hit and
 old-document observer assumptions are preserved in
 [Testing](Local-Development-and-Testing#orbital-recovery-and-fresh-production-acceptance-454457).
 No physical-phone/full mobile-usability or permanent-source-availability
-claim is made. #449 remains the separate unimplemented mobile plan.
+claim is made by that orbital milestone. #449's later mobile acceptance is
+recorded above.
 
 The earlier HTTP403 reason remains unknown. Current policy review and normal
 successful access did not require a replacement, reset, identity rotation,

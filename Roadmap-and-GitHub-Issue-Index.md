@@ -6,6 +6,28 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Delivered: mobile workspace and scoped search (#449)
+
+[#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) ships through
+#465/#466 with only the actual tree-neutral conflict repair #467.
+Application `b54962f3cce89ea4757e4b47c829b895ebadc863`, Worker
+`0b4841f3-8321-4c7e-9567-72f47dd6bf57`, deployment 38663282368.
+The five-action dock, one expanded task/full inspector, retained same-body
+Details/Back, 44px targets and compact credits preserve desktop defaults.
+Find separates current/received data, loaded catalogs and explicit free
+outside-view aircraft/ship lookup. Identity-only ships and the free IMO gap
+are explicit; no global completeness or fake live traffic.
+
+Required gates pass 190 suites /1,863 tests. Seven production cases and the
+genuine old-shell update pass. Real 315x517 selected/task union is 61.24%
+with 160px useful body and a 120x120 hit-tested map region. One intended ship
+lookup returns two attributed positionless matches; the sole actual aircraft
+lookup retains the original position clock and navigates explicitly.
+Failed observers and physical-phone/OS-keyboard limits remain documented.
+See [runtime/update/rollback](Release-Operations#current-production-mobile-workspace-and-search-449)
+and [acceptance](Local-Development-and-Testing#mobile-workspace-and-scoped-search-449).
+Unrelated #296/#389 remain independent.
+
 ### Delivered: fresh orbital and Starlink operation restored (#454/#457)
 
 [#454](https://github.com/vasilyevstan/LiveTrafficStan/issues/454) and
@@ -36,7 +58,7 @@ resolved external collection blocker. #440's source/privacy/deployment and
 collection criteria are accepted; no app redeployment was required.
 See [the receipt](Release-Operations#current-production-analytics-bootstrap-440).
 
-### Mobile menus, details and search: measured plan, not implemented
+### Historical mobile/search analysis, superseded by the delivery above
 
 [#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) contains the
 requested Impeccable/UI-expert synthesis, actual four-layout touch/scroll
@@ -49,8 +71,9 @@ owned location Escape; one expanded mobile task with compact retained inspector
 and one outer task/results scroller; 44px primary targets; direct Ships-to-Find
 focus and concise scope/filter feedback. Preserve desktop, X, selection/focus/
 scroll, map/Home/history, all eligibility/ranking and provider privacy/cadence.
-No global search, new provider, framework or desktop redesign. This is future
-implementation, independent from the analytics blocker.
+The original no-remote-search scope was superseded by the user's approved
+free/public outside-view lookup choice. This baseline analysis is historical,
+not the current implementation status.
 
 ### Native workspace fullscreen delivered - 2026-10-11 UTC
 

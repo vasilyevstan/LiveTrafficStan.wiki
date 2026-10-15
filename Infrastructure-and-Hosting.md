@@ -25,6 +25,8 @@ The Worker serves:
 - the built application assets;
 - the fixed aircraft route
   `/api/aircraft/v2/point/{lat}/{lon}/{radiusNm}`;
+- the fixed bounded explicit POST routes `/api/find/aircraft` and
+  `/api/find/ships`, separate from traffic acquisition;
 - the fixed weather route `/api/weather/metar`;
 - the optional same-origin marine WebSocket route `/api/marine/stream`;
 - the fixed photo-metadata route `/api/vessel-photos/{IMO-or-MMSI}`;
@@ -57,12 +59,24 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production source is `40486a29b5e15ea3be6c0b9fd06180cd68743e2f`,
-Worker `24cfe6e4-7b15-4f04-a051-6bfe585ca6d7`; see
-[the orbital recovery/runtime receipt](Release-Operations#current-production-orbital-recovery-454).
+Current production source is `b54962f3cce89ea4757e4b47c829b895ebadc863`,
+Worker `0b4841f3-8321-4c7e-9567-72f47dd6bf57`; see
+[the mobile workspace/search runtime receipt](Release-Operations#current-production-mobile-workspace-and-search-449).
 All enabled production inputs, provider boundaries and atomic protected
-secrets remain. The preceding native-fullscreen application is compatible
-historical rollback evidence, not the current runtime. The exact completed
+secrets remain. The compatible predecessor is orbital recovery application
+`40486a29b5e15ea3be6c0b9fd06180cd68743e2f`, Worker
+`24cfe6e4-7b15-4f04-a051-6bfe585ca6d7`, not later docs-only main.
+
+The existing immutable OCI relay was activated to exact main before the new
+Worker. The same egress/authentication and persistent one-in-flight/20s/
+Retry-After admission cover both point and exact identifier work; no direct
+fallback, reset, new host, binding or credential. Anonymous ship lookup uses
+the fixed reviewed Open Waters REST path, not the private live token, and
+discards geometry. Browser POSTs prevent search text in resource URLs; no
+query-bearing logs or remote-result archive. The maintenance timer stays
+disabled/inactive and admission bytes are unchanged across activation.
+
+The prior orbital recovery remains intact. The exact completed
 HTTP403 received one reviewed amendment, atomically consumed in the same
 producer with full prior state and normal cadence preserved. The ordinary
 October 14 06:17Z event restored both fresh publications; actual markers and
@@ -137,7 +151,8 @@ origin-local and do not automatically migrate. Application/provider/state
 contracts are unchanged, and a Worker rollback does not remove the Custom
 Domain. Later documentation-only commits are not another deployment.
 
-The private aircraft/provider infrastructure is unchanged. The earlier
+The private aircraft/provider infrastructure is retained; only reviewed fixed
+identifier routes were added for explicit lookup. The earlier
 [#174 recovery](https://github.com/vasilyevstan/LiveTrafficStan/issues/174#issuecomment-5980728396)
 disabled only `dnf-makecache.timer`: automatic repository-metadata prefetch
 stressed the 498 MiB usable guest memory before the outage. Retained logs

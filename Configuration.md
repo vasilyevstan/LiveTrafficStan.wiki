@@ -3,6 +3,32 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Scoped discovery and explicit lookup
+
+The compact workspace applies at visible width <=760px, or coarse-pointer
+landscape <=1024x480. The normal five-action dock is 58px with a 4px surface
+gap; very narrow magnification wraps. Presentation/query intent is session
+state, not a new preference or persisted location.
+
+Lookup bounds are centralized in `src/config/appConfig.ts`:
+
+| Contract | Bound |
+| --- | --- |
+| Browser routes/body | Fixed POST `/api/find/aircraft`, `/api/find/ships`; only `{by,q}`, 2 KiB |
+| Total deadline / normalized response | Eight seconds /256 KiB streamed |
+| Result/source-record caps | 50 /500 |
+| Interaction | One active revision; explicit submit/cancel; no auto-retry, typing request, cache or persistence |
+| Aircraft admission | Shared with point work: one global in-flight/start per 20s and persistent Retry-After |
+| Ship identifiers | Anonymous name/MMSI prefix, at least two characters; exact MMSI; no free exact IMO |
+| Position policy | Original aircraft `now`/`seen_pos`; ship REST geometry always discarded |
+
+Current local matching/filter/ranking rules remain. Received metadata uses
+the existing bounded source cache; loaded catalogs do not promise current
+global coverage. Remote drafts do not change map filters. No browser endpoint
+override, `VITE_` credential, deployment flag, new binding or service is added.
+See [all canonical bounds](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#scoped-object-discovery)
+and [the scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search).
+
 ## Fixed visitor analytics
 
 `WEB_ANALYTICS_CONFIG` contains a public installation token, enabled flag,
@@ -39,10 +65,10 @@ app-shell, callable standard request/exit methods and
 or CSS fallback; F11 and installed standalone mode are not app-owned state.
 
 Entry is in Settings / View, with a minimum 44x44px target. Active native
-ownership reveals one contextual Exit beside North. Mobile flyout clearance
-adds 52px for Exit, or 104px with exit-error status. Historical details reserve
-one incumbent 70px row for North OR Exit, or 122px with exit-error status,
-not one row per control. Other hidden historical actions stay hidden.
+ownership reveals one contextual Exit beside North. The compact workspace
+positions companions/error status through its shared surface/dock geometry.
+North OR Exit stays reachable in HISTORY without exposing other hidden
+historical actions or allocating one row per companion.
 Only fullscreen short-desktop/landscape rail targets are compacted.
 
 Browser exits and actual canvas resize remain native. No orientation lock,
@@ -59,8 +85,8 @@ Reduced motion sets duration to zero. No environment flag, saved preference
 or sensor is added.
 
 The target is 44x44px. An open historical mobile inspector temporarily gives
-North OR native Exit its incumbent hidden 70px dock row once, and recovers
-all that height when neither remains; all other hidden actions remain hidden. Native credits retain
+North OR native Exit shared companion clearance, not a row per action;
+all other hidden actions remain hidden. Native credits retain
 normal precedence. See [navigation](Map-Navigation-Location-and-Themes#reset-north-without-returning-home)
 and the [canonical settings](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#compass--reset-north).
 
@@ -194,8 +220,8 @@ scheduler. There is no independent STARLINK visibility preference: the sample
 follows ORBITS, which remains off by default. The source flag is still an
 independent server-side deployment choice, not a browser switch.
 
-In view starts collapsed below desktop Settings and opens from Settings on
-mobile. Aircraft/Orbits use the existing `orbital.discovery.pageSize` of 20
+In view starts collapsed below desktop Settings and opens directly from the
+five-action mobile dock. Aircraft/Orbits use the existing `orbital.discovery.pageSize` of 20
 and ordinary local search. Ships caps the entire Longest/Deepest draught
 shortlist at the existing `VESSEL_RESULT_LIMIT` of 20. Ranking is component-local,
 not a saved preference or map filter; ship search remains in More / Find.

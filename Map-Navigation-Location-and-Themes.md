@@ -1,5 +1,57 @@
 # Map Navigation, Location, and Themes
 
+## Five-action mobile workspace
+
+Phones use **Center, Layers, Find, In view, Settings**. Aircraft, Ships and
+ORBITS switches move into Layers without changing their defaults or network
+meaning. Desktop keeps its incumbent rail and default discovery.
+
+Only one nonmodal task or full inspector is expanded. Opening a task retains
+the selected identity, X and Details control above it. The same detail body
+stays mounted but hidden/inert; it cannot retain hidden keyboard focus.
+**Details** replaces the task, **Back** restores its query/scroll, and X
+actually deselects rather than just hiding the card. Tasks do not navigate,
+enable layers or change Home. The expanded body has one vertical scroller,
+including results; primary controls and the credit toggle are at least 44px.
+
+Native attribution starts compact once. Open it for the complete basemap,
+data, depth and licensing notices; subsequent user opening is respected
+through themes. It is not cookie consent. Default guidance is at most two
+rendered lines, not silent clipping of names, errors or source caveats.
+See [the measured phone contract](Design-and-Accessibility#responsive-behavior).
+
+## Scoped Find, not a single global search
+
+Choose a class, then its scope before typing/submitting. On desktop,
+**More -> Find** retains its default local search; additional scopes/lookup
+start collapsed. Places stays in desktop Settings and uses the same mounted
+input/model when shown in phone Find.
+
+| Class | Available scope | Important boundary |
+| --- | --- | --- |
+| Aircraft | Current received in-view objects; explicit outside-view exact hex, registration or callsign lookup | Partial ADSB.lol receiver coverage, not an aircraft-name directory |
+| Ships | In view, already received metadata, or explicit outside-view name/MMSI lookup | Local filters still apply locally; anonymous remote name/MMSI prefix requires at least two characters, up to 50 results; exact MMSI supported |
+| Orbits | Complete accepted loaded curated catalog and 512-record Starlink sample | Explicitly enable/load first; not the whole constellation or a direct CelesTrak search |
+| Airports/ports | Complete loaded validated static catalogs | Explicit load action if unavailable; generalized static locations are not live observations |
+| Places/coordinates | Local strict decimal coordinates or explicit Photon place submit | Photon is not a ship/aircraft directory; only place text enters its URL |
+
+Typing local/remote drafts does not make a lookup request. Explicit
+**Outside this view** submission uses a fixed same-origin POST. No automatic
+fallback, typeahead, account, paid source, scraping, persistent query or
+location bias. A failed lookup leaves coordinate navigation and live sources
+usable. In view -> Ships remains a 20-ship ranking; its Find action opens
+discovery rather than relaxing filters or pretending the shortlist is global.
+
+Ships from anonymous Open Waters REST are **Position unavailable**, even if
+the upstream response contains geometry: REST `seen` is metadata time, not
+a verified position clock. Free exact IMO lookup is unavailable.
+Qualified aircraft coordinates retain original `now - seen_pos*1000`;
+**Go to last report** is explicit and never creates a live marker, selection,
+trail, freshness or history record. Ordinary reception must independently
+establish a live object. Static and modeled coordinates remain labelled.
+See [source/privacy limits](Data-Providers-Licensing-and-Attribution#explicit-outside-view-lookup)
+and [lookup bounds](Configuration#scoped-discovery-and-explicit-lookup).
+
 ## Native workspace fullscreen
 
 Choose **Settings -> View -> Enter fullscreen** to give the existing map
@@ -38,8 +90,8 @@ zoom, tilt or projection. Center still returns to session Home.
 The 44px action appears only more than 1 degree from reported settled north.
 It sits above Center's existing mobile slot, not in a seventh dock slot.
 With a historical inspector it occupies the otherwise hidden Center row.
-That incumbent 70px row is reserved once while North OR native Exit is present;
-resetting north gives it back when Exit is absent. Keyboard focus returns to the map before
+North and Exit share companion clearance rather than consuming a row each;
+HISTORY playback and Return to Live remain reachable. Keyboard focus returns to the map before
 the button disappears; an open native credits popup keeps normal precedence.
 
 HISTORY remains historical, and a captured path/its saved Return camera is
@@ -119,14 +171,14 @@ excessive tilt, **Resume live** exits HISTORY and fits the existing 30 km Home
 bounds through the normal navigation path. It does not clamp an unsafe view,
 create a scheduler, reconnect MQTT, or reset aircraft cadence/Retry-After.
 
-## In view without another mobile dock slot
+## In view
 
-Open **In view** below Settings in the desktop rail. On phones, open Settings
-and choose its In view entry; the dock retains six slots. It starts collapsed
-and is an exclusive peer of More/Settings, with one outer scroll owner and no
+Open **In view** below Settings in the desktop rail or directly in the
+five-action phone dock. It starts collapsed and is an exclusive peer of
+other tasks/full details, with one outer scroll owner and no
 nested result scrolling. Close restores the actual desktop or mobile trigger; Escape does the same
 outside workspace fullscreen. Changed targets are at least 44 px in both dimensions; the narrow
-315x517 layout retains a 44 px map-drag strip.
+315x517 selected/task layout retains a hit-tested 120x120 map region.
 
 Aircraft and Orbits categories use local search and 20-row pages. Aircraft
 totals count current filtered individuals, not clusters, HISTORY records or
@@ -140,14 +192,14 @@ or **Deepest draught** for up to 20 current filtered observations, with both
 reported measurements on each row. Full in-view, rankable and listed counts
 remain distinct. Unknown measurements are excluded from the ranking requiring
 them, not guessed as zero. Reported draught is not water depth. Use
-**More -> Find** for existing ship search and filters; ranking leaves the map
+**Find** (desktop More -> Find) for ship search and filters; ranking leaves the map
 population unchanged. A selected ship outside the shortlist stays separate.
 
 Opening, search, ranking and paging do not fetch or move the camera. Row selection
 uses normal highlights/details and may perform its established selected-object
 lookups. Detail close restores the row or an existing visible fallback after
 expiry; a focused ship leaving the shortlist returns to the ranking control. The
-existing More action still opens full discovery. ORBITS remains opt-in and now
+existing Find action opens the appropriate class. ORBITS remains opt-in and
 includes the bounded Starlink sample without a second switch.
 
 ## Smoother zoom-out with a last-local sample
@@ -421,12 +473,11 @@ scheduling, or connections. Explicit Close, committed navigation, mutually
 exclusive context selection, layer/filter exclusion, and true removal still
 clear selection intentionally.
 
-The current minimal layout keeps the familiar buttons and two task disclosures:
+The current layout preserves desktop defaults and uses the phone workspace above:
 
-- a 280x88 px floating card keeps provider status visible without a top bar;
-- search, results and privacy text stay together at the start of Settings;
-- Center, Aircraft, Ships, ORBITS, More and Settings occupy a right desktop rail or
-  the unchanged 70 px mobile bottom dock;
+- a compact floating card keeps provider status visible without a top bar;
+- the same Places search/results/privacy model is in desktop Settings or mobile Find;
+- the incumbent desktop rail remains; the normal 58px phone dock has five tasks;
 - desktop panels open inward to the left, opposite the selected inspector;
 - Settings groups Auto/Light/Dark and Trails under **Appearance**;
 - secondary controls live under native **More** disclosures with shared
@@ -445,15 +496,15 @@ The current minimal layout keeps the familiar buttons and two task disclosures:
 - typed search state survives disclosure switching.
 
 The collapsed 76 px desktop rail and mobile dock need no internal scrolling.
-The combined expanded stack is capped at 58% of the current visual viewport.
-The open More body is
+The selected/task phone union is accepted at <=65% of the normal visual viewport,
+with at least 160px useful body on the two short-phone baselines. The open body is
 the only vertical scroll owner; result lists, including unbounded
 `.orbital-results` and 20-row Catalog pages, expand inside it instead of
 creating nested scroll areas. The task selector scrolls away so the final
 result remains topmost and actionable. A real map strip remains unobscured for
 touch drag while controls and attribution stay reachable.
 
-Live selected details reserve a separate area below the floating card.
+Live selected details compact while a task is open; Details/Back restores intent.
 HISTORY playback has its own bottom area. A selected historical detail sheet
 temporarily replaces the tool rail without resetting its state; closing the
 sheet restores the rail, while playback and Return to Live remain reachable.

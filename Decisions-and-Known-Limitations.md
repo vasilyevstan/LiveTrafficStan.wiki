@@ -2,24 +2,34 @@
 
 ## Key decisions
 
-### Mobile search refinement is planned, not shipped
+### Mobile workspace and qualified outside-view lookup
 
 [#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) records the
-requested UI specialist's source review and actual parent phone-size
-touch/scroll measurements. Default credits add 62px/82px; selected menu/body
-space falls to 158px/131px and 105px/81px. X remains a reachable 44px target,
-but task/search/attribution controls are smaller. Eligible local ship
-matching works; place search and ranked Ships shortlist are different scopes.
+requested UI specialist/cross-model architecture/source synthesis and measured
+baseline: roughly 78% selected overlays, cramped reading space and deficient
+targets. The accepted refinement preserves the incumbent Operate identity
+and desktop defaults, not an unrelated redesign.
 
-Refine the existing Operate UI: native credits compact once with full links
-on demand; one expanded mobile task with compact retained inspector; one
-task/results outer scroller and 44px primary targets; direct shortlist-to-Find
-focus, active-filter/scope feedback and purposeful two-line default guidance.
-Fix owned Escape without changing fullscreen/panel behavior. Do not add a
-sheet system, global directory, autocomplete, provider or camera lifecycle.
-Preserve desktop, current matching/ranking/unknown dimensions, map geometry,
-selection/focus/scroll, Home/history and all source/privacy caveats.
-Touch Clear and actual OS-keyboard acceptance remain to be confirmed.
+Five phone tasks, one expanded task/full inspector, compact retained
+selection and one mounted hidden/inert body avoid duplicate renderers or a
+sheet framework. Native peer state and visible focus are authoritative.
+Details/Back restores intent/query/scroll; X truly deselects. Full credits
+remain behind an initially compact 44px toggle. Measured 315x517 union is
+61.24% with 160px useful body and a 120x120 hit-tested map region.
+
+The user's later approved free/public lookup scope supersedes the original
+no-remote-search restriction. Reuse received caches/loaded catalogs; explicit
+fixed POSTs qualify exact aircraft identifiers and anonymous ship identities,
+not global completeness. Ship REST geometry is rejected because `seen` is
+metadata, and free exact IMO is unavailable. Aircraft navigation retains
+original position time and never synthesizes live traffic/history.
+Point/identifier requests share existing persistent private admission;
+POST keeps text out of browser resource/analytics URLs. No account, paid
+source, scraping, auto-retry, typeahead, persistence or new scheduler.
+
+Native local Clear/scroll/focus and seven production cases pass. Failed
+observers remain qualified; actual OS keyboard and physical-phone behavior
+are not proved. See [acceptance](Local-Development-and-Testing#mobile-workspace-and-scoped-search-449).
 
 ### Analytics proof separates payload, transport and dashboard data
 
@@ -105,10 +115,10 @@ ordinary updates and style rehydration.
 
 ### Controls are compact task-based disclosures
 
-The 280x88 px floating card keeps provider status visible. Search,
-results and privacy copy remain together inside Settings. Center,
-Aircraft, Ships, ORBITS, More and Settings buttons sit in a right desktop
-rail or the unchanged mobile bottom dock. Desktop panels open inward and
+The compact floating card keeps provider status visible. The same Places
+search/results/privacy model is in desktop Settings or phone Find.
+Desktop retains its rail; mobile uses Center, Layers, Find, In view and
+Settings. Desktop panels open inward and
 details occupy the opposite side. Only one native task disclosure opens at
 a time. Appearance groups Auto/Light/Dark and Trails inside settings rather
 than occupying a permanent mobile row. Search remains mounted, HISTORY stays
@@ -117,7 +127,8 @@ without duplication.
 
 Center was explicitly promoted out of Settings under #355. It reuses the
 existing session-Home callback and native browser permission lifecycle:
-no extra mobile toolbar height, per-click acquisition or continuous tracking.
+no per-click acquisition or continuous tracking. #449 replaces the old six-slot
+phone composition without changing desktop defaults or this Home contract.
 
 The overall redesign uses genuinely white Light and slate Dark panels,
 restrained borders/shadows, readable text, and strong focus rings rather

@@ -1,5 +1,30 @@
 # Architecture
 
+## Mobile presentation and scoped lookup
+
+`App` owns selection separately from ephemeral inspector intent.
+`TrafficControls` observes the actual native exclusive peer state; the same
+`DetailsPanel`/body remains mounted while compact, hidden and inert. Closing
+a task restores inspector intent/scroll; Details/Back exchanges that surface
+without resetting providers or selection. Responsive transitions reconcile
+native open state, aria-expanded and visible focus, not CSS alone.
+
+`ObjectFind` composes existing local matching, bounded read-only received
+marine metadata and complete already-loaded context/orbital catalogs. It
+does not widen subscriptions, load catalogs while typing or prolong cached
+observations. Remote discovery uses a separate application-owned DTO and
+explicit cancellable operation, never `TrafficEntity`. Original position,
+metadata, retrieval and publication clocks stay distinct.
+
+Fixed browser POST `/api/find/aircraft` and `/api/find/ships` validate bounded
+`{by,q}` before qualified fixed upstream GETs. Aircraft identifier and point
+work share the same private relay, one global in-flight/20s/Retry-After
+admission and persistent deadlines. Ships are anonymous identity-only
+Open Waters REST results; untimed geometry is discarded. No extra traffic
+scheduler, credential, service, cache, persistence or provider-health coupling.
+See [navigation/scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
+and the [canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).
+
 ## Native workspace ownership, not navigation
 
 The feature-scoped `fullscreen.ts` helper and thin `useFullscreen` hook
@@ -94,6 +119,7 @@ Browser
   │    ├─ Digitraffic REST bootstrap + one direct MQTT stream
   │    └─ same-origin /api/marine/stream
   ├─ Photon adapter → explicit named-place requests
+  ├─ explicit discovery → fixed POST /api/find/aircraft or /api/find/ships
   ├─ lazy immutable aircraft/airport/port data
   ├─ explicit airport-board controller → same-origin /api/airports/board
   ├─ weather controller → same-origin /api/weather/metar
@@ -113,6 +139,7 @@ Vite development middleware or Cloudflare Worker
   ├─ exact validated aircraft proxy
   │    └─ Workers VPC Service → private Tunnel → OCI loopback relay
   │         └─ fixed ADSB.lol upstream
+  ├─ fixed lookup POSTs → aircraft private admission / anonymous ship identities
   ├─ marine WebSocket gateway → one shared SQLite Durable Object
   │    ├─ fixed AISStream native stream
   │    └─ fixed Open Waters native stream + metadata-only REST
@@ -223,14 +250,15 @@ failure cannot alter live observations, cadence, selection or history.
 Nine compiled exact-object orbital descriptions and separate Starlink service
 context add no catalog request or propagation change.
 
-The 280x88 px floating card retains truthful mode, counts, freshness and
-Provider details without a full-width bar. The same mounted search input,
-results and privacy text live at the start of Settings. Center is visible
+The compact floating card retains truthful mode, counts, freshness and
+Provider details without a full-width bar. The same mounted Places input,
+results and privacy text live in desktop Settings or mobile Find. Center is visible
 outside menus in the existing rail/dock and reuses session Home through the
 existing navigation callback. No new model, location lookup or controller
 was added. Desktop preserves the 76 px right button rail at
-y=16, inward panels and opposite inspector. Mobile retains its 70 px bottom
-dock with six slots and separately reserved details/playback areas. More
+y=16, inward panels and opposite inspector. Mobile uses the five-action,
+normally 58px dock with one expanded task/full inspector and retained compact
+selection. Very narrow magnified layouts wrap the dock without shrinking text. More
 remains the sole orbital scroll owner; theme, navigation and disclosure changes retain the
 existing map, provider and worker lifecycles.
 

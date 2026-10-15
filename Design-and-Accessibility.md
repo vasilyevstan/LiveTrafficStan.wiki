@@ -12,10 +12,10 @@ The current minimal interface retains the familiar radar-inspired buttons:
 - a neutral selected-object halo that does not imply motion or altitude;
 - explicit Auto, Light, and Dark controls;
 - separate Auto globe/Flat controls inside Appearance, not another dock button;
-- a compact floating status card, Settings navigation, a right desktop rail,
-  and the unchanged mobile bottom dock;
-- Center, Aircraft, Ships, ORBITS, More and Settings buttons remain directly
-  reachable, with secondary controls in mutually exclusive disclosures;
+- a compact floating status card, incumbent right desktop rail and a
+  five-action phone dock: Center, Layers, Find, In view, Settings;
+- desktop keeps its direct layer switches; mobile Layers groups those
+  switches without changing defaults or network semantics;
 - readable source attribution in every theme;
 - unmistakable LIVE, HISTORY, OFFLINE, PAUSED, and fallback-map wording.
 
@@ -41,13 +41,15 @@ Impeccable's installed context/distill/craft-floor guidance and detector
 informed #300. Merely reducing the full-width bar in #291 did not meet the
 user's preference, so this refinement restores a small floating card while
 preserving the buttons. Search and its source/privacy caveats stay together
-in Settings. No application dependency or new design framework was added.
+in desktop Settings or the same mobile Find/Places model. No application
+dependency or new design framework was added.
 
-The TrackStan rename retains the neutral radar symbol and the same 280x88 px
-header. The subsequent primary Center action occupies one slot in the
+The historical TrackStan rename retained the neutral radar symbol and 280x88 px
+header. The subsequent primary Center action occupied one slot in the
 existing dock rather than adding another toolbar: 62x52.8 px on desktop and
 at least 51.8x56 px at the measured narrow widths. The mobile dock remains
-70 px high, and native keyboard/touch activation reuses session Home.
+70 px high at that milestone. #449 now uses a normally 58px five-action dock;
+native Center activation still reuses session Home.
 
 ## Native fullscreen with a reachable exit
 
@@ -58,9 +60,10 @@ Both actions have targets at least 44x44px and the existing themed stroke/
 surface/focus treatment. The exit is outside disclosures and remains
 reachable with More, Settings, In view, captured paths and HISTORY.
 
-Only active fullscreen adds flyout clearance. Historical mobile details
-reserve the incumbent 70px companion row once for North OR Exit, not once
-per action. A fullscreen-only short-desktop/landscape rule keeps rail
+The current compact workspace shares its surface/dock geometry with North,
+Exit and local error feedback; HISTORY keeps those companions reachable
+without exposing other hidden actions or allocating a row per action.
+A fullscreen-only short-desktop/landscape rule keeps rail
 targets at least 44px; ordinary nonfullscreen layout is unchanged.
 Browser-owned credits/exit overlays retain normal precedence.
 
@@ -77,9 +80,9 @@ The contextual Reset north companion retains the incumbent N/needle,
 themed surface/stroke and focus treatment, with a 44x44px target. It appears
 beside Center on desktop, above its existing mobile slot and in the hidden
 historical dock row. The inspector reserves that row while North OR native
-Exit is present, once for both:
-four measured mobile views have 17px clearance, usable X/body scrolling and
-full 70px recovery after reset when Exit is absent. No new dock slot, help paragraph or toolbar.
+Exit is present, once for both. The original #428 four-view receipt measured
+17px clearance and 70px recovery under its then-current dock; those historical
+measurements are not the new #449 geometry. No new dock slot, help paragraph or toolbar.
 Native 250ms reset is immediate for reduced motion. Focus transfers to the
 canvas only if the activated compass still owns it, before disappearance.
 See [orientation behavior](Map-Navigation-Location-and-Themes#reset-north-without-returning-home).
@@ -108,7 +111,7 @@ renderer swap. Existing camera actions retain reduced-motion behavior; no
 custom animation loop is added. **AUTO GLOBE / FLAT** has its own accessible
 group and pressed states, independently of theme.
 
-Both projection buttons measured 40 px high at 390x568 and 315x517, with
+At the historical #163 release, both projection buttons measured 40 px high at 390x568 and 315x517, with
 147.5 px and 110 px widths respectively in the local accepted layouts.
 Native keyboard/touch reached them in the existing single-scroll Settings
 panel without horizontal overflow. The main dock and enlarged browser text
@@ -116,6 +119,34 @@ are unchanged. Production evidence is separate in
 [Release Operations](Release-Operations).
 
 ## Responsive behavior
+
+The #449 compact workspace applies at visible width <=760px or coarse-pointer
+landscape <=1024x480. Normal five-action dock height is 58px with a 4px surface
+gap; very narrow magnified layouts wrap without counter-scaling text.
+One task or full inspector expands. A selected identity/X/Details strip stays
+compact while a task is open; the same mounted hidden/inert body retains its
+scroll and identity-bound enrichment. Details replaces the task, Back restores
+it, and genuine X clears selection. Opening a task is not navigation.
+
+| Real production, both themes | Selected/task union | Useful task body | Full details |
+| --- | --- | --- | --- |
+| 315x517 | 61.24% | 160px | 61.42% /162px |
+| 390x568 | 57.23% | 175px | 57.40% /177px |
+
+All measured tasks retain a hit-tested 120x120 map region, 44x44 primary targets,
+one vertical body scroller, visible focus and no horizontal overflow. Native
+attribution starts compact once, with full rights/caveats behind a 44px toggle;
+user expansion survives themes. Normal selected/task union targets <=65%.
+Keyboard-visible or intentionally expanded-credit states prioritize readable
+content, focused input and reachable first/final results rather than forcing
+that area bound. No silent truncation of facts, names or errors.
+See [full local and production qualifications](Local-Development-and-Testing#mobile-workspace-and-scoped-search-449).
+Emulation is not physical-phone, actual OS-keyboard or complete WCAG proof.
+
+### Historical pre-#449 geometry
+
+The following records the earlier #300 layout and measurements, not the
+current selected/task geometry or five-action navigation:
 
 Responsive measurements use the visible viewport, including page-pinch pan
 offsets, rather than only the layout viewport. Header, dock, panels and native

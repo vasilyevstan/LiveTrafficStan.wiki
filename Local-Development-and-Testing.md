@@ -1,5 +1,63 @@
 # Local Development and Testing
 
+## Mobile workspace and scoped search (#449)
+
+Required local gates pass **190 suites /1,863 tests**, lint/typecheck,
+mandatory/affected metadata, country, photo, orbital/Starlink, airport/port
+checks, production-input build and all-feature Worker dry run. Deterministic
+coverage includes native peer races, presentation versus selection,
+same-body/hidden focus/scroll, layout transitions, owned Escape, credits,
+loaded catalogs, bounded read-only metadata, original clocks, fixed POST/body/
+stream bounds, cancellation A-B-A, cooldown/Retry-After and persistent private
+admission. No fixture initiates a provider request.
+
+Qualified local native Chrome covers Light/Dark 315x517, 390x568, 390x844 and
+844x390, actual 2x page scale/short visual height, catalog opt-in/final rows,
+same-body Details/Back, Clear/owned Escape, captured north-up path/Return,
+HISTORY/fullscreen, unchanged desktop defaults and collapsed extra discovery.
+Earlier implementation defects were corrected; observer-only failures and
+accepted aircraft/airport assertions before a later failure are preserved.
+The real local anonymous ship-handler milestone returned 50 credited
+identity-only records with truncation, one upstream GET and no raw archive.
+
+Production seven-case acceptance uses native input, real transport/clocks,
+no interception/fixtures, and the exact deployed app. Four selected ship/
+task/full-details layouts in both themes measured:
+
+| Size | Max selected/task union | Minimum task body | Full inspector |
+| --- | --- | --- | --- |
+| 315x517 | 61.24% | 160px | 61.42% /162px |
+| 390x568 | 57.23% | 175px | 57.40% /177px |
+
+Sixteen task checks retain a hit-tested 120x120 map region, 44px primary
+targets, one scroller/canvas, visible focus, no horizontal overflow and
+70-98 actually rendered vector-source features. Native real-ship selection/
+scroll/Details/Back passes. One intended ship submit returns HTTP200, two
+credited positionless matches and no navigation. The sole actual aircraft
+POST returns one credited AD3C78 match with original position clock
+01:23:09.256Z versus retrieval 01:23:09.880Z on October 15, followed by
+native Go to last report without fake live selection or map replacement.
+A real wide view pauses point reception; shared admission is honored.
+
+Native ordinary **REFRESH APP** at 01:03:33-01:03:37Z upgrades the genuine
+predecessor JavaScript and retains byte-exact native-saved preferences, root
+SW scope/controller and history database name/version 2. This clean profile
+does not prove retained historical observation contents.
+
+Preserved observer failures: DOM-reference serialization, anonymous peer ID,
+Enter without native form submission, an invented zoom-5 cutoff (the actual
+100km rule paused at zoom 7.27), and native select intermediate peer changes.
+The last error sent one public aircraft identifier to the ship-name route;
+there are **two ship POSTs and one aircraft POST**, not one total ship
+request. Corrected option commitment precedes the sole aircraft submit;
+the six passed cases were reused. No application fix/redeployment followed.
+Between cases known peers are closed programmatically; measured actions are
+native. The continuation recorded zero new XYZ tile responses, not zero
+rendered basemap. Emulation is not physical iOS/Android, actual OS keyboard,
+native-hidden-state or full WCAG acceptance. Unchanged local/desktop/lifecycle
+evidence is reused. See [release/update/rollback](Release-Operations#current-production-mobile-workspace-and-search-449)
+and [complete canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#mobile-workspace-and-scoped-discovery-449).
+
 ## Orbital recovery and fresh production acceptance (#454/#457)
 
 Required gates passed **181 suites /1,713 tests**, lint/typecheck, required
@@ -30,7 +88,8 @@ Ordinary reload had already loaded new JavaScript; do not claim a controlled
 old-JavaScript upgrade. REFRESH APP retained exact current raw preferences,
 root scope and database names, not demonstrated historical observation
 contents in this clean profile. Device/focus emulation is not a physical
-phone, OS-keyboard or complete mobile-usability check; #449 remains open.
+phone, OS-keyboard or complete mobile-usability check; #449's later mobile
+acceptance is recorded separately above.
 See [the runtime receipt](Release-Operations#current-production-orbital-recovery-454).
 
 ## Visitor analytics (#440)
@@ -62,7 +121,7 @@ delayed read 38352961950 showed **one view / one visit, sample interval 1**.
 both receipts. No app/token/credential change, physical-phone or
 dashboard-UI-login claim; unchanged accepted evidence is reused.
 
-## Measured mobile/search plan (#449, not implemented)
+## Historical measured mobile/search baseline (#449)
 
 The requested UI expert supplied source analysis; parent native touch/swipe
 measurements cover 390x568/315x517 in both themes. Full default-DEPTHS credits
@@ -75,11 +134,11 @@ Photon. Escape genuinely closes the enclosing Settings; touch Clear remains
 unresolved activation evidence. Completed default-credit geometry is retained
 even though that run's later Clear assertion failed. Actual OS keyboard and
 physical-device behavior were not measured.
-[#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) requires one
+The approved [#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) plan required one
 expanded mobile task/outer scroller, retained selection/scroll/focus, complete
 credits, 44px primary targets, truthful search scopes, prior matching/filter
 tests and unchanged desktop/provider behavior. See
-[the design direction](Decisions-and-Known-Limitations#mobile-search-refinement-is-planned-not-shipped).
+[the delivered design decision](Decisions-and-Known-Limitations#mobile-workspace-and-qualified-outside-view-lookup).
 
 ## Native workspace fullscreen (#434)
 

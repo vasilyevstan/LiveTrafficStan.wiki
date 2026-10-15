@@ -4,6 +4,39 @@ TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
+## Explicit outside-view lookup
+
+Aircraft lookup uses ADSB.lol's exact hex, registration or callsign routes,
+not an arbitrary name directory or broader live viewport. Point and identifier
+work share the established stable private egress/authentication, one global
+in-flight/start-per-20s admission and persistent Retry-After. Qualified
+positions use original `now - seen_pos*1000`; ordinary receipt/seen time
+cannot substitute for missing position age.
+
+Ships use anonymous Open Waters REST name/MMSI-prefix search (at least two
+characters, at most 50 matches) or exact MMSI. This is a separate free/public
+use, not another connection using the protected live token. Exact IMO is not
+available anonymously. Full upstream/root contributor credits remain visible;
+neither service access nor its code license is a blanket CC0/Apache data grant.
+REST `seen` can advance on static messages, so geometry is always discarded
+and results say **Position unavailable**. No map navigation is offered.
+
+The browser explicitly POSTs only bounded `{by,q}` to fixed same-origin
+`/api/find/aircraft` or `/api/find/ships`. Search text/identity is absent from
+browser resource URLs and observed analytics URL attribution, not hidden from
+the chosen provider: the server makes the documented fixed upstream GET.
+No credentials/referrer, forwarded personal headers, query-bearing logs,
+typing requests, automatic fallback, persistent queries, remote-result cache
+or location bias. Existing Photon place search separately discloses text in
+its URL. Lookup errors do not change live-provider freshness or health.
+
+Remote identities/coordinates never become traffic, counts, trails or private
+history. Qualified aircraft Go to last report commits explicit navigation;
+ordinary reception independently establishes any live selection. Static
+catalog and modeled orbital context retain their own clocks/rights.
+See [canonical source contracts](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md)
+and [scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search).
+
 ## Visitor analytics
 
 The official Cloudflare Web Analytics module is installed on trackstan.xyz
@@ -43,6 +76,8 @@ collection, source and retention references are in
 | --- | --- | --- |
 | Basemap | OpenFreeMap / OpenMapTiles / OpenStreetMap | Direct browser access; MapLibre attribution control remains visible |
 | Aircraft | ADSB.lol | ODbL 1.0; fixed same-origin Worker through private OCI relay; source attribution in UI |
+| Explicit aircraft lookup | ADSB.lol | Fixed POST boundary, exact identifiers, shared private admission, original position clock; separate discovery result |
+| Explicit ship lookup | Open Waters AIS | Anonymous name/MMSI prefix or exact MMSI; credited identity-only matches, no free exact IMO or qualified REST positions |
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Supplemental marine | AISStream | Private server-side API key; documented service use, not a blanket MIT data license; source attribution in UI |
 | Supplemental marine | Open Waters AIS | Private server-side personal token; normalized native stream and REST metadata; original-source licenses and credits retained |
@@ -67,8 +102,8 @@ the region.
 
 ADSB.lol returned HTTP `429` to Cloudflare's shared Worker egress even when the
 same bounded request succeeded from a stable OCI IPv6 identity. Production now
-keeps the public Worker boundary but routes only the validated aircraft point
-request through a fixed Workers VPC Service, private Tunnel, and isolated OCI
+keeps the public Worker boundary but routes only validated aircraft point
+and exact identifier requests through a fixed Workers VPC Service, private Tunnel, and isolated OCI
 relay. No spoofed client identity, public relay, shared live cache, or
 unlicensed provider swap is used.
 

@@ -11,10 +11,20 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-Running source: **`40486a29b5e15ea3be6c0b9fd06180cd68743e2f`**, Worker
-**`24cfe6e4-7b15-4f04-a051-6bfe585ca6d7`**. The
-[orbital recovery/runtime receipt](Release-Operations#current-production-orbital-recovery-454)
+Running source: **`b54962f3cce89ea4757e4b47c829b895ebadc863`**, Worker
+**`0b4841f3-8321-4c7e-9567-72f47dd6bf57`**. The
+[mobile workspace/search runtime receipt](Release-Operations#current-production-mobile-workspace-and-search-449)
 distinguishes this runtime from later documentation-only commits.
+
+**Mobile workspace/search released on 2026-10-15:** the phone dock is
+**Center, Layers, Find, In view, Settings**. One expanded task/full inspector
+keeps selection compact rather than stacking two reading panels. Real
+315x517 selected/task union measures 61.24%, with 160px useful body and a
+120x120 hit-tested map region. Explicit free ships/aircraft lookup now reaches
+beyond the view without pretending those results are live map traffic.
+Ships are identity-only; aircraft navigation requires an original position
+clock. Desktop defaults remain. [Using Find](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
+explains catalogs, receiver coverage and the free IMO gap.
 
 **Orbital recovery verified on 2026-10-14:** the normal scheduled event
 published fresh curated data and the bounded 512-record Starlink sample.
@@ -47,7 +57,7 @@ browser keyboard/menu zoom, open-panel magnification and map gestures remain
 available. [Navigation and zoom](Map-Navigation-Location-and-Themes) explains
 the distinction and the nondestructive reset-zoom recovery.
 
-![Released TrackStan Light interface with Center in the main map dock](https://github.com/user-attachments/assets/c746e50e-a12a-4241-b4ce-84a5b5a66f2d)
+![Historical TrackStan Light interface before the five-action mobile workspace](https://github.com/user-attachments/assets/c746e50e-a12a-4241-b4ce-84a5b5a66f2d)
 
 ## What V1.6.0 provides
 
@@ -151,12 +161,12 @@ the distinction and the nondestructive reset-zoom recovery.
   the seven additions are description-only. Starlink has separately labeled
   general service context, not an inferred individual purpose or status.
 - Local current-aircraft and vessel search plus typed vessel filters.
-- A collapsed **In view** panel below desktop Settings, opened from Settings on
-  mobile without another dock slot. Aircraft and Orbits use local search and
+- A collapsed **In view** panel below desktop Settings, opened directly from
+  the phone dock. Aircraft and Orbits use local search and
   20-row pages, honest individual/exact-NORAD counts and normal selection.
   Ships adds a capped 20-result **Longest / Deepest draught** shortlist from
   the same filtered observations, with reported measurements and explicit
-  unknowns. Ranking leaves the map unchanged; ship search stays in More / Find.
+  unknowns. Ranking leaves the map unchanged; its Find action opens ship search.
   The bounded Starlink sample follows ORBITS, which remains opt-in.
 - Licensed selected-aircraft metadata, optional OurAirports context, optional
   Natural Earth port context, separate AIR/SEA clustering, and bounded
@@ -169,20 +179,24 @@ the distinction and the nondestructive reset-zoom recovery.
 - Exact-first marker selection plus a touch-only unique-marker fallback.
 - Selected traffic retains its marker, neutral halo, details, trail, and exact
   camera through incremental source updates and theme changes.
-- A 280x88 px floating card keeps traffic mode, counts, marine coverage
+- A compact floating card keeps traffic mode, counts, marine coverage
   qualification and freshness visible. **Provider details** reveals independent
   source messages, service names, original contributors and photo credits on
   desktop and mobile. More -> Sources keeps the same provenance accessible;
   the corner uses concise credits without duplicating orbital attribution. Global sources
   do not mean complete worldwide reception or a whole-world traffic viewport.
-- Center, Aircraft, Ships, ORBITS, More and Settings occupy the existing
-  right desktop rail or six-slot, unchanged-height mobile bottom dock.
+- Desktop retains Center, Aircraft, Ships, ORBITS, More and Settings in the
+  right rail. Phones use Center, Layers, Find, In view and Settings in a
+  normally 58px-high dock; Aircraft/Ships/ORBITS switches live in Layers.
   Center is outside menus and returns to session Home without another GPS
   lookup. Browser-granted location supplies one rounded Home; prompt/denied
-  preserve the configured fallback. Search, results, privacy text and
-  explicit Use location remain in Settings. Panels open inward; the desktop
+  preserve the configured fallback. The same Places input/results/privacy
+  model appears in mobile Find or desktop Settings; explicit Use location
+  stays in Settings. Panels open inward; the desktop
   inspector is opposite. More separates Layers, Find, Context, Orbits and
   Sources; Settings includes Appearance, location, history and preferences.
+  A selected object's same mounted body compacts for a task. Details replaces
+  that task; Back restores it and its scroll. X actually deselects.
 - Mutually exclusive native **More** disclosures, active HISTORY controls and
   urgent recovery outside collapsed content, deterministic focus return, and a
   touchable map strip at both 390x844 and 390x568.

@@ -24,13 +24,18 @@ platform.
    truthfully until the view becomes eligible.
 6. Use the always-visible **Center** button in the main dock to return to
    session Home without another GPS request.
-7. Use the right desktop rail or mobile bottom dock for Aircraft, Ships,
-   ORBITS and **More** discovery, context, recovery and provenance. The
+7. Desktop keeps its incumbent rail. Phones use **Center, Layers, Find,
+   In view, Settings**, with Aircraft/Ships/ORBITS switches in Layers. The
    floating card keeps traffic counts and Provider details visible.
-8. Use **Settings** for search, Appearance (Auto/Light/Dark and
+8. Use **Settings** for Appearance (Auto/Light/Dark and
    Trails), browser location, history, preferences, sharing, reset and application state.
-   Opening a task disclosure closes the other without losing typed search.
-9. Search current aircraft or vessels locally, apply vessel filters, and inspect
+   Desktop Places stays there; phone Find exposes the same mounted input.
+   One expanded task/full inspector retains compact selection. Details/Back
+   restores its query/scroll; X actually deselects.
+9. Choose Find's class and scope: current/received objects, loaded catalogs
+   or explicit free outside-view lookup. Identity-only ships remain Position
+   unavailable, and aircraft navigation needs original position age.
+   Apply existing vessel filters locally, and inspect
    live details and observed trails. Selection keeps the same eligible marker
    rendered and leaves the camera unchanged through live source updates.
 10. On a fine pointer, hover for a short summary. Aircraft show
@@ -55,8 +60,8 @@ platform.
     current Hubble or ISS identities retain reviewed NASA purpose and imagery.
     Terra, Aqua, Midori II, ALOS-2, Hitomi, XRISM and ACS3 add description-only
     records. Unreviewed objects remain explicit; imagery never implies live telemetry
-    or optical visibility. Optionally enable the separate STARLINK child for
-    the deterministic 512-record shell-balanced sample; the route also retains
+    or optical visibility. ORBITS includes the deterministic 512-record
+    shell-balanced Starlink sample without a separate child switch; the route also retains
     the 150-record systematic representation for predecessor clients.
     Separately labeled Starlink service context does not infer an individual
     mission or operational status.
@@ -104,6 +109,9 @@ platform.
   duplicate traffic legend is omitted while existing non-color labels retain
   the same meaning.
 - Local aircraft and vessel discovery; typed vessel filters.
+- Complete loaded static/orbital catalog discovery and bounded received
+  marine metadata; explicit free outside-view aircraft/ship lookup with
+  fixed POST privacy, no fake traffic/history and truthful position clocks.
 - Selected-aircraft static metadata with identity conflict protection.
 - Optional pinned airport and generalized port context.
 - Explicit on-demand AeroDataBox airport boards with reported status,

@@ -30,19 +30,39 @@ Keep no-transform even when disabling the manual bootstrap.
 
 ## Mobile search and crowded panels
 
-Settings location is for **places/coordinates**, not ships. Current ship
-text search is **More -> Find -> Vessel discovery**, over received in-view
-ships and existing filters. Default non-yachts need known length >=50m;
-unknown dimensions, missing reception and expired data can exclude an object.
-In view -> Ships is a Longest/Deepest draught shortlist, not a global directory.
-Do not reset eligibility automatically to manufacture a result.
+On phones use **Find -> class -> scope**; desktop keeps local More -> Find
+and an initially collapsed additional-discovery entry. Places/coordinates
+is not a ship directory. In view uses existing received objects and filters:
+default non-yachts need known length >=50m, and unknown dimensions, absent
+reception or expiry can exclude them. Received metadata is a separate
+bounded source scope. In view -> Ships remains a 20-ship ranking, not a
+global directory; its Find action opens discovery. Do not reset filters or
+eligibility automatically to manufacture a result.
+
+Choose **Outside this view** explicitly for anonymous name/MMSI-prefix or
+exact-MMSI ship lookup, or exact aircraft hex/registration/callsign.
+Ship prefixes need two characters; results cap at 50 and can be truncated.
+Free exact IMO is unavailable. **Position unavailable** is intentional:
+Open Waters REST `seen` is not a position clock, so even returned geometry
+cannot enable navigation. Aircraft coordinates need original `now/seen_pos`;
+receipt time cannot repair missing age. Empty, truncated, unavailable and
+rate-limited remain distinct, not proof that an object does not exist.
+
+A busy aircraft lookup may share relay admission with ordinary point reception.
+Honor the displayed Retry-After/cooldown; do not reset admission, create a
+direct fallback or retry automatically. A native wide view pauses point
+work under the same 100km rule without disabling explicit lookup.
+Loaded orbital/static catalogs require their explicit load/enable action;
+typing does not download them. Search errors leave other providers usable.
 
 The corner popup is attribution, not cookie consent. Its toggle closes it;
-all map/data/depth credits must remain available. The measured mobile
-refinement is planned in
-[#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449), not released.
-It preserves the existing pinned X, desktop and provider behavior while
-addressing panel competition, scrolling, targets, copy and owned Escape.
+all map/data/depth credits remain available. The released
+[#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) workspace
+starts credits compact once and respects user expansion through themes.
+One expanded task/full inspector prevents panel stacking; Details/Back
+restores the same body/query/scroll, and X actually deselects. An older
+installed tab needs ordinary **REFRESH APP**, not site-data/history deletion.
+See [scopes and limitations](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search).
 
 ## Native fullscreen unavailable, declined or not exiting
 
