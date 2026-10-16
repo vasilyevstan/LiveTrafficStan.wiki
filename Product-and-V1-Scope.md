@@ -84,6 +84,13 @@ platform.
   complemented by AISStream and Open Waters without duplicate MMSI hulls.
 - Provider-safe full-canvas viewport acquisition and exact polygon filtering.
 - Coordinate entry and explicit-submit named-place search.
+- Canvas-focused F/Find and C/Center through their existing available actions.
+- A native approximate center scale and session-only two-point surface ruler
+  for explicit Flat/top-down safe local views; bounded geometry, no bearing,
+  route, ETA, clearance or navigation-safety claim.
+- Reported aircraft squawk restricted to four ASCII octal digits in live/new
+  history/display projections; malformed optional codes do not reject the
+  aircraft or rewrite legacy stored observations.
 - One-shot rounded session-only browser location.
 - Auto/Light/Dark themes with one MapLibre instance.
 - Four aircraft silhouettes in five theme-aware altitude colors, distinct

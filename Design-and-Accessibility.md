@@ -51,6 +51,32 @@ at least 51.8x56 px at the measured narrow widths. The mobile dock remains
 70 px high at that milestone. #449 now uses a normally 58px five-action dock;
 native Center activation still reuses session Home.
 
+## Temporary local-tool ownership
+
+Map-focused F/C reuse Find/Center instead of adding a permanent command rail.
+The passive scale stays subordinate, noninteractive and themed, with an
+explicit center-only meaning. It hides rather than covering an inspector,
+task, ruler strip, HISTORY or required credits.
+
+Measure distance is in existing Settings/View. Its temporary placement strip
+has 44px actions, concise status, actual-center reticle and reachable Cancel,
+not another dock slot or modal. The selected identity and same mounted body/
+scroll survive temporary compaction; hidden content is inert. Done restores
+only a still-valid owning Settings/focus origin, while a newer task wins.
+Keyboard users can pan and Set at center; owned focus transfers to Done after
+the second point. Normal picking and the exact previous double-click state
+return after exit; native fullscreen Escape wins.
+
+Deployed Light/Dark 1280x900 and 315x517 checks measured every action 44px
+high and at least 75.14px wide, all 81 samples of a 120x120 free center square,
+no horizontal overflow and a retained vector canvas. The local 844x390 and
+actual 2x-page-scale cases deliberately report an obscured center and disable
+placement while leaving Cancel usable; they do not claim clear space.
+These are qualified Chrome/CDP checks, not physical-phone, OS-keyboard or
+full accessibility certification.
+See [usage](Map-Navigation-Location-and-Themes#local-map-tools) and
+[complete limits/evidence](Local-Development-and-Testing#local-map-tools-and-squawk-acceptance-470-473).
+
 ## Native fullscreen with a reachable exit
 
 The incumbent Operate interface stays intact. Entry is in Settings / View;

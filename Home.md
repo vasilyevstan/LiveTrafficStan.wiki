@@ -11,10 +11,19 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-Running source: **`b54962f3cce89ea4757e4b47c829b895ebadc863`**, Worker
-**`0b4841f3-8321-4c7e-9567-72f47dd6bf57`**. The
-[mobile workspace/search runtime receipt](Release-Operations#current-production-mobile-workspace-and-search-449)
+Running source: **`306bb692b812c194d332bed2b190367e931f17a6`**, Worker
+**`4255f6bc-6bc4-46e8-a0be-72fddb9805a6`**. The
+[local map tools runtime receipt](Release-Operations#current-production-local-map-tools)
 distinguishes this runtime from later documentation-only commits.
+
+**Local map tools released on 2026-10-16:** canvas-focused **F/Find** and
+**C/Center**, a passive approximate center scale and **Settings -> View ->
+Measure distance**. Scale/ruler require explicit Flat/top-down safe local
+views; the ruler is temporary/session-only, not a route or navigation tool.
+Reported squawk accepts only four ASCII octal digits without rewriting old
+history. [Usage and limits](Map-Navigation-Location-and-Themes#local-map-tools)
+and [measured acceptance](Local-Development-and-Testing#local-map-tools-and-squawk-acceptance-470-473)
+retain the exact supported scope and qualified browser evidence.
 
 **Mobile workspace/search released on 2026-10-15:** the phone dock is
 **Center, Layers, Find, In view, Settings**. One expanded task/full inspector

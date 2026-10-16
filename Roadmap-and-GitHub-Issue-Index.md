@@ -6,6 +6,35 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Reviewed backlog: explicit GO/NO-GO, then delivery
+
+The 2026-10-16 review challenged feasibility/plans with GPT-6.1 Sol and
+Claude Opus 5.5 before the approved implementation. Each Issue retained one
+bounded workstream; historical sections below retain their release-time
+states, while this section records the current disposition.
+
+| Issue | Decision | Actual outcome |
+| --- | --- | --- |
+| #470 Squawk | GO | Shared four-ASCII-octal optional-field validation in live/new history/display projections; legacy storage unchanged; #475 |
+| #472 F/C shortcuts | GO | Canvas-only existing Find/Center, current availability/focus; #476 |
+| #471 Native scale | GO, bounded | Explicit Flat/top-down eligible local center-only approximation, unsupported states hidden; #477 |
+| #473 Local ruler | GO, bounded | Two ephemeral endpoints, temporary strip, bounded persistent geometry and input/focus fences; #478 |
+| #389 Record/image counts | GO, completed | Published/byte-verified Wiki 8da7ead9: ten reviewed records, two photographs, no new catalog data |
+| #474 Current Wiki contradictions | GO, completed | Published/byte-verified Wiki d0560670: analytics, mobile In view and exact-MMSI photo scope |
+| #296 Regional specimen | NO-GO now, closed NOT_PLANNED | Exact Class B/type/dimensions/rendered conjunction remains unproved, not fixed or impossible; reopen on a qualifying specimen or reproducible loss |
+
+The four code changes ship together through checked #479 as application
+`306bb692b812c194d332bed2b190367e931f17a6`, Worker
+`4255f6bc-6bc4-46e8-a0be-72fddb9805a6`. Required 197 suites /2,022 tests,
+exact-SHA CI, both unchanged strict-origin smokes, genuine installed update
+and bounded deployed native acceptance pass. The immediate post-publication
+orbital header smoke failure and browser/provider qualifications remain
+explicit; no redeploy or widened scope. Final Issue closure follows public
+canonical/Wiki receipt verification.
+See [runtime](Release-Operations#current-production-local-map-tools),
+[acceptance](Local-Development-and-Testing#local-map-tools-and-squawk-acceptance-470-473)
+and [usage](Map-Navigation-Location-and-Themes#local-map-tools).
+
 ### Delivered: mobile workspace and scoped search (#449)
 
 [#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) ships through
@@ -26,7 +55,7 @@ lookup retains the original position clock and navigates explicitly.
 Failed observers and physical-phone/OS-keyboard limits remain documented.
 See [runtime/update/rollback](Release-Operations#current-production-mobile-workspace-and-search-449)
 and [acceptance](Local-Development-and-Testing#mobile-workspace-and-scoped-search-449).
-Unrelated #296/#389 remain independent.
+Subsequent independent #296/#389 dispositions are recorded above.
 
 ### Delivered: fresh orbital and Starlink operation restored (#454/#457)
 
@@ -214,12 +243,12 @@ than a Photon lookup. Actual production acceptance confirms zero geocoder
 attempts, preserved camera/Home and working corrected navigation; canonical
 docs and the Wiki record the change. See [Release Operations](Release-Operations).
 
-The remaining independent work is:
+The independent follow-ups have these subsequent dispositions:
 
 | Priority | Issue | Disposition and smallest next action |
 | --- | --- | --- |
-| Evidence follow-up | [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) Tallinn/Gulf Class B yacht metadata | Three-source supplementation is delivered. The 2026-10-08 bounded observation completed, but all accepted events were synthesized and original class stayed unknown. The exact local conjunction remains unproved; no provider/filter rewrite or automatic retry. |
-| Documentation follow-up | [#389](https://github.com/vasilyevstan/LiveTrafficStan/issues/389) Enrichment record/image counts | Correct the pre-existing Wiki distinction between reviewed context records and the two photographs. No new enrichment, provider or deployment scope. |
+| Archived evidence | [#296](https://github.com/vasilyevstan/LiveTrafficStan/issues/296) Tallinn/Gulf Class B yacht metadata | Closed NOT_PLANNED on 2026-10-16. Three-source supplementation is delivered, but the exact original-class/type/dimensions/rendered conjunction remains unproved. Reopen for a qualifying specimen or reproducible loss; no provider/filter rewrite or automatic retry. |
+| Completed documentation | [#389](https://github.com/vasilyevstan/LiveTrafficStan/issues/389) Enrichment record/image counts | Published and anonymously byte-verified at Wiki 8da7ead9: ten reviewed records versus two photographs. No enrichment, provider or deployment change. |
 
 The approved #296 follow-up completed one seven-minute anonymous Open Waters
 observation at `16:16:58.760Z-16:23:58.768Z`. It ended with 92 unexpired

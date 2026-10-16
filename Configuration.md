@@ -3,6 +3,30 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Local map tool bounds
+
+All behavioral bounds remain in `src/config/appConfig.ts`; no deployment
+input, endpoint, preference/share field or dependency is added.
+
+| Contract | Bound |
+| --- | --- |
+| Scale/ruler support | Explicit Flat, actual Mercator, pitch within 0.5 degrees, safe eligible full-canvas local geometry |
+| Passive scale | One native control, maximum 100 CSS px; center-only approximation; 0.5% spherical agreement with pixel-rounding allowance |
+| Ruler | Two session-only endpoints; derived 200km maximum pair; 128 total rendered coordinates; 0.05-degree sampling step |
+| Placement clearance | Actual-center 120x120 square, 81 public hit tests; actions at least 44px |
+| Readout | m/km or existing NM, at most three significant digits; equal valid points may be zero |
+| Lifetime | No requests, scheduler, persistence, history entry or second map/worker |
+
+Unsupported geometry is not clamped into support. The whole scale hides
+when invalid/obscured; the ruler clears unsafe points and keeps a usable
+Cancel while its strip is unavailable. Temporary style loading preserves
+valid points. The scale yields its anchor during ruler placement and
+conflicting compact surfaces rather than covering controls/credits.
+Map-focused F/C reuse current Find/Center availability; they are not global
+shortcuts. [Navigation](Map-Navigation-Location-and-Themes#local-map-tools)
+and [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md)
+describe support and clearing behavior.
+
 ## Scoped discovery and explicit lookup
 
 The compact workspace applies at visible width <=760px, or coarse-pointer

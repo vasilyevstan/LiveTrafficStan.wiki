@@ -1,5 +1,53 @@
 # Local Development and Testing
 
+## Local map tools and squawk acceptance (#470-#473)
+
+Required local gates pass **197 suites /2,022 tests**, lint/typecheck, all four
+mandatory data checks and build. Deterministic coverage includes string-only
+four-ASCII-octal squawk and unchanged legacy raw repair/storage; eligible
+canvas shortcuts; scale math/control cleanup; ruler transitions/geometry/
+input, stale cluster success/error, exact double-click restoration, style
+rehydration and same-mounted inspector/focus ownership. No live malformed
+squawk specimen is needed.
+
+Accepted local native batches cover the broader desktop/short-phone
+Light/Dark, units/geometry, keyboard/touch/drag, selection, captured Return,
+HISTORY/fullscreen and obscured-center contracts. Preserve their initial
+startup/observer failures and qualifications. Corrected #478 head
+`d4961e7c5b033684656b163c28006c0d130c6b67` passed exact CI `38870889256`;
+the first head omitted the already-tested map integration from staging and
+TypeScript caught it. No accepted UI batch was repeated for that correction.
+
+The actual production **REFRESH APP** at **2026-10-16 08:14:57-08:15:00Z**
+retains exact native-saved preferences, root SW scope/controller and history
+database identity/version 2, not historical observation contents.
+Seven deployed native checkpoints at **08:15:00-08:15:10Z** pass F's actual
+input focus/unchanged camera; scale math; and ruler place/Done/retention/Clear
+in Light/Dark at 1280x900 and 315x517. The 5km/63.234px bar measured
+4,999.693m at center (0.307m error within its existing allowance).
+The 3.953303km pair displayed 3.95km using four bounded coordinates;
+NM retained geometry. All 81 center hit tests pass, actions are 44px high
+and at least 75.14px wide, with no horizontal overflow.
+
+A narrow **08:17:21-08:17:23Z** continuation moves the public setup away from
+Home and proves native C equals the actual Center-button pose within 1e-8
+degrees and 1e-6 zoom/bearing/pitch. One canvas renders 87 vector features;
+no ruler storage, runtime exception or lookup/Photon/orbital request was
+observed in the seven-case window. Transport/clocks are real, not intercepted.
+The final synchronous navigation snapshot was Updating/Paused with zero
+traffic and an aircraft503 message; this does not prove continuously healthy
+providers or fresh rendered traffic. Explicit device/focus emulation is not
+physical iOS/Android, an actual OS keyboard, physical browser Escape or full
+WCAG proof. Reuse unchanged accepted lifecycle/gesture evidence.
+The later genuine background-pause read retained 4 aircraft and 55 ships;
+counts alone are not freshness proof.
+
+Deployment `38871737916` published but failed its immediate orbital release
+header assertion. Both later unchanged full strict-origin smokes passed;
+the failed Action remains, with no redeploy or weakened check.
+See [runtime/update/rollback](Release-Operations#current-production-local-map-tools)
+and [full canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#local-map-tools-shared-production-acceptance-470-473).
+
 ## Mobile workspace and scoped search (#449)
 
 Required local gates pass **190 suites /1,863 tests**, lint/typecheck,

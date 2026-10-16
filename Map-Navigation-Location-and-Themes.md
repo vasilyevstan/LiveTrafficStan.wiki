@@ -1,5 +1,46 @@
 # Map Navigation, Location, and Themes
 
+## Local map tools
+
+With the **map canvas focused**, unmodified **F** opens the existing Find task
+and focuses its current input without submitting or changing the view.
+**C** performs the currently available Center action, including its normal
+navigation effects. These keys do not override typing fields, browser Find,
+modifiers, repeated/composing input or hidden/disabled actions.
+
+Choose **Settings -> Appearance -> Flat** for the bounded local tools.
+They require actual Mercator, a top-down camera within 0.5 degrees pitch and
+the safe full-canvas local footprint, not Auto globe or a world/wide view.
+Neither changes projection, Home or camera to make itself available.
+The passive native bar is an **approximate horizontal scale at the canvas
+center**, not uniform scale across the whole map, a corner measurement or
+the traffic-query radius. It hides for unsupported, moving, invalid or
+obscured states and uses the existing Metric/aviation-nautical preference.
+
+**Settings -> View -> Measure distance** starts a fresh session. Settings
+temporarily yields to a small strip; the selected inspector stays mounted
+but compact. Tap/click two points, or pan with the ordinary map keys and use
+**Set at center** at the visible reticle. This is the actual canvas center,
+not a padded camera center. Drag/pinch is not placement. **Done** restores
+normal picking and the still-valid Settings origin, retaining the line and
+distance; **Cancel** discards the draft. **Clear measurement** removes the
+retained result. A newer task/full inspector wins over unfinished placement.
+
+The readout is approximate surface distance in m/km or NM with at most three
+significant digits; equal valid endpoints can be zero. The 200km pair limit
+comes from twice the existing 100km local radius, not a global ruler promise.
+Geometry is bounded to 128 total coordinates. Unsupported geometry clears
+points; safe recovery never resurrects them. Transient style loading retains
+points while unavailable. Theme/safe movement preserves them; navigation,
+Show path/Return, HISTORY, map failure and unmount clear them.
+
+An obscured center disables placement with reachable Cancel. Native fullscreen
+Escape retains browser ownership. There is no bearing, route, ETA, traveled
+path, clearance or navigation-safety claim, and no new provider request,
+timer, storage or worker. See [bounds](Configuration#local-map-tool-bounds),
+[measured acceptance](Local-Development-and-Testing#local-map-tools-and-squawk-acceptance-470-473)
+and [runtime/update/rollback](Release-Operations#current-production-local-map-tools).
+
 ## Five-action mobile workspace
 
 Phones use **Center, Layers, Find, In view, Settings**. Aircraft, Ships and

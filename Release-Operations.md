@@ -1,6 +1,58 @@
 # Release Operations
 
-## Current production: mobile workspace and search (#449)
+<a id="current-production-local-map-tools"></a>
+
+## Current production: local map tools and squawk validation
+
+#475/#476/#477/#478 and checked #479 publish application
+**`306bb692b812c194d332bed2b190367e931f17a6`**, Worker
+**`4255f6bc-6bc4-46e8-a0be-72fddb9805a6`**, through serialized
+[deployment 38871737916](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/38871737916)
+at **2026-10-16 08:09:52Z**. Exact promotion/main Validation
+38871401504 /38871581875 passed. No ancestry repair, protection/merge
+exception or eligible pending environment approval was needed.
+
+Publication succeeded, but its immediate smoke rejected an orbital response
+with a different release SHA. The Action remains failed; both later unchanged
+full strict-origin smokes passed. No redeploy, relaxed assertion, provider
+override or infrastructure change followed. The specific transient mismatch
+mechanism was not established.
+
+JS/CSS are `index-DNAs5cZj.js` /`index-D8ShBdFB.css`, shell
+`805094e97765618b154a`. Every prior enabled deployment input, atomic secret,
+current-main/ownership/serialization fence remains. The immutable OCI relay
+is unchanged at **`b54962f3cce89ea4757e4b47c829b895ebadc863`**; this
+browser/domain-only release did not require another relay activation.
+
+Genuine ordinary **REFRESH APP** at 08:14:57-08:15:00Z preserves exact raw
+native-saved preferences, root SW/controller and history database identity,
+not observation-content proof. Seven production native checks plus a narrow
+non-Home C confirmation pass the changed desktop/short-phone Light/Dark
+behavior on one real vector map. Required local gates pass 197 suites /
+2,022 tests. [Testing](Local-Development-and-Testing#local-map-tools-and-squawk-acceptance-470-473)
+preserves numeric measurements, partial-provider snapshot and browser limits.
+
+Compatible rollback is predecessor application/relay
+`b54962f3cce89ea4757e4b47c829b895ebadc863`, Worker
+`0b4841f3-8321-4c7e-9567-72f47dd6bf57`, using the existing serialized
+workflow and all enabled inputs. No migration, extra rollback drill or
+documentation redeployment. Later documentation commits are not runtime.
+See the [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#local-map-tools-production-acceptance-2026-10-16).
+
+Canonical #480/#481 publishes documentation-only main
+**`e26eb4050bf17a671830ed0800c1cf304364d9d4`**; exact-main Validation
+**38874498176** passed. The two actual README/testing squash-history
+conflicts required tree-neutral #482, preserving the accepted full tree
+`7efa9862e1fe3ae29ba55ca7fd55df3b9194af84`. Its sole dev merge-method
+exception was restored at **08:31:59.100Z** and deep-verified; main rules and
+repository merge/delete settings stayed unchanged. Exact head/dev/ancestry/
+final-dev/promotion checks passed without another source review or UI batch.
+All three canonical files are anonymously byte-verified. This did not
+redeploy application `306bb692`.
+
+<a id="current-production-mobile-workspace-and-search-449"></a>
+
+## Historical production: mobile workspace and search (#449)
 
 #465, required tree-neutral #467 and checked dev-to-main #466 publish
 application **`b54962f3cce89ea4757e4b47c829b895ebadc863`**, Worker

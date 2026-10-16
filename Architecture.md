@@ -1,5 +1,37 @@
 # Architecture
 
+## Local tools and exact optional squawk
+
+Canvas-owned F/C use typed current Find/Center handles and consume only a
+handled eligible key. No document listener, simulated click or alternate
+navigation controller is introduced. One native scale belongs to the existing
+map-control lifetime; a narrow wrapper validates its actual center segment,
+label/width and supported geometry without private MapLibre fields.
+
+The local ruler has App-owned ephemeral tuple-bounded state and a synchronous
+revision ref. One persistent GeoJSON source and three glyph-free layers
+rehydrate current data/paint after style changes; they never enter picking,
+traffic counts, freshness, trails or history. A feature-scoped input runtime
+checks actual live pose/center clearance and owns placement before every
+pick. Revisions fence older picks, cluster success/error and photo dwell.
+Double-click zoom restores its exact prior state; cleanup removes listeners
+and fences late commands before map removal.
+
+The existing controls suspend/resume and inspector presentation ownership
+retain one mounted detail body. New task/full-inspector intent cancels an
+unfinished ruler instead of reviving stale focus. Committed navigation,
+Show path/Return and HISTORY clear it through existing paths. No provider,
+timer, cache, persistence, map/worker or camera scheduler is added.
+
+One pure `aircraftSquawk.ts` helper accepts string-only outer trim followed
+by four ASCII octal digits. Live normalization, new history projection and
+historical entity reconstruction share it; only the optional displayed field
+is omitted when invalid. Legacy raw-row validation/repair and stored bytes,
+identity, versions, consent and retention remain unchanged. There is no
+schema migration, padding, coercion or emergency inference.
+See [canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#local-map-tools-and-temporary-input-ownership)
+and [acceptance](Local-Development-and-Testing#local-map-tools-and-squawk-acceptance-470-473).
+
 ## Mobile presentation and scoped lookup
 
 `App` owns selection separately from ephemeral inspector intent.
