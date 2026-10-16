@@ -164,8 +164,8 @@ platform.
   IDs, separate MapLibre sources/layers, one shared physical orbital worker,
   complete local paging, a 12-hour coordinator row, and zero
   browser-to-CelesTrak requests.
-- A collapsed In view panel below desktop Settings, opened from Settings on
-  mobile without another dock slot. Current aircraft and exact-NORAD orbital
+- A collapsed In view panel below desktop Settings, also available directly
+  from the phone dock's **In view** action. Current aircraft and exact-NORAD orbital
   rows use local search, 20-row pages, honest shown/total/unavailable states and
   ordinary selection; panel actions do not fetch or move the camera.
   Ships uses a separate capped top-20 Longest/Deepest draught shortlist,
@@ -193,15 +193,25 @@ platform.
 
 ## Explicit non-goals and blockers
 
+Free Cloudflare Web Analytics on `trackstan.xyz` provides aggregate visits,
+page views and performance reporting, as delivered in #440/#448. It does not
+measure unique people or add application accounts. See
+[Configuration](Configuration) for origin/geographic scope and the actual
+third-party beacon and network-data privacy boundary.
+
 V1.6.0 does not include:
 
-- login, accounts, analytics, or a user database;
+- application login, user accounts, a user database, session replay or custom
+  analytics events;
 - continuous location tracking or persisted Home coordinates;
 - aircraft-to-board association or authoritative filed plans, schedules,
   diversion state or operational intent inferred from the **Plausible**
   standing-data route; separately reported airport-board rows are not that match;
-- broad, approximate, name/MMSI/fuzzy, sister-ship, class, or generic vessel
-  photos beyond the eight-file exact-IMO reviewed manifest;
+- broad, approximate, name-based, fuzzy, sister-ship, class or generic vessel
+  photos; bounded exact-IMO/ordinary ship-station MMSI provider matches remain
+  supported after the eight reviewed bundled photos take priority. Provider
+  matches are not verified hull identity; historical-reference, MMSI
+  reassignment and individual image-rights caveats remain;
 - arrivals/departures boards without an authorized airport/time-window source;
 - inferred routes, operators, port calls, boards, weather forecasts, or global
   coverage;
