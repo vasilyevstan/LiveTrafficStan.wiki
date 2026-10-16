@@ -147,11 +147,15 @@ platform.
   selected predicted track, 192/384/all raw-zoom display tiers, complete local
   search/exact filters/20-row paging, selected exceptions, truthful counts,
   and one-map/one-worker style continuity.
-- Reviewed purpose and imagery for exact current Hubble NORAD `20580` and ISS
-  NORAD `25544` identities only: compiled NASA-sourced purpose, two immutable
-  NASA photographs validated before session Blob display, visible
-  source/credit/rights context, no hover fetch, and truthful unavailable
-  fallback for all unreviewed objects.
+- Reviewed exact-identity orbital context in manifest `2026-10-07-v1`:
+  nine official mission-purpose records and one separately labelled Wikidata
+  CC0 community-metadata record for COSMOS 1953. Two immutable NASA photographs
+  depict exact Hubble NORAD `20580` and ISS NORAD `25544` only, with byte/hash
+  validation before session Blob display and visible source/credit/rights.
+  The other eight reviewed records have no image in this manifest; this is
+  image unavailability, not a claim that no photograph exists. Separate
+  constellation context does not infer an individual object's purpose or
+  status. No hover fetch or inferred context for unreviewed objects.
 - A bounded Starlink sample included whenever default-off ORBITS is enabled,
   without a separate switch, with an immutable 11,125-record source
   inventory, a deterministic 512-record shell-balanced representation with
@@ -212,8 +216,9 @@ V1.6.0 does not include:
 - a full active/debris orbital catalog, a full Starlink constellation display,
   terrain/cloud rendering or 3-D orbital altitude geometry; native automatic
   globe and the Flat alternative are now delivered separately in #163;
-- inferred or broad orbital purpose/image coverage beyond the two exact
-  current identities in the reviewed manifest;
+- inferred or unreviewed object-specific orbital purpose, community facts
+  or imagery beyond the exact-identity reviewed manifest; its ten context
+  records do not expand imagery beyond the two photographed identities;
 - a physical iOS Safari or Android Chrome acceptance claim for the curated
   orbital release; the available Chrome DPR/touch evidence is explicitly
   emulation, not a physical-device pass;

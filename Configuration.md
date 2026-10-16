@@ -419,7 +419,9 @@ Neither Home nor search coordinates are automatically persisted.
 - Nearby result/track bounds: 20 detailed rows; 15 minutes and 31 points.
 - Maximum accepted initial clock skew: 2 minutes.
 - Enrichment manifest limits: 16 records, 512 KiB per image, 1 MiB total;
-  current version contains two records and 95,457 image bytes.
+  manifest `2026-10-07-v1` contains ten reviewed records (nine official
+  mission-purpose and one community-metadata record), with two images
+  totaling 95,457 bytes.
 - Exact reviewed Hubble `20580` and ISS `25544` identities may use larger
   `HUBBLE`/`ISS` labels in the existing symbol layer when the active style has
   a usable font.
