@@ -348,6 +348,14 @@ Neither Home nor search coordinates are automatically persisted.
   stopped/slow marker.
 - Missing, non-finite, or negative speed remains unknown and neutral.
 - Vessel details show the same normalized speed in km/h and knots.
+- **Heading (bow)** reports the bow direction; **Course over ground** reports
+  travel direction over ground. Each reads its own normalized field, using
+  the existing whole-degree `deg` format. Unreported fields are independently
+  omitted; zero is valid and equal values retain both labels.
+- This applies to live and historical details without inferring direction
+  from speed or positions, adding requests or changing stored observations.
+  Moving markers keep their course-first orientation; slow/stopped and
+  unknown-motion markers remain north-up. Aircraft **Direction** is unchanged.
 - Vessel symbols use a maritime-blue palette; cargo/container, passenger,
   tanker, and tug use coarse line art without changing exact AIS mapping.
 - Valid AIS length uses

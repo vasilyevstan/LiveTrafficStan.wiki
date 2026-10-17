@@ -1,5 +1,60 @@
 # Local Development and Testing
 
+## Independent reported vessel directions (#505)
+
+The existing details component renders reported **Heading (bow)** and
+**Course over ground** independently. Deterministic cases cover different/equal
+values, either field absent, both absent, valid zero, stopped vessels, live/
+historical rendering, and unchanged aircraft Direction and marker orientation.
+The required local gates pass 199 suites /2,166 tests, data checks, the current
+production-feature build and Worker dry run. No CSS, provider or storage change
+is needed.
+
+Eight native Chrome fixture cases are accepted: distinct 45/80-degree values at
+1280x900 and 315x517 in Light/Dark, then heading-only, course-only, zero and
+unavailable directions. The same map/canvas, no horizontal overflow, 431/180px
+scrollable body and hit-tested 44x44 X remain; native wheel input moves the
+body in the remaining six cases. This is emulated touch/device evidence, not
+physical-phone or fresh live-provider acceptance.
+
+The failed row-padding visibility proxy and later aggregate mocked-MQTT
+constructor comparison remain preserved. The session's four constructors
+versus one initial constructor, across observer detach/resize/camera staging,
+do not prove invariant connections or a provider regression. Reuse unchanged
+deterministic lifecycle coverage rather than repeating accepted UI cases or
+changing app code to satisfy that over-broad assertion. See the
+[canonical contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#independent-reported-vessel-directions-505).
+
+Checked [#506](https://github.com/vasilyevstan/LiveTrafficStan/pull/506) and
+[#507](https://github.com/vasilyevstan/LiveTrafficStan/pull/507) deliver running
+application `e61968999d8021ee1790700d32f68bcda17e12b9`, Worker
+`5bfa1ae5-6e09-4272-8ac1-3025e924a0df`; exact-main Validation
+`39068210555` passed. Actual production Chrome selection at
+**2026-10-17 20:55-20:59 UTC**, without fetch/socket interception or synthetic
+traffic, selected VIKING XPRS / MMSI 230705000 in Light 1280x900 and Dark
+315x517. Reported heading 232 and course 19.3 rendered as `232 deg` and
+`19 deg`; the later Open Waters observation's heading 232/course 62.7
+rendered as `232 deg` and `63 deg`. Each case matches its own current
+normalized entity, not a promise of unchanged values or source ownership.
+Both retain the same vector-map canvas, readable independent rows, 431/180px
+bodies, no horizontal overflow, hit-tested 44x44 X and zero runtime exceptions.
+
+Preserve the initial production phone-pick timeout. Reuse the accepted desktop
+case and complete only the remaining phone case after allowing the staged
+viewport to settle; no application change follows from that observer failure.
+This is native mouse/emulated-touch evidence with explicit focus/device
+emulation, not physical-phone, OS-keyboard, installed-upgrade or full-app
+health proof.
+
+Deployment [39068399087](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39068399087)
+actually published the version above, then failed its backup-origin aircraft
+relay smoke with HTTP 504. The one strict primary-origin follow-up failed with
+HTTP 502. The Action remains failed and independent
+[#500](https://github.com/vasilyevstan/LiveTrafficStan/issues/500) remains open;
+the failing hop/cause is unproved. All prior production inputs, including
+native Space-Track primary, remain enabled. No redeployment, weakened smoke,
+provider repair or full-app success claim is part of this display refinement.
+
 ## Native orbital production-source acceptance
 
 The native implementation passed 199 suites /2,143 tests and required local
