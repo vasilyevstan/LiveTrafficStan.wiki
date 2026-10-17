@@ -6,6 +6,18 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Native orbital source restoration (#454 / #488)
+
+Production uses Space-Track GP after actual ordinary complete curated and
+Starlink generations on both origins and desktop/narrow native selection.
+The checked deployment default retains this source; explicit legacy rollback
+preserves all original authority/fences and does not promise reachable legacy
+data. [Runtime and evidence](Release-Operations#native-orbital-primary-2026-10-17)
+retain exact SHA, clocks, digests, limitations and the failed aircraft smoke.
+#489's basic-data rights/protocol qualification is resolved. Independent #500
+tracks aircraft 504 and #490 tracks unrelated board-secret selection; neither
+is silently fixed or folded into the orbital adapter.
+
 ### Reviewed backlog: explicit GO/NO-GO, then delivery
 
 The 2026-10-16 review challenged feasibility/plans with GPT-6.1 Sol and

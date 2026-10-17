@@ -1,5 +1,28 @@
 # Local Development and Testing
 
+## Native orbital production-source acceptance
+
+The native implementation passed 199 suites /2,143 tests and required local
+data/build/dry-run gates before promotion. The subsequent workflow-default
+regression passes 199 suites /2,144 tests and all required merge gates, without
+repeating the accepted source review.
+Ordinary production generations and both-origin complete schema-3/digest/clock
+checks passed on October 17; see the [runtime receipt](Release-Operations#native-orbital-primary-2026-10-17).
+
+Chrome 155 used actual production bodies, no fixture interception or direct
+GP request. Mouse at 1280x900 and emulated touch at 320x568 selected exact
+EGS (AJISAI) /16908 and STARLINK-5535 /56356 with correct native catalog and
+GP/type attribution, modeled/not-optical caveats, one canvas, no document
+horizontal overflow and zero runtime exceptions. Each context loaded both
+topics once; resizing/selection added no request.
+
+Reuse the accepted curated cases. Preserve the initial dense-world wrong-
+owner hit and the overrestricted Starlink target failure; complete only the
+remaining Starlink cases in a clear zoom-3 regional view, not another UI/source
+rewrite or forced GP read. This is not physical-device/OS-keyboard or a new
+exhaustive theme/accessibility proof. Aircraft 504 in #500 keeps full-app smoke
+failed even though the focused orbital restoration passes.
+
 ## Local map tools and squawk acceptance (#470-#473)
 
 Required local gates pass **197 suites /2,022 tests**, lint/typecheck, all four

@@ -11,10 +11,21 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-Running source: **`306bb692b812c194d332bed2b190367e931f17a6`**, Worker
-**`4255f6bc-6bc4-46e8-a0be-72fddb9805a6`**. The
-[local map tools runtime receipt](Release-Operations#current-production-local-map-tools)
+Running source: **`1352c6e586366084b09bcb9cefa2a5cf5f9c8065`**, Worker
+**`c207eeee-e817-4a9f-bbc7-49daaab85504`**. The
+[native orbital primary receipt](Release-Operations#native-orbital-primary-2026-10-17)
 distinguishes this runtime from later documentation-only commits.
+
+**Orbital source restored on 2026-10-17:** Space-Track GP is the production
+primary and checked deployment default. Ordinary acquisitions published all
+461 curated members and a 512-object sample from 11,150 validated Starlink
+rows on both origins. Actual mouse/emulated-touch selection of both owners
+passed on desktop and narrow layouts. The existing two-/twelve-hour authority,
+hard expiry and one map remain. This is modeled context, not live or complete
+constellation coverage. The separate aircraft-relay 504 remains tracked in
+[#500](https://github.com/vasilyevstan/LiveTrafficStan/issues/500).
+Existing old-client tabs can use ordinary **REFRESH APP**, without deleting
+preferences/history or forcing a GP read.
 
 **Local map tools released on 2026-10-16:** canvas-focused **F/Find** and
 **C/Center**, a passive approximate center scale and **Settings -> View ->
@@ -35,7 +46,7 @@ Ships are identity-only; aircraft navigation requires an original position
 clock. Desktop defaults remain. [Using Find](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
 explains catalogs, receiver coverage and the free IMO gap.
 
-**Orbital recovery verified on 2026-10-14:** the normal scheduled event
+**Historical orbital recovery verified on 2026-10-14:** the normal scheduled event
 published fresh curated data and the bounded 512-record Starlink sample.
 Real production markers and exact-NORAD selection passed for both sources.
 [#454](https://github.com/vasilyevstan/LiveTrafficStan/issues/454) and
@@ -128,8 +139,11 @@ the distinction and the nondestructive reset-zoom recovery.
 - Full-canvas traffic scope following settled pan, zoom, rotation, pitch,
   Center, and resize, with a 30 km initial/Home/Center framing and truthful
   100 km eligibility boundary.
-- A default-off ORBITS layer over the curated CelesTrak `visual`, `stations`,
-  `weather`, `gnss`, and `science` groups. The immutable schema-2 bootstrap
+- A default-off ORBITS layer with production-primary Space-Track GP and an
+  explicit legacy CelesTrak mode. Native curated membership pins the reviewed
+  `visual`, `stations`, `weather`, `gnss`, and `science` groups to a dated
+  461-ID reference; elements/types refresh independently, while membership
+  revisions require review. The retained immutable schema-2 bootstrap
   contains 462 records: 369 payloads, 91 rocket bodies, and 2 debris objects.
   Current safe positions are modeled locally with SGP4. Raw settled zoom
   selects stable `displayOrder` tiers of 192 below zoom 2, 384 from zoom 2
@@ -276,7 +290,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Airport arrivals/departures | AeroDataBox RapidAPI Basic | Noncommercial on-demand display; shared free hard allowance, linked attribution, server-held credential, no flight archive |
 | Ports | Natural Earth | Pinned public-domain generalized projection |
 | METAR/SPECI | NOAA/NWS Aviation Weather Center | Same-origin proxy; generally U.S. public domain unless marked otherwise |
-| Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled snapshot; visible CelesTrak attribution; positions modeled locally with SGP4 |
+| Modeled orbital objects | Space-Track GP primary; explicit legacy CelesTrak GP/SATCAT | Protected single-owner snapshots; visible source/type attribution and dated membership reference; locally modeled SGP4, not live |
 | Orbital context/images | NASA/JAXA mission pages, NASA images, Wikidata CC0; separate Starlink context | Nine official descriptions, one labeled community record and two photographs; exact identity, revision, source and limitations |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters | Direct browser request and unchanged provider-hosted image; enabled in production |

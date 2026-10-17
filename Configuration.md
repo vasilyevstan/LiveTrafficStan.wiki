@@ -418,8 +418,18 @@ Neither Home nor search coordinates are automatically persisted.
 - Catalog endpoint: literal same-origin `GET /api/orbits/catalog`; there is no
   endpoint override, query version, or browser provider selector.
 - The current client sends the fixed, non-user-derived
-  `Accept: application/vnd.livetrafficstan.orbital-catalog+json;version=2`.
+  schema-3 media preference with schema 2 at lower quality.
   Default requests remain schema 1 for predecessor clients.
+- Production source/default: `orbital_source=space-track`; `celestrak` is an
+  explicit legacy choice, not acquisition failover. Native keys are
+  `orbital:space-track:curated:v3` / `orbital:space-track:starlink:v3`, separate
+  from retained legacy keys/bootstrap bytes.
+- Native curated membership is the dated 461-ID reference, not automatic group
+  expansion. The single GP owner preserves the original two-hour parent,
+  actual-Starlink twelve-hour, source-stop/physical/retry and expiry fences.
+- Native eligibility Cron: `17,47 * * * *`; legacy: `17 */2 * * *`.
+  Not-due ticks do no upstream work. One admitted attempt logs in then acquires
+  exactly one GP topic; due Starlink first, otherwise curated.
 - Public responses use representation-specific weak ETags, conditional `304`,
   cross-representation `200`, and `Vary: Accept`.
 - Maximum browser catalog response: 512 KiB and 512 records.
@@ -451,17 +461,18 @@ Neither Home nor search coordinates are automatically persisted.
   a usable font.
 - Starlink endpoint: literal same-origin `GET /api/orbits/starlink`; there is
   no endpoint override or browser-selected provider.
-- Browser Starlink schema preference: schema 2 first, schema 1 at lower quality;
+- Browser Starlink schema preference: schema 3, then 2, then 1 at lower quality;
   missing/legacy/wildcard requests remain schema 1.
 - Starlink response limit: 512 KiB / 512 complete records.
 - Schema 1: exact retained 150-record
   `inclination-raan-systematic-v1` representation.
 - Schema 2: exactly 512 records, 128 per fixed inclination shell, selected by
   `inclination-shell-raan-phase-grid-v1`.
-- Starlink cadence: one actual GP start per 12 hours after curated work; no
+- Starlink cadence: one actual GP start per 12 hours; native mode selects due
+  Starlink before curated, while legacy mode performs it after curated. No
   browser-triggered refresh, immediate retry, truncation, or fallback group.
-- Starlink publication: one complete normalization and one final aligned
-  schema-1/schema-2 bundle write.
+- Starlink publication: one complete normalization and one final native schema-3
+  write, or an aligned schema-1/schema-2 bundle in explicit legacy mode.
 
 ## Browser storage
 

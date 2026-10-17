@@ -86,7 +86,7 @@ collection, source and retention references are in
 | Modeled water depths | EMODnet World Base Layer / EMODnet DTM / GEBCO | Default-on direct anonymous tile/value requests; source/vintage/metres/datum and non-navigation caveats |
 | Place search | Photon / OpenStreetMap | Only explicit submitted text; result/source attribution shown |
 | Aviation observations | NOAA/NWS Aviation Weather Center | Fixed same-origin route; observation source/time/age shown |
-| Modeled orbital objects | CelesTrak GP/OMM and SATCAT | Protected scheduled curated snapshot plus a separate bounded Starlink sample; visible CelesTrak attribution; positions modeled locally with SGP4 |
+| Modeled orbital objects | Space-Track GP primary; explicit legacy CelesTrak GP/SATCAT | Single protected scheduled owner; visible source/type attribution; dated curated reference and bounded Starlink sample; locally modeled, not live |
 | Orbital context and images | NASA/JAXA mission pages, NASA images, Wikidata CC0 | Nine official descriptions, one separate community record and two photographs; source/revision/review dates and rights remain explicit |
 | Starlink service context | Official Starlink site | Separately labeled general internet-service description, not an individual mission/status inference |
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
@@ -402,7 +402,36 @@ The application does not claim:
 - that an airport without an observation has no weather;
 - that a weather station result is an airport operations status.
 
-## Modeled orbital objects: CelesTrak
+## Native Space-Track GP primary
+
+Production and the checked deployment default use native GP schema 3 following
+complete ordinary curated/Starlink publication and rendered acceptance on
+2026-10-17. [Scope and limits](Orbital-Tracking) distinguish the dated 461-ID
+membership reference from fresh GP elements/types and the dynamic declared
+Starlink population from full-constellation coverage.
+
+The official [basic SSA redistribution authorization](https://www.space-track.org/documentation#/odr),
+section `odr_redistBasicSSAInfoDetails`, verified October 17, grants express
+blanket basic TLE/OMM/SATCAT and analysis transfer with citation. #489 is
+resolved; advanced services and credential sharing are excluded. Current
+website access has no charge, not an indefinite pricing guarantee.
+Space-Track.org / USSPACECOM credit and GP/type source timestamps remain visible.
+
+Only protected bounded login and one fixed nineteen-field GP query are used
+per admitted operation. Sessions are scoped and memory-only; no native SATCAT
+read, browser credential, raw-response archive, type inference or arbitrary
+endpoint is introduced. Every row validates before publication/sampling;
+overflow, missing pinned IDs or partial responses fail closed. Browsers
+contact only the literal same-origin catalog routes and never Space-Track.
+
+The [runtime receipt](Release-Operations#native-orbital-primary-2026-10-17)
+records actual source digests, schedule, real-browser evidence and the
+independent aircraft outage. Legacy source data/rights below remain retained
+compatibility and historical evidence, not the current primary acquisition.
+
+<a id="modeled-orbital-objects-celestrak"></a>
+
+## Retained legacy modeled orbital objects: CelesTrak
 
 Production uses only the fixed ordered CelesTrak `visual`, `stations`,
 `weather`, `gnss`, and `science` GP/OMM and SATCAT JSON pairs. GP/OMM supplies

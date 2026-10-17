@@ -1,5 +1,27 @@
 # Troubleshooting and Provider Failure Modes
 
+## Native orbital source and expected scheduled waits
+
+Space-Track GP is primary after the October 17 complete native curated/
+Starlink publications and real-browser selection. [Current evidence](Release-Operations#native-orbital-primary-2026-10-17)
+supersedes the historical CelesTrak recovery as current source status.
+
+Old open/installed clients can still request legacy formats and see an expired
+legacy warning. Use ordinary **REFRESH APP** to load the schema-3 client;
+do not delete preferences/history or assume browser Retry starts acquisition.
+The public routes are cache-only. One native parent operation admits at most
+every two hours and actual Starlink GP at most every twelve hours. Cron 17/47
+ticks can legitimately skip before the exact persisted deadline; the next
+half-hour tick is not a hang or a reason to reset state.
+
+Keep authentication/transport/partial-population/missing-reference/held/expired
+failures distinct. Preserve Retry-After, terminal and physical fences; inspect
+the bounded outcome instead of forcing a second owner, enabling the retired
+qualifier, silently dropping IDs or switching to another source to escape a
+stop. Primary-source choice does not guarantee perpetual upstream availability.
+The independent aircraft-relay 504 is #500, not a native orbital failure or
+evidence of invalid orbital credentials.
+
 ## Visitor analytics: resolved collector 404 (#448)
 
 Use account **Web Analytics -> trackstan.xyz**, not Worker requests. The

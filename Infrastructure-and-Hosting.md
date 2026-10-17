@@ -12,6 +12,17 @@ wordmark/install metadata without an origin, storage or installation migration.
 
 ## Production topology
 
+Orbital acquisition now uses production-primary Space-Track GP through the
+original single DO/SQL authority and KV. The checked source default is
+`space-track`, retaining explicit `celestrak` without automatic failover.
+Native Cron `17,47 * * * *` checks eligibility; the existing two-hour parent,
+actual-Starlink twelve-hour and all physical/source/retry fences remain.
+One admitted attempt privately authenticates and reads one GP topic; the
+independent qualifier is disabled. No extra service, paid resource, OCI change,
+browser credential or raw GP archive is introduced. All existing production
+inputs and atomic protected secrets remain. [Receipt and limits](Release-Operations#native-orbital-primary-2026-10-17)
+distinguish orbital restoration from the separate aircraft 504.
+
 The primary production origin is:
 
 <https://trackstan.xyz>

@@ -2,13 +2,31 @@
 
 ## Scope and current production
 
-Fresh curated and Starlink operation was verified on October 14 through
-#460/#461/#462. A normal scheduled event published 461 curated records and
-the bounded 512-record sample from 11,100 paired Starlink rows; actual native
-markers opened exact identities from both new snapshots. The
-[orbital recovery receipt](Release-Operations#current-production-orbital-recovery-454)
-records the same-producer reviewed recovery, source clocks and digests.
-No replacement, identity reset, forced acquisition or expiry extension.
+Space-Track GP is the production primary and checked deployment default after
+ordinary acquisitions published 461 curated records at October 17 16:47 UTC
+and a bounded 512-record sample from all 11,150 native Starlink rows at
+14:47 UTC. Both origins passed complete schema-3/digest/clock checks; actual
+desktop/narrow mouse/emulated-touch selection and GP/type attribution passed.
+The [current receipt](Release-Operations#native-orbital-primary-2026-10-17)
+preserves exact identities, timings, source limits and the separate aircraft
+504. The October 14 CelesTrak recovery remains historical, not current proof.
+
+Native membership pins 461 exact IDs/ordered groups from the validated
+October 17 12:17 CelesTrak reference. Names, elements and reported types come
+from fresh native GP; membership additions/removals require reviewed reference
+updates. Starlink uses its declared dynamic public/undecayed/payload/name/epoch
+predicate, not a promise of full-constellation or CelesTrak-group equivalence.
+All source rows validate before the unchanged 128-per-shell sample is chosen.
+There is no native SATCAT read, type inference or automatic acquisition failover.
+
+The same original DO/SQL authority admits one authenticated GP topic per
+two-hour parent attempt, prioritizing Starlink only when its actual twelve-hour
+row is due. Native Cron `17,47 * * * *` checks eligibility, not twice-hourly
+acquisition; source stops, physical fences, Retry-After and expiry remain.
+The independent qualifier is disabled. Browsers use only the two fixed
+same-origin routes, preferring schema 3 with complete legacy compatibility.
+Basic SSA redistribution authorization and no-charge-current-access limits
+are detailed in [source rights](Data-Providers-Licensing-and-Attribution#native-space-track-gp-primary).
 
 Issue
 [#162](https://github.com/vasilyevstan/LiveTrafficStan/issues/162)
@@ -90,7 +108,8 @@ Coordinated delivery used:
 
 Orbital objects remain modeled context, not traffic observations:
 
-- exact type comes only from CelesTrak SATCAT;
+- reported type comes from native GP `OBJECT_TYPE` in primary mode, or exact
+  CelesTrak SATCAT in explicit legacy mode; unsupported values stay unknown;
 - latitude, longitude, altitude, and velocity are propagated from GP/OMM
   elements with pinned `satellite.js` 7.1.0 SGP4;
 - no point is live telemetry or an optical observation;
@@ -116,7 +135,9 @@ back-side objects. The [navigation guide](Map-Navigation-Location-and-Themes)
 and [release receipt](Release-Operations) explain controls and separate real
 production evidence from the earlier local native fixtures.
 
-## Curated source contract
+<a id="curated-source-contract"></a>
+
+## Retained legacy curated source contract
 
 Schema/source-contract 2 uses the fixed ordered CelesTrak groups:
 

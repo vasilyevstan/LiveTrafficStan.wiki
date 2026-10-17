@@ -1,8 +1,48 @@
 # Release Operations
 
+## Native orbital primary, 2026-10-17
+
+Running application **`1352c6e586366084b09bcb9cefa2a5cf5f9c8065`**, Worker
+**`c207eeee-e817-4a9f-bbc7-49daaab85504`**, was published at 14:36:50 UTC by
+[39041403972](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39041403972)
+after checked #497/#499/#498 and exact-main Validation **39040992159**.
+Space-Track is the production primary and checked deployment default.
+Checked #501, required tree-neutral #503 and promotion #502 publish the later
+default/receipt main **`850ac936bdff54b07b3366d6846ebb2cabea890c`**; exact-main
+Validation **39052950041** passed. The accepted tree stayed
+`1582c3ea6ee807ba55aae476d06bb4ac87c86443`, and the sole temporary dev
+merge-method addition was immediately restored and fully verified.
+These later workflow/documentation commits did not redeploy or replace the
+running application above; main protections and repository settings stayed
+unchanged.
+
+Ordinary native acquisitions published 512 records from 11,150 validated
+Starlink rows at **14:47:30.799 UTC**, digest
+`25859060d65b1d5eca08d60132559e8dbabea6ccf97bd56c08d399cd1f2b8fd8`,
+and all 461 curated members at **16:47:29.803 UTC**, digest
+`20fb29c3839839f8dd894aba089c93c39f3484bfda0f5adf2c7acf5e8bc8c398`.
+A single bounded cache-only observer completed strict complete native and
+matching-origin checks at 16:48:30 UTC. Actual desktop mouse/narrow emulated
+touch selected EGS (AJISAI) /16908 and STARLINK-5535 /56356 with correct
+source/type/caveats on one map and no incidental catalog read.
+
+The independent qualifier is disabled; original DO identity, SQL rows,
+two-hour parent/twelve-hour actual-Starlink clocks, physical/source/retry
+fences and hard expiry remain. All previous production features and atomic
+secrets remain; OCI relay source stays `b54962f3cce89ea4757e4b47c829b895ebadc863`.
+No forced GP, new resource, paid service or OCI change occurred.
+
+The deployment Action remains **failed** on aircraft 504; both exact-static-
+matched full-origin follow-ups encountered the same independent outage #500.
+No healthy-whole-app claim, relaxed smoke or unchanged redeployment follows.
+The [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#native-orbital-primary-production-acceptance-2026-10-17)
+retains source digests, observer failures, rollback and browser evidence limits.
+Explicit legacy rollback retains fences and can remain unavailable while
+CelesTrak is unreachable; no new rollback drill is claimed.
+
 <a id="current-production-local-map-tools"></a>
 
-## Current production: local map tools and squawk validation
+## Previous production: local map tools and squawk validation
 
 #475/#476/#477/#478 and checked #479 publish application
 **`306bb692b812c194d332bed2b190367e931f17a6`**, Worker
