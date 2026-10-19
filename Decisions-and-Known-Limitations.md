@@ -2,6 +2,26 @@
 
 ## Key decisions
 
+### Lightweight moving 3D orbital view (#514)
+
+Upgrade the existing selected orbital view, not a new simulator. Oblique
+entry makes the curved Earth legible; selected-only 1Hz propagation through
+the incumbent worker plus two-endpoint delayed interpolation provides
+normal-speed motion without extrapolation/per-frame SGP4. Pause freezes the
+actual displayed pose/time; Play resumes current valid time. Reduced motion
+starts paused and geostationary near-stillness remains truthful.
+
+Keep source ownership/clock/expiry, exact raw Return, native input and one
+map. 79-degree look/80-degree native headroom fixes the observed upper-limit
+failure; every exit restores the previous limit. No engine, scenery, mesh,
+dependency, provider, endpoint, physical worker or persistence was added.
+The incremental initial-JS weight is 0.2748%, below 1%; phone expanded union
+is at most 60.81%, with 44px actions and 120x120 map clearance.
+[Measured acceptance](Local-Development-and-Testing#moving-3d-orbital-view-514)
+and [public delivery](Release-Operations#moving-3d-orbital-view-2026-10-19)
+are separate from the original captured-only receipt below. Do not reopen
+the aircraft/ship NO-GO or introduce another optional review/release project.
+
 ### Qualified Auto-only captured orbital view (#508)
 
 The orbital proof is independent of the earlier aircraft/ship NO-GO.

@@ -7,9 +7,18 @@ provider credential to the browser.
 
 This released feature has no deployment flag, endpoint override,
 saved preference or share field. `ORBITAL_VIEW_CONFIG` in `appConfig.ts`
-centralizes 59-degree maximum look from nadir, 0.2 degrees per CSS pointer
-pixel, 6 degrees per arrow key and a five-second readiness deadline.
+centralizes 72-degree initial look, 79-degree maximum look from nadir,
+80-degree temporary native maximum, 0.2 degrees per CSS pointer pixel,
+6 degrees per arrow key, one-second interpolation delay and five-second
+readiness/selected-output deadlines. The native maximum has numerical
+headroom and is restored exactly on every exit, including newer navigation.
 Auto is required; a Flat preference is never changed.
+
+Normal-speed selected modeling reuses the existing 1Hz interval. At most two
+accepted endpoints are interpolated; no extrapolation or accelerated time.
+Pause freezes the actual displayed pose/time, and reduced motion starts
+paused. Play resumes the current valid model. Hidden/Pause stop active-only
+rendering and unnecessary selected work; acquisition/prediction remain paused.
 
 The derived native latitude limit is approximately 85.051129 degrees.
 Existing accepted source altitude/element/clock bounds and further native
@@ -19,7 +28,7 @@ preserving curated 2h and Starlink 12h revalidation and 24h hard expiry.
 Return resumes only through existing deadline-aware reconciliation.
 See [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#captured-orbital-view-508),
 [usage](Orbital-Tracking#captured-orbital-view-508) and
-[production receipt](Release-Operations#captured-orbital-view-2026-10-19).
+[production receipt](Release-Operations#moving-3d-orbital-view-2026-10-19).
 
 ## Local map tool bounds
 

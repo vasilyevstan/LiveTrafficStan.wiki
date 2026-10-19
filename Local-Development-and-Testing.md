@@ -1,6 +1,56 @@
 # Local Development and Testing
 
+## Moving 3D orbital view (#514)
+
+Final local gates pass 202 files /2,235 tests, lint/typecheck, required data
+checks and the production-input build. Six native App/MapLibre/bundled-SGP4
+Light/Dark desktop and 315x517/390x568 phone cases exercise both exact owners with
+re-signed public catalog fixtures and real incumbent tiles.
+Four-second projected ground movement is 10.28-25.63px; virtual-eye errors
+are below 0.000001m and all measured full raw Return errors are zero, with
+exact eight-handler/native-maximum restoration and one canvas.
+
+Native pointer/emulated-touch/arrows, Pause/Play, style/resize, native
+hide/show, reduced-motion entry/change/explicit Play and clock/stall Return
+pass. A separate near-24h fixture moves while stale/offline then Returns at
+hard expiry without offline acquisition. Settled Pause records zero extra
+paint/camera/acquisition/model work. Only the selected canonical identity
+is modeled, no more frequently than the existing 1Hz cadence.
+
+Compact overlay union peaks at 31.25%, expanded at 60.81%; phones retain
+44px actions, a hit-tested 120x120 map region and 180/195px reading bodies,
+full caveats/credits and no horizontal overflow. Observed active frame
+interval p95 is 19.6ms; 635.8ms maximum across transitions remains recorded,
+not an invented continuous-frame guarantee. The numerical upper-look
+finding was fixed with 79-degree look/80-degree native headroom; original
+observer failures and the native-hidden interruption remain preserved.
+
+Matched Node-default-gzip initial JS is 582,743 bytes against 581,146:
+**+1,597 /0.2748%**, below the 1% /586,957-byte ceiling. No static imports,
+new dependency, renderer, physical worker, provider, backend or persistence.
+These are desktop-emulated native renderer/input measurements, not
+physical-phone/GPU, OS-keyboard, public-source or optical-accuracy proof.
+Actual public acceptance is distinct; the
+[release receipt](Release-Operations#moving-3d-orbital-view-2026-10-19)
+records the exact runtime and ordinary installed update.
+
+Actual native public COSMOS 1743 /16719 (Light 1280x900) and
+STARLINK-2428 /48099 (Dark 315x517) pass motion, trusted look, Pause/Play,
+exact raw/eight-handler/max-pitch Return, 44px actions and 120x120 map space.
+Four-second projected ground movement is 29.88px /16.21px. The genuine
+predecessor REFRESH APP changes document time origin/asset while retaining
+byte-equal saved preferences, history DB identity and root control/scope.
+The original tab/profile are reused; this does not prove historical row
+contents. Preserve the two observer failures separately: DOM-value
+serialization and choosing the hidden desktop Settings summary on mobile.
+Reuse the accepted update/desktop case, not another whole acceptance matrix.
+Page-session network capture does not cover dedicated-worker tile bytes;
+an empty tile array is not a zero-cost claim.
+
 ## Captured orbital view (#508)
+
+Historical captured-only acceptance follows; it is not the current moving
+mode's weight, behavior or runtime receipt.
 
 Production #510 /application `c4fb12b84cdc63091343ff936aaf5262ece8fc8c`
 passes the unchanged strict smokes on both origins. Actual Chrome 155,

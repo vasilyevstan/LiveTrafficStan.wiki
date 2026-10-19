@@ -2,18 +2,23 @@
 
 ## Captured orbital recovery (#508)
 
-The feature is deployed through #510. Old tabs can use Settings / REFRESH APP
+The moving refinement extends the original #510 captured-only release.
+Old tabs can use Settings / REFRESH APP
 without clearing preferences or private history. Enable ORBITS (Layers on
 phones), select a modeled object and expand Details. Entry needs an already
 accepted modeled position in Auto; Flat/unsafe/polar poses get a reason
 instead of a projection switch or clamped height. Catalog identity alone
 cannot acquire an eye. An ocean subpoint may truthfully show only water,
-not a missing spacecraft photograph.
+not a missing spacecraft photograph. Entry starts obliquely and moves at
+normal modeled speed; it is not live video or an optical view. GEO may
+truthfully be nearly still. Reduced-motion users start paused; explicit
+Play is available. Pause freezes the actual displayed time/height; Play
+uses the current valid model, not replay.
 
 View-limit input keeps the last valid fixed eye. Return/X are reachable
 while compact; fullscreen owns Escape first. Find does not navigate, whereas
 Center is new ordinary navigation. Offline can retain valid capture/cached
-tiles; clock invalidity, hard expiry or owning-generation loss Returns once
+tiles; clock invalidity, hard expiry, owning-generation loss or five-second selected-model stall Returns once
 with explanation. Do not force provider work to extend the capture.
 If native restoration also fails, **could not be restored** ends capture and
 offers Center/reload through the existing map-error surface, not a successful

@@ -1,8 +1,65 @@
 # Release Operations
 
+## Moving 3D orbital view, 2026-10-19
+
+Current application **`d5d38b3a4a696f87cc2ef5c4c1c1a1f56d8d8325`**,
+Worker **`9808dd9b-4d78-4a72-aa60-c34ff757f059`**, was published at
+**19:50:49 UTC** by successful
+[39314191422](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39314191422).
+#515, demonstrated zero-tree ancestry #517 and checked #516 deliver #514.
+Accepted feature is `e68db7db378898777612208553bab24ca06d4c00`, tree
+`2d475f1ee7352350db6dfe2fba10eee1ea42e22d`, unchanged through release.
+Exact feature/original-dev/ancestry CI 39312278279 /39313008334 /39313435556,
+resulting dev/promotion 39313770604 /39313778519 and exact-main 39314004244
+all pass. The sole dev merge-method exception was immediately restored and
+complete dev/main rules and repository settings were deep-verified.
+No check was disabled, main rule changed or persistent dev deleted.
+
+All production inputs remain: application, OCI private aircraft relay,
+photos/routes, both orbital catalogs, Space-Track primary, marine supplement
+and airport boards. Atomic protected secrets/cleanup, original coordinator
+identities, authority/retry/source clocks and physical fences remain.
+Unchanged strict backup and primary origin smokes both pass. This bounded
+observation neither guarantees uptime nor diagnoses historical aircraft #500.
+
+Native public acceptance at 19:51:53-19:53:37 UTC, without fixtures or
+transport/clock replacement, selects actual **COSMOS 1743 /16719** in Light
+1280x900 and **STARLINK-2428 /48099** in Dark 315x517. Curved-horizon motion
+measures 29.88px /16.21px over four wall-clock seconds; native mouse/emulated
+touch/arrows, Pause/Play, exact full raw Return/eight handlers/native maximum,
+one canvas, 44px actions, 120x120 map clearance and no overflow/exceptions pass.
+Paused displayed time/eye/frames stay unchanged; Play advances current model.
+No catalog request occurs during the measured moving intervals. Actual
+screenshots show incumbent regional vector cartography, not synthetic scenery.
+
+The original staged predecessor tab/profile really loads the new asset by
+trusted ordinary REFRESH APP, proven by changed native document time origin.
+Saved preference bytes, history database identity and controlled root scope
+remain equal. No storage clearing, SW unregistration or synthetic history.
+This clean-profile check is not historical-content, physical-device/GPU,
+OS-keyboard, optical or SGP4-accuracy proof; Chrome 155 uses desktop/touch
+emulation with OS occlusion throttling disabled.
+The DOM-serialization and desktop-summary-on-mobile observer failures remain
+preserved. Accepted installed-update/desktop evidence was reused and only the
+unfinished phone case completed; no application patch/redeployment followed.
+Page-session network observation does not establish dedicated-worker tile
+transfer bytes; an empty tile array is not zero basemap cost.
+
+Assets: `index--m9tDhcb.js` /`index-CjxiLX1e.css`, shell
+`ba9524da22eea484e75a`. Use ORBITS (Layers on phones), select a modeled
+object, Details, View from here in Auto. Reduced motion starts paused;
+Play is explicit. A geostationary object may genuinely be nearly still.
+The existing previous-version rollback is the historical #510 application/
+Worker below; no drill, source-state reset or data migration was added.
+[Canonical boundary](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#moving-3d-orbital-release-boundary-514)
+and [final receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/514)
+distinguish runtime, source and documentation publication.
+
 ## Captured orbital view, 2026-10-19
 
-Current running application **`c4fb12b84cdc63091343ff936aaf5262ece8fc8c`**,
+Historical captured-only release/rollback predecessor; current runtime is above.
+
+Application **`c4fb12b84cdc63091343ff936aaf5262ece8fc8c`**,
 Worker **`103ccb4a-2354-4c8c-8b03-9536c2db9fca`**, was published at
 **16:44:47 UTC** by
 [39287736584](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39287736584).

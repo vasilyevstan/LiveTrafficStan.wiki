@@ -7,7 +7,8 @@ data retain their own terms and attribution.
 ## Captured orbital illustration (#508)
 
 View from here copies one exactly owner-qualified
-accepted position/snapshot; it adds no GP/SATCAT/catalog/image/mission/terrain
+accepted snapshot; its selected eye advances at normal modeled speed with
+no GP/SATCAT/catalog/image/mission/terrain
 or optical lookup. Exact reported type, element/retrieval/model time, source
 digest, Space-Track.org /USSPACECOM or legacy CelesTrak credit and applicable
 membership-reference credit remain. OpenFreeMap/OpenMapTiles/OpenStreetMap
@@ -17,13 +18,18 @@ SGP4 geodetic height on the native spherical Earth is approximate, not
 spacecraft attitude, live telemetry, imagery, optical visibility or clearance.
 Starlink remains the existing bounded sample. Captures never enter traffic,
 freshness, trails, metadata/photos or recorded history.
+Only the selected object propagates at the existing 1Hz cadence in the
+existing worker. Interpolation does not create observations or extrapolate;
+Pause shows the actual held model time, and Play uses the current valid model.
+Source clocks and hard expiry keep running. Geostationary near-stillness is
+not a missing feed. Reduced motion starts paused.
 There is no persistence, share representation or custom analytics event.
 Ordinary incumbent map tiles can still disclose the displayed area; existing
 page analytics retain their documented trust boundary.
 No account, credentials, acquisition cadence, backend publication or licensing
 changes. [Canonical source/privacy contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#captured-orbital-map-illustrations-508),
 [usage](Orbital-Tracking#captured-orbital-view-508) and the separate
-[production receipt](Release-Operations#captured-orbital-view-2026-10-19)
+[production receipt](Release-Operations#moving-3d-orbital-view-2026-10-19)
 retain those boundaries.
 
 ## Explicit outside-view lookup

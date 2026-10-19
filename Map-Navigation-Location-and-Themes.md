@@ -2,10 +2,15 @@
 
 ## Captured orbital navigation (#508)
 
-View from here starts at one accepted orbital
-eye/time/height in Auto, facing Earth. Drag or map-focused arrows change only
+View from here starts at one accepted orbital eye in Auto, facing an oblique
+curved-Earth horizon, then advances at normal modeled speed. Drag or
+map-focused arrows change only
 orientation. Ordinary pan/zoom/North/scale/picking yield; Flat is never changed
 to enable entry. The same map, Home and saved layer preferences remain.
+
+Pause freezes the actual displayed eye/time/height; Play resumes the valid
+current model without replay. Reduced motion starts paused and permits
+explicit Play. No accelerated simulation or invented geostationary movement.
 
 Return, X and canvas Escape restore the complete previous raw pose, not Home
 or a rounded share camera; native fullscreen Escape exits fullscreen first.
@@ -15,12 +20,13 @@ New navigation wins over old restoration; older geolocation can update Home
 silently but cannot steal the camera. Cancelled ruler/journey/selection does
 not reappear. Share is disabled and no captured state is persisted.
 
-Phones start compact with visible time/height and 44px Return/X; Details
+Phones start compact with visible modeled/paused time/height and 44px
+Pause/Play, Return/X; Details
 reuses the existing body. Clock invalidity/hard expiry/source-generation loss
 automatically Returns with a reason, while offline alone can retain valid
 capture. [Full experience](Orbital-Tracking#captured-orbital-view-508),
 [canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#captured-orbital-camera-ownership-508)
-and the [production receipt](Release-Operations#captured-orbital-view-2026-10-19)
+and the [production receipt](Release-Operations#moving-3d-orbital-view-2026-10-19)
 distinguish the contract from actual release evidence.
 
 ## Local map tools

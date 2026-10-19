@@ -2,7 +2,8 @@
 
 ## Captured orbital view (#508)
 
-Deployed through #510; see the [actual production receipt](Release-Operations#captured-orbital-view-2026-10-19).
+The moving 3D refinement #514 extends the original #508 captured view; see
+the [current production receipt](Release-Operations#moving-3d-orbital-view-2026-10-19).
 Select a curated or bounded-sample Starlink object with an accepted modeled
 position, then choose **View from here** in details. On phones, enable ORBITS
 in Layers and expand Details after selection. Old tabs can use Settings /
@@ -11,21 +12,31 @@ results do not acquire or propagate a new position to enable the action.
 Auto only: Flat and unsafe/polar poses get an explicit reason, never a silent
 projection change, moved eye or lowered height.
 
-Entry captures the exact owner's position/snapshot/model time, starts
-Earth-facing/nadir and north-up, and retains that geographic eye and height.
+Entry captures the exact owner's accepted snapshot and starts at a
+72-degree oblique Earth-facing look with a curved horizon. The eye advances
+at normal modeled speed using only that selected object's accepted positions.
 Mouse drag, one-finger drag or map-focused arrows change orientation only,
-up to 59 degrees from nadir. Unsafe looks retain the previous valid pose.
+up to 79 degrees from nadir. Unsafe looks retain the previous valid pose.
 This is an approximate spherical Earth map using SGP4 geodetic height, not
-live follow, spacecraft attitude, optical visibility, terrain or a camera feed.
+live telemetry, spacecraft attitude, optical visibility, terrain or a camera
+feed. A geostationary object may genuinely move very little.
 
-Phones start compact with object, Captured model time/height and reachable
-Return/X. Details opens the existing scroll body; Model & source retains the
+**Pause** freezes the actual displayed eye/time/height, not source-age or
+expiry checks. **Play** resumes from the valid current model without replay
+or accelerated simulation. Reduced-motion users start paused and can
+explicitly Play. Phones start compact with object, Modeled/Paused time/height
+and reachable 44px Pause/Play, Return/X. Details opens the existing scroll body;
+Model & source retains the
 full identity, exact reported type, NORAD, element/retrieval times, digest,
 source credit and applicable membership reference. Starlink is still only
 the existing bounded sample.
 
-Both orbital controllers acknowledge the capture before placement, then
-pause reads, propagation/prediction and their shared worker. Existing clock/
+Both orbital controllers acknowledge the capture before placement. Catalog
+reads and crossing prediction stay paused; only the owning selected object
+propagates at the existing 1Hz cadence in the same shared worker while playing.
+Pause/hidden stop unnecessary selected work and active-only animation.
+Interpolation uses at most two accepted endpoints, one-second delay and no
+extrapolation or per-frame SGP4. Existing clock/
 expiry observation remains, with distinct curated 2h/6h/24h and Starlink
 12h/18h/24h revalidation/stale/expiry rules. Traffic controllers compose the
 pause without losing their ordinary queries, cadence, Retry-After or marine
@@ -37,20 +48,22 @@ handler states; native fullscreen owns Escape first. Find can open without
 moving the eye. New Center/navigation/location/HISTORY/layer/projection intent
 ends capture, with newer navigation winning over old Return. Old location
 callbacks can update Home silently but cannot steal the eye.
-Hidden retains the immutable capture; visibility validates before showing it.
+Hidden retains capture ownership; visibility validates before showing it.
 Offline alone can retain a valid capture and available tiles; invalid clock,
-hard expiry or owning-generation loss Returns once with an explanation.
+hard expiry, owning-generation loss or five-second selected-model stall
+Returns once with an explanation.
 
 If native restoration also fails, capture ends and the existing map-error
 surface says **could not be restored**, with Center/reload recovery rather
 than a false successful Return. There is no persistence, recording, share
-representation, new provider/endpoint, dependency, renderer, worker or
-scheduler. Aircraft/ship viewpoints remain omitted after their independent
+representation, new provider/endpoint, dependency, renderer or physical worker.
+Existing acquisition/modeling timer owners remain. Aircraft/ship viewpoints
+remain omitted after their independent
 precision/usefulness NO-GO.
 See [canonical complete contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-tracking.md#captured-orbital-views-508),
 [bounds](Configuration#captured-orbital-view-508),
 [ownership](Architecture#captured-orbital-ownership-508)
-and [qualified evidence](Local-Development-and-Testing#captured-orbital-view-508).
+and [qualified evidence](Local-Development-and-Testing#moving-3d-orbital-view-514).
 
 ## Scope and current production
 

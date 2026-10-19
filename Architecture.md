@@ -2,7 +2,8 @@
 
 ## Captured orbital ownership (#508)
 
-Released through #510; [actual production evidence](Release-Operations#captured-orbital-view-2026-10-19)
+The moving #514 refinement retains #508 ownership;
+[actual production evidence](Release-Operations#moving-3d-orbital-view-2026-10-19)
 is separate from this ownership contract.
 `acceptedPositionForCapture` atomically validates/copies the exact owner's
 accepted point and actual snapshot, with immutable capture/navigation
@@ -10,16 +11,27 @@ revisions. App waits for both existing controllers' keyed pause
 acknowledgements and owning-generation match before camera placement; an
 older React snapshot or equal NORAD in the other channel is not interchangeable.
 
-`paused-capture` fences reads/worker output and releases both shared-worker
-channels while preserving catalogs, clock anchors, caches and distinct
+`paused-capture` fences ordinary reads/output while preserving catalogs,
+clock anchors, caches and distinct
 2h/12h acquisition/retry deadlines. Existing expiry-timer ownership observes
 clock/hard age; there is no extra scheduler. Enter/release ordering composes
 with HISTORY, hidden and layer-off without transient acquisition.
 
+While playing, only the owning selected identity/digest/retrieval/model-time
+is propagated at the existing 1Hz cadence through the same worker/hub.
+Starlink IDs are canonicalized before propagation; nonowners receive null,
+not a whole catalog. Pause/hidden stop unnecessary selected work, while
+authoritative validity continues. Transition/Return destroys the prior
+worker generation and resumes ordinary work through original reconciliation.
+
 One native map/canvas receives the feature-local public FromTo/spherical
 camera attachment. Entry/style/resize use a bounded two-render handoff and
 five-second readiness deadline, not private native mutation or per-frame
-correction. Disposal restores raw camera, exact prior handler states and
+correction. A small active-only render loop interpolates two validated
+endpoints without extrapolation or per-frame SGP4. Pause reports/freezes
+the actual displayed pose; resume uses the valid current model.
+Native pitch 80 leaves headroom for maximum look 79; every exit restores
+the original maximum. Disposal restores raw camera, exact prior handler states and
 canvas attributes, fences late input/render/timers, and explicitly surfaces
 restoration failure through the existing map-error path.
 
@@ -27,7 +39,7 @@ Normal query/navigation/share state and Home remain separate. Existing
 traffic pauses and effective overlay/optional-work inputs yield without
 remounting providers, resetting deadlines or mutating saved preferences;
 viewer poses cannot drive depth/context acquisition. New navigation wins
-over old Return. No dependency, provider, worker, persistence or generic
+over old Return. No dependency, provider, physical worker, persistence or generic
 multi-object mode framework is added.
 [Canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#captured-orbital-camera-ownership-508)
 and [experience](Orbital-Tracking#captured-orbital-view-508)

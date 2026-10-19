@@ -11,21 +11,23 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-**Captured orbital view (released in #510):** Auto-projection **View from
-here** captures one accepted orbital eye, height and model time, with
-orientation-only look-around and exact Return. Curated and bounded Starlink
-objects qualify independently; Flat is not changed. This adds no renderer,
-provider, worker, scheduler or saved state, and is not live/optical viewing.
+**Moving 3D orbital view (released in #516):** Auto-projection **View from
+here** starts obliquely with a curved horizon and advances at normal modeled
+speed. Drag or arrows look around; **Pause/Play** holds the displayed pose
+or resumes current valid time, and **Return** restores the original map.
+Reduced motion starts paused. Curated and bounded Starlink objects qualify
+independently; Flat is not changed. This adds no renderer, provider, physical
+worker or saved state, and is not live telemetry, photography or optical viewing.
 [Usage and boundaries](Orbital-Tracking#captured-orbital-view-508)
-and [measured acceptance](Local-Development-and-Testing#captured-orbital-view-508)
+and [measured acceptance](Local-Development-and-Testing#moving-3d-orbital-view-514)
 distinguish local fixtures from actual production evidence.
 Enable ORBITS (Layers on phones), select a modeled object, open Details and
 choose View from here. Old tabs can use Settings / REFRESH APP; do not clear
 preferences or private history.
 
-Running source: **`c4fb12b84cdc63091343ff936aaf5262ece8fc8c`**, Worker
-**`103ccb4a-2354-4c8c-8b03-9536c2db9fca`**. The
-[captured orbital release receipt](Release-Operations#captured-orbital-view-2026-10-19)
+Running source: **`d5d38b3a4a696f87cc2ef5c4c1c1a1f56d8d8325`**, Worker
+**`9808dd9b-4d78-4a72-aa60-c34ff757f059`**. The
+[moving orbital release receipt](Release-Operations#moving-3d-orbital-view-2026-10-19)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 
