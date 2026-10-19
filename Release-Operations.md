@@ -1,6 +1,52 @@
 # Release Operations
 
+## Captured orbital view, 2026-10-19
+
+Current running application **`c4fb12b84cdc63091343ff936aaf5262ece8fc8c`**,
+Worker **`103ccb4a-2354-4c8c-8b03-9536c2db9fca`**, was published at
+**16:44:47 UTC** by
+[39287736584](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39287736584).
+#509, necessary zero-tree #511 and checked #510 deliver accepted #508.
+Exact ancestry, dev/promotion and main CI pass; main Validation is
+**39286722145**. GitHub's documented Actions incident delayed availability,
+not personal approval. The sole temporary dev merge-method addition was
+immediately restored/deep-verified; main rules and repository settings stayed
+unchanged, and persistent dev remains.
+
+All current production inputs are preserved: application, OCI private
+aircraft relay, photos, routes, both orbital catalogs, Space-Track source,
+marine supplementation and airport boards. Atomic protected secrets,
+coordinator/KV identities, acquisition/retry clocks and physical/source fences
+remain. Secrets cleanup and unchanged strict backup/primary smokes pass.
+This is a bounded current observation, not an uptime guarantee or a diagnosis
+of historical aircraft outage #500.
+
+Real native-source ATLAS CENTAUR 2 R/B /694 on Light desktop and
+STARLINK-1274 /45387 on Dark short phone pass visible entry, fixed-eye native
+input, exact raw Return/handlers, 44px Return, 120x120 map clearance and one
+canvas. There is no fixture transport or forced GP acquisition.
+The original profile retains saved preferences, history DB identity and root
+SW; trusted REFRESH APP activates the waiting shell and genuinely reloads.
+The original tab disappeared during the platform wait, so uninterrupted-tab,
+historical-content, physical-device/OS-keyboard and optical/SGP4 accuracy
+claims are excluded. [Full evidence](Local-Development-and-Testing#captured-orbital-view-508)
+preserves observer failures separately from app behavior.
+
+Assets: `index-CoXsQ8Mp.js` /`index-EDYXpE4j.css`, shell
+`66cd2391583bbffad6b3`. Use ORBITS (Layers on phones), select a modeled
+object, expand Details and choose View from here in Auto. Return restores
+the previous map; this is not live follow or spacecraft imagery.
+The prior accepted #507 application is
+`e61968999d8021ee1790700d32f68bcda17e12b9`, Worker
+`5bfa1ae5-6e09-4272-8ac1-3025e924a0df`, available through the existing
+protected previous-version rollback. No new drill, data migration, provider
+reset or relay change occurred. Later docs-only commits do not change the
+running application; earlier dated receipts remain historical/rollback evidence.
+[Canonical production receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#captured-orbital-view-production-receipt-2026-10-19).
+
 ## Native orbital primary, 2026-10-17
+
+Historical first native-primary deployment; the current runtime is above.
 
 Running application **`1352c6e586366084b09bcb9cefa2a5cf5f9c8065`**, Worker
 **`c207eeee-e817-4a9f-bbc7-49daaab85504`**, was published at 14:36:50 UTC by

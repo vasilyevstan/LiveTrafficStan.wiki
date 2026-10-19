@@ -11,19 +11,23 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-**Development only, not production (#508):** Auto-projection **View from
+**Captured orbital view (released in #510):** Auto-projection **View from
 here** captures one accepted orbital eye, height and model time, with
 orientation-only look-around and exact Return. Curated and bounded Starlink
 objects qualify independently; Flat is not changed. This adds no renderer,
 provider, worker, scheduler or saved state, and is not live/optical viewing.
-[Usage and boundaries](Orbital-Tracking#captured-orbital-view-development-508)
-and [measured acceptance](Local-Development-and-Testing#captured-orbital-view-development-508)
-are separate from the running application and release receipts below.
+[Usage and boundaries](Orbital-Tracking#captured-orbital-view-508)
+and [measured acceptance](Local-Development-and-Testing#captured-orbital-view-508)
+distinguish local fixtures from actual production evidence.
+Enable ORBITS (Layers on phones), select a modeled object, open Details and
+choose View from here. Old tabs can use Settings / REFRESH APP; do not clear
+preferences or private history.
 
-Running source: **`1352c6e586366084b09bcb9cefa2a5cf5f9c8065`**, Worker
-**`c207eeee-e817-4a9f-bbc7-49daaab85504`**. The
-[native orbital primary receipt](Release-Operations#native-orbital-primary-2026-10-17)
-distinguishes this runtime from later documentation-only commits.
+Running source: **`c4fb12b84cdc63091343ff936aaf5262ece8fc8c`**, Worker
+**`103ccb4a-2354-4c8c-8b03-9536c2db9fca`**. The
+[captured orbital release receipt](Release-Operations#captured-orbital-view-2026-10-19)
+distinguishes this runtime from later documentation-only commits and retains
+earlier releases as historical/rollback evidence.
 
 **Orbital source restored on 2026-10-17:** Space-Track GP is the production
 primary and checked deployment default. Ordinary acquisitions published all

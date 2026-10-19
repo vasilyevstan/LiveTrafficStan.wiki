@@ -2,7 +2,7 @@
 
 ## Key decisions
 
-### Qualified Auto-only captured orbital view (#508, development)
+### Qualified Auto-only captured orbital view (#508)
 
 The orbital proof is independent of the earlier aircraft/ship NO-GO.
 Aircraft failed fixed-eye precision across relevant Auto/resize poses; ships
@@ -21,10 +21,17 @@ The local result meets the 1% initial-JS gate at 0.7792%, with no dependency,
 provider, worker, scheduler or persistence. Corrective phone overlays remain
 below 29%, with 120x120 map clearance and 180/195px expanded reading. Truthful
 restoration failure and newer navigation precedence are part of acceptance,
-not optional polish. This is not production or physical-device proof.
-[Canonical decision](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/decisions.md#captured-orbital-views-use-a-qualified-auto-only-subset-508)
-and [preserved acceptance](Local-Development-and-Testing#captured-orbital-view-development-508)
-record the failed cases and bounded corrective confirmation.
+not optional polish. These local measurements are not physical-device proof.
+[Canonical decision](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/decisions.md#captured-orbital-views-use-a-qualified-auto-only-subset-508),
+[preserved acceptance](Local-Development-and-Testing#captured-orbital-view-508)
+and the [separate production receipt](Release-Operations#captured-orbital-view-2026-10-19)
+record failed cases, bounded confirmation and actual public availability.
+
+When the requested outcome is a public tryout, a dev merge is implementation
+evidence, not delivered availability. Continue the checked release/deployment
+and verify the actual public action/update path, or state the real blocker.
+Keep technical safeguards and eligible automatic approvals; do not invent
+another personal gate or repeat unchanged-source reviews.
 
 ### Mobile workspace and qualified outside-view lookup
 

@@ -1,8 +1,8 @@
 # Map Navigation, Location, and Themes
 
-## Captured orbital navigation (development, #508)
+## Captured orbital navigation (#508)
 
-Accepted development-only View from here starts at one accepted orbital
+View from here starts at one accepted orbital
 eye/time/height in Auto, facing Earth. Drag or map-focused arrows change only
 orientation. Ordinary pan/zoom/North/scale/picking yield; Flat is never changed
 to enable entry. The same map, Home and saved layer preferences remain.
@@ -18,9 +18,10 @@ not reappear. Share is disabled and no captured state is persisted.
 Phones start compact with visible time/height and 44px Return/X; Details
 reuses the existing body. Clock invalidity/hard expiry/source-generation loss
 automatically Returns with a reason, while offline alone can retain valid
-capture. [Full experience](Orbital-Tracking#captured-orbital-view-development-508)
-and [canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/architecture.md#captured-orbital-camera-ownership-development-508)
-are not a production release claim.
+capture. [Full experience](Orbital-Tracking#captured-orbital-view-508),
+[canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#captured-orbital-camera-ownership-508)
+and the [production receipt](Release-Operations#captured-orbital-view-2026-10-19)
+distinguish the contract from actual release evidence.
 
 ## Local map tools
 

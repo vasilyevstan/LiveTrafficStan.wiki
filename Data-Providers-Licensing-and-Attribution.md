@@ -4,9 +4,9 @@ TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
-## Captured orbital illustration (development, #508)
+## Captured orbital illustration (#508)
 
-Accepted development-only View from here copies one exactly owner-qualified
+View from here copies one exactly owner-qualified
 accepted position/snapshot; it adds no GP/SATCAT/catalog/image/mission/terrain
 or optical lookup. Exact reported type, element/retrieval/model time, source
 digest, Space-Track.org /USSPACECOM or legacy CelesTrak credit and applicable
@@ -21,9 +21,10 @@ There is no persistence, share representation or custom analytics event.
 Ordinary incumbent map tiles can still disclose the displayed area; existing
 page analytics retain their documented trust boundary.
 No account, credentials, acquisition cadence, backend publication or licensing
-changes. [Canonical source/privacy contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/data-sources-and-licensing.md#captured-orbital-map-illustrations-development-508)
-and [usage](Orbital-Tracking#captured-orbital-view-development-508)
-are separate from production activation.
+changes. [Canonical source/privacy contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#captured-orbital-map-illustrations-508),
+[usage](Orbital-Tracking#captured-orbital-view-508) and the separate
+[production receipt](Release-Operations#captured-orbital-view-2026-10-19)
+retain those boundaries.
 
 ## Explicit outside-view lookup
 

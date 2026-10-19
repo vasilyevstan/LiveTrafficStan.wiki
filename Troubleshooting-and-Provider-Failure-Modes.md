@@ -1,8 +1,10 @@
 # Troubleshooting and Provider Failure Modes
 
-## Captured orbital recovery (development, #508)
+## Captured orbital recovery (#508)
 
-The accepted development feature is not yet deployed. Entry needs an already
+The feature is deployed through #510. Old tabs can use Settings / REFRESH APP
+without clearing preferences or private history. Enable ORBITS (Layers on
+phones), select a modeled object and expand Details. Entry needs an already
 accepted modeled position in Auto; Flat/unsafe/polar poses get a reason
 instead of a projection switch or clamped height. Catalog identity alone
 cannot acquire an eye. An ocean subpoint may truthfully show only water,
@@ -16,8 +18,8 @@ with explanation. Do not force provider work to extend the capture.
 If native restoration also fails, **could not be restored** ends capture and
 offers Center/reload through the existing map-error surface, not a successful
 Return or authentication failure. No site-data deletion is required.
-[Canonical recovery](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/troubleshooting.md#captured-orbital-view-is-unavailable-or-returns-development-508)
-and [supported experience](Orbital-Tracking#captured-orbital-view-development-508)
+[Canonical recovery](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md#captured-orbital-view-is-unavailable-or-returns-508)
+and [supported experience](Orbital-Tracking#captured-orbital-view-508)
 retain the exact limits.
 
 ## Native orbital source and expected scheduled waits

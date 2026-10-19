@@ -1,10 +1,12 @@
 # Orbital Tracking
 
-## Captured orbital view (development, #508)
+## Captured orbital view (#508)
 
-This is accepted development behavior, **not deployed production behavior**.
+Deployed through #510; see the [actual production receipt](Release-Operations#captured-orbital-view-2026-10-19).
 Select a curated or bounded-sample Starlink object with an accepted modeled
-position, then choose **View from here** in details. Identity-only catalog
+position, then choose **View from here** in details. On phones, enable ORBITS
+in Layers and expand Details after selection. Old tabs can use Settings /
+REFRESH APP without clearing site data. Identity-only catalog
 results do not acquire or propagate a new position to enable the action.
 Auto only: Flat and unsafe/polar poses get an explicit reason, never a silent
 projection change, moved eye or lowered height.
@@ -45,10 +47,10 @@ than a false successful Return. There is no persistence, recording, share
 representation, new provider/endpoint, dependency, renderer, worker or
 scheduler. Aircraft/ship viewpoints remain omitted after their independent
 precision/usefulness NO-GO.
-See [canonical complete contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/orbital-tracking.md#captured-orbital-views-development-508),
-[bounds](Configuration#captured-orbital-view-development-508),
-[ownership](Architecture#captured-orbital-ownership-development-508)
-and [qualified evidence](Local-Development-and-Testing#captured-orbital-view-development-508).
+See [canonical complete contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-tracking.md#captured-orbital-views-508),
+[bounds](Configuration#captured-orbital-view-508),
+[ownership](Architecture#captured-orbital-ownership-508)
+and [qualified evidence](Local-Development-and-Testing#captured-orbital-view-508).
 
 ## Scope and current production
 

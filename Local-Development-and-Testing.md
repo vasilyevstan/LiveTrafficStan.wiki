@@ -1,13 +1,34 @@
 # Local Development and Testing
 
-## Captured orbital view (development, #508)
+## Captured orbital view (#508)
+
+Production #510 /application `c4fb12b84cdc63091343ff936aaf5262ece8fc8c`
+passes the unchanged strict smokes on both origins. Actual Chrome 155,
+without fixtures, selected ATLAS CENTAUR 2 R/B /694 at Light 1280x900 and
+STARLINK-1274 /45387 at Dark 315x517 from native Space-Track owners.
+Trusted mouse/emulated touch/arrows, fixed-eye entry/look, exact raw
+camera/eight-handler Return, 44px Return, 120x120 map clearance and one canvas
+pass with no runtime exceptions or captured catalog read. This is bounded
+production evidence, not physical-phone/GPU, OS-keyboard or source-accuracy proof.
+
+The original owned tab disappeared during the GitHub platform wait. Reopening
+its original profile retained byte-equal native-saved preferences, history
+database identity and root SW scope. Trusted REFRESH APP then activated the
+waiting shell and changed native document time origin. No storage clearing
+or SW unregistration occurred; uninterrupted-original-tab and historical
+content proof are not claimed. Preserve the vanished-target, cyclic-value
+and wrong-channel observer failures; reuse accepted update/curated evidence
+and finish only the remaining Starlink case.
+[Actual release identities](Release-Operations#captured-orbital-view-2026-10-19)
+remain separate from the local fixture evidence below.
 
 Local acceptance passes **201 files /2,197 tests** and the mandatory lint,
 typecheck, data checks and matched-input build. Deterministic coverage includes
 atomic owner/snapshot/model-time capture, keyed pause/late-output fencing,
 distinct 2h/12h deadlines, hidden/offline/clock/expiry composition, unsafe
 geometry and exact raw camera/handler cleanup, including double native failure.
-Existing exact-SHA CI remains mandatory; this is not production acceptance.
+Existing exact-SHA CI remains mandatory; local fixtures alone are not
+production acceptance.
 
 The actual App, MapLibre 6.10.0, bundled SGP4 worker and incumbent vector tiles
 ran in isolated Chrome 155 with complete re-signed bundled catalog fixtures,
@@ -46,7 +67,7 @@ now starts compact and ends double-fault capture with explicit **could not
 be restored** recovery, never a false Return. Fixture/header/epoch/CDP/HMR
 observer failures remain separate from app defects. Reuse accepted unchanged
 renderer/lifecycle/model-review evidence.
-[Canonical measured receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/development-and-testing.md#captured-orbital-view-508-development-acceptance)
+[Canonical measured receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#captured-orbital-view-508-development-acceptance)
 preserves scope, actual local build identities and evidence limits.
 
 ## Independent reported vessel directions (#505)

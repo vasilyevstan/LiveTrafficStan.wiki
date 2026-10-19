@@ -1,8 +1,9 @@
 # Architecture
 
-## Captured orbital ownership (development, #508)
+## Captured orbital ownership (#508)
 
-Accepted development behavior is separate from production activation.
+Released through #510; [actual production evidence](Release-Operations#captured-orbital-view-2026-10-19)
+is separate from this ownership contract.
 `acceptedPositionForCapture` atomically validates/copies the exact owner's
 accepted point and actual snapshot, with immutable capture/navigation
 revisions. App waits for both existing controllers' keyed pause
@@ -28,8 +29,8 @@ remounting providers, resetting deadlines or mutating saved preferences;
 viewer poses cannot drive depth/context acquisition. New navigation wins
 over old Return. No dependency, provider, worker, persistence or generic
 multi-object mode framework is added.
-[Canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/architecture.md#captured-orbital-camera-ownership-development-508)
-and [experience](Orbital-Tracking#captured-orbital-view-development-508)
+[Canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#captured-orbital-camera-ownership-508)
+and [experience](Orbital-Tracking#captured-orbital-view-508)
 record the complete boundaries.
 
 ## Local tools and exact optional squawk
