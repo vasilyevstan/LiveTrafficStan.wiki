@@ -2,6 +2,30 @@
 
 ## Key decisions
 
+### Qualified Auto-only captured orbital view (#508, development)
+
+The orbital proof is independent of the earlier aircraft/ship NO-GO.
+Aircraft failed fixed-eye precision across relevant Auto/resize poses; ships
+failed usefulness despite valid assumed-height placement. Do not revive them
+because orbital heights pass. Requested GPT-6.1 Sol /Claude Opus 5.5 /GPT-5.5
+planning informed the implementation; native behavior, not agreement, decides.
+
+Auto qualifies; Flat MEO still displaces the eye, so omit it rather than add
+another renderer/eligibility subsystem, silently change projection, clamp
+height or invent scenery. Use the existing map/inspector, atomic owner/
+snapshot capture, keyed pauses and original expiry-timer ownership. A bounded
+public two-render handoff replaces the observed high-altitude initial clamp,
+not a per-frame correction loop.
+
+The local result meets the 1% initial-JS gate at 0.7792%, with no dependency,
+provider, worker, scheduler or persistence. Corrective phone overlays remain
+below 29%, with 120x120 map clearance and 180/195px expanded reading. Truthful
+restoration failure and newer navigation precedence are part of acceptance,
+not optional polish. This is not production or physical-device proof.
+[Canonical decision](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/decisions.md#captured-orbital-views-use-a-qualified-auto-only-subset-508)
+and [preserved acceptance](Local-Development-and-Testing#captured-orbital-view-development-508)
+record the failed cases and bounded corrective confirmation.
+
 ### Mobile workspace and qualified outside-view lookup
 
 [#449](https://github.com/vasilyevstan/LiveTrafficStan/issues/449) records the

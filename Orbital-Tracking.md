@@ -1,5 +1,55 @@
 # Orbital Tracking
 
+## Captured orbital view (development, #508)
+
+This is accepted development behavior, **not deployed production behavior**.
+Select a curated or bounded-sample Starlink object with an accepted modeled
+position, then choose **View from here** in details. Identity-only catalog
+results do not acquire or propagate a new position to enable the action.
+Auto only: Flat and unsafe/polar poses get an explicit reason, never a silent
+projection change, moved eye or lowered height.
+
+Entry captures the exact owner's position/snapshot/model time, starts
+Earth-facing/nadir and north-up, and retains that geographic eye and height.
+Mouse drag, one-finger drag or map-focused arrows change orientation only,
+up to 59 degrees from nadir. Unsafe looks retain the previous valid pose.
+This is an approximate spherical Earth map using SGP4 geodetic height, not
+live follow, spacecraft attitude, optical visibility, terrain or a camera feed.
+
+Phones start compact with object, Captured model time/height and reachable
+Return/X. Details opens the existing scroll body; Model & source retains the
+full identity, exact reported type, NORAD, element/retrieval times, digest,
+source credit and applicable membership reference. Starlink is still only
+the existing bounded sample.
+
+Both orbital controllers acknowledge the capture before placement, then
+pause reads, propagation/prediction and their shared worker. Existing clock/
+expiry observation remains, with distinct curated 2h/6h/24h and Starlink
+12h/18h/24h revalidation/stale/expiry rules. Traffic controllers compose the
+pause without losing their ordinary queries, cadence, Retry-After or marine
+deadlines. Operational overlays/optional selected work yield without changing
+saved preferences. Ordinary basemap tiles may still load.
+
+Return, X and canvas Escape restore the complete raw previous camera and
+handler states; native fullscreen owns Escape first. Find can open without
+moving the eye. New Center/navigation/location/HISTORY/layer/projection intent
+ends capture, with newer navigation winning over old Return. Old location
+callbacks can update Home silently but cannot steal the eye.
+Hidden retains the immutable capture; visibility validates before showing it.
+Offline alone can retain a valid capture and available tiles; invalid clock,
+hard expiry or owning-generation loss Returns once with an explanation.
+
+If native restoration also fails, capture ends and the existing map-error
+surface says **could not be restored**, with Center/reload recovery rather
+than a false successful Return. There is no persistence, recording, share
+representation, new provider/endpoint, dependency, renderer, worker or
+scheduler. Aircraft/ship viewpoints remain omitted after their independent
+precision/usefulness NO-GO.
+See [canonical complete contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/orbital-tracking.md#captured-orbital-views-development-508),
+[bounds](Configuration#captured-orbital-view-development-508),
+[ownership](Architecture#captured-orbital-ownership-development-508)
+and [qualified evidence](Local-Development-and-Testing#captured-orbital-view-development-508).
+
 ## Scope and current production
 
 Space-Track GP is the production primary and checked deployment default after

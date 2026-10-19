@@ -3,6 +3,24 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Captured orbital view (development, #508)
+
+This accepted development addition has no deployment flag, endpoint override,
+saved preference or share field. `ORBITAL_VIEW_CONFIG` in `appConfig.ts`
+centralizes 59-degree maximum look from nadir, 0.2 degrees per CSS pointer
+pixel, 6 degrees per arrow key and a five-second readiness deadline.
+Auto is required; a Flat preference is never changed.
+
+The derived native latitude limit is approximately 85.051129 degrees.
+Existing accepted source altitude/element/clock bounds and further native
+pose checks apply without clamping. Capture reuses the expiry timer at the
+shorter of remaining hard age plus 1ms or existing position interval,
+preserving curated 2h and Starlink 12h revalidation and 24h hard expiry.
+Return resumes only through existing deadline-aware reconciliation.
+See [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/configuration.md#captured-orbital-view-development-508)
+and [usage](Orbital-Tracking#captured-orbital-view-development-508).
+This is not production activation.
+
 ## Local map tool bounds
 
 All behavioral bounds remain in `src/config/appConfig.ts`; no deployment

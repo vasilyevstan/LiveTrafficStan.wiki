@@ -1,5 +1,54 @@
 # Local Development and Testing
 
+## Captured orbital view (development, #508)
+
+Local acceptance passes **201 files /2,197 tests** and the mandatory lint,
+typecheck, data checks and matched-input build. Deterministic coverage includes
+atomic owner/snapshot/model-time capture, keyed pause/late-output fencing,
+distinct 2h/12h deadlines, hidden/offline/clock/expiry composition, unsafe
+geometry and exact raw camera/handler cleanup, including double native failure.
+Existing exact-SHA CI remains mandatory; this is not production acceptance.
+
+The actual App, MapLibre 6.10.0, bundled SGP4 worker and incumbent vector tiles
+ran in isolated Chrome 155 with complete re-signed bundled catalog fixtures,
+empty traffic and unavailable MQTT fixtures. Six Light/Dark desktop 1280x900,
+315x517 and 390x568 cases cover curated low/high orbit and bounded Starlink.
+Native mouse/emulated-touch/arrows retain one map/canvas, virtual eye within
+0.083m horizontal/0.000001m height across accepted rounds, zero measured raw
+Return errors and exact prior handler states. These are renderer-eye
+measurements, not source-position accuracy or physical-device/GPU evidence.
+
+Final compact overlay union is 12.95% desktop, 28.56% at 315x517 and 25.98%
+at 390x568; each retains a hit-tested 120x120 map region, 44px Return/X and no
+horizontal overflow. Phone expanded reading remains 180/195px and scrolls to
+full identity/caveats/credits; expanded union is 58.12%/55.75%, also below 65%.
+Browser magnification and OS keyboard are not
+newly qualified by this batch.
+
+Lifecycle receipts cover style/resize/hide-show, Find, older geolocation,
+native fullscreen Escape, newer C/Center navigation and clock-jump Return.
+A separate near-24h fixture retains valid capture offline then Returns at hard
+expiry with explanation, zero raw errors and no new source acquisition.
+The 16-second captured hold has zero source calls; its initial 35 settling
+frames are preserved. A later settled 2.5-second sample has zero frames,
+camera jumps or worker messages, not a claim that basemap work never renders.
+
+Using the same Node default `gzipSync` and five existing public production
+inputs, initial JS grows 576,653 -> 581,146 bytes: **+4,493 /0.7792%**, below
+the 1% /582,419-byte gate. CSS is 146,243 raw /21,466 gzip bytes; no static JS
+import is added, and worker/lazy-MQTT chunks remain unchanged. No speculative
+code splitting or new dependency is needed.
+
+Preserve the first-round defects and one coherent correction: capture
+selection reset reopened phone details; controls missed incumbent styling;
+double placement/restoration failure stranded mode. The bounded confirmation
+now starts compact and ends double-fault capture with explicit **could not
+be restored** recovery, never a false Return. Fixture/header/epoch/CDP/HMR
+observer failures remain separate from app defects. Reuse accepted unchanged
+renderer/lifecycle/model-review evidence.
+[Canonical measured receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/development-and-testing.md#captured-orbital-view-508-development-acceptance)
+preserves scope, actual local build identities and evidence limits.
+
 ## Independent reported vessel directions (#505)
 
 The existing details component renders reported **Heading (bow)** and

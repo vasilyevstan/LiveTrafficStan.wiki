@@ -1,5 +1,25 @@
 # Troubleshooting and Provider Failure Modes
 
+## Captured orbital recovery (development, #508)
+
+The accepted development feature is not yet deployed. Entry needs an already
+accepted modeled position in Auto; Flat/unsafe/polar poses get a reason
+instead of a projection switch or clamped height. Catalog identity alone
+cannot acquire an eye. An ocean subpoint may truthfully show only water,
+not a missing spacecraft photograph.
+
+View-limit input keeps the last valid fixed eye. Return/X are reachable
+while compact; fullscreen owns Escape first. Find does not navigate, whereas
+Center is new ordinary navigation. Offline can retain valid capture/cached
+tiles; clock invalidity, hard expiry or owning-generation loss Returns once
+with explanation. Do not force provider work to extend the capture.
+If native restoration also fails, **could not be restored** ends capture and
+offers Center/reload through the existing map-error surface, not a successful
+Return or authentication failure. No site-data deletion is required.
+[Canonical recovery](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/troubleshooting.md#captured-orbital-view-is-unavailable-or-returns-development-508)
+and [supported experience](Orbital-Tracking#captured-orbital-view-development-508)
+retain the exact limits.
+
 ## Native orbital source and expected scheduled waits
 
 Space-Track GP is primary after the October 17 complete native curated/

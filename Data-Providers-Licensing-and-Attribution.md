@@ -4,6 +4,27 @@ TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
+## Captured orbital illustration (development, #508)
+
+Accepted development-only View from here copies one exactly owner-qualified
+accepted position/snapshot; it adds no GP/SATCAT/catalog/image/mission/terrain
+or optical lookup. Exact reported type, element/retrieval/model time, source
+digest, Space-Track.org /USSPACECOM or legacy CelesTrak credit and applicable
+membership-reference credit remain. OpenFreeMap/OpenMapTiles/OpenStreetMap
+attribution stays visible. No source right or accuracy guarantee is added.
+
+SGP4 geodetic height on the native spherical Earth is approximate, not
+spacecraft attitude, live telemetry, imagery, optical visibility or clearance.
+Starlink remains the existing bounded sample. Captures never enter traffic,
+freshness, trails, metadata/photos or recorded history.
+There is no persistence, share representation or custom analytics event.
+Ordinary incumbent map tiles can still disclose the displayed area; existing
+page analytics retain their documented trust boundary.
+No account, credentials, acquisition cadence, backend publication or licensing
+changes. [Canonical source/privacy contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/data-sources-and-licensing.md#captured-orbital-map-illustrations-development-508)
+and [usage](Orbital-Tracking#captured-orbital-view-development-508)
+are separate from production activation.
+
 ## Explicit outside-view lookup
 
 Aircraft lookup uses ADSB.lol's exact hex, registration or callsign routes,

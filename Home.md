@@ -11,6 +11,15 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Development only, not production (#508):** Auto-projection **View from
+here** captures one accepted orbital eye, height and model time, with
+orientation-only look-around and exact Return. Curated and bounded Starlink
+objects qualify independently; Flat is not changed. This adds no renderer,
+provider, worker, scheduler or saved state, and is not live/optical viewing.
+[Usage and boundaries](Orbital-Tracking#captured-orbital-view-development-508)
+and [measured acceptance](Local-Development-and-Testing#captured-orbital-view-development-508)
+are separate from the running application and release receipts below.
+
 Running source: **`1352c6e586366084b09bcb9cefa2a5cf5f9c8065`**, Worker
 **`c207eeee-e817-4a9f-bbc7-49daaab85504`**. The
 [native orbital primary receipt](Release-Operations#native-orbital-primary-2026-10-17)

@@ -1,5 +1,27 @@
 # Map Navigation, Location, and Themes
 
+## Captured orbital navigation (development, #508)
+
+Accepted development-only View from here starts at one accepted orbital
+eye/time/height in Auto, facing Earth. Drag or map-focused arrows change only
+orientation. Ordinary pan/zoom/North/scale/picking yield; Flat is never changed
+to enable entry. The same map, Home and saved layer preferences remain.
+
+Return, X and canvas Escape restore the complete previous raw pose, not Home
+or a rounded share camera; native fullscreen Escape exits fullscreen first.
+Find opens without moving the eye. Center/C, committed navigation, a new
+location action, HISTORY or unsupported projection/layer change ends capture.
+New navigation wins over old restoration; older geolocation can update Home
+silently but cannot steal the camera. Cancelled ruler/journey/selection does
+not reappear. Share is disabled and no captured state is persisted.
+
+Phones start compact with visible time/height and 44px Return/X; Details
+reuses the existing body. Clock invalidity/hard expiry/source-generation loss
+automatically Returns with a reason, while offline alone can retain valid
+capture. [Full experience](Orbital-Tracking#captured-orbital-view-development-508)
+and [canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/architecture.md#captured-orbital-camera-ownership-development-508)
+are not a production release claim.
+
 ## Local map tools
 
 With the **map canvas focused**, unmodified **F** opens the existing Find task
