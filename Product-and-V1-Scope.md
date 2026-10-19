@@ -11,6 +11,19 @@ The product favors trustworthy fields, explicit provenance, privacy, and a
 small operational surface over speculative enrichment or a broad tracking
 platform.
 
+## Lightweight map detail
+
+The default Light/Dark maps automatically distinguish five more existing
+land-cover classes and show approximate source/level-backed 3D buildings
+at close zoom. Unknown/default heights stay flat. Optional session-only
+RELIEF adds coarse regional hillshade and is off after reload/reset.
+It is not geometric terrain, a survey, bathymetry or navigation guidance.
+One map and the full-canvas 100km traffic eligibility contract remain;
+there is no additional renderer, dependency, provider scheduler or stored
+location. [Usage and source boundaries](Map-Navigation-Location-and-Themes#richer-map-detail-518)
+and [current release evidence](Release-Operations#lightweight-map-detail-518)
+describe what is actually available.
+
 ## V1.6.0 user flow
 
 1. Open at browser-derived Home when native permission and acquisition allow

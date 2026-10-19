@@ -804,8 +804,31 @@ Custom/fallback styles preserve their original paint; the independently
 selected projection still applies. Leaving an atlas
 theme when both themes share its stock URL performs one full same-URL reset
 through the existing loader, so `style.load` rehydrates overlays correctly.
-That atlas treatment adds no source, layer, image, provider, paint cache,
-parallel loader, terrain, projection change or camera action.
+The richer default cartography now adds five land-cover layers and one
+bounded native fill-extrusion building layer on that same existing vector
+source. Approximate source/level-derived height is used only at close zoom;
+unknown/default, hidden, malformed or excessive heights stay flat. It adds
+no vector source, image, provider, paint cache, parallel loader, terrain,
+projection change or camera action.
+
+The independent optional relief attachment adds one native raster-DEM source
+and hillshade layer only after explicit session RELIEF activation. Source
+zoom is capped at 7; shading is visible at 4 to below 14 and below water. There
+is no `setTerrain`, geographic-eye adjustment, new worker, periodic scheduler,
+fetch controller, persisted field or second renderer. The attachment lives
+inside the same map lifecycle, restores current enabled/paint state after
+`style.load`, and refuses custom/fallback styles. Toggles use installed-style
+readiness rather than waiting for all ordinary map tiles to finish.
+
+Source-generation IDs fence obsolete errors. An active optional-source
+failure removes only relief, layer before source; it cannot replace the
+basemap, reconnect providers, interrupt capture or invalidate exact Return.
+An explicit off/on retries; ordinary theme work does not revive failure.
+App visibility/status is session-only and reset turns it off. Existing
+DEPTHS/RELIEF controls share one 44px two-column row, no extra dock task.
+[Canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md)
+and [source terms](Data-Providers-Licensing-and-Attribution#optional-land-relief-518)
+retain ownership, approximation and tile-area disclosure.
 
 The same single MapLibre lifecycle now renders roughly 22-37 CSS px
 maritime-blue vessel symbols with coarse cargo/passenger/tanker/tug line art,

@@ -1,5 +1,29 @@
 # Troubleshooting and Provider Failure Modes
 
+## Map detail and relief (#518)
+
+For 3D buildings, zoom into a city beyond 14.5 and tilt the map; full source
+height appears at 15.5. Heights are approximate source/level-derived values,
+not surveyed models. Missing/default/invalid/hidden parts intentionally stay
+flat; do not infer a missing feed from those omissions.
+
+RELIEF is an explicit Layers action and off again after reload/reset.
+It shades regional land at zoom 4 to below 14, not whole-globe or close-street
+detail. It never raises terrain or changes the orbital eye. DEPTHS remains
+a separate water context with its existing preference and source semantics.
+Custom/fallback styles are unsupported rather than silently rewritten.
+
+An unavailable relief status is local to that optional source: other map,
+aircraft, marine and orbital functions remain independent. Off/on retries;
+ordinary theme/style work does not retry a failed activation. CSP permits
+only the fixed dataset-scoped source. Do not add wildcard AWS, a proxy,
+credentials, site-data clearing or a forced traffic/orbital refresh.
+Open credits may cover Layers on a short phone; close the credits disclosure
+before changing the covered layer. Full source/rights/privacy limits remain
+in [Data Providers](Data-Providers-Licensing-and-Attribution#optional-land-relief-518).
+Old application tabs can use ordinary Settings / REFRESH APP without
+deleting preferences or private history.
+
 ## Captured orbital recovery (#508)
 
 The moving refinement extends the original #510 captured-only release.

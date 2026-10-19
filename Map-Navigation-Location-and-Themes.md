@@ -1,5 +1,28 @@
 # Map Navigation, Location, and Themes
 
+## Richer map detail (#518)
+
+Light/Dark automatically use five additional land-cover classes from the
+existing vectors. Zoom closely into a city and tilt to see approximate
+height/level-backed buildings; missing/ambiguous heights remain ordinary
+flat footprints. Buildings are local context, not extra orbital scenery.
+
+Open **Layers** on phones or **More / Layers** on desktop and enable
+**RELIEF** for coarse regional mountain shading. It is useful from zoom 4
+to below 14, turns off on reload/reset, and shares the existing two-column
+row with DEPTHS; neither adds a permanent dock task. Relief does not move
+the camera, raise physical terrain or change an orbital eye/Return.
+Its tiles disclose the requested area to the public Mapzen/AWS source.
+
+Keep credits available. Expanded credits intentionally prioritize reading;
+close them using their 44px phone summary before changing a covered layer.
+If relief fails, other map/traffic/orbital functions remain usable; switch
+it off/on to retry. Custom/fallback styles do not receive this treatment.
+[Configuration](Configuration#map-detail-and-optional-relief-518),
+[source limitations](Data-Providers-Licensing-and-Attribution#optional-land-relief-518)
+and [release evidence](Release-Operations#lightweight-map-detail-518)
+retain the distinction between approximation, local proof and public delivery.
+
 ## Captured orbital navigation (#508)
 
 View from here starts at one accepted orbital eye in Auto, facing an oblique

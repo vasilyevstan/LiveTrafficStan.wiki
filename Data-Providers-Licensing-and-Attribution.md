@@ -4,6 +4,36 @@ TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
+## Optional land relief (#518)
+
+Five land-cover distinctions and approximate close-zoom building heights
+reuse OpenFreeMap/OpenMapTiles/OpenStreetMap vectors and their attribution.
+Height can derive from reported levels; it is not surveyed building geometry.
+Unknown/default heights and invalid/hidden parts are omitted, not invented.
+
+Explicit **RELIEF** enables the public keyless Mapzen Terrain Tiles
+[Terrarium dataset](https://registry.opendata.aws/terrain-tiles/), using
+`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`.
+Only coarse source zooms through 7 are used for native hillshade at zoom 4
+to below 14. The underlying merge was built in 2016/2017, with mixed source
+age, resolution, interpolation and known issues; no current-survey guarantee.
+It is shading, not physical terrain, bathymetry, clearance or navigation.
+
+Mapzen and the [full contributor/license notices](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+remain linked. The composite is not blanket CC0, public domain or
+Apache-2.0; constituent rights retain their own terms. The
+[source/resolution record](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md)
+and [canonical detailed rights](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#optional-land-relief-mapzen-terrain-tiles)
+are part of the disclosure.
+
+Relief is off on startup/reload and has no persistent preference. Enabling
+it reveals requested tile areas to that service under ordinary browser
+network metadata; there is no provider-retention assurance. No account,
+credential, personal header, extra geolocation, backend proxy or shell-SW
+tile archive is added. CSP allows exactly the dataset-scoped connect path,
+not wildcard AWS. Source errors stay local; existing operational providers,
+their timing and attribution remain independent.
+
 ## Captured orbital illustration (#508)
 
 View from here copies one exactly owner-qualified

@@ -1,5 +1,51 @@
 # Local Development and Testing
 
+## Lightweight map detail (#518)
+
+Required local gates pass 203 suites /2,255 tests, lint/typecheck, all four
+required data checks and matched production-input build. Initial JS is
+584,609 Node-default-gzip bytes against 582,743 (+1,866 /0.3202%, below 1%).
+No dependency, renderer, backend, worker or provider scheduler is added.
+
+The expensive fine-relief candidate was rejected at approximately 5.75MB.
+Coarse source-zoom-7 native Alpine relief observes 731,207 desktop /199,444
+phone completed encoded bytes; captured-view movement/Return observes
+2,852,807 /996,005. Native standalone frame p95 is approximately 17-19ms.
+View/cache conditions vary and partial cancellations are not fully counted;
+these are measured samples, not universal network or physical-phone caps.
+
+Eight actual App/native-map scenes across Light/Dark at 1280x900 and 315x517
+show real vectors/DEM tiles and 119/41 rendered building features. Native
+aircraft selection survives toggles/themes. Two native DEM failure cases
+keep captured view usable and isolate relief; explicit retry/rehydration
+passes and all full raw Return deltas are zero, including eight handlers
+and maximum pitch.
+
+Four corrected UI cases measure 158.5x44 desktop /134x44 phone targets for
+both DEPTHS and RELIEF, one outer scroller, 93px native touch scroll and
+one-line status. Complete visible-overlay union is 20.13% /60.87%, below 65%,
+with a 120x120 hit-tested map region, one canvas and no horizontal overflow.
+Native credited reading and 44px phone close work; expanded credits may cover
+a layer action and should be closed before changing it. Native DEM transport
+works under exact production CSP; startup/reload adds zero DEM requests and
+there are no CSP/unhandled page runtime errors.
+
+Preserve observer failures rather than turning them into product patches.
+Initial desktop credits, first eligible-view controller creation, millisecond
+fixture clocks, canceled interception IDs and owned-navigation context races
+have distinct qualifications. **Reapply device metrics and touch after CDP
+reconnect, then verify actual innerWidth and the mobile workspace class**;
+the disconnected session's old phone setting is not evidence. Count all
+absolute task bodies in overlay unions. Reuse accepted unchanged source/
+Return cases for a UI correction.
+
+Chrome 155 desktop/emulated touch is not physical-phone/GPU acceptance.
+Local fixtures clear only their owned test origin and do not prove a real
+installed-user update; actual predecessor/update and public source evidence
+are recorded separately in [Release Operations](Release-Operations#lightweight-map-detail-518).
+[Canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#lightweight-map-detail-518)
+keeps renderer samples, integrated fixtures and public availability distinct.
+
 ## Moving 3D orbital view (#514)
 
 Final local gates pass 202 files /2,235 tests, lint/typecheck, required data

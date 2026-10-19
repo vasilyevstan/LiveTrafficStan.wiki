@@ -11,6 +11,17 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Richer map detail (released in #520):** Light/Dark automatically distinguish
+more land cover and show approximate height-backed buildings at close zoom.
+Zoom into a city and tilt to see 3D. **Layers / RELIEF** (More on desktop)
+opts into coarse regional mountain shading; it is off on reload, not raised
+terrain or navigation guidance. No new dependency or renderer is added;
+matched initial JavaScript grows 0.3202%.
+[Try it and understand the limits](Map-Navigation-Location-and-Themes#richer-map-detail-518),
+[source/privacy terms](Data-Providers-Licensing-and-Attribution#optional-land-relief-518)
+and [actual public release](Release-Operations#lightweight-map-detail-518)
+are documented together. Old tabs can use Settings / REFRESH APP.
+
 **Moving 3D orbital view (released in #516):** Auto-projection **View from
 here** starts obliquely with a curved horizon and advances at normal modeled
 speed. Drag or arrows look around; **Pause/Play** holds the displayed pose
@@ -25,9 +36,9 @@ Enable ORBITS (Layers on phones), select a modeled object, open Details and
 choose View from here. Old tabs can use Settings / REFRESH APP; do not clear
 preferences or private history.
 
-Running source: **`d5d38b3a4a696f87cc2ef5c4c1c1a1f56d8d8325`**, Worker
-**`9808dd9b-4d78-4a72-aa60-c34ff757f059`**. The
-[moving orbital release receipt](Release-Operations#moving-3d-orbital-view-2026-10-19)
+Running source: **`f1a8722547a95bcb3423519a357cd8209ec7140e`**, Worker
+**`8ae97c38-905a-4d0f-a711-ca7ee17ac954`**. The
+[map-detail release receipt](Release-Operations#lightweight-map-detail-518)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

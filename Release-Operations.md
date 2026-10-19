@@ -1,8 +1,67 @@
 # Release Operations
 
+## Lightweight map detail (#518)
+
+Current application **`f1a8722547a95bcb3423519a357cd8209ec7140e`**, Worker
+**`8ae97c38-905a-4d0f-a711-ca7ee17ac954`**, was published at
+**2026-10-19 21:56:07 UTC** by successful
+[39331137620](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39331137620).
+#519, demonstrated zero-tree ancestry #521 and checked #520 deliver the
+accepted source `72ba249843c36c50a653e21ee2e4fdc073e2471b`, tree
+`1c80d6dc95387253efcf3344d4b32d90039f8fdc`, without changing accepted bytes.
+Feature/original-dev/ancestry Validation 39328886338 /39329301379 /39330295144,
+resulting dev/promotion 39330524754 /39330531039 and exact-main 39330920198
+all pass. The canonical guarded ancestry merge immediately restored/deep-
+verified complete original dev/main rules and repository merge/delete
+settings; strict checks, main protection and persistent dev remained intact.
+
+All production inputs remain: application, OCI private aircraft relay,
+photos/routes, both orbital catalogs, Space-Track primary, marine supplement
+and airport boards. Protected atomic secrets, coordinator/source/physical
+fences and provider floors remain unchanged. The deployment's strict backup
+smoke passes, as does the unchanged strict primary follow-up. These are
+bounded observations, not a continuing-uptime guarantee or a diagnosis of
+historical aircraft #500.
+
+Actual public acceptance at 21:57:56-21:59:53 UTC uses native transport, clock
+and workers, no fixtures, in Light 1280x900 and Dark 315x517. Real Alpine
+hillshade and Tallinn building scenes render 43/29 queried extrusion features,
+five installed land-cover classes, 158.5x44 /134x44 native mouse/emulated-touch
+RELIEF actions, one same canvas and no horizontal overflow. Actual S3 tile
+responses pass under deployed CSP, with no physical terrain, camera change
+from toggling, startup/reload DEM work or unhandled runtime exceptions.
+The original old tab/profile performs trusted ordinary REFRESH APP and
+actually reloads: asset/time origin change, byte-equal saved preferences,
+history database identity and controlled root scope remain.
+
+Initial installation activated without controlling its first page; ordinary
+navigation established the accepted baseline. Native hidden parking was not
+proved, so that exact owned page was explicitly frozen until release, then
+resumed. The first theme-action observer did not await disclosure/focus;
+the accepted update was retained and only pending scene cases completed
+with explicit CDP focus. All failures remain recorded, not treated as app
+patches. This is not physical-phone/GPU/OS-focus/hidden or historical-row
+content proof. Local renderer/integrated fixture evidence remains separate
+in [Testing](Local-Development-and-Testing#lightweight-map-detail-518).
+
+Assets: `index-C39mnWnT.js` /`index-CCuk1d2k.css`, shell
+`4760e2c7d2ed2b443498`. Matched initial JS is 584,609 Node-default-gzip bytes,
++1,866 /0.3202%; no dependency, renderer, backend, worker, provider scheduler
+or persistent field is added. Relief stays session-only and off on reload.
+The expensive fine-relief trial was rejected rather than hidden in startup.
+
+Use [map navigation](Map-Navigation-Location-and-Themes#richer-map-detail-518)
+and [source/privacy/rights](Data-Providers-Licensing-and-Attribution#optional-land-relief-518).
+Canonical README and six directly related guides travel in the checked
+application tree; this Wiki publication does not redeploy the Worker.
+The [#518 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/518)
+holds final public-byte verification/publication identities. Simple rollback
+is the compatible predecessor immediately below, or a checked feature revert;
+no stored-data migration or new rollback drill is required.
+
 ## Moving 3D orbital view, 2026-10-19
 
-Current application **`d5d38b3a4a696f87cc2ef5c4c1c1a1f56d8d8325`**,
+Historical compatible predecessor application **`d5d38b3a4a696f87cc2ef5c4c1c1a1f56d8d8325`**,
 Worker **`9808dd9b-4d78-4a72-aa60-c34ff757f059`**, was published at
 **19:50:49 UTC** by successful
 [39314191422](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39314191422).

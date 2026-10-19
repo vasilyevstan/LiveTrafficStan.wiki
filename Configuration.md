@@ -3,6 +3,29 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Map detail and optional relief (#518)
+
+Default Light/Dark maps distinguish grass, farmland, rock, sand and wetland
+using the existing vectors. Approximate source/level-derived 3D buildings
+grow from zoom 14.5 to full height at 15.5. Tilt the close city map to see
+them; unknown/default heights, hidden outlines, invalid bases and heights
+not strictly above 5m and below 1,000m stay flat. No extra vector feed is added.
+
+**Layers / RELIEF** opts into subdued regional hillshade, paired with DEPTHS
+in the existing row. It is session-only and off after reload or preference
+reset; it adds no saved/share/history field or deployment flag. No answer
+was available to the default-choice question, so off is the conservative
+initial setting, not a claimed explicit user selection.
+
+`BASEMAP_DETAIL_CONFIG` centralizes those zoom/height bounds, the fixed
+public Terrarium template, max source zoom 7, hillshade zoom 4 to below 14,
+and 0.45 shading exaggeration. This is not geometric terrain, current survey,
+water depth or navigation guidance. Custom/fallback styles get no source.
+Failures affect relief only; off/on explicitly retries.
+[Full settings](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#map-detail-and-optional-relief)
+and [source/privacy terms](Data-Providers-Licensing-and-Attribution#optional-land-relief-518)
+explain tile-area disclosure, composite rights and coarse resolution.
+
 ## Captured orbital view (#508)
 
 This released feature has no deployment flag, endpoint override,
