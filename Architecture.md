@@ -804,9 +804,15 @@ Custom/fallback styles preserve their original paint; the independently
 selected projection still applies. Leaving an atlas
 theme when both themes share its stock URL performs one full same-URL reset
 through the existing loader, so `style.load` rehydrates overlays correctly.
-The richer default cartography now adds five land-cover layers and one
-bounded native fill-extrusion building layer on that same existing vector
-source. Approximate source/level-derived height is used only at close zoom;
+The richer default cartography adds five land-cover layers, one land-use
+fill, one named/rank-qualified native POI symbol layer and one bounded
+fill-extrusion building layer on the same existing vector source. #522
+exposes ordinary top-down rail/land-use/urban detail and earlier known Light
+road labels. Native POI collision handling and existing Noto Sans stay below
+place labels. Static station/ferry/civic names never enter traffic,
+selection, counts, discovery, optional lookups or private history; actual
+tile content and native placement determine visible names.
+Approximate source/level-derived height is used only at close zoom;
 unknown/default, hidden, malformed or excessive heights stay flat. It adds
 no vector source, image, provider, paint cache, parallel loader, terrain,
 projection change or camera action.

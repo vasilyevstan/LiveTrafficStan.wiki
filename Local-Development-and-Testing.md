@@ -1,5 +1,43 @@
 # Local Development and Testing
 
+## Ordinary top-down detail (#522)
+
+Required local gates pass 203 suites /2,258 tests, lint/typecheck, the four
+required data checks and the matched production-input build. Main JS is
+585,292 Node-default-gzip bytes versus 584,609: +683 /0.1168%, below 1%.
+CSS, controls, dependencies, source/renderer and saved-data schemas are
+unchanged. Twenty-three cartography tests cover old behavior and the new
+zoom gates, exact native classes/rank/fonts and idempotent themed layers.
+
+Eight native before/after cases at zoom 11.5/13, pitch 0, both themes and
+1280x900/315x517 produce 16 inspected real-scale images. They show rail
+corridors, actual land use, earlier Light street names and Dark urban
+shading without relief or tilt. Frame p95 is approximately 17.8-18.8 ms.
+One existing Noto Sans glyph range adds about 24 kB in two Light cases;
+matched geographic tile URLs do not increase. PBF counts include fonts
+and queried feature names are not exact visible-glyph totals.
+
+The single source correction includes actual ferry terminals. Four actual
+App/production-CSP cases confirm real terminal names, native mouse/touch
+picking/X, desktop selection through native style replacement, one canvas,
+raw camera/four-controller ownership, 120x120 map space and no overflow/
+CSP/unhandled runtime errors. Aircraft are synthetic, marine intentionally
+unavailable, vectors/fonts real. Preserve initial resize/disclosure/pick
+timeouts and the premature Dark phone capture. Wait for actual resized
+geometry, rendered selectable symbols and native themed map paint, not just
+the React theme attribute or an old style's loaded state. Only the remaining
+Dark paint case is reconfirmed; accepted cases and unchanged #518 evidence
+are reused. No product layout/control patch is made for observer assumptions.
+
+Desktop Chrome/emulated touch is not physical-device/GPU evidence.
+Public capture also waits for native label fading/placement to settle;
+source readiness alone is not a settled screenshot. Preserve premature
+captures and confirm only the unfinished visual cases, not the accepted
+update or unchanged source behavior.
+[Canonical detail](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#ordinary-top-down-map-detail-522)
+and [public delivery](Release-Operations#ordinary-top-down-detail-522)
+keep local fixtures, native visual proof and production acceptance separate.
+
 ## Lightweight map detail (#518)
 
 Required local gates pass 203 suites /2,255 tests, lint/typecheck, all four

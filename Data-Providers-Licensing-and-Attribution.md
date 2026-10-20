@@ -4,6 +4,22 @@ TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
+## Ordinary vector city detail (#522)
+
+Real land-use areas, rail corridors, earlier street names and ranked named
+station/ferry/civic context reuse existing OpenFreeMap/OpenMapTiles/
+OpenStreetMap vectors and attribution. These are static map labels, not
+live observations, application search results or independently selectable
+objects. Actual tile content/rank and native collisions limit availability.
+
+No provider, API key, lookup, imagery or persisted location is added.
+Existing hosted fonts may fetch another glyph range: about 24 kB in two
+matched Light cases, with no new geographic tile URLs. Ordinary map
+requests are not zero-network or an offline-coverage guarantee.
+[Measured bounds](Local-Development-and-Testing#ordinary-top-down-detail-522)
+and [canonical rights](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#existing-vector-map-detail)
+retain the source/privacy distinction.
+
 ## Optional land relief (#518)
 
 Five land-cover distinctions and approximate close-zoom building heights

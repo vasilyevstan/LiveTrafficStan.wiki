@@ -11,7 +11,18 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-**Richer map detail (released in #520):** Light/Dark automatically distinguish
+**Visible ordinary map detail (#522):** top-down city/regional maps now show
+real land-use areas, rail corridors, earlier Light street names, retained
+Dark urban shading and ranked named station/ferry/landmark context where
+the existing tiles supply it. No RELIEF switch or tilt is needed. These are
+static map names, not live selectable traffic. The same vectors/renderer
+are reused; initial JS grows just 683 compressed bytes /0.1168%.
+[Usage and bounds](Map-Navigation-Location-and-Themes#ordinary-top-down-detail-522),
+[measured evidence](Local-Development-and-Testing#ordinary-top-down-detail-522)
+and [delivery receipt](Release-Operations#ordinary-top-down-detail-522)
+keep perceptual proof separate from layer installation.
+
+**Initial relief/building release (#520):** Light/Dark automatically distinguish
 more land cover and show approximate height-backed buildings at close zoom.
 Zoom into a city and tilt to see 3D. **Layers / RELIEF** (More on desktop)
 opts into coarse regional mountain shading; it is off on reload, not raised
@@ -36,9 +47,9 @@ Enable ORBITS (Layers on phones), select a modeled object, open Details and
 choose View from here. Old tabs can use Settings / REFRESH APP; do not clear
 preferences or private history.
 
-Running source: **`f1a8722547a95bcb3423519a357cd8209ec7140e`**, Worker
-**`8ae97c38-905a-4d0f-a711-ca7ee17ac954`**. The
-[map-detail release receipt](Release-Operations#lightweight-map-detail-518)
+Running source: **`147fb608c85c2ccd05ba306ab408fca4c4505baf`**, Worker
+**`6c7b12ab-268a-456d-93ef-012e73f1dc0b`**. The
+[ordinary-map release receipt](Release-Operations#ordinary-top-down-detail-522)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

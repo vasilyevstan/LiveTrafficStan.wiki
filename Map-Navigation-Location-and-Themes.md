@@ -1,5 +1,22 @@
 # Map Navigation, Location, and Themes
 
+## Ordinary top-down detail (#522)
+
+The earlier automatic land-cover change was too subtle for an everyday
+richer-map claim. Ordinary city/regional views now expose real land-use
+areas, visible rail corridors, earlier Light street names and retained Dark
+urban shading using existing vectors. Zoom into a city while staying
+top-down: ranked named stations and ferry terminals appear where actual
+tiles supply them. No RELIEF switch, tilt or extra control is required.
+
+Labels use native collisions below existing place/traffic layers. They
+are static geography, not live selectable traffic or a complete landmark
+directory; an allowed class does not guarantee its names at every zoom.
+[Configuration](Configuration#ordinary-top-down-detail-522),
+[source boundaries](Data-Providers-Licensing-and-Attribution#ordinary-vector-city-detail-522)
+and [actual release](Release-Operations#ordinary-top-down-detail-522)
+record availability, measured costs and the compatible rollback.
+
 ## Richer map detail (#518)
 
 Light/Dark automatically use five additional land-cover classes from the

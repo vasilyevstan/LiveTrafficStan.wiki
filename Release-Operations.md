@@ -1,8 +1,67 @@
 # Release Operations
 
+## Ordinary top-down detail (#522)
+
+Current application **`147fb608c85c2ccd05ba306ab408fca4c4505baf`**, Worker
+**`6c7b12ab-268a-456d-93ef-012e73f1dc0b`**, was published at
+**2026-10-20 17:30:45 UTC** by successful
+[39466517625](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39466517625).
+Checked #523, necessary tree-neutral ancestry #524 and promotion #525
+deliver accepted feature `7ec11a6686abd6aff5eedeb1e3aebfba783a1e25`, tree
+`46222330f0d56983cfed2148c49b74f0fb888dd0`. Feature/original-dev Validation
+39464927818 /39465161823, ancestry/resulting-dev 39465600481 /39465881504,
+promotion 39466045061 and exact-main
+[39466233209](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39466233209)
+all pass. A real nine-file ancestry conflict required #524, not another
+source review; the guarded merge immediately restored/deep-verified complete
+dev/main rules and repository settings. Persistent dev remains protected.
+
+All production inputs remain: application, OCI private aircraft relay,
+photos/routes, both orbital catalogs, Space-Track primary, marine supplement
+and airport boards. Exact-current-main serialization, atomic protected
+secrets, source/physical/retry fences and provider floors remain unchanged.
+The deployment's unchanged strict backup smoke and the one unchanged strict
+primary smoke both pass. These are bounded release observations, not ongoing
+uptime or a diagnosis of independent #500.
+
+Actual native public acceptance begins at 17:31:50 UTC without fixtures or
+transport/clock/worker replacement. The genuine predecessor tab performs
+trusted ordinary REFRESH APP, changes asset and document time origin, and
+retains byte-equal saved preferences, history database identity and the
+controlled root scope. Light 1280x900 and Dark 315x517 show real existing
+land-use/transport context on the same single canvas, without relief,
+geometric terrain, overflow or unhandled runtime exceptions. Actual ferry/
+station names are confirmed at zoom 13; this is not public aircraft-picking
+proof. Local fixture picking and full production-CSP observation are separate.
+
+The first Light image caught native label fading. Only settled Light zoom-13
+and Dark phone zoom-11.5 captures are confirmed afterward; the accepted
+update/source cases and original images remain. Dark phone detail in the
+dense central-city zoom-13 crop is incremental, not a dramatic transformation
+of every view. Actual tile content, rank, zoom and collisions still matter.
+Desktop/emulated touch and explicit CDP focus/freeze are not physical-phone/
+GPU, native-hidden, OS-focus or historical-row-content proof.
+
+Assets: `index-C9v1KeKJ.js` /`index-CCuk1d2k.css`. Matched initial JS is
+585,292 Node-default-gzip bytes, +683 /0.1168%. Existing glyph ranges can add
+about 24 kB in two matched Light cases; geographic tile URLs do not increase
+in that comparison. There is no new dependency, renderer, data source,
+controller, camera mechanism or persistence. No RELIEF switch or tilt is
+needed for this ordinary-map refinement.
+
+Use [navigation](Map-Navigation-Location-and-Themes#ordinary-top-down-detail-522),
+[source bounds](Data-Providers-Licensing-and-Attribution#ordinary-vector-city-detail-522)
+and [local evidence](Local-Development-and-Testing#ordinary-top-down-detail-522).
+Six related canonical pages are already in the checked application tree;
+this nine-page Wiki publication does not redeploy the application.
+The [#522 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/522)
+records final publication identities and anonymous byte/link verification.
+The compatible immediate rollback is the historical #518 application/Worker
+below, or a checked revert; no saved-data migration or new drill is required.
+
 ## Lightweight map detail (#518)
 
-Current application **`f1a8722547a95bcb3423519a357cd8209ec7140e`**, Worker
+Historical compatible predecessor application **`f1a8722547a95bcb3423519a357cd8209ec7140e`**, Worker
 **`8ae97c38-905a-4d0f-a711-ca7ee17ac954`**, was published at
 **2026-10-19 21:56:07 UTC** by successful
 [39331137620](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39331137620).

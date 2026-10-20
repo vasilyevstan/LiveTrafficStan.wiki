@@ -1,5 +1,21 @@
 # Troubleshooting and Provider Failure Modes
 
+## Ordinary map detail is not noticeable (#522)
+
+The #518 automatic land-cover additions were genuinely subtle; relief and
+tilted buildings did not prove a richer ordinary map. #522 separately adds
+visible existing-vector city land use, rail corridors, earlier Light street
+names and Dark urban shading. At city zoom, real named station/ferry context
+appears where the tiles provide it, without a new switch or tilted camera.
+
+An old tab can use ordinary Settings / REFRESH APP. Do not clear preferences,
+history or provider caches. Custom/fallback styles intentionally stay
+unchanged. Missing POI names can reflect source zoom/rank/coverage or native
+collisions, not a live-provider outage; an allowed class is not guaranteed
+data. [Usage and bounds](Map-Navigation-Location-and-Themes#ordinary-top-down-detail-522)
+and [actual delivery](Release-Operations#ordinary-top-down-detail-522)
+distinguish the follow-up from the initial optional relief/building proof.
+
 ## Map detail and relief (#518)
 
 For 3D buildings, zoom into a city beyond 14.5 and tilt the map; full source

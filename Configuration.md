@@ -3,6 +3,23 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Ordinary top-down detail (#522)
+
+Exact default Light/Dark styles gain existing-vector industrial/commercial/
+civic/cemetery land use from zoom 9, main railways from 10 and urban shading
+through city zooms. Light major/minor/path street names start at 11/13/14.5;
+Dark retains its existing early labels. Named transport/civic POIs start at
+12 with native rank at most 3 and ordinary collision handling. Actual
+zoom-13 Tallinn examples are stations/ferry terminals, not every hospital.
+
+`BASEMAP_DETAIL_CONFIG` owns the bounds. No preference, control, source,
+lookup, dependency or renderer is added; relief and camera settings are
+unchanged. Existing Noto Sans can fetch an additional glyph range (about
+24 kB in two matched Light cases). Static map names never become live
+objects. [Usage](Map-Navigation-Location-and-Themes#ordinary-top-down-detail-522)
+and [evidence](Local-Development-and-Testing#ordinary-top-down-detail-522)
+explain the source and cost limits.
+
 ## Map detail and optional relief (#518)
 
 Default Light/Dark maps distinguish grass, farmland, rock, sand and wetland

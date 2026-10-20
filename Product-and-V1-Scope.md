@@ -13,6 +13,12 @@ platform.
 
 ## Lightweight map detail
 
+Ordinary top-down views expose existing-vector land-use areas, rail
+corridors, earlier Light street names, retained Dark urban shading and
+ranked named station/ferry/civic context. No relief switch or tilt is needed;
+source availability and native label collisions still limit detail. These
+are static map labels, not live selectable objects or a complete directory.
+
 The default Light/Dark maps automatically distinguish five more existing
 land-cover classes and show approximate source/level-backed 3D buildings
 at close zoom. Unknown/default heights stay flat. Optional session-only
@@ -20,8 +26,8 @@ RELIEF adds coarse regional hillshade and is off after reload/reset.
 It is not geometric terrain, a survey, bathymetry or navigation guidance.
 One map and the full-canvas 100km traffic eligibility contract remain;
 there is no additional renderer, dependency, provider scheduler or stored
-location. [Usage and source boundaries](Map-Navigation-Location-and-Themes#richer-map-detail-518)
-and [current release evidence](Release-Operations#lightweight-map-detail-518)
+location. [Usage and source boundaries](Map-Navigation-Location-and-Themes#ordinary-top-down-detail-522)
+and [current release evidence](Release-Operations#ordinary-top-down-detail-522)
 describe what is actually available.
 
 ## V1.6.0 user flow
