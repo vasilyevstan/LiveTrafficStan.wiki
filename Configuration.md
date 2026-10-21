@@ -329,18 +329,36 @@ explicit Load/Reload can acquire a board. See
 [the #535 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/535).
 
 Satellite search is separate from that airport-board filter. On phones use
-**Find -> Satellites / orbits**; on desktop use **More -> Find -> Satellites,
-airports, ports & lookups**, then that class. The existing collapsed entry is
-now above desktop traffic discovery, whose defaults remain unchanged.
+**Find -> Satellites / orbits**; on desktop use **More -> Find**, then that
+class. Both layouts show one selected class/scope, without a redundant catalog
+disclosure or unrelated aircraft/ship searches. Traffic starts **In view**;
+choose **Outside view** explicitly for remote lookup.
 **Satellite / orbital name, NORAD or COSPAR** accepts a local draft before
 the explicit **Enable ORBITS** action and retains it through loading.
 For example, **25544** identifies ISS within an accepted curated catalog.
 Choosing a class or typing makes no request, layer change or preference save.
 Results still cover only accepted curated records and the bounded512-record
-Starlink sample, not every satellite or a complete constellation. Readiness,
-matching, paging, source/clock expiry and navigation are unchanged; no new
-setting, endpoint or persistent query is added. See
-[the #539 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/539).
+Starlink sample, not every satellite or a complete constellation.
+
+**Go to satellite** revalidates the exact current owner/snapshot and qualified
+modeled point, navigates and opens that object's existing details. Phone
+**Back** restores Find/query/focus; X deselects. This is ordinary modeled-point
+navigation, not the separate **View from here** camera. A disabled action
+explains old/future elements, ORBITS-off, modeling pauses or no safe current
+position. Loaded-off catalogs still offer **Enable ORBITS** without another
+fulfilled-catalog read. One quiet **Times, source & limits** retains required
+source/time, bounded-coverage and not-live/not-optical caveats.
+
+The14-day element limit remains. A new retrieval/publication label does not
+make an old epoch current; newer source elements, not a forced browser Retry,
+are needed for the demonstrated COSMOS2619 /NORAD100460 dependency
+[#545](https://github.com/vasilyevstan/LiveTrafficStan/issues/545).
+Outside-view ships disclose **Identity lookup only** before submit and provide
+no untimed map location. Received metadata has the same limitation. Use
+**In view** to select a currently received ship/aircraft; only qualified
+original-clock aircraft results offer **Go to last report**, not a fake live
+selection. No provider, endpoint, timing, dependency or persistence is added.
+See [the #544 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/544).
 
 The orbital browser route is fixed at `/api/orbits/catalog` and has no
 environment override. Production-only Worker variable

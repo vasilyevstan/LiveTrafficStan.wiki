@@ -71,21 +71,29 @@ does not mean cancelled or nonexistent.
 [Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
 and [evidence](Local-Development-and-Testing#local-search-within-a-loaded-board-535).
 
-**Find satellites (#539):** on phones use **Find -> Satellites / orbits**.
-On desktop use **More -> Find -> Satellites, airports, ports & lookups**,
-then choose **Satellites / orbits**. Enter a name, NORAD or COSPAR identifier;
-try **25544** for ISS. The local draft is available before **Enable ORBITS**
-and stays through explicit loading. Only accepted curated records and the
-bounded Starlink sample are searchable, not all satellites. This is separate
-from the loaded-airport-board filter above.
+**Focused Find and navigation (#544):** use phone **Find** or desktop
+**More -> Find**, then choose **Satellites / orbits**. One selected class/scope
+replaces redundant disclosures and unrelated searches. Enter a name, NORAD or
+COSPAR identifier; try **25544** for ISS. The local draft stays through explicit
+**Enable ORBITS**. A qualified **Go to satellite** moves the map and opens
+matching details; phone **Back** restores Find/query/focus. This is not the
+separate **View from here** camera. Coverage remains accepted curated records
+and the bounded Starlink sample, not every satellite.
+
+Disabled Go explains the actual limitation. COSMOS2619 /NORAD100460 needs
+newer source elements, independently tracked in
+[#545](https://github.com/vasilyevstan/LiveTrafficStan/issues/545); a new
+retrieval label does not bypass the14-day element limit. In-view aircraft/ships
+remain selectable; qualified outside-view aircraft retain **Go to last report**,
+while untimed ship lookup is explicitly **identity-only**, not a locator.
 For an old tab, use Settings / **REFRESH APP** when offered, or an ordinary
 browser reload otherwise; do not clear preferences or private history.
 [Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
-and [scoped evidence/phone qualification](Local-Development-and-Testing#discoverable-satellite-search-539).
+and [measured acceptance](Local-Development-and-Testing#focused-find-and-actionable-satellite-navigation-544).
 
-Running source: **`73b426644cd29f75f5016efc49222026c8cff895`**, Worker
-**`d8983827-3cd5-4283-a887-a1a7fd46ce0d`**. The
-[satellite-search release receipt](Release-Operations#discoverable-satellite-search-539)
+Running source: **`4c470cf717fa4c838071e9b823bb742297aa52f2`**, Worker
+**`1516e9d6-90f3-4df6-9377-f1a8fe4199ac`**. The
+[focused-Find release receipt](Release-Operations#focused-find-and-actionable-navigation-544)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

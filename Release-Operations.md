@@ -1,8 +1,67 @@
 # Release Operations
 
+## Focused Find and actionable navigation (#544)
+
+Running application **`4c470cf717fa4c838071e9b823bb742297aa52f2`**, Worker
+**`1516e9d6-90f3-4df6-9377-f1a8fe4199ac`**, publishes on
+**2026-10-21 at20:42:34 UTC** through successful deployment
+[39672472089](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39672472089).
+Checked feature #546, the sole demonstrated tree-neutral ancestry correction
+#548 and dev-to-main #547 retain accepted source
+`d1652407bcf57d9081f20dc66925350cc2031fd3` and tree
+`b1b22d071e3b82b7495c03cdb3d9960b411bf4f4`. The resulting dev/promotion head is
+`b01b7f9ef4ae360ce570c36135bab68cbb565c1a`. Exact feature/original-dev,
+ancestry/resulting-dev/promotion and main checks39670717284 /39671064946 /
+39671458762 /39671744711 /39671752530 /39672211566 pass.
+The actual release conflict, not a hypothetical ancestry concern, required
+#548; complete original dev/main rules and repository merge/delete settings
+were immediately restored and deep-verified. Unchanged source reviews and
+accepted local cases are not repeated.
+
+All nine production choices, serialized exact-current-main deployment, atomic
+protected secrets and owner/source/physical/retry fences remain. The unchanged
+strict backup-origin smoke passes. No relay operation, forced GP acquisition,
+airport-board Load, Worker protocol, provider, dependency or persistence change.
+Initial JS is587,673 Node-default-gzip bytes, +359 /0.0611%; CSS21,629 is +55.
+Assets are`index-8zXhQkZc.js` /`index-2ClVEzDt.css`.
+
+Find now presents one selected class/scope. Qualified satellite Go revalidates
+the exact owner/current snapshot, navigates first, then opens matching details.
+Phone Back restores the Find task/query/focus. Disabled Go explains absent
+positions or old elements; newer source data for COSMOS is independently #545.
+Current-view traffic, qualified aircraft last reports and explicitly
+identity-only ship metadata retain their different contracts.
+
+Actual native public acceptance at20:51:55-20:51:59 UTC passes Light1280x900
+ISS25544 and Dark315x517 STARLINK-1090 /44968: real camera movement to the
+authoritative committed target, exact-owner details, phone Back/query and close
+focus. The actual COSMOS epoch is551.09hours old; the full22-day/14-day reason
+and disabled44px Go are visibly readable and hit-testable. One canvas/scroller,
+44px controls,16px input, native vectors and no overflow/runtime exceptions pass.
+Only one ordinary cache-only GET per catalog occurs, both200; the remaining
+theme/layout/navigation/query work adds none. No fixture or remote lookup.
+
+The genuine controlled20:17 predecessor tab subsequently disappears from the
+owned browser; preserve that connection failure. Ordinary navigation in the
+same retained profile already receives current application assets, without
+clearing site data. A genuine waiting worker then activates through trusted
+**REFRESH APP**, changes document time origin and preserves byte-equal saved
+preferences/history settings, root scope/controller and history DB name/version.
+The application script changes on reopen, **not within that REFRESH**; no
+uninterrupted-original-tab or historical-row-content claim. Reuse #535's
+unchanged original-tab update evidence. Observer serialization/counter/splice
+failures remain preserved; only pending observations are resumed.
+
+See [the #544 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/544)
+for final public documentation/Wiki verification, distinct from runtime.
+The #539 version below is the immediate compatible rollback; reverting this
+small UI slice needs no user-data migration or additional rollback drill.
+Browser emulation is not physical-device/GPU/OS-keyboard/native-select proof.
+Independent #540 remains unfixed; Wiki publication does not deploy the app.
+
 ## Discoverable satellite search (#539)
 
-Running application **`73b426644cd29f75f5016efc49222026c8cff895`**, Worker
+Historical compatible predecessor **`73b426644cd29f75f5016efc49222026c8cff895`**, Worker
 **`d8983827-3cd5-4283-a887-a1a7fd46ce0d`**, publishes on
 **2026-10-21 at17:21:51 UTC** through successful deployment
 [39642929106](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39642929106).

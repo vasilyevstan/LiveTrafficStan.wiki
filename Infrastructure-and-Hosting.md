@@ -70,15 +70,19 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current application source is `73b426644cd29f75f5016efc49222026c8cff895`,
-Worker `d8983827-3cd5-4283-a887-a1a7fd46ce0d`; see
-[the satellite-search runtime receipt](Release-Operations#discoverable-satellite-search-539).
+Current application source is `4c470cf717fa4c838071e9b823bb742297aa52f2`,
+Worker `1516e9d6-90f3-4df6-9377-f1a8fe4199ac`; see
+[the focused-Find runtime receipt](Release-Operations#focused-find-and-actionable-navigation-544).
 All enabled production inputs, provider boundaries and atomic protected
-secrets remain. The immediate compatible predecessor is loaded-board-search
-application`85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`, Worker
-`e43955f2-54cd-4332-817e-12dd59f16ed8`. Wiki/documentation commits do not
-redeploy the app. Satellite-search access changes no App/CSS/map, Worker
-route, provider protocol, quota, credential, relay version or persistence.
+secrets remain. The immediate compatible predecessor is satellite-search
+application`73b426644cd29f75f5016efc49222026c8cff895`, Worker
+`d8983827-3cd5-4283-a887-a1a7fd46ce0d`. Wiki/documentation commits do not
+redeploy the app. Focused Find changes only the App/UI navigation/presentation
+and related tests/docs, not the map, Worker route, provider protocol, quota,
+credential, relay version or persistence. Public ISS/Starlink Go/details/Back
+and the visible COSMOS old-element reason pass; #545 still needs newer source
+elements, not forced GP work. The deployment's strict backup-origin smoke is
+distinct from later both-origin exact-static/zero-provider identity checks.
 
 For #449, the immutable OCI relay was activated to that release's exact main
 before its Worker. The same egress/authentication and persistent one-in-flight/20s/

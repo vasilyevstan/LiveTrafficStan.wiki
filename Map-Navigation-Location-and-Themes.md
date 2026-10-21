@@ -146,11 +146,11 @@ See [the measured phone contract](Design-and-Accessibility#responsive-behavior).
 
 ## Scoped Find, not a single global search
 
-Choose a class, then its scope before typing/submitting. On desktop,
-**More -> Find** retains its default local traffic search. Its promoted
-**Satellites, airports, ports & lookups** entry starts collapsed before those
-traffic lists. Open it and choose **Satellites / orbits**; on phones, choose
-that class directly in **Find**. Places stays in desktop Settings and uses
+Choose a class, then its scope before typing/submitting. Desktop **More ->
+Find** and phone **Find** use one focused selected class/scope. Choose
+**Satellites / orbits** directly; there is no redundant catalog disclosure or
+unrelated aircraft/ship list beneath its results. Traffic defaults to **In
+view**; remote lookup requires explicit **Outside view**. Places stays in desktop Settings and uses
 the same mounted input/model when shown in phone Find.
 
 | Class | Available scope | Important boundary |
@@ -167,6 +167,22 @@ and keeps the draft during explicit loading. Not loaded, loading and
 unavailable are not zero matches. Typing or choosing a class neither fetches
 a catalog nor enables a layer. There is no arbitrary-satellite directory,
 fuzzy alias lookup or full Starlink-constellation promise.
+
+**Go to satellite** actually moves the map to its qualified current modeled
+point and opens exact-owner existing details. On phones, **Back** restores
+Find/query/focus; **X** deselects. This is not **View from here**, continuous
+follow or optical visibility. Go stays disabled with a reason if elements are
+older than14 days, future-dated, modeling is paused or a safe current point is
+absent. A fresh catalog retrieval is not a fresh element epoch. Loaded catalog
+but ORBITS off still offers explicit **Enable ORBITS**. The demonstrated
+[COSMOS2619 source-data dependency](https://github.com/vasilyevstan/LiveTrafficStan/issues/545)
+does not justify guessing a position or loosening safeguards.
+
+In-view ships/aircraft retain normal selection/details. Outside-view and
+Received ship metadata are **identity-only**, not navigable untimed geometry;
+the limitation appears before remote submission. Qualified aircraft outside-view
+results retain **Go to last report** at the original reported coordinates/time,
+not guaranteed current reception or synthesized live selection.
 
 **Load airports** and **Load ports** share the existing pinned asset/cache
 with Layers and, for airports, weather. No marker switch is changed or saved.

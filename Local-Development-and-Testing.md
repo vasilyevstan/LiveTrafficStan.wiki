@@ -1,5 +1,57 @@
 # Local Development and Testing
 
+## Focused Find and actionable satellite navigation (#544)
+
+All eight mandatory local gates pass204 files /2,301 tests. The focused
+ObjectFind/TrafficControls regressions cover one selected class/scope,
+exact identity/origin forwarding, disabled age/pause reasons and loaded-off
+Enable. App revalidates the authoritative owner/current snapshot at activation,
+commits navigation before selecting and reuses existing phone inspector/Back
+ownership. No map, provider, clock, cadence, storage or dependency changes.
+Matched production-input initial JS grows359 default-gzip bytes /0.0611%;
+CSS grows55. Do not compare Vite's gzip output with a Node-default baseline.
+
+Ten accepted native Chrome156 source-App cases at20:23:57 UTC on October21
+include Light/Dark1280x900,315x517 and390x568 Go/details/Back, cold Enable,
+fulfilled loaded-off reuse, explicit old-element disable and current
+traffic/qualified aircraft last-report/identity-only ship regressions.
+Phone fixture overlay union60.87% /56.89%, useful body160/175px, a hit-tested
+120x120 map region, one canvas/scroller,44px actions,16px inputs and no
+horizontal overflow pass. Actual rendered OpenMapTiles features number32.
+These controlled fixtures are not public-production or physical-device proof;
+the independent wide-view phone issue #540 remains open.
+
+Ordinary coordinate navigation uses padded `fitBounds`: verify the committed
+target or rendered point, not equality with the raw padded map center. Retain
+original observer failures; a resumed network counter missing earlier vector
+responses is not proof that native tiles stopped rendering.
+
+Actual public native acceptance at20:51:55-20:51:59 UTC, without fixtures,
+passes ISS25544 in Light1280x900 and unique-owner STARLINK-1090 /44968 in
+Dark315x517. Both Go actions move the actual map and open exact-owner existing
+details; phone Back restores query and close restores visible result focus.
+The actual COSMOS100460 epoch is551.09hours old: its complete22-day/14-day
+reason and disabled273x44px Go are visible/hit-tested. The unchanged14-day
+rule is not weakened; newer source elements remain independently #545.
+Native transport/clock/workers, vectors, one canvas/scroller,44px controls,
+16px input and no overflow/runtime exceptions pass. Class selects are
+DOM-staged; pointer/text/touch use native input with explicit focus/device
+emulation. No physical-device/GPU/OS-keyboard/native-select-popup claim.
+
+Only two ordinary cache-only public catalog reads occur, one per route,
+both200; theme/layout/Go/Back/query changes add none. Retain the failed gated
+counter assertion: recover the actual same-document native Resource Timing
+entries and observe subsequent requests, rather than repeating Enable/reads.
+The DOM-serialization and compile-splice failures are observer-only and retained.
+The original controlled predecessor tab is lost before acceptance. Same-profile
+ordinary reopen already loads current assets, then a real waiting-worker
+REFRESH changes time origin and retains byte-equal saved preferences/settings,
+root ownership and history DB name/version. This is not an uninterrupted-tab
+asset transition within REFRESH or historical-row-content proof; reuse #535's
+unchanged update evidence. See
+[Release Operations](Release-Operations#focused-find-and-actionable-navigation-544)
+and [the #544 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/544).
+
 ## Discoverable satellite search (#539)
 
 The small existing-interface correction passes all eight mandatory local
