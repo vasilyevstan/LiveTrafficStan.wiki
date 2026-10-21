@@ -70,16 +70,18 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current production source is `b54962f3cce89ea4757e4b47c829b895ebadc863`,
-Worker `0b4841f3-8321-4c7e-9567-72f47dd6bf57`; see
-[the mobile workspace/search runtime receipt](Release-Operations#current-production-mobile-workspace-and-search-449).
+Current application source is `85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`,
+Worker `e43955f2-54cd-4332-817e-12dd59f16ed8`; see
+[the loaded-board-search runtime receipt](Release-Operations#local-search-within-a-loaded-board-535).
 All enabled production inputs, provider boundaries and atomic protected
-secrets remain. The compatible predecessor is orbital recovery application
-`40486a29b5e15ea3be6c0b9fd06180cd68743e2f`, Worker
-`24cfe6e4-7b15-4f04-a051-6bfe585ca6d7`, not later docs-only main.
+secrets remain. The immediate compatible predecessor is orbital-refinement
+application`18c76cf8cb0889e78c5a6352a935c4ad4c7cd5f6`, Worker
+`5e417c69-a8cb-43e4-be9f-594b6b9e8254`, not later documentation-only main
+`92f146e9cfc0132416f1542ef153965bc315ad07`. Local board filtering changes
+no Worker route, provider protocol, quota, credential or relay version.
 
-The existing immutable OCI relay was activated to exact main before the new
-Worker. The same egress/authentication and persistent one-in-flight/20s/
+For #449, the immutable OCI relay was activated to that release's exact main
+before its Worker. The same egress/authentication and persistent one-in-flight/20s/
 Retry-After admission cover both point and exact identifier work; no direct
 fallback, reset, new host, binding or credential. Anonymous ship lookup uses
 the fixed reviewed Open Waters REST path, not the private live token, and

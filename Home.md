@@ -63,9 +63,17 @@ Enable ORBITS (Layers on phones), select a modeled object, open Details and
 choose View from here. Old tabs can use Settings / REFRESH APP; do not clear
 preferences or private history.
 
-Running source: **`18c76cf8cb0889e78c5a6352a935c4ad4c7cd5f6`**, Worker
-**`5e417c69-a8cb-43e4-be9f-594b6b9e8254`**. The
-[orbital-refinement release receipt](Release-Operations#orbital-view-refinements-529)
+**Loaded airport-board search (#535):** open airport Details, explicitly
+**Load board**, then use **Search loaded flights** for a reported flight
+number or an origin/destination airport name/code. It filters only loaded
+rows without another request or quota charge; **No matching loaded flights**
+does not mean cancelled or nonexistent.
+[Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
+and [evidence](Local-Development-and-Testing#local-search-within-a-loaded-board-535).
+
+Running source: **`85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`**, Worker
+**`e43955f2-54cd-4332-817e-12dd59f16ed8`**. The
+[loaded-board-search release receipt](Release-Operations#local-search-within-a-loaded-board-535)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

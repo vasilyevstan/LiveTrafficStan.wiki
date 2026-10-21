@@ -919,6 +919,49 @@ See [Release Operations](Release-Operations) for the four exact Actions and
 Worker versions and the [canonical acceptance record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#on-demand-airport-boards-46)
 for fixture boundaries and observer-only corrections.
 
+## Local search within a loaded board (#535)
+
+The local projection matches reported flight numbers and the other airport's
+name/IATA/ICAO, ignoring case and whitespace. Frozen500-row tests retain
+original references/order/indices; component coverage preserves unavailable,
+successful-empty and filtered-no-match meanings, loaded direction totals,
+codeshares/statuses and direction-aware disclosure keys. Required gates pass
+204 files /2,287 tests; the focused matching/component/controller/provider
+batch passes79 tests. No controller/provider/request or persistence changes.
+
+The final native Chrome156 fixture batch covers Light/Dark1280x900,
+315x517 and390x568, actual typing/Clear/directions, no-match, disclosure
+identity, held Reload/error, airport A-B-A, offline and compact mounting.
+Both new controls are44px high; phone input is16px. The full19.25px first
+flight heading and label remain visible, with one body scroller/canvas and
+120x120 hit-tested map space. Phone overlay unions are61.24% /57.23%.
+All local rows are invented; iteration consumes zero live board quota.
+
+Preserve the original native findings: returning from a search Escape
+handler does not cancel Chrome's search-clear default; owned fullscreen
+prevents that default without stopping propagation. Actual fullscreen query
+retention/Exit and subsequent empty-query inspector dismissal pass, not
+physical OS-reserved Escape. Input-only scroll-margin correction was
+insufficient because Clear still inherited76px; both new controls use scoped
+`2rem 4px` clearance. Measure readable heading content, not row padding.
+Original failures remain distinct from the accepted confirmation.
+
+Matched initial JS is587,291 Node-default-gzip bytes (+644 /0.110%), with no
+new dependency/startup or periodic work. Desktop/emulated-phone evidence is
+not physical-device/GPU or physical return-airport picking proof. See the
+[canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#local-search-within-a-loaded-board-535)
+and [#535 delivery receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/535)
+for actual release/update and bounded public-board acceptance. One existing
+explicit real Load may consume provider quota; filtering must add none.
+
+Public normal-update and loaded-board desktop search are accepted on the
+actual released assets: one200 GET,17 arrivals/15 departures and zero added
+requests for typing/Clear/directions. The phone search case is not claimed
+complete: EETN projects to x317.495 beyond the315px canvas and the existing
+selection rule clears it. Preserve that checker finding, reuse the accepted
+local phone proof, and do not repeat a real Load to rescue the test camera.
+Both-origin static/release checks make no additional live-provider probe.
+
 ## Malformed-coordinate acceptance (#297)
 
 Nineteen new malformed-token cases first reproduced the old named-query

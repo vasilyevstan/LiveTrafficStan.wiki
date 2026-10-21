@@ -1,8 +1,70 @@
 # Release Operations
 
+## Local search within a loaded board (#535)
+
+Running application **`85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`**, Worker
+**`e43955f2-54cd-4332-817e-12dd59f16ed8`**, was published on
+**2026-10-21 at07:38:27 UTC** by successful deployment
+[39563252395](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39563252395).
+Feature #536, necessary tree-neutral #538 and checked promotion #537 retain
+source`db28f128c04d1f68ca18a8c6fba473f09cfde7d4` and the complete accepted
+tree`331bab7c77d38bcfb547635043e08bd36a03ffbb`. Exact feature/original-dev,
+ancestry/resulting-dev, promotion and main Validation39561690944 /
+39561949136 /39562572405 /39562828177 /39562836201 /39563063243 pass.
+The actual conflict is only release-document ancestry. The guarded repair
+preserves accepted bytes and immediately restores/deep-verifies complete
+original dev/main rules and repository merge/delete settings.
+
+All production inputs remain: application, OCI-private aircraft relay,
+photos/routes, curated/Starlink catalogs, Space-Track primary, marine
+supplement and airport boards. Serialized exact-current-main deployment,
+atomic secrets and every source/physical/retry fence remain. The deployment's
+unchanged strict backup-origin smoke passes. There is no App/map/provider/
+controller/Worker/workflow/dependency/dataset or persistence change.
+
+**Search loaded flights** is a local projection of reported flight numbers
+and other-airport names/codes. Loaded totals/order/codeshares/statuses remain;
+filtered zero means **No matching loaded flights**, not cancellation or
+nonexistence. No additional endpoint, startup work, periodic work, request or
+quota is introduced by filtering. Matched initial JS is587,291
+Node-default-gzip bytes (+644 /0.110%), assets`index-DdkZMnr3.js` /
+`index-C1ktVLy5.css`, shell`e28c9701fc42cc0641d5`.
+
+Native public acceptance begins at07:40:51 UTC. The genuine predecessor tab
+uses ordinary REFRESH APP: asset`index-TlqYvlfC.js` becomes
+`index-DdkZMnr3.js`, document time origin changes, and byte-equal preferences,
+controlled root scope and history database identity remain, not historical
+contents. One existing explicit EETN GET returns200 and17 arrivals /
+15 departures. Light1280x900 flight-number matching, no-match, loaded totals,
+Clear/focus, direction retention,44px controls, one canvas, no overflow and
+unchanged query-operation camera pass. Typing/Clear/directions add zero board
+requests. Real numbers are transient; only aggregates and generic no-match
+screenshots are retained.
+
+The public phone search case is **not claimed complete**: at315x517 EETN
+projects to x317.495 outside the315px canvas, consistent with the existing
+viewport-based airport deselection rule. The original checker failure is
+preserved; read-only geometry confirmation adds no board request. The six
+accepted same-build native local Light/Dark desktop/phone cases provide the
+positive phone evidence. No update or real Load is repeated to rescue a
+test assumption. Native transport/clocks/workers remain; emulation is not
+physical-device/GPU, OS-keyboard or physical airport-picking proof.
+
+At07:49:05 UTC both origins anonymously return exact built HTML/SW/manifest/
+JS/CSS bytes and invalid-board400 with the actual application release
+header, using zero additional live-provider probes. This is distinct from
+the deployment's strict backup smoke and is not an extra primary live smoke.
+The [#535 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/535)
+records final public documentation/Wiki identities.
+
+The orbital application/Worker below is the immediate compatible rollback
+via the established checked path. No preference/history migration, relay
+redeployment, forced GP acquisition or new rollback drill. Wiki publication
+does not deploy the app; historical receipts remain historical.
+
 ## Orbital view refinements (#529)
 
-Running application **`18c76cf8cb0889e78c5a6352a935c4ad4c7cd5f6`**, Worker
+Historical compatible predecessor **`18c76cf8cb0889e78c5a6352a935c4ad4c7cd5f6`**, Worker
 **`5e417c69-a8cb-43e4-be9f-594b6b9e8254`**, was published on
 **2026-10-21 at03:25:34 UTC** by successful deployment
 [39538387248](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39538387248).

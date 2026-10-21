@@ -167,6 +167,16 @@ restores the Find query/task and **X** deselects. Layer-off map selections
 still clear normally. Home and provider controllers are not replaced, and
 airport boards/weather keep their separate explicit controls.
 
+To search a board, open an airport's details from its marker or Find, then
+explicitly **Load board**. **Search loaded flights** finds reported flight
+numbers or airport names/codes: origins in Arrivals, destinations in
+Departures. Matching ignores case and whitespace. Clear restores all loaded
+rows and returns input focus; direction totals remain the original loaded
+totals. Typing, Clear and direction switching make no additional requests or
+quota charges. **No matching loaded flights** describes this loaded snapshot,
+not cancellation or a nonexistent flight. The query is local to this airport
+board; the existing source/window/expiry and explicit Reload rules still apply.
+
 Typing local/remote drafts does not make a lookup request. Explicit
 **Outside this view** submission uses a fixed same-origin POST. No automatic
 fallback, typeahead, account, paid source, scraping, persistent query or

@@ -311,6 +311,23 @@ unit/request allowances survive recreation; no airport Cron or KV is added.
 See [Release Operations](Release-Operations) for the compatible disabled
 fallback and complete preserved-input deployment.
 
+**Search loaded flights** filters only the displayed board's reported flight
+numbers and other-airport name/IATA/ICAO, ignoring case and whitespace.
+Arrivals search origins; departures search destinations. The existing
+`AIRPORT_BOARD_CONFIG.maximumFilterLength` is100 characters. Provider order,
+codeshares/statuses and loaded direction totals remain unchanged; **No
+matching loaded flights** is neither cancellation nor nonexistence. Empty
+boards and unavailable coverage keep their original meanings.
+
+The query remains local, never entering a request, URL, preference or
+traffic/history record. It survives direction changes and valid held
+Reload/error, but resets for another airport or no valid displayed board.
+Clear focuses the input; Escape clears a nonempty query without deselecting,
+except that native fullscreen keeps precedence. Filtering uses no additional
+request/quota and never changes cache/retry deadlines. Only the existing
+explicit Load/Reload can acquire a board. See
+[the #535 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/535).
+
 The orbital browser route is fixed at `/api/orbits/catalog` and has no
 environment override. Production-only Worker variable
 `ORBITAL_CATALOG_ENABLED=true` enables the dedicated KV binding, named SQLite
