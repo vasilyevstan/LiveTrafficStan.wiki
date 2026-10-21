@@ -117,6 +117,11 @@ Current local matching/filter/ranking rules remain. Received metadata uses
 the existing bounded source cache; loaded catalogs do not promise current
 global coverage. Remote drafts do not change map filters. No browser endpoint
 override, `VITE_` credential, deployment flag, new binding or service is added.
+Static **Load airports/ports** adds only session demand to the existing hook;
+markers and saved preferences stay unchanged. Loading/error/retry remain
+visible with markers off; loaded assets are reused. **Go to airport/port**
+opens existing static details without a selected-only pin or forced board,
+weather or lookup request. Compact details use the existing Back/task path.
 See [all canonical bounds](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#scoped-object-discovery)
 and [the scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search).
 

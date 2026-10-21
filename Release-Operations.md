@@ -1,8 +1,49 @@
 # Release Operations
 
+## Static Find without markers (#526)
+
+Running application **`849a10b43286b581c70108fb3471d3679795e36f`**, Worker
+**`f99e96e6-7e07-4908-943a-25f914444cd2`**, was published on
+**2026-10-21 at 00:23:43 UTC** through successful deployment/smoke
+[39520911141](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39520911141).
+Feature #527 and direct dev-to-main promotion #528 deliver source
+`de953e91c55d68447fda6d60ea70f7a114b1c457`, dev
+`7fc563b27e6e0b156f6435b1f6374e036b011206`, accepted tree
+`0a6bef7bdcfeccb39fc44a90194bae04cce588ca`. Real merge-tree proof is clean;
+no ancestry or protection change is introduced. Exact feature/dev/promotion
+Validation 39519654103 / 39519865478 / 39520343740 and exact-main
+[39520586168](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39520586168)
+pass. All incumbent production inputs, atomic secrets, serialization and
+provider/physical/retry safeguards remain.
+
+The genuine predecessor tab performs native ordinary REFRESH APP:
+`index-C9v1KeKJ.js` becomes `index-Bfz6FefH.js`, document time origin changes,
+and raw preferences, root SW scope and history database identity remain
+equal. Actual public 315x517 native-touch Find loads both catalogs with
+hidden/unpickable markers, navigates into full airport/port facts, restores
+both drafts with Back, and deselects/focuses correctly with X. Full bodies
+are 180px, one canvas, no horizontal overflow or unhandled runtime error.
+There are no provider/clock/worker fixtures or geolocation. Controlled class
+choice is not OS-popup keyboard acceptance; emulation is not physical-phone
+performance or a historical-row-content proof.
+
+One observer asserted focus before the existing animation-frame handoff.
+Preserve that failure and the completed update/load/navigation evidence;
+only the unfinished port Back/X/focus is confirmed with the frame awaited.
+No product change, extra release or repeated whole acceptance was needed.
+Public release headers identify the exact running source. This six-page
+Wiki publication is documentation-only, not another deployment.
+
+Main JS is 585,635 Node-default-gzip bytes: +343 / 0.0586%; CSS, workers,
+dependencies and persisted schemas are unchanged. The immediate compatible
+rollback is the historical application/Worker below via the existing
+checked rollback path; no new migration or rollback drill is claimed.
+The [#526 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/526)
+records publication identities and final anonymous verification.
+
 ## Ordinary top-down detail (#522)
 
-Current application **`147fb608c85c2ccd05ba306ab408fca4c4505baf`**, Worker
+Historical compatible predecessor **`147fb608c85c2ccd05ba306ab408fca4c4505baf`**, Worker
 **`6c7b12ab-268a-456d-93ef-012e73f1dc0b`**, was published at
 **2026-10-20 17:30:45 UTC** by successful
 [39466517625](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39466517625).

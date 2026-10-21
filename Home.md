@@ -11,6 +11,15 @@ quota/retry fences, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Find static locations with markers off (#526):** explicit Load reuses the
+existing validated airport/port assets without enabling the overlays. Go
+opens existing static details; phone Back restores Find and X deselects.
+There is no selected-only pin, forced board/weather lookup or Home change.
+Initial JS grows only 343 compressed bytes / 0.0586%.
+[Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search),
+[evidence](Local-Development-and-Testing#static-find-without-markers-526)
+and [public delivery](Release-Operations#static-find-without-markers-526).
+
 **Visible ordinary map detail (#522):** top-down city/regional maps now show
 real land-use areas, rail corridors, earlier Light street names, retained
 Dark urban shading and ranked named station/ferry/landmark context where
@@ -47,9 +56,9 @@ Enable ORBITS (Layers on phones), select a modeled object, open Details and
 choose View from here. Old tabs can use Settings / REFRESH APP; do not clear
 preferences or private history.
 
-Running source: **`147fb608c85c2ccd05ba306ab408fca4c4505baf`**, Worker
-**`6c7b12ab-268a-456d-93ef-012e73f1dc0b`**. The
-[ordinary-map release receipt](Release-Operations#ordinary-top-down-detail-522)
+Running source: **`849a10b43286b581c70108fb3471d3679795e36f`**, Worker
+**`f99e96e6-7e07-4908-943a-25f914444cd2`**. The
+[static Find release receipt](Release-Operations#static-find-without-markers-526)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

@@ -93,6 +93,14 @@ observations. Remote discovery uses a separate application-owned DTO and
 explicit cancellable operation, never `TrafficEntity`. Original position,
 metadata, retrieval and publication clocks stay distinct.
 
+Find's explicit static-catalog demand joins the same `useAirports`/`usePorts`
+owner and fulfilled cache, not a parallel loader. Exact-ID navigation then
+opens the existing static inspector with an opaque result focus origin.
+Catalog-owned selection can outlive hidden markers; ordinary map-origin
+off-layer clearing remains. Airport clearing waits for the current committed
+view's settled report before the existing viewport/grace rule. Compact entry
+uses existing suspend/Back ownership without a new presentation framework.
+
 Fixed browser POST `/api/find/aircraft` and `/api/find/ships` validate bounded
 `{by,q}` before qualified fixed upstream GETs. Aircraft identifier and point
 work share the same private relay, one global in-flight/20s/Retry-After

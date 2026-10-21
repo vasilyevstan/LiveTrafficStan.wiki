@@ -142,8 +142,16 @@ input/model when shown in phone Find.
 | Aircraft | Current received in-view objects; explicit outside-view exact hex, registration or callsign lookup | Partial ADSB.lol receiver coverage, not an aircraft-name directory |
 | Ships | In view, already received metadata, or explicit outside-view name/MMSI lookup | Local filters still apply locally; anonymous remote name/MMSI prefix requires at least two characters, up to 50 results; exact MMSI supported |
 | Orbits | Complete accepted loaded curated catalog and 512-record Starlink sample | Explicitly enable/load first; not the whole constellation or a direct CelesTrak search |
-| Airports/ports | Complete loaded validated static catalogs | Explicit load action if unavailable; generalized static locations are not live observations |
+| Airports/ports | Complete loaded validated static catalogs | Explicit Load does not enable markers; Go opens existing static details, not a live observation |
 | Places/coordinates | Local strict decimal coordinates or explicit Photon place submit | Photon is not a ship/aircraft directory; only place text enters its URL |
+
+**Load airports** and **Load ports** share the existing pinned asset/cache
+with Layers and, for airports, weather. No marker switch is changed or saved.
+Choosing a result navigates and opens its existing facts even with every
+catalog marker off; there is no selected-only pin. On phones, **Back**
+restores the Find query/task and **X** deselects. Layer-off map selections
+still clear normally. Home and provider controllers are not replaced, and
+airport boards/weather keep their separate explicit controls.
 
 Typing local/remote drafts does not make a lookup request. Explicit
 **Outside this view** submission uses a fixed same-origin POST. No automatic

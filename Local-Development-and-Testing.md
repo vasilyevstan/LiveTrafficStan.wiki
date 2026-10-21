@@ -1,5 +1,32 @@
 # Local Development and Testing
 
+## Static Find without markers (#526)
+
+Required gates pass 203 suites / 2,264 tests and the unchanged
+production-input build. Main JS is 585,635 Node-default-gzip bytes versus
+585,292: +343 / 0.0586%, below 1%. CSS, workers, dependencies and persisted
+schemas are unchanged. Focused regressions cover independent shared Load,
+off-layer state, exact typed ID/opaque-origin actions and unavailable versus
+successful-empty catalogs.
+
+Actual App/MapLibre in Chrome 156 covers both themes at 1280x900, 315x517
+and 390x568 with real static assets/vector tiles, empty aircraft and
+unavailable marine fixtures. Native Load/text/result/repeated-result,
+airport Back/X and focus preserve hidden/unpickable marker layers and
+byte-equal preferences. Explicit failure/retry and pending-load class
+switches do not create another loader. Full phone bodies are 180px/195.36px,
+with <=61.24% overlay union and a hit-tested 120x120 map region.
+Supplemental settled-target/style/viewport checks preserve the raw camera,
+one canvas and four controllers.
+
+Class-picker change and the out-of-view `jumpTo` are explicit fixture setup,
+not claimed OS-popup keyboard/manual-pan evidence. Emulation is not a
+physical-phone performance claim. Preserve observer failures; await a fresh
+document, actual session metrics/native paint and the current settled view
+request. The real early airport expiry was fixed by request matching, not a
+longer global grace period. See [canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#static-find-without-markers-526)
+and the [delivery receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/526).
+
 ## Ordinary top-down detail (#522)
 
 Required local gates pass 203 suites /2,258 tests, lint/typecheck, the four
