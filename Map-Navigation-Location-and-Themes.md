@@ -147,17 +147,26 @@ See [the measured phone contract](Design-and-Accessibility#responsive-behavior).
 ## Scoped Find, not a single global search
 
 Choose a class, then its scope before typing/submitting. On desktop,
-**More -> Find** retains its default local search; additional scopes/lookup
-start collapsed. Places stays in desktop Settings and uses the same mounted
-input/model when shown in phone Find.
+**More -> Find** retains its default local traffic search. Its promoted
+**Satellites, airports, ports & lookups** entry starts collapsed before those
+traffic lists. Open it and choose **Satellites / orbits**; on phones, choose
+that class directly in **Find**. Places stays in desktop Settings and uses
+the same mounted input/model when shown in phone Find.
 
 | Class | Available scope | Important boundary |
 | --- | --- | --- |
 | Aircraft | Current received in-view objects; explicit outside-view exact hex, registration or callsign lookup | Partial ADSB.lol receiver coverage, not an aircraft-name directory |
 | Ships | In view, already received metadata, or explicit outside-view name/MMSI lookup | Local filters still apply locally; anonymous remote name/MMSI prefix requires at least two characters, up to 50 results; exact MMSI supported |
-| Orbits | Complete accepted loaded curated catalog and 512-record Starlink sample | Explicitly enable/load first; not the whole constellation or a direct CelesTrak search |
+| Satellites / orbits | Complete accepted loaded curated catalog and 512-record Starlink sample | A local draft is available before explicit Enable ORBITS; results require an accepted loaded catalog, not a whole-constellation or direct CelesTrak search |
 | Airports/ports | Complete loaded validated static catalogs | Explicit Load does not enable markers; Go opens existing static details, not a live observation |
 | Places/coordinates | Local strict decimal coordinates or explicit Photon place submit | Photon is not a ship/aircraft directory; only place text enters its URL |
+
+Enter a satellite name, NORAD number or COSPAR identifier; **25544** finds
+ISS when its accepted catalog is available. The local input remains present
+and keeps the draft during explicit loading. Not loaded, loading and
+unavailable are not zero matches. Typing or choosing a class neither fetches
+a catalog nor enables a layer. There is no arbitrary-satellite directory,
+fuzzy alias lookup or full Starlink-constellation promise.
 
 **Load airports** and **Load ports** share the existing pinned asset/cache
 with Layers and, for airports, weather. No marker switch is changed or saved.

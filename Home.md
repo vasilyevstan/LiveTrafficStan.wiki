@@ -71,9 +71,21 @@ does not mean cancelled or nonexistent.
 [Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
 and [evidence](Local-Development-and-Testing#local-search-within-a-loaded-board-535).
 
-Running source: **`85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`**, Worker
-**`e43955f2-54cd-4332-817e-12dd59f16ed8`**. The
-[loaded-board-search release receipt](Release-Operations#local-search-within-a-loaded-board-535)
+**Find satellites (#539):** on phones use **Find -> Satellites / orbits**.
+On desktop use **More -> Find -> Satellites, airports, ports & lookups**,
+then choose **Satellites / orbits**. Enter a name, NORAD or COSPAR identifier;
+try **25544** for ISS. The local draft is available before **Enable ORBITS**
+and stays through explicit loading. Only accepted curated records and the
+bounded Starlink sample are searchable, not all satellites. This is separate
+from the loaded-airport-board filter above.
+For an old tab, use Settings / **REFRESH APP** when offered, or an ordinary
+browser reload otherwise; do not clear preferences or private history.
+[Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
+and [scoped evidence/phone qualification](Local-Development-and-Testing#discoverable-satellite-search-539).
+
+Running source: **`73b426644cd29f75f5016efc49222026c8cff895`**, Worker
+**`d8983827-3cd5-4283-a887-a1a7fd46ce0d`**. The
+[satellite-search release receipt](Release-Operations#discoverable-satellite-search-539)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

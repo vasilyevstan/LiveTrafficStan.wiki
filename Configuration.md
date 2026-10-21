@@ -328,6 +328,20 @@ request/quota and never changes cache/retry deadlines. Only the existing
 explicit Load/Reload can acquire a board. See
 [the #535 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/535).
 
+Satellite search is separate from that airport-board filter. On phones use
+**Find -> Satellites / orbits**; on desktop use **More -> Find -> Satellites,
+airports, ports & lookups**, then that class. The existing collapsed entry is
+now above desktop traffic discovery, whose defaults remain unchanged.
+**Satellite / orbital name, NORAD or COSPAR** accepts a local draft before
+the explicit **Enable ORBITS** action and retains it through loading.
+For example, **25544** identifies ISS within an accepted curated catalog.
+Choosing a class or typing makes no request, layer change or preference save.
+Results still cover only accepted curated records and the bounded512-record
+Starlink sample, not every satellite or a complete constellation. Readiness,
+matching, paging, source/clock expiry and navigation are unchanged; no new
+setting, endpoint or persistent query is added. See
+[the #539 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/539).
+
 The orbital browser route is fixed at `/api/orbits/catalog` and has no
 environment override. Production-only Worker variable
 `ORBITAL_CATALOG_ENABLED=true` enables the dedicated KV binding, named SQLite

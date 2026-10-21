@@ -1,8 +1,67 @@
 # Release Operations
 
+## Discoverable satellite search (#539)
+
+Running application **`73b426644cd29f75f5016efc49222026c8cff895`**, Worker
+**`d8983827-3cd5-4283-a887-a1a7fd46ce0d`**, publishes on
+**2026-10-21 at17:21:51 UTC** through successful deployment
+[39642929106](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39642929106).
+Checked #541, the sole necessary tree-neutral #543 and promotion #542 retain
+source`200973ad338bb0af6f967e733d4447f7435b06ff` and full accepted
+tree`625d0879223609dd7339dfb4b821722deb5be699`. Exact feature/original-dev,
+ancestry/resulting-dev, promotion and main Validation39640444313 /
+39640728371 /39641940052 /39642294316 /39642304647 /39642682583 succeed.
+The actual ancestry conflict is only the new hosting receipt versus its
+absence in released squash history. The canonical guarded merge immediately
+restores/deep-verifies complete original dev/main rules and repository
+merge/delete settings; no source/native review is repeated.
+
+All nine production choices remain: application, OCI-private aircraft relay,
+photos/routes, curated/Starlink catalogs, Space-Track primary, marine
+supplement and airport boards. Serialized exact-current-main deployment,
+atomic secrets and owner/source/physical/retry fences remain. The unchanged
+strict backup-origin smoke passes. No relay/provider operation, forced GP
+acquisition, Worker protocol, dependency, data or persistence change.
+
+Desktop **More -> Find -> Satellites, airports, ports & lookups** is now
+promoted before unchanged traffic discovery and initially closed. Select
+**Satellites / orbits** there or directly in phone Find. A local name/NORAD/
+COSPAR draft is available before explicit Enable and stays through loading.
+Coverage remains accepted curated records and the bounded512-record Starlink
+sample, not all satellites. Initial JS is587,314 default-gzip bytes:
++23 /0.0039%, with unchanged CSS. Assets are`index-DvoAkyOy.js` /
+`index-C1ktVLy5.css`.
+
+Actual native public acceptance at17:28:25-17:28:31 UTC uses native
+transport/clocks/workers, without fixtures. Light1280x900 and Dark315x517
+pass visible labels/query, ISS25544/name/no-match/Clear, retained local
+drafts, keyboard focus,44px actions, one canvas/scroller and no overflow.
+Result identity and its enabled44px **Go to modeled point** are separately
+scrolled into view and hit-tested, not merely found in DOM text. No navigation
+is invoked. Only the two ordinary cache-only browser catalog GETs occur;
+filter/class/theme/layout checks add zero requests and no airport quota.
+The unchanged pre-existing #540 phone-map-space limitation remains explicitly
+unpassed:315px overlay69.38%, no120x120 region. Desktop complete union is
+24.97% with120x120 space. Local six-case/390px evidence is reused.
+
+The genuine retained predecessor was **uncontrolled** on first install.
+Its active worker has no waiting replacement and the unchanged app correctly
+offers no REFRESH APP. Preserve the initial observer deadline failure;
+one ordinary browser reload, without bypassing cache or clearing data,
+changes asset/time origin and controller false -> true while retaining
+byte-equal saved preferences, root scope and history database name/version.
+This is not new waiting-worker/REFRESH APP acceptance; reuse #535's unchanged
+controlled-update evidence. No historical-content, physical-device/GPU,
+OS-keyboard or native-select-popup claim.
+
+The [#539 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/539)
+records public canonical/Wiki verification separately from this runtime.
+The compatible loaded-board-search version below remains the established
+rollback, without migration or a new drill. Wiki does not deploy the app.
+
 ## Local search within a loaded board (#535)
 
-Running application **`85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`**, Worker
+Historical compatible predecessor **`85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`**, Worker
 **`e43955f2-54cd-4332-817e-12dd59f16ed8`**, was published on
 **2026-10-21 at07:38:27 UTC** by successful deployment
 [39563252395](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39563252395).

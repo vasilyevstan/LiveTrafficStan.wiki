@@ -1,5 +1,65 @@
 # Local Development and Testing
 
+## Discoverable satellite search (#539)
+
+The small existing-interface correction passes all eight mandatory local
+gates,204 files /2,290 tests and the matched production-input build. Initial
+JS is587,314 Node-default-gzip bytes, +23 /0.0039%; CSS is byte-unchanged.
+Only ObjectFind/TrafficControls, adjacent tests and four directly related
+documents change. No App, map, provider, controller, endpoint, dependency,
+dataset, preference or persistence change is made.
+
+Native Chrome156/App/MapLibre evidence covers1280x900,315x517 and390x568 in
+Light/Dark: promoted initially closed desktop entry, explicit satellite
+class, readable pre-load query, unchanged input/draft through cold loading,
+ISS/name/NORAD25544, truthful zero/Clear, draft retention across class/theme/
+layout,44px controls,16px inputs, keyboard focus, one scroller/canvas and no
+horizontal overflow. Cold typing makes zero requests; the final loaded
+filter/class/theme/layout batch adds zero API calls. Result text in the DOM
+does not by itself prove a phone row/action is visible: scroll the existing
+body and hit-test before making that claim.
+
+**This is scoped search acceptance, not a full phone map-budget pass.**
+The actual315px predecessor and candidate retain identical44px wide-view
+notice,44px heading and180px body rectangles. Including the notice gives
+69.38% overlay at315x517 and64.64% at390x568; neither leaves120x120 free
+map space. The390px body is195.36px; no separate390px predecessor comparison
+is claimed. [#540](https://github.com/vasilyevstan/LiveTrafficStan/issues/540)
+records the independent pre-existing layout issue, not a new regression
+or a repair folded into #539. Desktop120x120 hit testing passes; its earlier
+ratio omitted the notice and is not complete-union evidence.
+
+Preserve observer-only placeholder/text, fixture negotiation, independent
+Starlink retry and modifier failures. Fixtures must negotiate the actual
+configured media type and retain Vary/HTTP-clock/source headers; default
+legacy JSON is not schema-3 evidence. Use the existing independent retries,
+not a product edit or forced provider acquisition. Reuse completed cases
+and recover only missing observations. Class changes here use controlled
+DOM changes; focus/touch emulation is not physical-device/GPU/OS-keyboard
+or native select-popup proof. Actual public update/search and runtime are
+recorded separately in
+[Release Operations](Release-Operations#discoverable-satellite-search-539)
+and [the #539 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/539).
+
+Actual public Chrome156 at17:28:25-17:28:31 UTC on October21 passes Light
+1280x900 and Dark315x517 with native sources/clocks/workers and no fixtures.
+The real ISS identity and enabled44px Go action are separately scrolled
+and hit-tested. Only two ordinary browser catalog GETs occur; matching,
+Clear, class/theme/layout changes add zero requests. Camera is unchanged
+and no navigation/board Load is invoked. Complete desktop overlay is24.97%
+with120x120 map space; the315px #540 exception remains69.38%/no free region.
+
+The genuine first-install predecessor is uncontrolled: activated worker,
+no waiting/installing worker and no REFRESH APP action. The unchanged
+`useAppShell` requires both a controller and waiting worker for that action.
+The initial observer's contrary deadline assumption is preserved, not fixed
+by changing product code or restaging a controlled predecessor. One ordinary
+browser reload with cache retained changes asset/time origin and controller
+false -> true; byte-equal saved preferences, root scope and history database
+name/version remain, not historical contents. Reuse #535's unchanged
+controlled waiting-worker update acceptance instead of falsely claiming it
+was repeated here. Future checks must record live controller/waiting state.
+
 ## Orbital view refinements (#529)
 
 Accepted local gates pass 203 suites /2,277 tests, lint/typecheck, the four

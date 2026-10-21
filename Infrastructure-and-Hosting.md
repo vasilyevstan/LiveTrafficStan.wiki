@@ -70,15 +70,15 @@ version 2 preserves existing rows while excluding destructive old readers.
 See [Release Operations](Release-Operations) for the actual activation and
 rollback receipts, not just a configuration dry run.
 
-Current application source is `85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`,
-Worker `e43955f2-54cd-4332-817e-12dd59f16ed8`; see
-[the loaded-board-search runtime receipt](Release-Operations#local-search-within-a-loaded-board-535).
+Current application source is `73b426644cd29f75f5016efc49222026c8cff895`,
+Worker `d8983827-3cd5-4283-a887-a1a7fd46ce0d`; see
+[the satellite-search runtime receipt](Release-Operations#discoverable-satellite-search-539).
 All enabled production inputs, provider boundaries and atomic protected
-secrets remain. The immediate compatible predecessor is orbital-refinement
-application`18c76cf8cb0889e78c5a6352a935c4ad4c7cd5f6`, Worker
-`5e417c69-a8cb-43e4-be9f-594b6b9e8254`, not later documentation-only main
-`92f146e9cfc0132416f1542ef153965bc315ad07`. Local board filtering changes
-no Worker route, provider protocol, quota, credential or relay version.
+secrets remain. The immediate compatible predecessor is loaded-board-search
+application`85f1966cfd01a8fca84d6b6e4c8018fab6d98bc8`, Worker
+`e43955f2-54cd-4332-817e-12dd59f16ed8`. Wiki/documentation commits do not
+redeploy the app. Satellite-search access changes no App/CSS/map, Worker
+route, provider protocol, quota, credential, relay version or persistence.
 
 For #449, the immutable OCI relay was activated to that release's exact main
 before its Worker. The same egress/authentication and persistent one-in-flight/20s/
