@@ -2,8 +2,8 @@
 
 ## Captured orbital ownership (#508)
 
-The moving #514 refinement retains #508 ownership;
-[actual production evidence](Release-Operations#moving-3d-orbital-view-2026-10-19)
+The moving #514 and framing/input/context #529 refinements retain #508 ownership;
+[actual production evidence](Release-Operations#orbital-view-refinements-529)
 is separate from this ownership contract.
 `acceptedPositionForCapture` atomically validates/copies the exact owner's
 accepted point and actual snapshot, with immutable capture/navigation
@@ -31,14 +31,30 @@ correction. A small active-only render loop interpolates two validated
 endpoints without extrapolation or per-frame SGP4. Pause reports/freezes
 the actual displayed pose; resume uses the valid current model.
 Native pitch 80 leaves headroom for maximum look 79; every exit restores
-the original maximum. Disposal restores raw camera, exact prior handler states and
+the original maximum. High Earth-framed views use public aspect-aware FOV
+and native atmosphere at the exact eye; low views retain the original FOV.
+Invalid framing rejects rather than accepting native clamping.
+Mouse-only inversion and signed nadir crossing preserve touch/keyboard
+directions; bounded full/yaw/pitch proposals retain only accepted state.
+Moving display limits pause at the last actually painted pose/time.
+Disposal restores original FOV, current theme's base sky, raw camera, exact prior handler states and
 canvas attributes, fences late input/render/timers, and explicitly surfaces
 restoration failure through the existing map-error path.
 
-Normal query/navigation/share state and Home remain separate. Existing
-traffic pauses and effective overlay/optional-work inputs yield without
-remounting providers, resetting deadlines or mutating saved preferences;
-viewer poses cannot drive depth/context acquisition. New navigation wins
+Normal query/navigation/share state and Home remain separate. App atomically
+retains the exact eligible pre-entry TrafficViewport object and full polygon.
+The ordinary query memo and mounted traffic controllers reuse that reference:
+no entry pause/resume, forced aircraft poll, MQTT reconnect or capture query.
+Ordinary visibility/offline/HISTORY, backoff, REST/reconnect and quota gates
+remain. Ineligible entry does not revive a prior area's acquisition.
+
+Low native-ready views reuse the bounded incumbent traffic sampler with
+interpolation/picking/hover/trails/optional work off. High Earth-framed views
+omit glyphs. Previous-local-area status is scoped independently of modeled
+time; sampled drawing cannot manufacture counts, Find members or history.
+In View's unavailable branch follows its hooks, retaining mounted filters/page.
+No peer source/worker extension shipped after native true-height NO-GO.
+Viewer poses cannot drive depth/context acquisition. New navigation wins
 over old Return. No dependency, provider, physical worker, persistence or generic
 multi-object mode framework is added.
 [Canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#captured-orbital-camera-ownership-508)

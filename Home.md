@@ -42,23 +42,30 @@ matched initial JavaScript grows 0.3202%.
 and [actual public release](Release-Operations#lightweight-map-detail-518)
 are documented together. Old tabs can use Settings / REFRESH APP.
 
-**Moving 3D orbital view (released in #516):** Auto-projection **View from
-here** starts obliquely with a curved horizon and advances at normal modeled
-speed. Drag or arrows look around; **Pause/Play** holds the displayed pose
+**Moving 3D orbital view (#514, refined in #529):** Auto-projection **View from
+here** preserves the actual modeled eye. Low views start obliquely with a
+curved horizon; high views center and fit Earth to the available aspect.
+Mouse drag is inverted in this viewer only; touch and arrows keep their
+existing directions. **Pause/Play** holds the displayed pose
 or resumes current valid time, and **Return** restores the original map.
 Reduced motion starts paused. Curated and bounded Starlink objects qualify
 independently; Flat is not changed. This adds no renderer, provider, physical
 worker or saved state, and is not live telemetry, photography or optical viewing.
+Eligible previous-local-area traffic can continue updating at ordinary
+cadence, with read-only ground annotations in low views and scoped reports
+without tiny glyphs in high Earth-framed views. This is not spacecraft-visible
+or global traffic. True-height satellite peers failed the lightweight proof
+and remain omitted; building heights are not exaggerated.
 [Usage and boundaries](Orbital-Tracking#captured-orbital-view-508)
-and [measured acceptance](Local-Development-and-Testing#moving-3d-orbital-view-514)
+and [measured acceptance](Local-Development-and-Testing#orbital-view-refinements-529)
 distinguish local fixtures from actual production evidence.
 Enable ORBITS (Layers on phones), select a modeled object, open Details and
 choose View from here. Old tabs can use Settings / REFRESH APP; do not clear
 preferences or private history.
 
-Running source: **`849a10b43286b581c70108fb3471d3679795e36f`**, Worker
-**`f99e96e6-7e07-4908-943a-25f914444cd2`**. The
-[static Find release receipt](Release-Operations#static-find-without-markers-526)
+Running source: **`18c76cf8cb0889e78c5a6352a935c4ad4c7cd5f6`**, Worker
+**`5e417c69-a8cb-43e4-be9f-594b6b9e8254`**. The
+[orbital-refinement release receipt](Release-Operations#orbital-view-refinements-529)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

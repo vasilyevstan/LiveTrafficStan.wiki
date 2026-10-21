@@ -42,20 +42,34 @@ deleting preferences or private history.
 
 ## Captured orbital recovery (#508)
 
-The moving refinement extends the original #510 captured-only release.
+The moving #514 and framing/input/context #529 refinements extend the
+original #510 captured-only release.
 Old tabs can use Settings / REFRESH APP
 without clearing preferences or private history. Enable ORBITS (Layers on
 phones), select a modeled object and expand Details. Entry needs an already
 accepted modeled position in Auto; Flat/unsafe/polar poses get a reason
 instead of a projection switch or clamped height. Catalog identity alone
 cannot acquire an eye. An ocean subpoint may truthfully show only water,
-not a missing spacecraft photograph. Entry starts obliquely and moves at
-normal modeled speed; it is not live video or an optical view. GEO may
+not a missing spacecraft photograph. Low entry starts obliquely; high entry
+centers/fits Earth to the actual desktop or portrait aspect without lowering
+the eye. Native high-view atmosphere is not imagery, terrain or an optical
+view. Mouse-only inversion does not change touch/arrow/ordinary-map directions.
+The eye moves at normal modeled speed. GEO may
 truthfully be nearly still. Reduced-motion users start paused; explicit
 Play is available. Pause freezes the actual displayed time/height; Play
 uses the current valid model, not replay.
 
-View-limit input keeps the last valid fixed eye. Return/X are reachable
+Buildings can remain visually flat because their real height is subpixel
+from orbit; heights are never exaggerated. True-height satellite peers failed
+the bounded lightweight rendering proof and are absent, not a missing switch.
+Previous local area reports may keep updating at ordinary cadence, but only
+low native-ready views draw the bounded read-only ground annotations.
+High-view missing glyphs are intentional; these reports are not worldwide
+or spacecraft-visible coverage. Ineligible entry has no active traffic area.
+In View is unavailable until Return without losing its filters/page.
+
+View-limit input keeps accepted state. A moving boundary pauses at the last
+actually displayed pose/time with a map-limit reason. Return/X are reachable
 while compact; fullscreen owns Escape first. Find does not navigate, whereas
 Center is new ordinary navigation. Offline can retain valid capture/cached
 tiles; clock invalidity, hard expiry, owning-generation loss or five-second selected-model stall Returns once
@@ -63,6 +77,7 @@ with explanation. Do not force provider work to extend the capture.
 If native restoration also fails, **could not be restored** ends capture and
 offers Center/reload through the existing map-error surface, not a successful
 Return or authentication failure. No site-data deletion is required.
+Return also restores original native FOV/pitch limits and current-theme sky.
 [Canonical recovery](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md#captured-orbital-view-is-unavailable-or-returns-508)
 and [supported experience](Orbital-Tracking#captured-orbital-view-508)
 retain the exact limits.

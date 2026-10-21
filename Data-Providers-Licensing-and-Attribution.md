@@ -72,10 +72,27 @@ not a missing feed. Reduced motion starts paused.
 There is no persistence, share representation or custom analytics event.
 Ordinary incumbent map tiles can still disclose the displayed area; existing
 page analytics retain their documented trust boundary.
+
+The #529 framing refinement uses the same native map/atlas, not imagery or
+spacecraft optics. It adds no source right, physical-height exaggeration
+or peer-satellite rendering. In an already eligible pre-entry local area,
+normal aircraft attempts may continue at 20-second cadence (up to three per
+minute before backoff), alongside the existing Digitraffic MQTT and enabled
+supplemental reception. Existing source attribution, independent failure,
+quota/retry/deadline and privacy rules remain; there is no extra connection,
+forced poll, wider/global request or spacecraft-visible coverage claim.
+
+Low-view symbols are bounded read-only observed ground annotations; even
+aircraft are not true-altitude space objects. High views omit these glyphs.
+Previous-area reports retain their real clocks and ordinary expiry, separate
+from modeled eye time. Ineligible entry cannot revive older coverage.
+Only genuine received observations can follow existing recording consent;
+captured/interpolated model poses never enter traffic/history. In View and
+optional selection/hover lookups stay suppressed without changing saved layers.
 No account, credentials, acquisition cadence, backend publication or licensing
 changes. [Canonical source/privacy contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#captured-orbital-map-illustrations-508),
 [usage](Orbital-Tracking#captured-orbital-view-508) and the separate
-[production receipt](Release-Operations#moving-3d-orbital-view-2026-10-19)
+[production receipt](Release-Operations#orbital-view-refinements-529)
 retain those boundaries.
 
 ## Explicit outside-view lookup

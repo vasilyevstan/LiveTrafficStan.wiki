@@ -1,8 +1,74 @@
 # Release Operations
 
+## Orbital view refinements (#529)
+
+Running application **`18c76cf8cb0889e78c5a6352a935c4ad4c7cd5f6`**, Worker
+**`5e417c69-a8cb-43e4-be9f-594b6b9e8254`**, was published on
+**2026-10-21 at03:25:34 UTC** by successful deployment
+[39538387248](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39538387248).
+Feature #530, required tree-neutral #531 and promotion #532 preserve accepted
+source `0f51eb9453911b843976e2b80a97865d7affbf01` and application tree
+`f7f12bba19f4562a68ddf293719eb9fd9f49dad3`. Exact feature/original-dev,
+ancestry/resulting-dev, promotion and main Validation39537005249 /
+39537458780 /39537726203 /39537907320 /39538010314 /39538234869 pass.
+The sole real release-document ancestry conflict preserves exact accepted
+bytes; complete original dev/main rules and repository settings are
+immediately restored/deep-verified. Both unchanged strict origin smokes pass.
+All incumbent production inputs, atomic secrets, serialization and
+producer/source/physical/retry fences remain.
+
+High Earth framing and native atmosphere preserve the actual eye and current
+aspect; mouse-only inversion crosses nadir without changing touch/arrows or
+ordinary map input. Eligible previous-area traffic can keep ordinary
+reception, with bounded read-only low ground annotations and scoped reports
+without high-view glyphs. This has real network cost, not global or
+spacecraft-visible coverage. True-height peers failed native proof and are
+omitted. Buildings retain source heights, not exaggerated geometry.
+There is no dependency, renderer, physical worker, provider protocol,
+endpoint, dataset, persistence or production-setting change.
+
+Actual native public acceptance at03:26:44-03:32:03 UTC uses BEIDOU 5 /36828
+in Light1280x900 and Dark315x517 plus STARLINK-34695 /64916 on the phone.
+Inverted mouse, unchanged touch/arrows, native aspect/theme, moving modeled
+eye, Pause/Play and exact raw/FOV/pitch/sky/handler Return pass.
+Eye errors remain below0.081m horizontally and1m in height; raw errors are
+zero. One canvas,44px actions,120x120 hit-tested map space and compact phone
+overlay38.82-41.51% remain. The two identifiable traffic-controller refs
+remain unchanged; the accepted local four-controller/cadence proof is reused.
+No fixture, provider override, clock patch or geolocation is used.
+Desktop emulation is not physical-phone/GPU, optical accuracy or exhaustive
+supplemental-provider acceptance.
+
+The genuine predecessor tab uses ordinary trusted REFRESH APP, changes
+index-Bfz6FefH.js to index-TlqYvlfC.js and document time origin, and retains
+byte-equal native preferences, controlled root scope and history database
+identity, not historical contents. The first immediate after-Pause sample
+fails; continuation waits native readiness/two frames and confirms the
+existing held eye, completes its Return and only the remaining Starlink case.
+The original failure and accepted update/input/aspect evidence are preserved,
+without a product change or repeat deployment.
+
+Required local gates pass203 suites /2,277 tests. Initial JS586,647
+Node-default-gzip bytes is +1,355 /0.2315% against the585,292-byte whole-task
+baseline, below1%. CSS, dependencies, provider sources and persisted schemas
+remain unchanged.
+The Find application/Worker below is the compatible predecessor; rollback
+uses the existing checked path with unchanged inputs/atomic-secret safeguards,
+not a migration or new drill. The
+[#529 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/529)
+records later canonical/Wiki publication identities. Documentation does not
+redeploy the accepted application; earlier receipts remain historical.
+
+Canonical public receipts are published through #533/#534 at documentation-only
+main `92f146e9cfc0132416f1542ef153965bc315ad07`, accepted tree
+`93f2be63511fcf1049349d0ed8d5a0510f7533d1`. Exact receipt-head/dev/promotion/main
+Validation39539679314 /39539856865 /39539931626 /39540102551 all pass.
+The nine-page Wiki publication records the same running application above;
+neither documentation publication causes another deployment.
+
 ## Static Find without markers (#526)
 
-Running application **`849a10b43286b581c70108fb3471d3679795e36f`**, Worker
+Historical compatible predecessor **`849a10b43286b581c70108fb3471d3679795e36f`**, Worker
 **`f99e96e6-7e07-4908-943a-25f914444cd2`**, was published on
 **2026-10-21 at 00:23:43 UTC** through successful deployment/smoke
 [39520911141](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39520911141).

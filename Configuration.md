@@ -47,11 +47,17 @@ explain tile-area disclosure, composite rights and coarse resolution.
 
 This released feature has no deployment flag, endpoint override,
 saved preference or share field. `ORBITAL_VIEW_CONFIG` in `appConfig.ts`
-centralizes 72-degree initial look, 79-degree maximum look from nadir,
+centralizes the low view's 72-degree initial surface-target construction,
+79-degree signed look bound,
 80-degree temporary native maximum, 0.2 degrees per CSS pointer pixel,
 6 degrees per arrow key, one-second interpolation delay and five-second
-readiness/selected-output deadlines. The native maximum has numerical
-headroom and is restored exactly on every exit, including newer navigation.
+readiness/selected-output deadlines. Those construction angles are not fixed
+physical off-nadir angles at every height. High Earth framing uses fraction
+0.85 of the limiting canvas dimension, accepted native FOV range 0.1-150
+degrees and high-only atmosphere blend 1. Invalid dimensions/FOV reject,
+never clamp. Mouse uses the negative pointer step; touch/pen stay positive.
+The native maximum has numerical headroom; original FOV, maximum pitch and
+the current theme's base sky restore on every exit, including newer navigation.
 Auto is required; a Flat preference is never changed.
 
 Normal-speed selected modeling reuses the existing 1Hz interval. At most two
@@ -66,9 +72,14 @@ pose checks apply without clamping. Capture reuses the expiry timer at the
 shorter of remaining hard age plus 1ms or existing position interval,
 preserving curated 2h and Starlink 12h revalidation and 24h hard expiry.
 Return resumes only through existing deadline-aware reconciliation.
+An eligible previous-local-area query may keep its ordinary 20-second
+aircraft cadence and existing marine reception. Low native-ready drawing
+reuses the incumbent 12-per-kind/64px sample and observation expiry;
+high Earth-framed drawing is omitted. No provider bounds, feed subscriptions,
+global coverage, new satellite-peer work or physical building heights change.
 See [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#captured-orbital-view-508),
 [usage](Orbital-Tracking#captured-orbital-view-508) and
-[production receipt](Release-Operations#moving-3d-orbital-view-2026-10-19).
+[production receipt](Release-Operations#orbital-view-refinements-529).
 
 ## Local map tool bounds
 

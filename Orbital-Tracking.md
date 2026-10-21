@@ -2,8 +2,9 @@
 
 ## Captured orbital view (#508)
 
-The moving 3D refinement #514 extends the original #508 captured view; see
-the [current production receipt](Release-Operations#moving-3d-orbital-view-2026-10-19).
+The moving 3D refinement #514 and framing/input/context refinement #529
+extend the original #508 captured view; see the
+[current production receipt](Release-Operations#orbital-view-refinements-529).
 Select a curated or bounded-sample Starlink object with an accepted modeled
 position, then choose **View from here** in details. On phones, enable ORBITS
 in Layers and expand Details after selection. Old tabs can use Settings /
@@ -12,11 +13,19 @@ results do not acquire or propagate a new position to enable the action.
 Auto only: Flat and unsafe/polar poses get an explicit reason, never a silent
 projection change, moved eye or lowered height.
 
-Entry captures the exact owner's accepted snapshot and starts at a
-72-degree oblique Earth-facing look with a curved horizon. The eye advances
-at normal modeled speed using only that selected object's accepted positions.
-Mouse drag, one-finger drag or map-focused arrows change orientation only,
-up to 79 degrees from nadir. Unsafe looks retain the previous valid pose.
+Entry captures the exact owner's accepted snapshot. Low views retain the
+72-degree oblique surface-target construction and curved horizon. When the
+Earth fits the original vertical field of view, a high view instead starts
+centered/nadir with native aspect-aware Earth framing and atmosphere.
+This is cartographic framing, not a spacecraft lens or a closer eye.
+The eye advances at normal modeled speed using only that selected object's
+accepted positions. Mouse drag is inverted only in this viewer; one-finger
+touch/pen and map-focused arrows retain their existing directions. Looking
+changes orientation only, with signed construction angles through nadir
+bounded to 79 degrees, not a fixed physical off-nadir angle at every altitude.
+Rejected combined input tries the independent axes within three native
+placements and never advances rejected hidden state. A moving display limit
+pauses at the last actually painted pose/time with a reason.
 This is an approximate spherical Earth map using SGP4 geodetic height, not
 live telemetry, spacecraft attitude, optical visibility, terrain or a camera
 feed. A geostationary object may genuinely move very little.
@@ -38,13 +47,36 @@ Pause/hidden stop unnecessary selected work and active-only animation.
 Interpolation uses at most two accepted endpoints, one-second delay and no
 extrapolation or per-frame SGP4. Existing clock/
 expiry observation remains, with distinct curated 2h/6h/24h and Starlink
-12h/18h/24h revalidation/stale/expiry rules. Traffic controllers compose the
-pause without losing their ordinary queries, cadence, Retry-After or marine
-deadlines. Operational overlays/optional selected work yield without changing
-saved preferences. Ordinary basemap tiles may still load.
+12h/18h/24h revalidation/stale/expiry rules.
 
-Return, X and canvas Escape restore the complete raw previous camera and
-handler states; native fullscreen owns Escape first. Find can open without
+At entry, an already active eligible local traffic query and its exact full
+display polygon are retained. The same mounted aircraft/marine controllers
+can keep receiving reports for **Previous local area**: aircraft attempts
+retain the ordinary 20-second cadence/backoff and existing marine connections
+remain subject to their normal gates. This has sustained network cost,
+not global acquisition or coverage physically visible from the satellite.
+Looking, resizing and changing theme never create another query. Ineligible
+entry stays paused and cannot revive an older area.
+
+Low native-ready views may draw the existing bounded read-only ground sample:
+at most 12 per kind, 64px spacing and ordinary expiry. Aircraft are
+ground-projected annotations, not true-height aircraft. High Earth-framed
+views omit tiny glyphs while scoped provider reports can continue. Picking,
+hover, interpolation, trails and optional selected-object work remain off.
+In View is explicitly unavailable without unmounting its filter/page state;
+Find can open, but discovery stays paused. Real received observations retain
+existing recording consent; viewer/model poses never become observations.
+Ordinary basemap tiles may still load.
+
+Other satellites are omitted: the bounded native true-height proof failed
+high/raised-limb rendering and useful real-scale size. There is no flat-dot
+substitute or extra peer worker/source. Buildings retain real source-derived
+heights; at orbital distances they can be subpixel. No height exaggeration,
+terrain or imagery pipeline is added.
+
+Return, X and canvas Escape restore the complete raw previous camera,
+original native FOV/pitch limit, current theme's base sky and handler states;
+native fullscreen owns Escape first. Find can open without
 moving the eye. New Center/navigation/location/HISTORY/layer/projection intent
 ends capture, with newer navigation winning over old Return. Old location
 callbacks can update Home silently but cannot steal the eye.
@@ -63,7 +95,7 @@ precision/usefulness NO-GO.
 See [canonical complete contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-tracking.md#captured-orbital-views-508),
 [bounds](Configuration#captured-orbital-view-508),
 [ownership](Architecture#captured-orbital-ownership-508)
-and [qualified evidence](Local-Development-and-Testing#moving-3d-orbital-view-514).
+and [qualified evidence](Local-Development-and-Testing#orbital-view-refinements-529).
 
 ## Scope and current production
 

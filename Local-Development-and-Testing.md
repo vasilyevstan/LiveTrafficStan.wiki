@@ -1,5 +1,62 @@
 # Local Development and Testing
 
+## Orbital view refinements (#529)
+
+Accepted local gates pass 203 suites /2,277 tests, lint/typecheck, the four
+required data checks and matched production-input build. Initial JS is
+586,647 Node-default-gzip bytes: cumulative +1,355 /0.2315% against the
+585,292-byte whole-task baseline, below 1%. No dependency, renderer, worker,
+provider protocol, persistence or static-import chunk was added.
+
+Native Chrome 156 proof has 28 completed cases: useful aspect-aware high-Earth
+framing, mouse-only inversion and low read-only ground context qualify;
+true-height peers do not. High/raised-limb peers disappear and a low glyph
+collapses to nine colored pixels, so no peer source/worker or subpoint
+substitute shipped. A 100m building projects to approximately 0.19-0.34 CSS px
+at the 400km prototype; physical heights are not exaggerated.
+
+Actual App fixtures pass high/low curated and Starlink captures, inverted
+mouse crossing nadir, unchanged touch/arrows, current-theme/style/portrait
+handoff, native tile readiness and exact raw/FOV/pitch/sky/handler Return.
+The available high BeiDou fixture is M10 /43246, not the unobserved M21;
+the focused Starlink is STARLINK-31733 /59486. Five captures retain horizontal
+eye error below 0.117m and height below 1m, with zero raw Return error.
+One canvas/four existing controllers remain; same-query aircraft attempts
+are 20,003/20,002ms apart. Compact overlays measure 16.05% desktop /38.82%
+phone, with 44px actions, no overflow and a hit-tested 120x120 map region.
+In View is unavailable during capture and its ordinary controls return.
+Ineligible entry starts neither aircraft nor MQTT acquisition.
+
+These are deterministic-fixture/native-renderer receipts, not production
+supplemental-provider parity, physical-device/GPU or optical accuracy proof.
+Fully settled native layout/tile acknowledgements matter: an early phone
+region read failed before actual resize handoff and was corrected only in
+the observer. Original failures remain archived. Tile encoded-length zero
+is unobserved transfer, not zero network. No new p95 claim is made.
+Unchanged #514 clock/expiry/worker evidence is reused, not repeated for
+branch synchronization. [Actual public delivery](Release-Operations#orbital-view-refinements-529)
+is recorded separately.
+
+Actual public Chrome156 acceptance at03:26:44-03:32:03 UTC on October21 uses
+BEIDOU 5 /36828 and STARLINK-34695 /64916 from the native Space-Track owners,
+with native transport/clock/workers and no fixtures. Inverted mouse/nadir,
+unchanged phone touch/arrows, high Light desktop/Dark315x517 framing,
+Pause/Play and both exact raw Returns pass. Eye error stays below0.081m
+horizontally and1m vertically; original FOV/pitch/handlers/current base sky
+restore. One canvas and two identifiable traffic-controller references
+remain. Unchanged local four-controller/cadence evidence is reused, not
+mistaken for complete public supplemental-provider parity.
+
+Public phone overlays are38.82-41.51%, with44px actions and120x120 map space.
+A genuine old tab updates from index-Bfz6FefH.js to index-TlqYvlfC.js with a
+new time origin and byte-equal preferences/root scope/database identity.
+There is no historical-row-content, physical-device/GPU or optical proof.
+The first immediate after-Pause sample fails before the observer waits for
+the native/React handoff; continuation confirms the existing held pose after
+actual readiness/two frames, then finishes only Return and Starlink.
+The accepted update/look/aspect evidence and original failure remain;
+no product change or repeated whole acceptance occurred.
+
 ## Static Find without markers (#526)
 
 Required gates pass 203 suites / 2,264 tests and the unchanged

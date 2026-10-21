@@ -42,18 +42,32 @@ retain the distinction between approximation, local proof and public delivery.
 
 ## Captured orbital navigation (#508)
 
-View from here starts at one accepted orbital eye in Auto, facing an oblique
-curved-Earth horizon, then advances at normal modeled speed. Drag or
-map-focused arrows change only
-orientation. Ordinary pan/zoom/North/scale/picking yield; Flat is never changed
+View from here starts at one accepted orbital eye in Auto, then advances
+at normal modeled speed. Low views retain the oblique curved-Earth horizon;
+high views center Earth with aspect-aware native framing. Mouse drag is
+inverted only in this viewer; touch/pen and map-focused arrows retain their
+directions and change orientation only, including through nadir.
+Ordinary pan/zoom/North/scale/picking yield; Flat is never changed
 to enable entry. The same map, Home and saved layer preferences remain.
 
 Pause freezes the actual displayed eye/time/height; Play resumes the valid
 current model without replay. Reduced motion starts paused and permits
 explicit Play. No accelerated simulation or invented geostationary movement.
+Unsafe input retains accepted state; a moving display boundary pauses at the
+last displayed pose/time rather than silently re-aiming or moving the eye.
 
-Return, X and canvas Escape restore the complete previous raw pose, not Home
-or a rounded share camera; native fullscreen Escape exits fullscreen first.
+Previous local area means the exact eligible traffic area active before entry,
+not objects physically visible from the spacecraft. Ordinary reception may
+continue. Low views can show a bounded read-only ground sample; high views
+omit tiny glyphs while keeping scoped reports. With no eligible entry area,
+traffic remains paused. In View is unavailable until Return, preserving its
+filters/page; Find opens without acquiring data or moving the camera.
+True-height satellite peers remain omitted after NO-GO. Buildings use their
+actual source heights, which can be subpixel at orbital distances.
+
+Return, X and canvas Escape restore the complete previous raw pose, original
+FOV/native pitch limit and current theme's base sky, not Home or a rounded
+share camera; native fullscreen Escape exits fullscreen first.
 Find opens without moving the eye. Center/C, committed navigation, a new
 location action, HISTORY or unsupported projection/layer change ends capture.
 New navigation wins over old restoration; older geolocation can update Home
@@ -66,7 +80,7 @@ reuses the existing body. Clock invalidity/hard expiry/source-generation loss
 automatically Returns with a reason, while offline alone can retain valid
 capture. [Full experience](Orbital-Tracking#captured-orbital-view-508),
 [canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#captured-orbital-camera-ownership-508)
-and the [production receipt](Release-Operations#moving-3d-orbital-view-2026-10-19)
+and the [production receipt](Release-Operations#orbital-view-refinements-529)
 distinguish the contract from actual release evidence.
 
 ## Local map tools
