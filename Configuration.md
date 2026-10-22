@@ -60,6 +60,16 @@ The native maximum has numerical headroom; original FOV, maximum pitch and
 the current theme's base sky restore on every exit, including newer navigation.
 Auto is required; a Flat preference is never changed.
 
+The #549 forward reference is derived Earth-relative horizontal travel,
+not fixed north or spacecraft attitude. Camera yaw stores the user's offset
+from that moving reference. `minimumTravelSpeedKmPerSecond = 0.00001`
+sets the minimum usable horizontal speed to 0.01m/s. Missing/near-stationary
+direction retains and discloses the last accepted reference, or neutral
+north at entry. Only successful native placement accepts a new reference;
+rejected input cannot change a hidden basis. Initial native-limit fallback
+uses nadir at the same azimuth, not a 180-degree reversal. No new control,
+saved setting, worker tick or propagation is added.
+
 Normal-speed selected modeling reuses the existing 1Hz interval. At most two
 accepted endpoints are interpolated; no extrapolation or accelerated time.
 Pause freezes the actual displayed pose/time, and reduced motion starts
@@ -79,7 +89,7 @@ high Earth-framed drawing is omitted. No provider bounds, feed subscriptions,
 global coverage, new satellite-peer work or physical building heights change.
 See [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#captured-orbital-view-508),
 [usage](Orbital-Tracking#captured-orbital-view-508) and
-[production receipt](Release-Operations#orbital-view-refinements-529).
+[production receipt](Release-Operations#travel-aligned-earth-facing-view-549).
 
 ## Local map tool bounds
 

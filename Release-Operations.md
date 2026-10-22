@@ -1,8 +1,75 @@
 # Release Operations
 
+## Travel-aligned Earth-facing view (#549)
+
+Running application **`461b56ada8279372b35c01b3f787cd8142f5db4b`**, Worker
+**`4c024bdc-caa7-4d1f-b2de-50630e5b89ad`**, publishes on
+**2026-10-22 at20:21:42 UTC** through successful serialized deployment
+[39847946680](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39847946680).
+Feature #550, the sole demonstrated strict-ancestry synchronization #552 and
+checked dev-to-main #551 retain frozen source
+`1db138e32ff8550d586d04d43382629463cbc8a6` and complete tree
+`f85635eae868e318466a5091f00db1717fe64e94`. The resulting dev/promotion head is
+`0bad8d110f0227b9804a3e742ed7a31a078812c0`. Feature/original-dev/promotion,
+ancestry/updated-dev/updated-promotion and exact-main checks39845354063 /
+39845623888 /39846355611 /39846945903 /39847319813 /39847326172 /
+39847583046 all succeed.
+
+The original promotion is MERGEABLE but BEHIND under the required strict
+current-main check; there is no content conflict. #552 preserves the accepted
+tree exactly while retaining released main ancestry. The existing guarded
+merge immediately restores and deep-verifies complete original dev/main rules
+and repository settings. No required CI, strict check, branch/deletion
+protection or persistent dev safeguard is removed. Unchanged implementation,
+reviews and accepted native cases are not repeated.
+
+View from here now uses horizontal modeled Earth-relative travel as forward,
+instead of fixed geographic north, while remaining Earth-facing. Nadir uses
+travel as screen-up. Deliberate manual look offsets remain through motion;
+missing direction is disclosed and holds neutral/last accepted reference.
+Initial native-limit fallback changes pitch to nadir at the same azimuth,
+not yaw by180degrees. This derives the existing SGP4 position/velocity without
+another propagation, provider, endpoint, renderer, dependency or saved state.
+All eight local gates pass204 suites /2,323 tests. Initial JS is587,941
+Node-default-gzip bytes, +268 /0.0456%; CSS remains21,629 bytes.
+Assets are`index-Dp-0UGNh.js` /`index-2ClVEzDt.css`, shell
+`ca9f2c228d10a631ee68`.
+
+All production choices remain: application, OCI-private aircraft relay,
+photos/routes, curated/Starlink catalogs, Space-Track primary, marine supplement
+and airport boards. Exact-current-main serialization, atomic protected secrets
+and owner/source/physical/retry fences remain. The unchanged strict backup-origin
+smoke passes. No relay operation, forced GP acquisition or airport-board Load
+occurs; this is not a continuous whole-app/provider-health claim.
+
+Actual native public acceptance at20:23:14 UTC independently qualifies high
+BEIDOU5 /36828 in Light1280x900 and low STARLINK-5605 /55411 in Dark315x517.
+Projected nadir screen-up and actual eye-to-target azimuth match modeled
+forward; a6-degree manual offset survives2.5seconds of playback and Pause/Play.
+Heading error is below0.001degrees, native eye/height residuals below0.000001m
+and all raw Return errors are zero. Four identifiable controller references
+and the navigation revision remain; one canvas/scroller,44px actions,
+no overflow and120x120 map space pass. Phone overlay is38.82%.
+Only two ordinary cache-only catalog GETs occur, both200; subsequent controls,
+theme/layout and Return add none. Native fetch/WebSocket/clock/Worker remain.
+
+The genuine controlled predecessor stays in the exact original tab through
+trusted ordinary **REFRESH APP**: asset and document time origin change while
+actual saved preferences, root scope/control and history database name/version
+remain byte-equal. No site-data clearing, replacement tab or SW unregister is
+used. This clean profile does not establish historical row contents. Public
+observers and device/focus emulation are not physical-device/GPU/OS-keyboard
+or optical proof; accepted local input/style/resize/lifecycle evidence is reused.
+
+The [#549 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/549)
+records final canonical/Wiki verification separately from runtime. The #544
+application/Worker below is the compatible rollback; no data migration or
+new rollback drill is needed. Wiki publication does not deploy the application.
+Independent #545/#540 and the redesign remain untouched.
+
 ## Focused Find and actionable navigation (#544)
 
-Running application **`4c470cf717fa4c838071e9b823bb742297aa52f2`**, Worker
+Historical compatible predecessor **`4c470cf717fa4c838071e9b823bb742297aa52f2`**, Worker
 **`1516e9d6-90f3-4df6-9377-f1a8fe4199ac`**, publishes on
 **2026-10-21 at20:42:34 UTC** through successful deployment
 [39672472089](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39672472089).

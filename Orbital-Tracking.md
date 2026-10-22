@@ -2,9 +2,9 @@
 
 ## Captured orbital view (#508)
 
-The moving 3D refinement #514 and framing/input/context refinement #529
-extend the original #508 captured view; see the
-[current production receipt](Release-Operations#orbital-view-refinements-529).
+The moving 3D refinement #514, framing/input/context refinement #529 and
+travel alignment #549 extend the original #508 captured view; see the
+[current production receipt](Release-Operations#travel-aligned-earth-facing-view-549).
 Select a curated or bounded-sample Starlink object with an accepted modeled
 position, then choose **View from here** in details. On phones, enable ORBITS
 in Layers and expand Details after selection. Old tabs can use Settings /
@@ -29,6 +29,19 @@ pauses at the last actually painted pose/time with a reason.
 This is an approximate spherical Earth map using SGP4 geodetic height, not
 live telemetry, spacecraft attitude, optical visibility, terrain or a camera
 feed. A geostationary object may genuinely move very little.
+
+**Forward follows modeled travel (#549).** The initial Earth-facing view
+uses the object's horizontal Earth-relative direction of travel, rather
+than fixed geographic north. In a straight-down view, forward is screen-up.
+The reference follows the moving model while retaining your deliberate
+mouse/touch/arrow look offset; it does not cancel your look-around input.
+Pause holds the displayed pose and reference. This is derived modeled travel,
+not spacecraft attitude. If usable direction is unavailable, the view
+discloses it and retains the last accepted reference, or neutral north on
+entry. An unsafe initial oblique pose may use straight-down framing at the
+same azimuth; it never reverses forward by 180 degrees to fit the map.
+Model & source identifies the forward reference. The same existing SGP4
+position/velocity supplies it, without another propagation or data request.
 
 **Pause** freezes the actual displayed eye/time/height, not source-age or
 expiry checks. **Play** resumes from the valid current model without replay
@@ -95,7 +108,7 @@ precision/usefulness NO-GO.
 See [canonical complete contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/orbital-tracking.md#captured-orbital-views-508),
 [bounds](Configuration#captured-orbital-view-508),
 [ownership](Architecture#captured-orbital-ownership-508)
-and [qualified evidence](Local-Development-and-Testing#orbital-view-refinements-529).
+and [qualified evidence](Local-Development-and-Testing#travel-aligned-earth-facing-view-549).
 
 ## Scope and current production
 

@@ -47,6 +47,12 @@ at normal modeled speed. Low views retain the oblique curved-Earth horizon;
 high views center Earth with aspect-aware native framing. Mouse drag is
 inverted only in this viewer; touch/pen and map-focused arrows retain their
 directions and change orientation only, including through nadir.
+The #549 initial Earth-facing view points along horizontal modeled
+Earth-relative travel, not fixed north. Nadir uses travel as screen-up.
+That moving reference retains deliberate manual look offsets; Pause freezes
+the displayed pose/reference. Unavailable direction is disclosed and holds
+neutral/last accepted orientation, not an inferred spacecraft attitude.
+An unsafe initial oblique entry may tilt to nadir without reversing forward.
 Ordinary pan/zoom/North/scale/picking yield; Flat is never changed
 to enable entry. The same map, Home and saved layer preferences remain.
 
@@ -80,7 +86,7 @@ reuses the existing body. Clock invalidity/hard expiry/source-generation loss
 automatically Returns with a reason, while offline alone can retain valid
 capture. [Full experience](Orbital-Tracking#captured-orbital-view-508),
 [canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#captured-orbital-camera-ownership-508)
-and the [production receipt](Release-Operations#orbital-view-refinements-529)
+and the [production receipt](Release-Operations#travel-aligned-earth-facing-view-549)
 distinguish the contract from actual release evidence.
 
 ## Local map tools

@@ -42,9 +42,12 @@ matched initial JavaScript grows 0.3202%.
 and [actual public release](Release-Operations#lightweight-map-detail-518)
 are documented together. Old tabs can use Settings / REFRESH APP.
 
-**Moving 3D orbital view (#514, refined in #529):** Auto-projection **View from
+**Moving 3D orbital view (#514, refined in #529/#549):** Auto-projection **View from
 here** preserves the actual modeled eye. Low views start obliquely with a
 curved horizon; high views center and fit Earth to the available aspect.
+The Earth-facing forward reference now follows horizontal modeled travel
+rather than fixed north, retaining your manual look offset as the object moves.
+Unavailable direction is explicitly disclosed, not inferred as attitude.
 Mouse drag is inverted in this viewer only; touch and arrows keep their
 existing directions. **Pause/Play** holds the displayed pose
 or resumes current valid time, and **Return** restores the original map.
@@ -57,7 +60,7 @@ without tiny glyphs in high Earth-framed views. This is not spacecraft-visible
 or global traffic. True-height satellite peers failed the lightweight proof
 and remain omitted; building heights are not exaggerated.
 [Usage and boundaries](Orbital-Tracking#captured-orbital-view-508)
-and [measured acceptance](Local-Development-and-Testing#orbital-view-refinements-529)
+and [measured acceptance](Local-Development-and-Testing#travel-aligned-earth-facing-view-549)
 distinguish local fixtures from actual production evidence.
 Enable ORBITS (Layers on phones), select a modeled object, open Details and
 choose View from here. Old tabs can use Settings / REFRESH APP; do not clear
@@ -91,9 +94,9 @@ browser reload otherwise; do not clear preferences or private history.
 [Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
 and [measured acceptance](Local-Development-and-Testing#focused-find-and-actionable-satellite-navigation-544).
 
-Running source: **`4c470cf717fa4c838071e9b823bb742297aa52f2`**, Worker
-**`1516e9d6-90f3-4df6-9377-f1a8fe4199ac`**. The
-[focused-Find release receipt](Release-Operations#focused-find-and-actionable-navigation-544)
+Running source: **`461b56ada8279372b35c01b3f787cd8142f5db4b`**, Worker
+**`4c024bdc-caa7-4d1f-b2de-50630e5b89ad`**. The
+[travel-aligned orbital-view release receipt](Release-Operations#travel-aligned-earth-facing-view-549)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

@@ -1,5 +1,74 @@
 # Local Development and Testing
 
+## Travel-aligned Earth-facing view (#549)
+
+All eight mandatory local gates pass204 suites /2,323 tests. Adjacent worker,
+domain, native-camera and captured-details regressions cover Earth rotation,
+cardinal/stationary/radial/wrapped/high-latitude velocity, exactly one SGP4
+call per modeled position, unchanged pinned position/inertial speed, circular
+interpolation, missing/invalid headings, manual offset, accepted-basis fencing
+and same-azimuth initial nadir fallback. Matched production-input initial JS
+is587,941 Node-default-gzip bytes, +268 /0.0456%; CSS remains21,629 bytes.
+Do not compare Vite's gzip estimate with the Node-default baseline.
+
+Eight accepted native Chrome156/MapLibre6.10 cases complete at19:57:10 UTC
+on October22: six actual-App/SGP4 fixture cases in Light/Dark1280x900,
+315x517 and390x568, plus explicitly synthetic wrapped359/1-degree and
+latitude-limit/unknown-direction corners. The real-model fixtures include
+OAO3 /6153, STARLINK-4334 /53665 and high BEIDOU-3 M10 /43246 and
+M15 /43648; do not relabel the actual phone M15 hit as M10.
+
+Prove forward with actual native eye-to-surface-target azimuth, or projected
+forward screen-up at nadir, not `getBearing() === travelBearingDegrees`.
+Native map bearing is at the target rather than the orbital eye. Exact pose
+reads must Pause, await acknowledged readiness and two animation frames,
+then use the currently displayed component position; playing React reporting
+is slower than native interpolation. Maximum logged eye/height errors are
+0.000002915m /0.000000008m and heading error is below0.001 degrees.
+Manual offsets survive modeled movement, Pause/Play, actual style replacement
+and resize. Full raw Return errors are zero, with exact handlers/FOV/max pitch.
+
+The batch retains one canvas/scroller,44px actions, readable two-line default
+intro, no overflow and a hit-tested120x120 map region. Compact phone overlay
+union is at most38.82%. Frame p95 is17.8-18.7ms and the largest interval34.4ms;
+each2.4-second playback sample makes exactly three selected-only position
+requests. Controls add no catalog reads beyond the observed startup baseline.
+Six cases use re-signed bundled element fixtures; two inject synthetic corner
+poses. This is not public-source, physical-phone/GPU or optical-accuracy proof.
+
+Keep the original observer startup-count and overlapping-object-hit failures.
+Use an observed request baseline rather than guessing the startup total.
+Set up a sufficiently isolated native pick without changing product selection;
+retain completed cases and finish only missing evidence. Device emulation
+ends when its CDP socket disconnects, so a later probe's layout is not proof
+of the earlier case's dimensions. Reuse unchanged accepted lifecycle evidence.
+
+Actual public release/update/source evidence is recorded separately in
+[Release Operations](Release-Operations#travel-aligned-earth-facing-view-549)
+and [the #549 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/549).
+The [canonical test contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#travel-aligned-earth-facing-view-549)
+also records accepted local evidence, not a fabricated production result.
+
+Actual native public acceptance completes at20:23:14 UTC on October22,
+without fixtures or transport/clock/worker overrides. High BEIDOU5 /36828
+passes Light1280x900 projected travel-as-screen-up; low STARLINK-5605 /55411
+passes Dark315x517 actual eye-to-target forward azimuth. Both retain a6-degree
+manual offset through2.5seconds of modeled movement and Pause/Play. Actual
+heading error stays below0.001degrees, native eye/height residuals below
+0.000001m, and all raw Return errors are zero. Four identifiable controller
+references and the existing navigation revision remain. One canvas/scroller,
+44px actions, no overflow and120x120 map space pass; phone overlay is38.82%.
+
+The genuine controlled predecessor remains in its original tab from stage
+through trusted **REFRESH APP**. Script changes from`index-8zXhQkZc.js`
+to`index-Dp-0UGNh.js`; document time origin changes and actual saved preferences,
+root scope/control and history DB name/version remain byte-equal. This clean
+profile does not prove historical row contents. Exactly one ordinary200 per
+catalog occurs; controls/theme/layout add none. No forced GP acquisition,
+airport-board Load or repeat deployment is needed. Emulation/read-only
+observers are not physical-device/GPU/OS-keyboard or optical-accuracy proof.
+Reuse the accepted local mouse/touch/style/resize/lifecycle evidence.
+
 ## Focused Find and actionable satellite navigation (#544)
 
 All eight mandatory local gates pass204 files /2,301 tests. The focused

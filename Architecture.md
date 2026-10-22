@@ -2,8 +2,9 @@
 
 ## Captured orbital ownership (#508)
 
-The moving #514 and framing/input/context #529 refinements retain #508 ownership;
-[actual production evidence](Release-Operations#orbital-view-refinements-529)
+The moving #514, framing/input/context #529 and travel-aligned #549 refinements
+retain #508 ownership;
+[actual production evidence](Release-Operations#travel-aligned-earth-facing-view-549)
 is separate from this ownership contract.
 `acceptedPositionForCapture` atomically validates/copies the exact owner's
 accepted point and actual snapshot, with immutable capture/navigation
@@ -23,6 +24,23 @@ Starlink IDs are canonicalized before propagation; nonowners receive null,
 not a whole catalog. Pause/hidden stop unnecessary selected work, while
 authoritative validity continues. Transition/Return destroys the prior
 worker generation and resumes ordinary work through original reconciliation.
+
+`orbitalTravelBearing` derives optional `travelBearingDegrees` from the
+existing SGP4 position/velocity, resolving local east/north after subtracting
+Earth rotation. It does not alter the existing inertial speed or infer
+spacecraft attitude. Ordinary position modeling adds the field; crossing
+and track samples skip the calculation. No extra SGP4 call, physical worker,
+worker channel, source or scheduler is added. The existing hub preserves the field when
+mapping public Starlink IDs.
+
+Circular interpolation uses the shortest heading arc and preserves exact
+endpoints; unknown endpoints never invent direction. Defined invalid headings
+fail validation. The native camera stores manual yaw as an offset from the
+moving travel reference, accepting a new held reference only after successful
+placement. Unknown direction uses neutral/last accepted reference and is
+disclosed. Failed placement cannot leak an unseen reference into later
+unknown-direction output. Initial oblique fallback changes pitch to nadir
+at the same azimuth, not yaw by 180 degrees.
 
 One native map/canvas receives the feature-local public FromTo/spherical
 camera attachment. Entry/style/resize use a bounded two-render handoff and
