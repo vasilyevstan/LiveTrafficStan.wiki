@@ -1,5 +1,39 @@
 # Map Navigation, Location, and Themes
 
+## Share this exact object (#553)
+
+When activated, **Share object** in ordinary aircraft/vessel/orbital details
+creates a public 12-character link valid for 24 hours. It is not Share view,
+historical replay or View from here. Copy reuses the successful link; clipboard
+failure leaves its selectable read-only URL. A canceled/lost response can still
+follow a committed server creation.
+
+The recipient gets exact identity/source and actual observed/model time.
+A positioned snapshot performs one normal fit to its dated point; it does not
+promise the object is still there. Identity-only context leaves the ordinary
+map. For at most 30 seconds, qualified current recipient data in the accepted
+view may open normal exact-object details; names/callsigns alone cannot match.
+The snapshot never becomes a synthetic marker/count/trail/history row.
+
+Recipient layers, filters, projection, saved preferences and Home stay intact.
+ORBITS off does not cause a catalog load, and an absent target does not trigger
+an outside lookup. Existing controls/Find remain available. Manual navigation,
+another selection, HISTORY/capture, layer/filter changes or intent expiry
+cancel the old automatic-selection opportunity; restoring old settings does
+not revive it. Late geolocation may update Home silently; Center still visits
+Home explicitly.
+
+Aircraft/vessels retain the full-canvas 100km eligibility limit. Orbital fit is
+ordinary subpoint/world context, not a spacecraft camera. Useful framing
+accounts for controls; a genuinely unavailable fit area gets a reason, not
+a false success. Expired/unavailable, daily-cap, network and storage failures
+have distinct ordinary-map fallbacks. No offline link cache or continuous
+following is promised.
+[Configuration](Configuration#exact-object-sharing-553),
+[privacy](Data-Providers-Licensing-and-Attribution#public-object-links-553)
+and [actual delivery status](Release-Operations#exact-object-sharing-553)
+separate the accepted contract from activation.
+
 ## Ordinary top-down detail (#522)
 
 The earlier automatic land-cover change was too subtle for an everyday

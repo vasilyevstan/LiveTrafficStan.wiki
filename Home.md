@@ -7,9 +7,27 @@ and static context; private local playback; and an installable application
 shell. It combines best-effort provider observations and licensed context
 with one persistent MapLibre map, without user accounts or
 persistent location tracking. Shared backend state contains operational
-quota/retry fences, not a vessel-history archive.
+quota/retry fences and, when object sharing is enabled, bounded public link
+records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
+
+**Exact-object links (#553): not live.** Checked source is delivered to main
+`479a03b96a3a5a1847c40d781f0325edc60356c8`, but the protected Cloudflare
+subscription read returned HTTP 403 before resource writes; [#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558)
+blocks Free-account/D1 qualification and activation. The running app below is
+unchanged. The accepted implementation creates a 12-character public aircraft,
+vessel or satellite link valid for 24 hours, distinct from Share view. It opens identity and dated,
+rounded context; current recipient data may establish normal exact details.
+No automatic outside lookup, ORBITS loading, following or preference/Home
+override. Counters stay private in the existing Cloudflare D1 console, not
+native Web Analytics or public Actions summaries.
+[Usage](Map-Navigation-Location-and-Themes#share-this-exact-object-553),
+[privacy](Data-Providers-Licensing-and-Attribution#public-object-links-553),
+[acceptance](Local-Development-and-Testing#exact-object-sharing-553)
+and [actual delivery status](Release-Operations#exact-object-sharing-553)
+keep accepted code separate from activation. Independent short-phone expanded
+orbital-inspector geometry is #554, related to #540, not fixed by this slice.
 
 **Find static locations with markers off (#526):** explicit Load reuses the
 existing validated airport/port assets without enabling the overlays. Go

@@ -3,6 +3,36 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Exact object sharing (#553)
+
+Source defaults are off. Repository variables `OBJECT_SHARING_ENABLED` and
+`OBJECT_SHARES_DATABASE_ID` wire the matching enabled browser/Worker build and
+qualified reserved D1 binding through the existing exact-main deployment.
+Local `VITE_OBJECT_SHARING_ENABLED` exposes the sender action; it is not an
+endpoint override. Keep the D1 UUID when disabling so cleanup can continue.
+
+`OBJECT_SHARE_CONFIG`, reused by `APP_CONFIG.objectSharing`, centralizes:
+
+| Contract | Initial bound |
+| --- | --- |
+| Public token / lifetime | 12 base64url characters, 72 random bits / 24 hours from server creation |
+| Global UTC-day caps | 100 creations /1,000 valid resolutions |
+| Record / response / label | 1,024 /2,048 UTF-8 bytes /80 JS string units |
+| Coordinates | Three decimals; actual observed/model time, not invented current position |
+| Request / creation cooldown | 5s /5s; cached Copy reuses its link |
+| One-shot exact matching | At most 30s and never after link expiry |
+| Framing radius | Aircraft 12km, vessels 3km, orbital subpoint context 1,500km |
+| Aggregate retention / deletion | 30 UTC days / 200 expired links and 200 old aggregate rows per scheduled event |
+
+Rolling TTL across midnight permits about 200 active links, not a hard 100-record
+limit. Caps are not an abuse/request ceiling or a promise of unlimited free map
+users. Private fixed daily/top-10 queries use the existing D1 account console;
+created links are not sent messages and resolutions are not people.
+[Canonical bounds](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#share-this-exact-object),
+[setup/private queries](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#exact-object-sharing-operations)
+and [actual activation status](Release-Operations#exact-object-sharing-553)
+retain the release gate and rollback distinction.
+
 ## Ordinary top-down detail (#522)
 
 Exact default Light/Dark styles gain existing-vector industrial/commercial/

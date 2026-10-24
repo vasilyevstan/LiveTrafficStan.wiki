@@ -1,5 +1,36 @@
 # Architecture
 
+## Exact-object link ownership (#553)
+
+A versioned public context is separate from live entities, orbital output and
+history. Identity/corroboration/snapshot-keyed sender ownership fences aborted
+A-to-B-to-A results. One explicit request creates a link; subsequent Copy reuses
+it until monotonic expiry. Clipboard fallback exposes a selectable URL.
+
+The root token handoff does no D1 read/counter. `main.tsx` detects/strips an
+object fragment once before StrictMode/analytics, reserving startup camera
+ownership. A receipt makes at most one normal navigation; stable ref-backed
+framing reuses unobstructed-space padding without rebuilding the map, shrinking
+the full-canvas query or changing ordinary Home/Share view fits.
+
+Dated context and finite exact-selection intent are distinct. Only qualified
+current recipient-owned data can establish normal selection. Synchronous
+layer/filter changes, manual intent, another selection, HISTORY/capture and
+expiry cancel pending work, including off/on in one React batch. No synthetic
+marker/count/trail/history, outside lookup, implicit ORBITS load or repeating
+camera/selection loop is added. Home may still update silently.
+
+One D1 store in the existing Worker owns minimal links, atomic UTC-day
+admission and 30-day kind/identifier counters. Shared production SQL and
+transactional batches couple cap/counter/record changes. Server expiry controls
+validity independently of bounded deletion. Existing scheduled maintenance
+cleans sharing independently of orbital acquisition, including disabled sharing
+with a retained binding. Private console queries need no public admin endpoint,
+reporting secret, new dependency, provider, renderer or browser scheduler.
+[Canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#exact-object-link-ownership-and-storage)
+and [activation/rollback](Release-Operations#exact-object-sharing-553)
+record the full boundaries.
+
 ## Captured orbital ownership (#508)
 
 The moving #514, framing/input/context #529 and travel-aligned #549 refinements

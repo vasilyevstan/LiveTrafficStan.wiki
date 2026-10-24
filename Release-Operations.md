@@ -1,5 +1,71 @@
 # Release Operations
 
+## Exact object sharing (#553)
+
+**Checked source delivered; production activation blocked, not live.**
+[#555](https://github.com/vasilyevstan/LiveTrafficStan/pull/555) and checked
+[#556](https://github.com/vasilyevstan/LiveTrafficStan/pull/556) deliver main
+`479a03b96a3a5a1847c40d781f0325edc60356c8` at 2026-10-24 01:18:40 UTC,
+retaining frozen feature `e063ea5ef3c357ced8d937724f242b4218ed7da3` and complete
+tree `329efb8ebc5310cb0456f3b66ea93928dba14c4f`. Feature/dev/promotion/main
+Validation 40048643017 / 40048796850 / 40049116865 / 40049203607 all pass.
+There is no application deployment; running 461b56a / Worker 4c024bdc below
+remains unchanged.
+
+Actual protected [setup 40049462583](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40049462583)
+passes exact-current-main/CI checks, then its first account subscription GET
+returns **HTTP 403 at 01:22:13.947 UTC**. Billing Read is required, but the exact
+Cloudflare denial cause is not established. No pending GitHub approval gate
+exists. The operation stops before analytics, D1 discovery/create/SQL or any
+resource write; no plan, permissions, credentials, variables, DNS or application
+change. Actual Free reserve, remaining permissions and real metering are still
+unverified. [#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558)
+holds the focused access blocker; parent #553 remains open. Resolve access
+through an authorized account-owned path, then rerun the same fixed operation
+once against checked current main. Do not broaden/extract credentials or bypass
+the capacity gate. Only qualified setup permits an enabled deployment and
+separate public links/ordinary-update acceptance.
+
+A pending-CI BEHIND status prompted tree-neutral
+[#557](https://github.com/vasilyevstan/LiveTrafficStan/pull/557), but #556
+actually auto-merged its original fb9d528 head before #557 merged at 01:20:31.
+It was not unblocked by #557. Exact ancestry 40049229719 and resulting-dev
+40049344895 pass, and original dev/main rules/settings are immediately restored
+and deep-verified. **Wait for required checks and re-inspect actual blocking
+status before creating ancestry repair**; transient BEHIND alone is insufficient.
+
+One bounded D1 database and strict fixed APIs add 24-hour public identity links,
+not a tracking/archive/backend platform. Default-off repository variables
+`OBJECT_SHARING_ENABLED` and `OBJECT_SHARES_DATABASE_ID` avoid another
+dispatch input. After checked current-main promotion, fixed protected
+`object-sharing-setup` must verify the actual Free subscription, seven complete
+UTC usage days plus partial today, shared-account reserve, database slot/access
+and actual capped SQL metering before enabling. Synthetic qualification must
+stay below 100,000 reads, 10,000 writes and 10MiB. Local tests are not that evidence.
+
+Use the existing serialized exact-current-main deployment, preserving private
+aircraft, photos/routes, curated/Starlink, native Space-Track, marine supplement,
+airport boards, atomic protected secrets and all physical/source/retry fences.
+There is no separate disabled application deployment solely to run new checked
+operations code. Real access/capacity failures are technical blockers, not a
+request for personal approval or permission to broaden/extract credentials.
+
+Public GitHub job summaries are not private despite protected dispatch.
+The proposed sharing report was removed before publication; existing account
+console fixed daily/top-10 queries keep 30-day aggregates private. Setup emits
+only reserve-check results/synthetic measurements, not account usage or sharing
+statistics. Native Web Analytics has no custom share events.
+
+Disable sharing through the same checked deployment while retaining the D1 UUID
+for independent bounded cleanup. Removing the binding or reverting to a
+pre-feature Worker also stops cleanup; do not promise erasure or reset/restore
+the database/counters. Expiry does not depend on deletion. No user-state
+migration, source reset or new rollback framework is needed.
+[Canonical setup/private queries/rollback](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#exact-object-sharing-operations),
+[local evidence](Local-Development-and-Testing#exact-object-sharing-553)
+and [actual activation/publication receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/553)
+remain separate. Independent #554/#540, #545 and the redesign are untouched.
+
 ## Travel-aligned Earth-facing view (#549)
 
 Running application **`461b56ada8279372b35c01b3f787cd8142f5db4b`**, Worker

@@ -4,6 +4,43 @@ TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
+## Public object links (#553)
+
+Share object is explicit public publication through the existing Worker and
+one bounded D1 database, distinct from fragment-only Share view or private
+local history. Anyone holding the link may open it for 24 hours. A random token
+is not authentication, encryption or a secrecy promise.
+
+Store only exact public kind/identity, bounded label/corroboration/source,
+optional three-decimal object position and its actual observation/model time,
+and server creation/expiry. Orbital provenance retains exact type/owner and
+snapshot digest/retrieval/epoch, never elements. No sender Home, camera,
+preferences, search text/message, photo/enrichment, raw response, trail or
+private history is included. Validation does not certify sender-supplied
+information as current/provider-verified.
+
+Source credits and rights stay with ADSB.lol, Fintraffic Digitraffic and
+applicable AISStream/Open Waters contributors, or the actual Space-Track.org /
+USSPACECOM or CelesTrak source. Modeled-not-live/not-optical remains explicit.
+No automatic provider lookup or orbital loading is added.
+
+Root handoff strips the token before analytics; fixed same-origin POSTs omit
+credentials/referrer and remain outside HTTP/shell caches. Application logs
+omit tokens/identities/positions; hosting infrastructure still necessarily
+processes the requests and may retain operational metadata.
+
+Validity is 24 hours regardless of deletion timing. Bounded cleanup removes
+expired active links; 30 UTC days of kind/identifier aggregate counters exclude
+tokens/positions/visitor metadata. Vendor backups are separate: D1 Free
+Time Travel is 7 days, not the 30-day Paid limit or instantaneous erasure.
+Private fixed queries use the existing authenticated D1 console. Public
+Actions publishes setup checks/synthetic measurements only, not account
+usage/sharing statistics. Native Web Analytics cannot count custom sharing
+events. Created is not sent; resolved is not a person or rendered selection.
+[Canonical publication/retention](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#public-object-links)
+and [private query instructions](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#exact-object-sharing-operations)
+include provider/identifier-reassignment and cost caveats.
+
 ## Ordinary vector city detail (#522)
 
 Real land-use areas, rail corridors, earlier street names and ranked named

@@ -1,5 +1,36 @@
 # Troubleshooting and Provider Failure Modes
 
+## Shared identity does not become live details (#553)
+
+Shared object is dated sender-supplied context, not proof of a current report.
+Missing reception, hidden layers/filters, ORBITS off, invalid models or absent
+coverage cannot fabricate normal selection. A 24-hour-valid link does not renew
+observations/elements. Use existing controls/Find explicitly; no outside lookup,
+ORBITS Load, following or late camera correction runs automatically. Manual
+navigation/layer/filter changes cancel the old automatic-selection intent.
+
+Expired or physically deleted links say **expired or unavailable**. Rate-limit,
+transport and storage/disabled-service failures have different feedback; the
+ordinary map remains usable. Link resolution needs network. Do not clear site
+data, reset provider state or repeatedly retry before a displayed deadline.
+Clipboard denial leaves a selectable URL, and cached Copy creates no new link.
+
+No Share object action can mean an old shell or disabled deployment, not a
+permission-setting failure. Use ordinary REFRESH APP when a new shell is
+offered. Actual activation is tracked on
+[#553](https://github.com/vasilyevstan/LiveTrafficStan/issues/553), separately
+from accepted local code. Private statistics are in the authenticated D1
+console, not public GitHub reports or custom Web Analytics events.
+Actual setup 40049462583 receives HTTP 403 on its first account subscription read,
+before any resource write. [#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558)
+records this technical access blocker; no personal approval is pending and
+sharing is not live. Remaining permissions/capacity are unverified. Do not
+extract/broaden credentials, buy a plan or skip reserve checks to activate it.
+The pre-existing short-phone expanded orbital-inspector limitation is #554;
+this feature does not redesign it. [Full recovery guidance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md#a-shared-object-does-not-open-as-live-details)
+and [usage](Map-Navigation-Location-and-Themes#share-this-exact-object-553)
+retain the ordinary-map fallback.
+
 ## Ordinary map detail is not noticeable (#522)
 
 The #518 automatic land-cover additions were genuinely subtle; relief and

@@ -1,5 +1,44 @@
 # Local Development and Testing
 
+## Exact object sharing (#553)
+
+Accepted local source passes all eight required checks, 209 suites / 2,380
+tests, enabled exact-production-topology Worker dry run and 29 native Chrome 156
+cases. Shared production SQL runs on real SQLite for atomic admission/counters,
+collisions, TTL, retention and failures. Protected-operation metering is
+simulated locally, not actual D1 cost/headroom evidence. Public setup output
+is regression-tested to exclude existing object statistics/account usage.
+The exact private-console queries also execute with 30-day/top-10 bounds.
+
+Native production-built App/local workerd-D1, actual vectors and SGP4 cover
+all three recipient kinds in Light/Dark desktop, 315x517 and 390x568; Copy/reuse/
+fallback, exact current-owner selection, dated ORBITS-off context, hidden/
+filtered/missing targets, navigation/Home races and sender A-to-B-to-A.
+Same-batch layer off/on and 30-second pending-intent expiry cannot cause late
+selection. The latter retains ordinary 20-second aircraft attempts.
+
+One canvas/map, unchanged preferences, no forced lookup/catalog load, 44px
+actions, 16px URL input, one scroller, reachable credits and a hit-tested
+120x120 map region pass in accepted recipient layouts. The existing390x568
+expanded orbital-sender/wide-view-notice limitation is separately #554,
+related to #540: 64.97% union and 195px body still leave no 120px-tall map region.
+Its sender geometry is accepted at 390x844, not falsely on that short phone.
+
+Initial JS is 593,829 Node-default-gzip bytes versus 587,954 at base 0bad8d1:
++5,875 / 0.99923%, below the exact 593,833-byte 1% boundary. Final privacy-only
+operations changes retain accepted browser bytes. Eighteen local resolution
+timings are 31.4-482.8ms, median 43.5ms, not a production latency promise.
+The default-concurrency full rerun hit the unchanged Starlink replay's 5s
+timeout; all 2,380 pass at `--maxWorkers=2` without changing tests/timeouts.
+
+Preserve original observer failures and reuse accepted cases. Local waiting-
+worker housekeeping is not public installed-update proof; the clipboard port,
+focus/touch/device emulation are not host clipboard/physical-phone/GPU/
+OS-keyboard acceptance. Real protected qualification and public link/update
+acceptance are separate [delivery evidence](Release-Operations#exact-object-sharing-553).
+[Canonical full evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#exact-object-sharing-553)
+retains these limits.
+
 ## Travel-aligned Earth-facing view (#549)
 
 All eight mandatory local gates pass204 suites /2,323 tests. Adjacent worker,
