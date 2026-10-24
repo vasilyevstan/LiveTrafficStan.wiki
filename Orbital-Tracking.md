@@ -42,10 +42,11 @@ This is an approximate spherical Earth map using SGP4 geodetic height, not
 live telemetry, spacecraft attitude, optical visibility, terrain or a camera
 feed. A geostationary object may genuinely move very little.
 
-Subdued night fill and a thin day/night boundary are calculated locally
-from displayed time in minute buckets. Pause freezes the model and shade
+Subdued night tint with a soft transition and no drawn boundary is calculated
+locally from displayed time in minute buckets. Pause freezes model and shade
 together. Ordinary wide-map shading fades between zoom 3.5 and 5, while
-View from here retains it. This approximate surface context is not twilight,
+View from here retains it. The 12-degree transition is illustrative, not
+physical twilight,
 terrain-shadow, satellite eclipse/lighting or optical-visibility prediction.
 It adds no provider, request, timer, permanent control or saved preference.
 

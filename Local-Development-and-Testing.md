@@ -1,5 +1,48 @@
 # Local Development and Testing
 
+## Soft Earth night shading (#570)
+
+The focused client refinement passes required local gates, 212 suites /
+2,431 tests, retained lint warnings, four data checks and a production-input
+build. Initial JS is 595,822 Node-default-gzip bytes, 248 fewer than the
+596,070-byte predecessor. The 11-URL /3,757,126-byte shell stays below 4MiB.
+No dependency, provider, renderer, timer or production input changes.
+
+The first native polygon candidate visibly banded; preserve it and its
+obsolete observer Return-selector failure. One coherent decoded-image
+correction passes eight actual source-App/native Chrome 156 cases:
+1280x900 and 315x517, DPR 1, Light/Dark wide Earth and captured Pause/style/
+resize. The wide images prove the soft edge; fully night-facing captures do
+not claim a visible transition. The alpha field is 256KiB and RGBA image
+1MiB, with no image download. Thirty generation samples give median 1.8ms,
+p95 2.0ms; paused rAF intervals are not an active-render/GPU benchmark.
+Validated synthetic catalogs avoid GP, sharing and board work.
+Only the pending high-eye crossing resumes on the same document: two
+Light/Dark images visibly span day/night, with actual-App staged selection
+and native capture/Pause/theme/Return. The premature pick failure remains.
+An entry-inclusive 2.4s moving sample has 120 native renders, median 16.7ms,
+p95 30.7ms and maximum 287.4ms intervals, not a controlled steady-state/GPU
+comparison or an attributed shading regression. No catalog reads are added.
+
+The deployed application `c5bfdac6098e15161e5e2b71eb06ef9c30b269e2` passes the
+bounded unmocked public check at 14:20:28-14:20:36 UTC on 2026-10-24. Four
+inspected wide/captured images use actual Light 1280x900 and emulated-touch
+Dark 315x517 at DPR 1. IRNSS 1B /39635 is the current high-eye model, about
+35,830km, with selection staged through the actual App callback. Native
+capture/Pause/theme/resize/Return retain one image/raster and canvas, visible
+vectors, held modeled time/image, native transport/clock/worker and zero
+exceptions. The two ordinary cache-only curated/Starlink GETs return 200;
+controls add none. No sharing operation, board Load or forced GP work occurs.
+This is changed-rendering acceptance, not another marker-pick or installed-
+update matrix, physical-device/GPU benchmark or optical-lighting proof.
+
+Reuse unchanged #563 selection/provider/preference/installed-update evidence,
+not another matrix. Independent #554 remains unaccepted; desktop emulation
+is not physical-phone/OS/GPU or optical proof.
+[Canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#soft-earth-night-shading-570)
+and the [actual public delivery](Release-Operations#soft-earth-night-shading-570)
+retain the distinction from local fixture work.
+
 ## Shared orbital entry, inspector actions and Earth context (#563)
 
 Required local gates pass212 suites /2,429 tests, typecheck, lint with retained

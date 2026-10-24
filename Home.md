@@ -12,13 +12,14 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-**Shared satellite and Earth-context follow-up (#563) is live.** Running
-application`74f67dd8d5e59233979def5328145963c6d5875a` / Worker
-`9d982778-647d-44e8-92ee-dd76247c582b` adds the header Share arrow, incoming
-session ORBITS activation, valid selection after explicit Return and quiet
-local day/night context. Ordinary startup/saved preferences stay unchanged.
-[Actual release/update acceptance](Release-Operations#shared-orbital-entry-and-earth-context-563)
-is distinct from the initial#553 receipt and later documentation-only SHAs.
+**Object sharing and soft Earth context (#563/#570) are live.** The header Share arrow,
+incoming session ORBITS activation and valid selection after explicit Return
+retain their accepted behavior. Earth shading transitions softly into night
+without a drawn boundary. Ordinary startup/saved preferences stay unchanged.
+The [current delivery receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/570)
+records the running application/Worker separately from documentation commits.
+The [preceding sharing release/update acceptance](Release-Operations#shared-orbital-entry-and-earth-context-563)
+remains historical qualification and rollback evidence.
 
 **Exact-object links (#553) are live (2026-10-24).** Actual protected
 Free-account/D1 qualification and enabled exact-main deployment passed;
@@ -82,8 +83,8 @@ existing directions. **Pause/Play** holds the displayed pose
 or resumes current valid time, and **Return** restores the original map and
 retains the originating satellite when its owning model remains valid.
 New navigation and automatic/error exits do not revive old selection.
-A quiet local night tint and thin day/night line follow displayed time,
-including Pause, on wide Earth and View from here. They are approximate
+A quiet local night tint with a soft, outline-free transition follows displayed
+time, including Pause, on wide Earth and View from here. It is approximate
 surface context, not spacecraft lighting or optical-visibility prediction.
 Reduced motion starts paused. Curated and bounded Starlink objects qualify
 independently; Flat is not changed. This adds no renderer, provider, physical

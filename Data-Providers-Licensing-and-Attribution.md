@@ -29,7 +29,9 @@ curated/bounded-Starlink reads are not direct GP acquisition or arbitrary
 satellite discovery.
 
 The quiet Earth day/night overlay is locally calculated from displayed time.
-It adds no solar-data provider, request or persistence and is not satellite
+Its soft transition is a 512x512 shade image generated in memory, not a
+download from an imagery service. It adds no solar-data provider, request or
+persistence and is not physical twilight, satellite
 lighting, eclipse or optical-visibility prediction. Existing basemap and
 orbital attribution remain required.
 

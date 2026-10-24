@@ -47,12 +47,16 @@ record the full boundaries.
 
 ## Earth day/night ownership (#563)
 
-Local approximate solar geometry feeds one persistent `earth-day-night`
-source, subdued `earth-night` fill and thin `earth-terminator` line below
-symbols. Existing displayed time supplies minute buckets; Pause freezes shade
-and model together. Ordinary zoom 3.5-5 fades it; capture retains it. Theme/
-style replacement reinstalls current geometry/paint on the same map.
-No request, timer, physical-lighting model or camera owner is added.
+The #570 refinement turns the local approximate solar subpoint into a bounded
+512x512 Mercator alpha field with a smooth 12-degree night-side transition.
+One persistent URL-less `earth-day-night` image source receives decoded
+`ImageData` synchronously through public `updateImage`. One `earth-night`
+raster layer below symbols uses linear sampling: no drawn terminator,
+polygon bands, image request, canvas animation or asynchronous image callback.
+Existing displayed time supplies minute buckets; Pause freezes shade and
+model together. Ordinary zoom 3.5-5 fades it; capture retains it. Theme changes
+recolor cached alpha; style replacement reinstalls current image/paint on the
+same map. No request, timer, physical-lighting model or camera owner is added.
 
 ## Captured orbital ownership (#508)
 

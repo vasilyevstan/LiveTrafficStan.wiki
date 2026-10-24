@@ -40,11 +40,11 @@ separate the accepted contract from activation.
 
 ## Quiet Earth day/night context (#563)
 
-The zoomed-out Earth and View from here show a subdued night tint and thin
-day/night boundary. They follow displayed time in minute buckets; Pause
-freezes them with the model. Ordinary-map shading fades between zoom 3.5
+The zoomed-out Earth and View from here show a subdued night tint with a soft,
+outline-free transition. It follows displayed time in minute buckets; Pause
+freezes it with the model. Ordinary-map shading fades between zoom 3.5
 and 5 to avoid local clutter. No switch, provider request or saved preference
-is added. This is approximate surface sunlight context, not twilight,
+is added. This is approximate surface sunlight context, not physical twilight,
 spacecraft illumination or optical-visibility prediction.
 [Bounds](Configuration#earth-daynight-context-563) explain the local calculation.
 

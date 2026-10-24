@@ -1,8 +1,41 @@
 # Release Operations
 
+## Soft Earth night shading (#570)
+
+The client-only refinement removes the drawn outline and uses a soft,
+linearly sampled local image. No production input, provider, secret, sharing/
+D1 state, preference, installation identity or source/cadence fence changes.
+Displayed-time/Pause and ordinary zoom-fade ownership remain.
+**Published on 2026-10-24 at 14:19:24 UTC:** application
+**`c5bfdac6098e15161e5e2b71eb06ef9c30b269e2`**, Worker
+**`3141d3b2-a150-4984-bd58-734c30533097`**, through successful serialized
+[deployment 40101869057](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40101869057).
+Checked #571, the sole demonstrated zero-tree ancestry #573 and promotion
+#572 preserve complete accepted tree `29c0451aa9bad476aff11b1ffdcb0a2b8422f068`.
+Exact-main Validation `40101759562` and the unchanged strict backup-origin
+smoke pass; original safeguards are immediately restored/deep-verified.
+
+Actual unmocked public acceptance at 14:20:28-14:20:36 UTC passes four inspected
+Light 1280x900 / Dark 315x517 wide/captured images, with native capture, Pause,
+theme, resize and Return. Current IRNSS 1B /39635 at about 35,830km provides
+the high-eye scene; selection is staged through the actual App callback, not
+claimed as another marker-pick test. Two ordinary cache-only catalog GETs
+return 200; controls add none, with no sharing requests or board Load.
+One native image/raster and canvas, real vectors, native transport/clock/
+worker and zero runtime exceptions remain. Emulated touch is not physical-
+device/GPU or optical proof; unchanged #563 update evidence is reused.
+
+The [actual delivery receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/570)
+records exact application/Worker identities and public acceptance separately
+from documentation commits. The #563 application below is the compatible
+historical predecessor, not the new runtime. Existing checked revert/version
+rollback needs no migration, D1 change or orbital state reset.
+[Canonical operations](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#soft-earth-night-shading-570)
+and [scoped evidence](Local-Development-and-Testing#soft-earth-night-shading-570).
+
 ## Shared orbital entry and Earth context (#563)
 
-**Live on2026-10-24 at13:09:11 UTC:** application
+**Historical predecessor, published on2026-10-24 at13:09:11 UTC:** application
 **`74f67dd8d5e59233979def5328145963c6d5875a`**, Worker
 **`9d982778-647d-44e8-92ee-dd76247c582b`**, through successful serialized
 [deployment40096826810](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40096826810).

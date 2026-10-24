@@ -44,13 +44,15 @@ retain the release gate and rollback distinction.
 
 ## Earth day/night context (#563)
 
-`EARTH_DAY_NIGHT_CONFIG` uses displayed-time buckets of 60,000ms and one-degree
-geometry sampling. Subdued night fill and a one-pixel boundary are fully
-visible through zoom 3.5, fading to zero at 5. View from here retains them;
-Pause freezes the displayed model and shade together.
-Local calculation and existing persistent native/style/time paths add no
-provider, request, timer, control or saved preference. This is approximate
-surface day/night, not twilight, terrain shadows, satellite lighting or
+The #570 refinement of `EARTH_DAY_NIGHT_CONFIG` uses displayed-time buckets
+of 60,000ms and a locally generated 512x512 shade image. A 12-degree night-side
+transition and native linear sampling replace the drawn boundary/polygon bands.
+The subdued tint is fully visible through zoom 3.5, fading to zero at 5.
+View from here retains it; Pause freezes displayed model and shade together.
+The cached 256KiB alpha field produces a 1MiB decoded image, not a download
+or animated canvas. Theme recoloring reuses alpha. The existing native/style/
+time paths add no provider, request, timer, control or saved preference.
+This is approximate surface context, not physical twilight, terrain shadows, satellite lighting or
 optical visibility. Explicit Return/X/owned Escape also retain a still-valid
 originating satellite, unlike new navigation or automatic/error exits.
 [Canonical bounds](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#earth-daynight-context-563)

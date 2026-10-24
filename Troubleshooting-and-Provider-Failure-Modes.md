@@ -97,9 +97,10 @@ uses the current valid model, not replay.
 
 Explicit Return/X/owned Escape retain the originating satellite when its
 owning generation remains valid. New navigation and automatic/error exits
-do not revive obsolete selection. The quiet day/night tint and thin line
-freeze with Pause and fade away at ordinary map zooms 3.5-5; absence at street
-scale is intentional. This local approximation is not satellite illumination
+do not revive obsolete selection. The quiet day/night tint has a soft
+transition, not a drawn line. It freezes with Pause and fades away at ordinary
+map zooms 3.5-5; absence at street scale is intentional. A fully day- or night-
+facing pose need not include the transition. This local approximation is not satellite illumination
 or optical visibility and needs no solar-provider refresh or site-data reset.
 
 Buildings can remain visually flat because their real height is subpixel
