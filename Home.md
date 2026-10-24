@@ -12,11 +12,10 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
-**Exact-object links (#553): not live.** Checked source is delivered to main
-`479a03b96a3a5a1847c40d781f0325edc60356c8`, but the protected Cloudflare
-subscription read returned HTTP 403 before resource writes; [#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558)
-blocks Free-account/D1 qualification and activation. The running app below is
-unchanged. The accepted implementation creates a 12-character public aircraft,
+**Exact-object links (#553) are live (2026-10-24).** Actual protected
+Free-account/D1 qualification and enabled exact-main deployment passed;
+[#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558) is resolved.
+The application creates a 12-character public aircraft,
 vessel or satellite link valid for 24 hours, distinct from Share view. It opens identity and dated,
 rounded context; current recipient data may establish normal exact details.
 No automatic outside lookup, ORBITS loading, following or preference/Home
@@ -26,7 +25,8 @@ native Web Analytics or public Actions summaries.
 [privacy](Data-Providers-Licensing-and-Attribution#public-object-links-553),
 [acceptance](Local-Development-and-Testing#exact-object-sharing-553)
 and [actual delivery status](Release-Operations#exact-object-sharing-553)
-keep accepted code separate from activation. Independent short-phone expanded
+record actual public links and an ordinary installed update separately from
+local fixtures. Independent short-phone expanded
 orbital-inspector geometry is #554, related to #540, not fixed by this slice.
 
 **Find static locations with markers off (#526):** explicit Load reuses the
@@ -112,9 +112,9 @@ browser reload otherwise; do not clear preferences or private history.
 [Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
 and [measured acceptance](Local-Development-and-Testing#focused-find-and-actionable-satellite-navigation-544).
 
-Running source: **`461b56ada8279372b35c01b3f787cd8142f5db4b`**, Worker
-**`4c024bdc-caa7-4d1f-b2de-50630e5b89ad`**. The
-[travel-aligned orbital-view release receipt](Release-Operations#travel-aligned-earth-facing-view-549)
+Running source: **`479a03b96a3a5a1847c40d781f0325edc60356c8`**, Worker
+**`0f7ce603-d149-4476-a8f5-58df3f293f84`**. The
+[exact-object release receipt](Release-Operations#exact-object-sharing-553)
 distinguishes this runtime from later documentation-only commits and retains
 earlier releases as historical/rollback evidence.
 

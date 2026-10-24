@@ -2,29 +2,53 @@
 
 ## Exact object sharing (#553)
 
-**Checked source delivered; production activation blocked, not live.**
+**Live since 2026-10-24 at09:38:06 UTC.** Running application
+**`479a03b96a3a5a1847c40d781f0325edc60356c8`**, Worker
+**`0f7ce603-d149-4476-a8f5-58df3f293f84`**, was published by successful
+[deployment40082635395](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40082635395).
+Later canonical/Wiki documentation commits are not application deployments.
+
 [#555](https://github.com/vasilyevstan/LiveTrafficStan/pull/555) and checked
 [#556](https://github.com/vasilyevstan/LiveTrafficStan/pull/556) deliver main
 `479a03b96a3a5a1847c40d781f0325edc60356c8` at 2026-10-24 01:18:40 UTC,
 retaining frozen feature `e063ea5ef3c357ced8d937724f242b4218ed7da3` and complete
 tree `329efb8ebc5310cb0456f3b66ea93928dba14c4f`. Feature/dev/promotion/main
 Validation 40048643017 / 40048796850 / 40049116865 / 40049203607 all pass.
-There is no application deployment; running 461b56a / Worker 4c024bdc below
-remains unchanged.
 
-Actual protected [setup 40049462583](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40049462583)
-passes exact-current-main/CI checks, then its first account subscription GET
-returns **HTTP 403 at 01:22:13.947 UTC**. Billing Read is required, but the exact
-Cloudflare denial cause is not established. No pending GitHub approval gate
-exists. The operation stops before analytics, D1 discovery/create/SQL or any
-resource write; no plan, permissions, credentials, variables, DNS or application
-change. Actual Free reserve, remaining permissions and real metering are still
-unverified. [#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558)
-holds the focused access blocker; parent #553 remains open. Resolve access
-through an authorized account-owned path, then rerun the same fixed operation
-once against checked current main. Do not broaden/extract credentials or bypass
-the capacity gate. Only qualified setup permits an enabled deployment and
-separate public links/ordinary-update acceptance.
+After the owner's access correction, protected
+[setup40081713255](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40081713255)
+passes at09:23:13 UTC: actual Free subscription, shared-account reserve,
+D1 identity/access and real production-SQL read/write/storage qualification.
+Qualified `livetrafficstan-object-shares` UUID is
+`e6d157a7-7c1f-43fa-a164-f0eb6e4c9fd3`; repository UUID/enable variables are
+verified with no production-environment override. All ten existing deployment
+inputs, native Space-Track, atomic secrets and technical safeguards remain.
+No plan upgrade or additional deployment input is added.
+
+Earlier subscription-read HTTP403 stops40049462583 /40081433610 are historical,
+before resource writes; their exact denial cause was not established.
+[#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558) is closed
+after actual guarded qualification, not bypassed or called personal approval.
+Do not rerun the workload against the live store merely to recover its summary.
+
+Public native acceptance completes at10:11:03 UTC: three normal desktop
+inspectors create201 links, cached Copy reuses them, and real root-token
+GET/HEAD handoffs return uncached302. Each recipient document resolves once.
+Aircraft/vessel exact current selection passes; the315x517 orbital recipient
+retains ORBITS off, dated context and zero catalog requests. Saved points are
+uncovered at useful framing, with one canvas, unchanged recipient preferences,
+native transport/clock/worker and no runtime exception. Native resolve times
+are174.4-394.6ms; the observer's three additional receipt resolves are separate
+operations, not people. Three native Analytics POST204 payloads contain no
+relevant short-link token; no custom sharing events/dashboard claim is added.
+
+The genuine controlled461b56a predecessor uses trusted REFRESH APP in the same
+tab to load479a03b/new assets while preserving actual preferences/history
+settings, root control and history database identity. Normal history-writer
+invalidation metadata changes are not preference loss. The original observer
+failure remains; no fake predecessor, site-data clearing or source fix is used.
+This does not establish physical devices/OS clipboard, historical row contents,
+24-hour wall-clock expiry or continuous whole-provider health.
 
 A pending-CI BEHIND status prompted tree-neutral
 [#557](https://github.com/vasilyevstan/LiveTrafficStan/pull/557), but #556
@@ -35,9 +59,10 @@ and deep-verified. **Wait for required checks and re-inspect actual blocking
 status before creating ancestry repair**; transient BEHIND alone is insufficient.
 
 One bounded D1 database and strict fixed APIs add 24-hour public identity links,
-not a tracking/archive/backend platform. Default-off repository variables
-`OBJECT_SHARING_ENABLED` and `OBJECT_SHARES_DATABASE_ID` avoid another
-dispatch input. After checked current-main promotion, fixed protected
+not a tracking/archive/backend platform. Source defaults are off; production
+repository variables `OBJECT_SHARING_ENABLED=true` and the qualified
+`OBJECT_SHARES_DATABASE_ID` avoid another dispatch input. For new activation,
+after checked current-main promotion, fixed protected
 `object-sharing-setup` must verify the actual Free subscription, seven complete
 UTC usage days plus partial today, shared-account reserve, database slot/access
 and actual capped SQL metering before enabling. Synthetic qualification must
@@ -68,7 +93,7 @@ remain separate. Independent #554/#540, #545 and the redesign are untouched.
 
 ## Travel-aligned Earth-facing view (#549)
 
-Running application **`461b56ada8279372b35c01b3f787cd8142f5db4b`**, Worker
+Historical compatible predecessor **`461b56ada8279372b35c01b3f787cd8142f5db4b`**, Worker
 **`4c024bdc-caa7-4d1f-b2de-50630e5b89ad`**, publishes on
 **2026-10-22 at20:21:42 UTC** through successful serialized deployment
 [39847946680](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/39847946680).

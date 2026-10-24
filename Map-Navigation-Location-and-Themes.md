@@ -2,8 +2,9 @@
 
 ## Share this exact object (#553)
 
-When activated, **Share object** in ordinary aircraft/vessel/orbital details
-creates a public 12-character link valid for 24 hours. It is not Share view,
+In ordinary aircraft/vessel/orbital details, **Share object** creates a public
+12-character link valid for 24 hours. Production is enabled after protected
+Free/D1 qualification. It is not Share view,
 historical replay or View from here. Copy reuses the successful link; clipboard
 failure leaves its selectable read-only URL. A canceled/lost response can still
 follow a committed server creation.

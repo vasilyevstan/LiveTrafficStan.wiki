@@ -2,6 +2,28 @@
 
 ## Exact object sharing (#553)
 
+Actual protected setup40081713255 and enabled deployment40082635395 passed
+on2026-10-24. Public native acceptance completes at10:11:03 UTC: three normal
+desktop senders create201 links; cached Copy adds no creation; root GET/HEAD
+handoffs return uncached302; each recipient document resolves once. Aircraft
+Light1280x900 and vessel Dark390x844 open exact current details. Orbital
+Light315x517 keeps ORBITS off, dated context and zero catalog requests.
+All saved points are hit-tested uncovered, with one canvas, unchanged actual
+preferences, cleared token fragments and no uncaught runtime exception.
+Native resolution times394.6 /174.4 /258.5ms are public observations, not the
+local timings below or a future guarantee. Three additional explicit receipt
+probes are also resolved counters, not people.
+
+The genuine controlled461b56a tab uses native REFRESH APP to load479a03b and
+changed assets/time origin, preserving preference/history-setting bytes, root
+scope/control and IndexedDB identity. Compare history invalidation metadata
+separately: a native writer/revision/write change with retained epoch is not
+preference loss. Resume the already consumed update after an observer-only
+correction; do not restage a false old tab. Initial observer failures remain.
+Native Analytics POST204 payloads contain no relevant short-link token; no
+new statistics-ingestion or custom-event claim is made. Software WebGL/device
+emulation is not physical-device/GPU/OS clipboard/keyboard proof.
+
 Accepted local source passes all eight required checks, 209 suites / 2,380
 tests, enabled exact-production-topology Worker dry run and 29 native Chrome 156
 cases. Shared production SQL runs on real SQLite for atomic admission/counters,
