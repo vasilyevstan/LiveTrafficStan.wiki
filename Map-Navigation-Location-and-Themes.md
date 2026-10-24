@@ -2,7 +2,7 @@
 
 ## Share this exact object (#553)
 
-In ordinary aircraft/vessel/orbital details, **Share object** creates a public
+In ordinary aircraft/vessel/orbital details, the **Share arrow beside X** creates a public
 12-character link valid for 24 hours. Production is enabled after protected
 Free/D1 qualification. It is not Share view,
 historical replay or View from here. Copy reuses the successful link; clipboard
@@ -16,13 +16,16 @@ map. For at most 30 seconds, qualified current recipient data in the accepted
 view may open normal exact-object details; names/callsigns alone cannot match.
 The snapshot never becomes a synthetic marker/count/trail/history row.
 
-Recipient layers, filters, projection, saved preferences and Home stay intact.
-ORBITS off does not cause a catalog load, and an absent target does not trigger
-an outside lookup. Existing controls/Find remain available. Manual navigation,
-another selection, HISTORY/capture, layer/filter changes or intent expiry
-cancel the old automatic-selection opportunity; restoring old settings does
-not revive it. Late geolocation may update Home silently; Center still visits
-Home explicitly.
+Saved preferences, filters, projection and Home stay intact. A validated
+satellite link enables ORBITS for that session unless an explicit layer choice
+wins during resolution. Ordinary no-token startup is unchanged; an absent
+target never triggers an outside lookup. Manual off remains off. Explicit
+ORBITS re-enable grants one finite matching opportunity without another link
+resolve or camera move, never passive renewal. Other layer/filter changes,
+manual navigation, another selection, HISTORY/capture or expiry cancel old
+intent. Late geolocation may update Home silently; Center still visits Home.
+Share/Copy feedback and selectable URL fallback stay in the existing body
+scroller, including compact phone details.
 
 Aircraft/vessels retain the full-canvas 100km eligibility limit. Orbital fit is
 ordinary subpoint/world context, not a spacecraft camera. Useful framing
@@ -34,6 +37,16 @@ following is promised.
 [privacy](Data-Providers-Licensing-and-Attribution#public-object-links-553)
 and [actual delivery status](Release-Operations#exact-object-sharing-553)
 separate the accepted contract from activation.
+
+## Quiet Earth day/night context (#563)
+
+The zoomed-out Earth and View from here show a subdued night tint and thin
+day/night boundary. They follow displayed time in minute buckets; Pause
+freezes them with the model. Ordinary-map shading fades between zoom 3.5
+and 5 to avoid local clutter. No switch, provider request or saved preference
+is added. This is approximate surface sunlight context, not twilight,
+spacecraft illumination or optical-visibility prediction.
+[Bounds](Configuration#earth-daynight-context-563) explain the local calculation.
 
 ## Ordinary top-down detail (#522)
 
@@ -112,8 +125,11 @@ share camera; native fullscreen Escape exits fullscreen first.
 Find opens without moving the eye. Center/C, committed navigation, a new
 location action, HISTORY or unsupported projection/layer change ends capture.
 New navigation wins over old restoration; older geolocation can update Home
-silently but cannot steal the camera. Cancelled ruler/journey/selection does
-not reappear. Share is disabled and no captured state is persisted.
+silently but cannot steal the camera. Explicit Return/X/owned Escape retain
+the originating satellite when its owning generation still qualifies.
+Newer navigation and automatic/error exits do not revive obsolete selection;
+cancelled ruler/journey commands stay cancelled.
+Share is disabled and no captured state is persisted.
 
 Phones start compact with visible modeled/paused time/height and 44px
 Pause/Play, Return/X; Details

@@ -6,6 +6,9 @@ A versioned public context is separate from live entities, orbital output and
 history. Identity/corroboration/snapshot-keyed sender ownership fences aborted
 A-to-B-to-A results. One explicit request creates a link; subsequent Copy reuses
 it until monotonic expiry. Clipboard fallback exposes a selectable URL.
+The same request owner renders the header Share arrow beside X; feedback is
+portaled into the one existing body scroller. Header activation reveals the
+feedback without a duplicate control lifetime or nested scroll region.
 
 The root token handoff does no D1 read/counter. `main.tsx` detects/strips an
 object fragment once before StrictMode/analytics, reserving startup camera
@@ -14,11 +17,22 @@ framing reuses unobstructed-space padding without rebuilding the map, shrinking
 the full-canvas query or changing ordinary Home/Share view fits.
 
 Dated context and finite exact-selection intent are distinct. Only qualified
-current recipient-owned data can establish normal selection. Synchronous
-layer/filter changes, manual intent, another selection, HISTORY/capture and
-expiry cancel pending work, including off/on in one React batch. No synthetic
-marker/count/trail/history, outside lookup, implicit ORBITS load or repeating
-camera/selection loop is added. Home may still update silently.
+current recipient-owned data can establish normal selection. A validated
+orbital receipt supplies a session-only effective-layer override, not a
+preference write; manual orbital choice during resolution wins. Matching
+waits for the exact receipt to be committed, so an older effect cannot clear
+new intent using an obsolete layer signature. Current exact owner, snapshot/
+clock, corroboration and filters remain mandatory. Safe geographic footprints
+use containment; invalid globe geometry requires native exact-ID visibility,
+not guessed whole-world counts.
+
+Synchronous layer/filter changes cancel pending work. Explicit orbital
+re-enable for the retained shared receipt alone creates one finite attempt,
+bounded by 30s and the original pre-transport-anchored monotonic expiry.
+It never resolves/navigates again or passively renews. Manual intent, another
+selection, HISTORY/capture and expiry still win. No synthetic marker/count/
+trail/history, outside lookup or repeating camera/selection loop is added.
+Home may still update silently.
 
 One D1 store in the existing Worker owns minimal links, atomic UTC-day
 admission and 30-day kind/identifier counters. Shared production SQL and
@@ -30,6 +44,15 @@ reporting secret, new dependency, provider, renderer or browser scheduler.
 [Canonical ownership](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#exact-object-link-ownership-and-storage)
 and [activation/rollback](Release-Operations#exact-object-sharing-553)
 record the full boundaries.
+
+## Earth day/night ownership (#563)
+
+Local approximate solar geometry feeds one persistent `earth-day-night`
+source, subdued `earth-night` fill and thin `earth-terminator` line below
+symbols. Existing displayed time supplies minute buckets; Pause freezes shade
+and model together. Ordinary zoom 3.5-5 fades it; capture retains it. Theme/
+style replacement reinstalls current geometry/paint on the same map.
+No request, timer, physical-lighting model or camera owner is added.
 
 ## Captured orbital ownership (#508)
 
@@ -89,6 +112,10 @@ Moving display limits pause at the last actually painted pose/time.
 Disposal restores original FOV, current theme's base sky, raw camera, exact prior handler states and
 canvas attributes, fences late input/render/timers, and explicitly surfaces
 restoration failure through the existing map-error path.
+Explicit Return/X/canvas Escape use a revision-fenced callback that retains
+the originating selection only for the same valid owning generation before
+ordinary worker resumption. The capture-paused handoff cannot erase it.
+New navigation and automatic/error exits use the non-restoring path.
 
 Normal query/navigation/share state and Home remain separate. App atomically
 retains the exact eligible pre-entry TrafficViewport object and full polygon.

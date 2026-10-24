@@ -1,6 +1,61 @@
 # Local Development and Testing
 
+## Shared orbital entry, inspector actions and Earth context (#563)
+
+Required local gates pass212 suites /2,429 tests, typecheck, lint with retained
+warnings, four data checks and the production-input build. Initial JS is
+596,070 Node-default-gzip bytes, +2,241 /0.37738% against593,829; the
+11-URL /3,757,959-byte shell remains below4MiB. No new dependency, provider,
+physical worker, D1 schema/cap or production flag is added.
+
+The21-case local Chrome156 coverage combines nine final receipt/session
+confirmations with twelve accepted unchanged cases. Light/Dark desktop/
+315x517/390x568 cover header Share/Copy/fallback, one scroller,44px actions,
+exact satellite session activation without saved-preference change, manual
+off/re-enable, native style rehydration, quiet day/night, Pause, curated
+Return/Escape, Starlink X and exact raw Return, plus newer-Center fencing.
+The actual1280/1920 desktop cases are distinct from phone emulation.
+
+Aged-fixture tracing catches an older effect clearing a new ref before the
+receipt/layers commit; exact displayed-receipt ownership fixes it without
+renewing deadlines. Native positive and settled opposite-side controls exclude
+the target while70 other symbols remain queryable. Preserve pre-paint and
+earlier observer failures; do not weaken guards or repeat completed cases.
+
+Independent#554 remains: expanded wide orbital details occupy69.75% at315x517
+and64.97% at390x568, with180/195px bodies and no120x120 contiguous map region.
+These qualify changed selection/actions, not the full normal map-space gate.
+Device/focus/clipboard fixtures are not physical-phone/GPU/OS or public
+acceptance. Local REFRESH already has the new asset before/after; it does not
+prove a production installed upgrade.
+[Canonical measured evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#shared-orbital-entry-inspector-actions-and-earth-context-563)
+retains reports and limitations; actual public delivery is recorded separately.
+
+Actual public acceptance completes at13:14:36 UTC on application74f67dd /
+Worker9d982778 after successful deployment40096826810. Real SL-14 R/B /
+NORAD16882 proves one201 creation/cached Copy/selectable URL, one200 resolve,
+saved-off session activation without preference change, desktop Return and
+phone X with exact retained selection and raw camera restoration. Four
+ordinary cache-only catalog200s span sender/recipient; controls add none.
+Wide Earth visibly shows the quiet boundary; captured sources/time agree
+with Pause, without a claimed visible terminator crossing in those poses.
+Light desktop's actual PNG/window is1200x1216 at DPR1, not nominal1280
+filenames; Dark315x517 is emulated touch. Phone reads identify only two
+controller refs;#554 remains qualified.
+
+A genuine retained controlled predecessor consumes trusted REFRESH APP,
+changing actual asset/time origin while retaining byte-equal preference/
+history settings, root control, IndexedDB identity and history epoch1.
+Native writer revisions3-to7 are not preference loss or historical-content
+proof. Public transport/clock/worker are native, without catalog/fetch/
+clipboard/MQTT fixtures or site-data clearing.
+[Actual release](Release-Operations#shared-orbital-entry-and-earth-context-563)
+retains exact checks, inputs, rollback and evidence limits.
+
 ## Exact object sharing (#553)
+
+Historical initial-release evidence follows; #563 changes incoming satellite
+activation, not the facts recorded in this receipt.
 
 Actual protected setup40081713255 and enabled deployment40082635395 passed
 on2026-10-24. Public native acceptance completes at10:11:03 UTC: three normal

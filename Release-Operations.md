@@ -1,8 +1,58 @@
 # Release Operations
 
+## Shared orbital entry and Earth context (#563)
+
+**Live on2026-10-24 at13:09:11 UTC:** application
+**`74f67dd8d5e59233979def5328145963c6d5875a`**, Worker
+**`9d982778-647d-44e8-92ee-dd76247c582b`**, through successful serialized
+[deployment40096826810](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40096826810).
+#564, necessary zero-tree#566 and checked#565 retain frozen feature
+`04e3be1d0bee50c71c4fdabcdd103edef5bffa16` / complete tree
+`fd121ac4e881f1964c2812b4a9690fc7af7c6525`. All six required source/dev/
+ancestry/promotion/main checks pass. The strict backup-origin smoke passes;
+this is not continuous complete-provider-health evidence.
+
+Original-dev CI passes before#565 reports actual DIRTY/CONFLICTING README/
+testing-guide content. The existing guarded#566 merge retains every accepted
+byte and immediately restores/deep-verifies complete original dev/main rules
+and repository settings. All ten inputs, native Space-Track, atomic secrets,
+serialization, persistent dev and physical/source/retry fences remain.
+No D1 identity/schema/cap, secret, source-floor or preference migration changes.
+
+Public native acceptance completes at13:14:36 UTC. Actual current
+**SL-14 R/B / NORAD16882** creates one201 link from the header arrow;
+cached Copy reuses it and the URL is selectable. One native200 recipient
+resolve activates ORBITS for the session from saved-off preferences, leaving
+those bytes unchanged and selecting the exact current model. Four ordinary
+cache-only catalog200s span sender/recipient; controls add none.
+Explicit desktop Return/phone X retain selection after worker resumption
+and restore raw camera/handlers/FOV/pitch limit with zero error.
+
+Light desktop is the actual1200x1216 native window at DPR1, not the observer's
+nominal1280 screenshot filenames. Dark315x517 is emulated touch. Wide-Earth
+imagery visibly has the quiet boundary; captured sources/time freeze with
+Pause, but those images do not prove a visible terminator crossing.
+Reuse accepted local visual coverage; do not force a boundary into every view.
+One canvas/scroller,44px header controls and zero runtime exceptions pass.
+Phone reads identify two controller refs, not all four;#554's full map-space
+gate remains unaccepted. This is not physical-device/GPU/OS clipboard/
+keyboard, spacecraft-lighting or optical proof.
+
+The genuine retained controlled479a03b predecessor uses ordinary trusted
+REFRESH APP to load new assets/time origin, retaining actual preference/
+history-setting bytes, root scope/control, IndexedDB identity and history
+epoch. Native writer revisions are not preference loss; no storage clearing,
+fabricated old tab or repeated update is used. The initial sharing release
+below remains historical compatible rollback/D1 evidence. Later canonical/
+Wiki receipts do not redeploy the application.
+[Canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#shared-orbital-entry-and-earth-context-563)
+and [measured evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#public-follow-up-and-genuine-installed-update-2026-10-24)
+retain exact source and qualifications. Roll back through the existing
+checked application path, not D1 deletion or source-state reset.
+
 ## Exact object sharing (#553)
 
-**Live since 2026-10-24 at09:38:06 UTC.** Running application
+**Historical initial release, live since2026-10-24 at09:38:06 UTC.** Application
 **`479a03b96a3a5a1847c40d781f0325edc60356c8`**, Worker
 **`0f7ce603-d149-4476-a8f5-58df3f293f84`**, was published by successful
 [deployment40082635395](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40082635395).

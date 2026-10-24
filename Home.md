@@ -12,14 +12,25 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Shared satellite and Earth-context follow-up (#563) is live.** Running
+application`74f67dd8d5e59233979def5328145963c6d5875a` / Worker
+`9d982778-647d-44e8-92ee-dd76247c582b` adds the header Share arrow, incoming
+session ORBITS activation, valid selection after explicit Return and quiet
+local day/night context. Ordinary startup/saved preferences stay unchanged.
+[Actual release/update acceptance](Release-Operations#shared-orbital-entry-and-earth-context-563)
+is distinct from the initial#553 receipt and later documentation-only SHAs.
+
 **Exact-object links (#553) are live (2026-10-24).** Actual protected
 Free-account/D1 qualification and enabled exact-main deployment passed;
 [#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558) is resolved.
 The application creates a 12-character public aircraft,
 vessel or satellite link valid for 24 hours, distinct from Share view. It opens identity and dated,
 rounded context; current recipient data may establish normal exact details.
-No automatic outside lookup, ORBITS loading, following or preference/Home
-override. Counters stay private in the existing Cloudflare D1 console, not
+A validated satellite link enables ORBITS for that session unless an explicit
+layer choice wins; ordinary startup, saved preferences, filters and Home are
+unchanged. No outside identifier lookup or following is added. The Share
+arrow is beside X, with Copy/selectable-URL feedback in the existing body.
+Counters stay private in the existing Cloudflare D1 console, not
 native Web Analytics or public Actions summaries.
 [Usage](Map-Navigation-Location-and-Themes#share-this-exact-object-553),
 [privacy](Data-Providers-Licensing-and-Attribution#public-object-links-553),
@@ -68,7 +79,12 @@ rather than fixed north, retaining your manual look offset as the object moves.
 Unavailable direction is explicitly disclosed, not inferred as attitude.
 Mouse drag is inverted in this viewer only; touch and arrows keep their
 existing directions. **Pause/Play** holds the displayed pose
-or resumes current valid time, and **Return** restores the original map.
+or resumes current valid time, and **Return** restores the original map and
+retains the originating satellite when its owning model remains valid.
+New navigation and automatic/error exits do not revive old selection.
+A quiet local night tint and thin day/night line follow displayed time,
+including Pause, on wide Earth and View from here. They are approximate
+surface context, not spacecraft lighting or optical-visibility prediction.
 Reduced motion starts paused. Curated and bounded Starlink objects qualify
 independently; Flat is not changed. This adds no renderer, provider, physical
 worker or saved state, and is not live telemetry, photography or optical viewing.

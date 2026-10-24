@@ -1,5 +1,17 @@
 # Orbital Tracking
 
+## Incoming satellite links (#563)
+
+A validated exact-object link enables ORBITS for the current session unless
+an explicit orbital-layer choice wins while it resolves. Ordinary startup
+and the saved preference are unchanged. Existing curated/bounded-Starlink
+channels load normally; there is no outside identifier lookup or direct GP
+acquisition. Exact current owner/NORAD, corroboration, model/clock validity,
+filters and native visibility must confirm ordinary selection. Otherwise
+dated Shared object context remains truthful. Manual off wins; explicit
+re-enable can grant one finite opportunity without another resolution or
+camera move. Use the Share arrow beside X in normal details, not the viewer.
+
 ## Captured orbital view (#508)
 
 The moving 3D refinement #514, framing/input/context refinement #529 and
@@ -29,6 +41,13 @@ pauses at the last actually painted pose/time with a reason.
 This is an approximate spherical Earth map using SGP4 geodetic height, not
 live telemetry, spacecraft attitude, optical visibility, terrain or a camera
 feed. A geostationary object may genuinely move very little.
+
+Subdued night fill and a thin day/night boundary are calculated locally
+from displayed time in minute buckets. Pause freezes the model and shade
+together. Ordinary wide-map shading fades between zoom 3.5 and 5, while
+View from here retains it. This approximate surface context is not twilight,
+terrain-shadow, satellite eclipse/lighting or optical-visibility prediction.
+It adds no provider, request, timer, permanent control or saved preference.
 
 **Forward follows modeled travel (#549).** The initial Earth-facing view
 uses the object's horizontal Earth-relative direction of travel, rather
@@ -89,7 +108,10 @@ terrain or imagery pipeline is added.
 
 Return, X and canvas Escape restore the complete raw previous camera,
 original native FOV/pitch limit, current theme's base sky and handler states;
-native fullscreen owns Escape first. Find can open without
+native fullscreen owns Escape first. Explicit Return/X/owned Escape retain the originating
+satellite when the same owning generation still qualifies; normal visibility,
+filter and current-output rules apply after resumption. Newer navigation and
+automatic/error exits do not resurrect obsolete selection. Find can open without
 moving the eye. New Center/navigation/location/HISTORY/layer/projection intent
 ends capture, with newer navigation winning over old Return. Old location
 callbacks can update Home silently but cannot steal the eye.

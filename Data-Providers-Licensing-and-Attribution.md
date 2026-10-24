@@ -22,7 +22,16 @@ information as current/provider-verified.
 Source credits and rights stay with ADSB.lol, Fintraffic Digitraffic and
 applicable AISStream/Open Waters contributors, or the actual Space-Track.org /
 USSPACECOM or CelesTrak source. Modeled-not-live/not-optical remains explicit.
-No automatic provider lookup or orbital loading is added.
+No outside identifier lookup is added. A validated satellite link enables
+the existing ORBITS channels for that session unless explicit layer choice
+wins, without changing ordinary startup or saved preferences. Normal cache-only
+curated/bounded-Starlink reads are not direct GP acquisition or arbitrary
+satellite discovery.
+
+The quiet Earth day/night overlay is locally calculated from displayed time.
+It adds no solar-data provider, request or persistence and is not satellite
+lighting, eclipse or optical-visibility prediction. Existing basemap and
+orbital attribution remain required.
 
 Root handoff strips the token before analytics; fixed same-origin POSTs omit
 credentials/referrer and remain outside HTTP/shell caches. Application logs

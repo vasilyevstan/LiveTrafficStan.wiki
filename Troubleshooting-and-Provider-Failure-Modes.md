@@ -3,17 +3,21 @@
 ## Shared identity does not become live details (#553)
 
 Shared object is dated sender-supplied context, not proof of a current report.
-Missing reception, hidden layers/filters, ORBITS off, invalid models or absent
+Missing reception, hidden layers/filters, explicit ORBITS off, invalid models or absent
 coverage cannot fabricate normal selection. A 24-hour-valid link does not renew
-observations/elements. Use existing controls/Find explicitly; no outside lookup,
-ORBITS Load, following or late camera correction runs automatically. Manual
-navigation/layer/filter changes cancel the old automatic-selection intent.
+observations/elements. A validated satellite link enables ORBITS for this
+session unless an explicit choice wins during resolution; ordinary startup
+and saved preferences stay unchanged. Manual off remains off. Explicit
+re-enable grants one finite opportunity without another resolve/navigation;
+passive updates cannot renew it. No outside lookup, following or late camera
+correction is added. Other manual navigation/layer/filter changes cancel old intent.
 
 Expired or physically deleted links say **expired or unavailable**. Rate-limit,
 transport and storage/disabled-service failures have different feedback; the
 ordinary map remains usable. Link resolution needs network. Do not clear site
 data, reset provider state or repeatedly retry before a displayed deadline.
-Clipboard denial leaves a selectable URL, and cached Copy creates no new link.
+Use the Share arrow beside X. Clipboard denial leaves a selectable URL in the
+existing body scroller, and cached Copy creates no new link.
 
 No Share object action can mean an old shell or disabled deployment, not a
 permission-setting failure. Use ordinary REFRESH APP when a new shell is
@@ -21,11 +25,12 @@ offered. Actual activation is tracked on
 [#553](https://github.com/vasilyevstan/LiveTrafficStan/issues/553), separately
 from accepted local code. Private statistics are in the authenticated D1
 console, not public GitHub reports or custom Web Analytics events.
-Actual setup 40049462583 receives HTTP 403 on its first account subscription read,
-before any resource write. [#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558)
-records this technical access blocker; no personal approval is pending and
-sharing is not live. Remaining permissions/capacity are unverified. Do not
-extract/broaden credentials, buy a plan or skip reserve checks to activate it.
+The early subscription-read HTTP403 occurred before any resource write.
+Actual setup40081713255 later passed Free/shared-account and D1 qualification;
+deployment40082635395 activated sharing. [#558](https://github.com/vasilyevstan/LiveTrafficStan/issues/558)
+is resolved, not a current access blocker or missing personal approval.
+Do not rerun qualification, extract/broaden credentials or reset the live store
+for this client-only follow-up.
 The pre-existing short-phone expanded orbital-inspector limitation is #554;
 this feature does not redesign it. [Full recovery guidance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md#a-shared-object-does-not-open-as-live-details)
 and [usage](Map-Navigation-Location-and-Themes#share-this-exact-object-553)
@@ -89,6 +94,13 @@ The eye moves at normal modeled speed. GEO may
 truthfully be nearly still. Reduced-motion users start paused; explicit
 Play is available. Pause freezes the actual displayed time/height; Play
 uses the current valid model, not replay.
+
+Explicit Return/X/owned Escape retain the originating satellite when its
+owning generation remains valid. New navigation and automatic/error exits
+do not revive obsolete selection. The quiet day/night tint and thin line
+freeze with Pause and fade away at ordinary map zooms 3.5-5; absence at street
+scale is intentional. This local approximation is not satellite illumination
+or optical visibility and needs no solar-provider refresh or site-data reset.
 
 Buildings can remain visually flat because their real height is subpixel
 from orbit; heights are never exaggerated. True-height satellite peers failed

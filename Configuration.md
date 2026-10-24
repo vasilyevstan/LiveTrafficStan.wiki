@@ -28,10 +28,33 @@ Rolling TTL across midnight permits about 200 active links, not a hard 100-recor
 limit. Caps are not an abuse/request ceiling or a promise of unlimited free map
 users. Private fixed daily/top-10 queries use the existing D1 account console;
 created links are not sent messages and resolutions are not people.
+
+The accessible Share arrow is immediately beside X; Copy, errors and the
+selectable URL use the existing inspector body. A validated incoming satellite
+link enables ORBITS for that session, not in saved preferences or ordinary
+startup. Explicit orbital choice during resolution wins. Manual off stays
+off; explicit re-enable grants one matching opportunity of at most 30s and
+never past the original link deadline, without another resolve or navigation.
+Other layer/filter changes cancel the old intent; passive updates cannot renew it.
+
 [Canonical bounds](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#share-this-exact-object),
 [setup/private queries](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#exact-object-sharing-operations)
 and [actual activation status](Release-Operations#exact-object-sharing-553)
 retain the release gate and rollback distinction.
+
+## Earth day/night context (#563)
+
+`EARTH_DAY_NIGHT_CONFIG` uses displayed-time buckets of 60,000ms and one-degree
+geometry sampling. Subdued night fill and a one-pixel boundary are fully
+visible through zoom 3.5, fading to zero at 5. View from here retains them;
+Pause freezes the displayed model and shade together.
+Local calculation and existing persistent native/style/time paths add no
+provider, request, timer, control or saved preference. This is approximate
+surface day/night, not twilight, terrain shadows, satellite lighting or
+optical visibility. Explicit Return/X/owned Escape also retain a still-valid
+originating satellite, unlike new navigation or automatic/error exits.
+[Canonical bounds](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#earth-daynight-context-563)
+and [experience](Orbital-Tracking#captured-orbital-view-508) retain those limits.
 
 ## Ordinary top-down detail (#522)
 

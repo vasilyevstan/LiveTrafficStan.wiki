@@ -11,6 +11,20 @@ The product favors trustworthy fields, explicit provenance, privacy, and a
 small operational surface over speculative enrichment or a broad tracking
 platform.
 
+## Exact-object and Earth context
+
+The Share arrow beside X publishes a 24-hour public aircraft/vessel/satellite
+identity link, not a promise of the same current position. A validated satellite
+link enables ORBITS for that session unless an explicit choice wins; ordinary
+startup, saved preferences, filters and Home stay unchanged. No outside
+identifier lookup is added. Explicit Return from View from here retains its
+originating satellite while that model remains valid; newer navigation and
+automatic/error exits do not revive it. Subdued local day/night shading on
+wide Earth and View from here follows displayed time and Pause, without a new
+control/provider or a spacecraft-lighting/optical-visibility claim.
+[Usage](Map-Navigation-Location-and-Themes#share-this-exact-object-553)
+and [bounds](Configuration#earth-daynight-context-563) define the scope.
+
 ## Lightweight map detail
 
 Ordinary top-down views expose existing-vector land-use areas, rail
