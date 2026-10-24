@@ -157,8 +157,13 @@ characters, at most 50 matches) or exact MMSI. This is a separate free/public
 use, not another connection using the protected live token. Exact IMO is not
 available anonymously. Full upstream/root contributor credits remain visible;
 neither service access nor its code license is a blanket CC0/Apache data grant.
-REST `seen` can advance on static messages, so geometry is always discarded
-and results say **Position unavailable**. No map navigation is offered.
+REST `seen` can advance on static messages, so identity geometry is discarded.
+The separate explicit **Locate** operation uses the fixed exact-MMSI track
+route with `interval=0&limit=1`, over a bounded 24-hour window, to obtain at
+most one aligned original-clock report. A dated report is not live reception.
+No position polling, pagination, imported history or remote-result cache is
+added. Complete root/contributor credits accompany the report; missing
+coverage and malformed/HTTP failures remain distinct.
 
 The browser explicitly POSTs only bounded `{by,q}` to fixed same-origin
 `/api/find/aircraft` or `/api/find/ships`. Search text/identity is absent from
@@ -170,7 +175,7 @@ or location bias. Existing Photon place search separately discloses text in
 its URL. Lookup errors do not change live-provider freshness or health.
 
 Remote identities/coordinates never become traffic, counts, trails or private
-history. Qualified aircraft Go to last report commits explicit navigation;
+history. Ship Locate and qualified aircraft Go to last report commit explicit navigation;
 ordinary reception independently establishes any live selection. Static
 catalog and modeled orbital context retain their own clocks/rights.
 See [canonical source contracts](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md)
@@ -216,7 +221,7 @@ collection, source and retention references are in
 | Basemap | OpenFreeMap / OpenMapTiles / OpenStreetMap | Direct browser access; MapLibre attribution control remains visible |
 | Aircraft | ADSB.lol | ODbL 1.0; fixed same-origin Worker through private OCI relay; source attribution in UI |
 | Explicit aircraft lookup | ADSB.lol | Fixed POST boundary, exact identifiers, shared private admission, original position clock; separate discovery result |
-| Explicit ship lookup | Open Waters AIS | Anonymous name/MMSI prefix or exact MMSI; credited identity-only matches, no free exact IMO or qualified REST positions |
+| Explicit ship lookup | Open Waters AIS | Anonymous name/MMSI prefix or exact MMSI identities; separate explicit newest original-clock report, full credits, no free exact IMO or untimed REST navigation |
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Supplemental marine | AISStream | Private server-side API key; documented service use, not a blanket MIT data license; source attribution in UI |
 | Supplemental marine | Open Waters AIS | Private server-side personal token; normalized native stream and REST metadata; original-source licenses and credits retained |

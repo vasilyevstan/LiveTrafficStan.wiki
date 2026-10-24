@@ -200,9 +200,23 @@ uses existing suspend/Back ownership without a new presentation framework.
 Fixed browser POST `/api/find/aircraft` and `/api/find/ships` validate bounded
 `{by,q}` before qualified fixed upstream GETs. Aircraft identifier and point
 work share the same private relay, one global in-flight/20s/Retry-After
-admission and persistent deadlines. Ships are anonymous identity-only
-Open Waters REST results; untimed geometry is discarded. No extra traffic
-scheduler, credential, service, cache, persistence or provider-health coupling.
+admission and persistent deadlines. Ship identity REST results discard
+untimed geometry. A separate explicit `{by:"position",q:<exact MMSI>}` on the
+same route requests the fixed Open Waters newest point over 24 hours.
+Strict zero/one geometry and aligned original clocks, exact MMSI, echoed
+window, complete credits and body caps are validated at both boundaries.
+
+A reused separate operation controller leaves the fulfilled identity list
+mounted. The two controllers share actual HTTP Retry-After, not another
+polling lifecycle. An exact operation owner and existing monotonic camera
+intent fence A-B-A, newer navigation/selection and late callbacks.
+TrafficMap's stable preflight capability checks existing uncovered-point
+padding before App commits navigation and clears context. Missing/failed/
+unsupported reports preserve camera, selection and trails. Successful
+ordinary navigation preserves Home, filters, preferences and mounted
+providers; only ordinary reception can establish live traffic/selection.
+No extra traffic scheduler, credential, service, cache, persistence or
+provider-health coupling is added.
 See [navigation/scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
 and the [canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md).
 

@@ -190,9 +190,20 @@ eligibility automatically to manufacture a result.
 Choose **Outside this view** explicitly for anonymous name/MMSI-prefix or
 exact-MMSI ship lookup, or exact aircraft hex/registration/callsign.
 Ship prefixes need two characters; results cap at 50 and can be truncated.
-Free exact IMO is unavailable. **Position unavailable** is intentional:
-Open Waters REST `seen` is not a position clock, so even returned geometry
-cannot enable navigation. Aircraft coordinates need original `now/seen_pos`;
+Free exact IMO is unavailable. Identity REST `seen` is not a position clock,
+so returned geometry cannot enable navigation. Choose a row's separate
+**Locate** for its newest original-clock report in the last 24 hours.
+**Position unavailable: no reports in the last 24 hours** is a successful
+empty window, not proof that the vessel does not exist or a hidden HTTP error.
+Source/validation errors, timeout and rate limiting keep their own messages.
+Retry only explicitly after the shown cooldown/Retry-After; identity and
+position work share actual source backoff. Closing Find or newer navigation,
+selection, draft/scope/class, HISTORY, hidden or offline state invalidates
+pending Locate work. It never changes Home/filters to manufacture reception.
+If framing is unavailable, close a menu or enlarge the view; context remains.
+Above absolute latitude 85 is a conservative framing rejection, not a source
+coverage claim. Received metadata remains identity-only.
+Aircraft coordinates need original `now/seen_pos`;
 receipt time cannot repair missing age. Empty, truncated, unavailable and
 rate-limited remain distinct, not proof that an object does not exist.
 

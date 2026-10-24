@@ -418,12 +418,26 @@ The14-day element limit remains. A new retrieval/publication label does not
 make an old epoch current; newer source elements, not a forced browser Retry,
 are needed for the demonstrated COSMOS2619 /NORAD100460 dependency
 [#545](https://github.com/vasilyevstan/LiveTrafficStan/issues/545).
-Outside-view ships disclose **Identity lookup only** before submit and provide
-no untimed map location. Received metadata has the same limitation. Use
-**In view** to select a currently received ship/aircraft; only qualified
-original-clock aircraft results offer **Go to last report**, not a fake live
-selection. No provider, endpoint, timing, dependency or persistence is added.
-See [the #544 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/544).
+Outside-view ship search is an identity lookup; its row's explicit **Locate**
+separately requests one original-clock report. Received metadata still
+provides no untimed map location. Use **In view** to select a currently
+received ship/aircraft; **Locate** and qualified aircraft **Go to last report**
+do not synthesize live selection.
+
+Locate reuses `/api/find/ships`, an eight-second total timeout and five-second
+ship cooldown. Central `DISCOVERY_CONFIG` bounds the request to the newest
+zero/one point in 24 hours using `interval=0&limit=1`, a 32KiB response,
+eight complete credits and a 2,048-codepoint combined credit limit.
+Retrieval snapshots older than ten minutes are rejected; that is not a
+ten-minute observation limit. Original position age is shown within the
+24-hour source window. Framing uses a 5km radius, safe absolute latitude
+at most 85 degrees and the actual uncovered canvas; the traffic footprint
+still uses its ordinary full-canvas 100km limit.
+Actual source Retry-After is shared with identity search. There is no cache,
+automatic retry, poller, account, dependency, binding, flag or persistence.
+The [#544 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/544)
+remains historical; [#574](https://github.com/vasilyevstan/LiveTrafficStan/issues/574)
+records the separate timestamped Locate extension.
 
 The orbital browser route is fixed at `/api/orbits/catalog` and has no
 environment override. Production-only Worker variable

@@ -228,6 +228,64 @@ airport-board Load or repeat deployment is needed. Emulation/read-only
 observers are not physical-device/GPU/OS-keyboard or optical-accuracy proof.
 Reuse the accepted local mouse/touch/style/resize/lifecycle evidence.
 
+## Explicit outside-view ship Locate (#574)
+
+All eight mandatory local gates pass **212 files /2,506 tests**. The matched
+initial JS grows **1,489 Node-default-gzip bytes /0.2499%** to597,311 bytes,
+below1%; CSS is unchanged. Strict Worker/provider/controller/intent/component
+tests cover exact identity/window/original clock, zero/one point, full credits,
+byte/deadline bounds, missing versus errors, cancellation and shared backoff.
+All-feature native-source Worker dry run passes without deploying or
+qualifying its synthetic KV namespace as a real production resource.
+
+**26 actual-App native Chrome156 fixture cases complete at
+2026-10-24 21:52:51 UTC.** Light/Dark1280x900,315x517 and390x568 Locate
+retains list/query/button/focus/preferences, issues one fit and projects the
+report onto uncovered canvas. Phone overlay unions are60.87%/56.89%, useful
+content160/175px, one scroller/canvas,44px Find actions,16px input and a
+hit-tested120x120 map region, without horizontal overflow. Native final-row
+scrolling and disclosure add no position requests.
+
+Empty/errors/unsupported latitude keep context. A delayed result after a
+controlled180px visual-height reduction keeps selection/trail/stable label
+with zero camera commands: framing preflight precedes destructive commit.
+Newer-intent cancellation, exact A-B-A owners, actual pending repeat Enter,
+older one-shot geolocation, ignored-abort timeout and shared observed8s
+Retry-After beyond5s cooldown pass. Received stays identity-only, aircraft
+last-report and explicit-only orbital Load remain. Final native rendered
+vector count is1,474, with zero observed runtime exceptions.
+
+Retain observer failures. HISTORY cleanup initially left controls disabled;
+two vacuous offline/hidden claims were withdrawn and confirmed only after
+actual request-start guards. Complete CDP Enter events include carriage-return
+text. A race must prove each operation really started before invalidation.
+Selection/HISTORY/Use Location are callback-staged, visibility is controlled,
+and device/focus/network are emulated. This is not physical-device/GPU/
+OS-keyboard/geolocation or physical-hide proof. No new provider probe is
+needed for fixtures; the existing three anonymous feasibility reads remain.
+
+Actual unmocked public acceptance completes at22:11:45 UTC on2026-10-24,
+applicationd91f5a4 / Workerb05501e6, after successful deployment40137357306.
+One exact-MMSI search and one position POST both return200 for LOKI367772280;
+there is no query-bearing browser resource URL. The427-byte position response
+has original observation22:07:41 UTC, retrieval22:11:38.229 and full Open
+Waters attribution; retrieval does not manufacture freshness. Dark315x517
+native emulated-touch Locate preserves the same row/list/query, button focus,
+saved-preference bytes and one canvas. The273x44px action produces zoom9.788
+and an uncovered projected report at157.5x138.48px, with129 rendered vector
+features and no overflow/runtime exceptions. Source disclosure exposes the
+exact original/retrieval clocks and not-live caveat without another lookup.
+Light1280x900 resize/theme retains raw camera, canvas and mounted result DOM;
+Find is normally closed by Settings, not claimed as visible desktop Locate
+acceptance. There are zero orbital catalog requests; ordinary eligible
+traffic reception remains permitted. Transport, clock and workers are native,
+not fixtures. Reuse accepted local desktop/Light-Dark and unchanged #563
+installed-update evidence; emulation is not physical-device/GPU/OS proof.
+
+The [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#explicit-outside-view-ship-locate-574)
+and [actual delivery](Release-Operations#explicit-outside-view-ship-locate-574)
+separate these results from released public acceptance and publication.
+
 ## Focused Find and actionable satellite navigation (#544)
 
 All eight mandatory local gates pass204 files /2,301 tests. The focused

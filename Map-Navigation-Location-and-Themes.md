@@ -235,11 +235,14 @@ but ORBITS off still offers explicit **Enable ORBITS**. The demonstrated
 [COSMOS2619 source-data dependency](https://github.com/vasilyevstan/LiveTrafficStan/issues/545)
 does not justify guessing a position or loosening safeguards.
 
-In-view ships/aircraft retain normal selection/details. Outside-view and
-Received ship metadata are **identity-only**, not navigable untimed geometry;
-the limitation appears before remote submission. Qualified aircraft outside-view
-results retain **Go to last report** at the original reported coordinates/time,
-not guaranteed current reception or synthesized live selection.
+In-view ships/aircraft retain normal selection/details. Outside-view ship
+search first returns identities, never navigable untimed REST geometry.
+Choose a row's **Locate** for a separate explicit newest-report request over
+the last 24 hours. A qualified report moves the ordinary map once, at useful
+local framing, and shows its actual position time and credits. The query,
+list and focused action remain; this does not create a live marker or details.
+Received ship metadata remains identity-only. Qualified aircraft outside-view
+results retain **Go to last report**, not guaranteed current reception.
 
 **Load airports** and **Load ports** share the existing pinned asset/cache
 with Layers and, for airports, weather. No marker switch is changed or saved.
@@ -266,9 +269,17 @@ location bias. A failed lookup leaves coordinate navigation and live sources
 usable. In view -> Ships remains a 20-ship ranking; its Find action opens
 discovery rather than relaxing filters or pretending the shortlist is global.
 
-Ships from anonymous Open Waters REST are **Position unavailable**, even if
-the upstream response contains geometry: REST `seen` is metadata time, not
-a verified position clock. Free exact IMO lookup is unavailable.
+Open Waters identity REST geometry is discarded: `seen` is metadata time,
+not a verified position clock. **Locate** uses one exact ordinary ship MMSI
+and a separate original-clock report. No reports in 24 hours, source errors,
+timeouts and rate limits are distinct and leave the camera/context unchanged.
+Newer movement, navigation, selection, HISTORY, a changed draft/scope/class,
+closing Find, offline or hidden state cancels obsolete work. An older
+geolocation callback cannot steal the reserved camera intent.
+If the view cannot frame the point safely, enlarge it or close a menu;
+selection and trails are kept rather than cleared before discovering that
+limit. Absolute latitude above 85 degrees is a local map-framing limit,
+not a claim about source coverage. Free exact IMO lookup is unavailable.
 Qualified aircraft coordinates retain original `now - seen_pos*1000`;
 **Go to last report** is explicit and never creates a live marker, selection,
 trail, freshness or history record. Ordinary reception must independently

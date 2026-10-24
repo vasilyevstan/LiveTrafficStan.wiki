@@ -12,12 +12,23 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Locate ships outside the view (#574) is live (2026-10-24):** after explicit identity search,
+choose a row's **Locate** for its newest original-clock report over24 hours.
+The existing map moves once at useful local zoom, keeping query/list/focus.
+Missing reports, errors and unsafe framing leave the view and context intact; there
+is no invented live marker or global feed. Newer user intent wins.
+[Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search),
+[bounds/privacy](Data-Providers-Licensing-and-Attribution#explicit-outside-view-lookup),
+[measured acceptance](Local-Development-and-Testing#explicit-outside-view-ship-locate-574)
+and [actual delivery](Release-Operations#explicit-outside-view-ship-locate-574)
+distinguish public release from local fixtures and documentation commits.
+
 **Object sharing and soft Earth context (#563/#570) are live.** The header Share arrow,
 incoming session ORBITS activation and valid selection after explicit Return
 retain their accepted behavior. Earth shading transitions softly into night
 without a drawn boundary. Ordinary startup/saved preferences stay unchanged.
-The [current delivery receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/570)
-records the running application/Worker separately from documentation commits.
+The [soft-shading receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/570)
+records that historical application/Worker separately from documentation commits.
 The [preceding sharing release/update acceptance](Release-Operations#shared-orbital-entry-and-earth-context-563)
 remains historical qualification and rollback evidence.
 
@@ -122,14 +133,18 @@ Disabled Go explains the actual limitation. COSMOS2619 /NORAD100460 needs
 newer source elements, independently tracked in
 [#545](https://github.com/vasilyevstan/LiveTrafficStan/issues/545); a new
 retrieval label does not bypass the14-day element limit. In-view aircraft/ships
-remain selectable; qualified outside-view aircraft retain **Go to last report**,
-while untimed ship lookup is explicitly **identity-only**, not a locator.
+remain selectable; qualified outside-view aircraft retain **Go to last report**.
+Ship identity search discards untimed metadata geometry; a row's separate
+**Locate** now requests one newest original-clock report over 24 hours.
+The camera moves once only when that report and safe framing qualify.
+Missing reports and failures preserve the view; no live marker is invented.
 For an old tab, use Settings / **REFRESH APP** when offered, or an ordinary
 browser reload otherwise; do not clear preferences or private history.
 [Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
 and [measured acceptance](Local-Development-and-Testing#focused-find-and-actionable-satellite-navigation-544).
 
-Running source: **`479a03b96a3a5a1847c40d781f0325edc60356c8`**, Worker
+The initial exact-object sharing release used source
+**`479a03b96a3a5a1847c40d781f0325edc60356c8`**, Worker
 **`0f7ce603-d149-4476-a8f5-58df3f293f84`**. The
 [exact-object release receipt](Release-Operations#exact-object-sharing-553)
 distinguishes this runtime from later documentation-only commits and retains
@@ -161,8 +176,9 @@ keeps selection compact rather than stacking two reading panels. Real
 315x517 selected/task union measures 61.24%, with 160px useful body and a
 120x120 hit-tested map region. Explicit free ships/aircraft lookup now reaches
 beyond the view without pretending those results are live map traffic.
-Ships are identity-only; aircraft navigation requires an original position
-clock. Desktop defaults remain. [Using Find](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
+At that historical release ships were identity-only; the later explicit
+Locate extension is documented above. Aircraft navigation requires an
+original position clock. Desktop defaults remain. [Using Find](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
 explains catalogs, receiver coverage and the free IMO gap.
 
 **Historical orbital recovery verified on 2026-10-14:** the normal scheduled event

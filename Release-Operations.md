@@ -1,5 +1,64 @@
 # Release Operations
 
+## Explicit outside-view ship Locate (#574)
+
+**Published on 2026-10-24 at 22:10:48 UTC:** application
+**`d91f5a460a0fd9e18a94c926ad119c1139c2b1c2`**, Worker
+**`b05501e6-f281-47ff-9084-d88ad4517e1e`**, through successful serialized
+[deployment 40137357306](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40137357306).
+Checked #575, necessary zero-tree ancestry #577 and promotion #576 retain
+frozen feature `b32c378349cee817722bd1c26df01881897a9a58` and complete
+accepted tree `1794b5440f26cfabf5bf71abbacdd55f77c4c5be`.
+All seven owned Actions succeed, including exact-main40137268212 and the
+unchanged strict backup-origin smoke. This is not continuous whole-app
+availability or a new full primary-origin provider qualification.
+
+The promotion's actual sole README ancestry conflict requires #577;
+verified current main exactly equals the pre-feature dev tree. Zero accepted
+bytes change. The sole dev merge-method addition is immediately restored,
+with complete original dev/main rules and repository safeguards deep-equal
+at22:05:50 UTC. All production inputs, atomic secrets, source/physical/retry
+fences, persistent dev and disabled automatic branch deletion remain.
+
+Actual unmocked public acceptance completes at22:11:45 UTC. One explicit
+MMSI search and one Locate both return200 for **LOKI /367772280**. The427-byte
+position DTO retains the original22:07:41 UTC observation and distinct
+22:11:38.229 retrieval time, full Open Waters credit and no metadata clock.
+Dark315x517 native emulated-touch Locate keeps query/list/button/focus and
+byte-equal saved preferences; the273x44px action frames the report onto
+uncovered canvas at157.5x138.48px, zoom9.788. One canvas,129 rendered vector
+features, no overflow, native transport/clock/worker and zero exceptions pass.
+Light1280x900 resize/theme retains camera, canvas and mounted result DOM,
+not a second public Locate or a claim that the now-closed Find panel is
+visible. Accepted local desktop/Light-Dark coverage is reused.
+No orbital catalog request, board Load or automatic position lookup occurs;
+ordinary eligible traffic reception is real and permitted. Emulation is not
+physical-device/GPU/OS-keyboard proof. Reuse unchanged #563 installed-update
+evidence; do not repeat an update matrix for unchanged PWA/state contracts.
+
+Locate adds one explicit exact-MMSI newest-report operation to the existing
+`/api/find/ships` POST, not a new service, binding, credential, dependency,
+flag, cache or poller. Identity REST geometry is still discarded. Missing
+reports/failures retain camera/context; actual original-clock reports may
+commit ordinary safe navigation without inventing live traffic.
+
+Preserve the checked exact-main serialized application workflow, every
+enabled input including Space-Track, curated/Starlink, marine, boards,
+photos/routes, sharing/D1 and private aircraft relay, atomic secrets and
+all technical/source/physical/retry fences. Existing tabs use ordinary
+REFRESH APP or normal reload; no preference/history clearing or PWA change.
+The compatible predecessor remains application
+`c5bfdac6098e15161e5e2b71eb06ef9c30b269e2`, Worker
+`3141d3b2-a150-4984-bd58-734c30533097`. Existing checked revert/version
+rollback needs no migration, new drill or source-state reset.
+
+The [actual #574 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/574)
+records exact resulting application/Worker identities and bounded public
+acceptance separately from
+[26 accepted local fixture cases](Local-Development-and-Testing#explicit-outside-view-ship-locate-574)
+and later documentation-only commits. Earlier releases below remain
+historical qualification and rollback evidence.
+
 ## Soft Earth night shading (#570)
 
 The client-only refinement removes the drawn outline and uses a soft,
