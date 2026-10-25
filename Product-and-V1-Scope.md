@@ -25,6 +25,12 @@ control/provider or a spacecraft-lighting/optical-visibility claim.
 [Usage](Map-Navigation-Location-and-Themes#share-this-exact-object-553)
 and [bounds](Configuration#earth-daynight-context-563) define the scope.
 
+Share inside **View from here** (#587) instead requests automatic entry at
+the same satellite's valid current modeled eye. It is not sender-time or
+look-offset replay. Auto-only, exact-owner/model qualification, finite
+startup and later manual intent remain authoritative. There is no new
+endpoint, provider, scheduler, persistence or global satellite discovery.
+
 ## Lightweight map detail
 
 Ordinary top-down views expose existing-vector land-use areas, rail
@@ -35,8 +41,9 @@ are static map labels, not live selectable objects or a complete directory.
 
 The default Light/Dark maps automatically distinguish five more existing
 land-cover classes and show approximate source/level-backed 3D buildings
-at close zoom. Unknown/default heights stay flat. Optional session-only
-RELIEF adds coarse regional hillshade and is off after reload/reset.
+at close zoom. Unknown/default heights stay flat. Session-only RELIEF
+starts on for coarse regional hillshade; switching off lasts this session
+and reload/Reset restores on.
 It is not geometric terrain, a survey, bathymetry or navigation guidance.
 One map and the full-canvas 100km traffic eligibility contract remain;
 there is no additional renderer, dependency, provider scheduler or stored

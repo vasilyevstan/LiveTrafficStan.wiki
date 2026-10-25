@@ -19,6 +19,16 @@ data, reset provider state or repeatedly retry before a displayed deadline.
 Use the Share arrow beside X. Clipboard denial leaves a selectable URL in the
 existing body scroller, and cached Copy creates no new link.
 
+For a link made inside **View from here**, current exact-owner model
+qualification opens the viewer automatically, not a replay of the saved
+sender point/time/look. Auto is required. Flat, unavailable/invalid models
+or a consumed/canceled startup opportunity leave a brief fallback; the
+link's 24-hour lifetime cannot extend model validity. A later manual action
+wins, and no retry loop or forced lookup is added. During theme/resize,
+Share may be temporarily disabled; the same mounted Copy owner keeps its
+already-created URL. Old strict shells may reject marked links: use ordinary
+REFRESH APP, not site-data clearing.
+
 No Share object action can mean an old shell or disabled deployment, not a
 permission-setting failure. Use ordinary REFRESH APP when a new shell is
 offered. Actual activation is tracked on
@@ -59,7 +69,8 @@ height appears at 15.5. Heights are approximate source/level-derived values,
 not surveyed models. Missing/default/invalid/hidden parts intentionally stay
 flat; do not infer a missing feed from those omissions.
 
-RELIEF is an explicit Layers action and off again after reload/reset.
+RELIEF starts on, including reload and Reset preferences. Use Layers to switch
+it off for this session; off is not a saved preference.
 It shades regional land at zoom 4 to below 14, not whole-globe or close-street
 detail. It never raises terrain or changes the orbital eye. DEPTHS remains
 a separate water context with its existing preference and source semantics.

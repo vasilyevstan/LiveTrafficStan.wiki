@@ -37,6 +37,16 @@ off; explicit re-enable grants one matching opportunity of at most 30s and
 never past the original link deadline, without another resolve or navigation.
 Other layer/filter changes cancel the old intent; passive updates cannot renew it.
 
+The Share arrow also appears in **View from here**. Its only additional field
+is strict orbital-only `view: "from-here"` in the existing version-1 record.
+The recipient enters the same exact owner's valid current model, not stored
+sender-time coordinates or look offsets. Auto is required; initial display
+filters/dated footprint do not veto this explicit view request, but saved
+filters remain unchanged and later manual intent wins. The same finite startup
+window, storage/TTL/caps and one resolution remain. Theme/resize temporarily
+disable the same mounted Share owner, preserving cached Copy rather than
+creating another record.
+
 [Canonical bounds](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#share-this-exact-object),
 [setup/private queries](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#exact-object-sharing-operations)
 and [actual activation status](Release-Operations#exact-object-sharing-553)
@@ -83,11 +93,10 @@ grow from zoom 14.5 to full height at 15.5. Tilt the close city map to see
 them; unknown/default heights, hidden outlines, invalid bases and heights
 not strictly above 5m and below 1,000m stay flat. No extra vector feed is added.
 
-**Layers / RELIEF** opts into subdued regional hillshade, paired with DEPTHS
-in the existing row. It is session-only and off after reload or preference
-reset; it adds no saved/share/history field or deployment flag. No answer
-was available to the default-choice question, so off is the conservative
-initial setting, not a claimed explicit user selection.
+**Layers / RELIEF** starts on for subdued regional hillshade, paired with
+DEPTHS in the existing row. Switching it off lasts this session; reload and
+Reset preferences restore on. `BASEMAP_DETAIL_CONFIG.reliefVisibleByDefault`
+owns the default. It adds no saved/share/history field or deployment flag.
 
 `BASEMAP_DETAIL_CONFIG` centralizes those zoom/height bounds, the fixed
 public Terrarium template, max source zoom 7, hillshade zoom 4 to below 14,
@@ -100,8 +109,9 @@ explain tile-area disclosure, composite rights and coarse resolution.
 
 ## Captured orbital view (#508)
 
-This released feature has no deployment flag, endpoint override,
-saved preference or share field. `ORBITAL_VIEW_CONFIG` in `appConfig.ts`
+This released feature has no deployment flag, endpoint override or saved
+camera preference. Its Share action adds only the orbital view intent described
+above, never look offsets or a replay clock. `ORBITAL_VIEW_CONFIG` in `appConfig.ts`
 centralizes the low view's 72-degree initial surface-target construction,
 79-degree signed look bound,
 80-degree temporary native maximum, 0.2 degrees per CSS pointer pixel,

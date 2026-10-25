@@ -1,5 +1,25 @@
 # Design and Accessibility
 
+## Concise operation and captured sharing (#585/#587)
+
+Menus remove redundant explanations rather than moving them into another
+wall of hidden prose. Keep short instructions, errors, privacy/source/time
+qualifiers and required attribution available; actual object facts and
+mission descriptions remain. Default helpers fit at most two measured lines,
+without shrinking text or clipping content.
+
+Captured View from here reuses the Share arrow beside X and the existing body
+feedback/Copy fallback, not another toolbar or scroller. Header layout reserves
+44px actions without overlap and keeps useful short-phone reading space.
+Theme/resize temporarily disable the same mounted Share owner instead of
+losing its cached URL.
+
+Geometry includes visible absolute children: the phone brand title can extend
+beyond its parent's short rectangle. Include it in overlay union and drag
+exclusion; a nominal free rectangle crossing that title is not accepted.
+The bounded captured layouts pass separately from the ordinary wide-notice/
+task/inspector gaps still tracked in #540/#554.
+
 ## Visual direction
 
 The current minimal interface retains the familiar radar-inspired buttons:

@@ -1,5 +1,54 @@
 # Release Operations
 
+## Default Relief and direct view links (#585/#587)
+
+**Published on2026-10-25 at21:29:55 UTC:** application
+**`05599569de5280082798835370fa66fe5489fc05`**, Worker
+**`67209a87-2271-49e1-a444-d8b05fe76fa9`**, through successful serialized
+[deployment40235668700](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40235668700).
+Checked #586/#588, necessary zero-tree #590 and promotion #589 retain complete
+accepted tree`b7163b015d865c8a254848a01229b879ff926bd1`.
+Exact-main40235575056 and unchanged strict backup-origin smoke pass.
+The actual ancestry gate is BEHIND, not a content conflict; complete original
+dev/main rules and repository settings are immediately restored/deep-verified.
+All production inputs, enabled sharing/D1 identity, atomic main-only secrets,
+serialization, persistent dev and operational/source/physical/retry fences
+remain. No OCI operation, forced GP or board Load is performed.
+
+Relief starts on, including reload/Reset; off lasts this session without a
+saved field or geometric terrain. Menus retain short instructions, errors and
+required source/privacy credits instead of repeated explanations. Captured
+Share adds only an optional orbital `from-here` discriminator to existing
+version-1 links; no route, schema, TTL/cap/statistics dimension, flag, provider,
+dependency or replay camera is added.
+
+Actual unmocked public STARLINK-1500/45744 acceptance completes at21:30:55 UTC.
+One native create201 takes265.2ms; cached Copy creates none. Actual root302
+and one native resolve200 in179.7ms automatically enter the exact current
+Starlink-owned model; pre-Pause recipient time is3.644 seconds newer.
+Saved ORBITS-off preferences stay byte-equal, incoming activation is
+session-only, and native Returns retain valid satellite selection. Sender
+Return restores the prior camera. Captured Dark315x517 geometry is59.35%,
+160px useful body, hit-tested44px actions and120x120 map space. One canvas/
+scroller, actual vectors/DEM and zero observed exceptions remain.
+
+Four ordinary cache-only catalog reads are not forced GP acquisition.
+Initial exact selection/camera are App-callback staged; subsequent controls,
+transport, clock and worker are native. The ordinary wide-view selected-
+satellite-plus-Layers state is69.75% with no qualifying120x120 region, not a
+pass for independent #540/#554. Reuse local54-menu/14-sharing fixtures and
+unchanged curated/provider/camera/PWA evidence; desktop/emulated touch/focus
+is not physical-device/GPU, OS clipboard or native-hidden proof.
+[Detailed evidence](Local-Development-and-Testing#default-relief-and-direct-view-links-585587)
+retains those limits.
+
+Compatible predecessor is application`cc3a4380c7f90ca8de4891bc4bd26e3674affcd1`,
+Worker`8f35ac8c-4430-45da-862c-7692c68d3645`. Use existing checked rollback/
+revert with the same D1 identity and inputs. Older strict clients may reject
+marked links; ordinary REFRESH APP does not require clearing data. Later
+receipt-only commits and Wiki publication do not redeploy the application.
+The following earlier releases remain historical/rollback evidence.
+
 ## Unified compact Find (#578)
 
 **Corrected presentation published on 2026-10-25 at11:06:55 UTC:**

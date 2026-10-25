@@ -12,6 +12,18 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Default Relief and direct satellite views (#585/#587) are live.** Relief
+starts on, including reload/Reset; off remains session-only. Menus retain
+short instructions, errors and required source/privacy credits, not duplicate
+explanations. The **Share arrow beside X in View from here** creates a link
+that automatically opens the same satellite's valid **current modeled view**,
+not the sender's recorded time or look offsets. Auto is required; Flat or
+unavailable models keep a truthful fallback.
+[Usage](Orbital-Tracking#incoming-satellite-links-563),
+[measured acceptance](Local-Development-and-Testing#default-relief-and-direct-view-links-585587)
+and [actual release](Release-Operations#default-relief-and-direct-view-links-585587)
+retain the source and evidence limits.
+
 **One compact Find (#578):** phone **Find**, desktop **More -> Find**, or
 Settings's **Find objects or places** uses the same retained input, without
 object-class/scope/method pickers. Results show flag, name/ID, inline
@@ -83,12 +95,13 @@ are reused; initial JS grows just 683 compressed bytes /0.1168%.
 and [delivery receipt](Release-Operations#ordinary-top-down-detail-522)
 keep perceptual proof separate from layer installation.
 
-**Initial relief/building release (#520):** Light/Dark automatically distinguish
+**Relief/building detail (#518, default-on in #585):** Light/Dark automatically distinguish
 more land cover and show approximate height-backed buildings at close zoom.
 Zoom into a city and tilt to see 3D. **Layers / RELIEF** (More on desktop)
-opts into coarse regional mountain shading; it is off on reload, not raised
+starts on for coarse regional mountain shading; off lasts this session and
+reload/Reset restores on. It is not raised
 terrain or navigation guidance. No new dependency or renderer is added;
-matched initial JavaScript grows 0.3202%.
+the historical initial release's matched JavaScript grew 0.3202%.
 [Try it and understand the limits](Map-Navigation-Location-and-Themes#richer-map-detail-518),
 [source/privacy terms](Data-Providers-Licensing-and-Attribution#optional-land-relief-518)
 and [actual public release](Release-Operations#lightweight-map-detail-518)

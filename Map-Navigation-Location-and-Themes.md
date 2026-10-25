@@ -4,8 +4,8 @@
 
 In ordinary aircraft/vessel/orbital details, the **Share arrow beside X** creates a public
 12-character link valid for 24 hours. Production is enabled after protected
-Free/D1 qualification. It is not Share view,
-historical replay or View from here. Copy reuses the successful link; clipboard
+Free/D1 qualification. Ordinary-detail links are not Share view,
+historical replay or a spacecraft camera. Copy reuses the successful link; clipboard
 failure leaves its selectable read-only URL. A canceled/lost response can still
 follow a committed server creation.
 
@@ -37,6 +37,22 @@ following is promised.
 [privacy](Data-Providers-Licensing-and-Attribution#public-object-links-553)
 and [actual delivery status](Release-Operations#exact-object-sharing-553)
 separate the accepted contract from activation.
+
+### Share View from here (#587)
+
+In the captured viewer, use the **Share arrow beside X**, then Copy. The
+24-hour link automatically opens the same exact satellite's valid **current
+modeled view** on the recipient's existing map. It does not replay the sender's
+time, Pause or manual look offsets. The existing curated/bounded-Starlink
+channels qualify independently; no arbitrary satellite lookup is added.
+
+This explicit initial view intent is not vetoed by the dated footprint or
+display filters, which remain unchanged in saved preferences. Later
+navigation/selection/layer/filter/HISTORY intent wins. Auto is required;
+Flat, unsupported or unavailable models retain the ordinary map with a brief
+reason rather than changing projection or inventing a view. One finite
+startup opportunity and one resolution remain. Native Return retains the
+satellite only while ordinary selection is still valid.
 
 ## Quiet Earth day/night context (#563)
 
@@ -72,9 +88,9 @@ existing vectors. Zoom closely into a city and tilt to see approximate
 height/level-backed buildings; missing/ambiguous heights remain ordinary
 flat footprints. Buildings are local context, not extra orbital scenery.
 
-Open **Layers** on phones or **More / Layers** on desktop and enable
-**RELIEF** for coarse regional mountain shading. It is useful from zoom 4
-to below 14, turns off on reload/reset, and shares the existing two-column
+Open **Layers** on phones or **More / Layers** on desktop for **RELIEF**,
+which starts on for coarse regional mountain shading. It is useful from zoom 4
+to below 14. Off lasts this session; reload/Reset restores on. It shares the existing two-column
 row with DEPTHS; neither adds a permanent dock task. Relief does not move
 the camera, raise physical terrain or change an orbital eye/Return.
 Its tiles disclose the requested area to the public Mapzen/AWS source.

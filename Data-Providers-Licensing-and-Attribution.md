@@ -19,6 +19,12 @@ preferences, search text/message, photo/enrichment, raw response, trail or
 private history is included. Validation does not certify sender-supplied
 information as current/provider-verified.
 
+The captured viewer's Share adds only an optional orbital `from-here`
+intent to that same version-1 context. It publishes no look offsets or replay
+clock. The recipient uses its own valid current exact-owner model; 24-hour
+link validity does not extend element/clock/hard-expiry rules. Storage,
+retention, quotas, aggregate dimensions and source rights are unchanged.
+
 Source credits and rights stay with ADSB.lol, Fintraffic Digitraffic and
 applicable AISStream/Open Waters contributors, or the actual Space-Track.org /
 USSPACECOM or CelesTrak source. Modeled-not-live/not-optical remains explicit.
@@ -75,7 +81,7 @@ reuse OpenFreeMap/OpenMapTiles/OpenStreetMap vectors and their attribution.
 Height can derive from reported levels; it is not surveyed building geometry.
 Unknown/default heights and invalid/hidden parts are omitted, not invented.
 
-Explicit **RELIEF** enables the public keyless Mapzen Terrain Tiles
+Default-on **RELIEF** uses the public keyless Mapzen Terrain Tiles
 [Terrarium dataset](https://registry.opendata.aws/terrain-tiles/), using
 `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`.
 Only coarse source zooms through 7 are used for native hillshade at zoom 4
@@ -90,8 +96,9 @@ Apache-2.0; constituent rights retain their own terms. The
 and [canonical detailed rights](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#optional-land-relief-mapzen-terrain-tiles)
 are part of the disclosure.
 
-Relief is off on startup/reload and has no persistent preference. Enabling
-it reveals requested tile areas to that service under ordinary browser
+Relief starts on, including reload/Reset, and has no persistent preference;
+off lasts this session. This default intentionally reveals supported requested
+tile areas to that service under ordinary browser
 network metadata; there is no provider-retention assurance. No account,
 credential, personal header, extra geolocation, backend proxy or shell-SW
 tile archive is added. CSP allows exactly the dataset-scoped connect path,

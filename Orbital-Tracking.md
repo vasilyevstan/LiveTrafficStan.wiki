@@ -10,13 +10,25 @@ acquisition. Exact current owner/NORAD, corroboration, model/clock validity,
 filters and native visibility must confirm ordinary selection. Otherwise
 dated Shared object context remains truthful. Manual off wins; explicit
 re-enable can grant one finite opportunity without another resolution or
-camera move. Use the Share arrow beside X in normal details, not the viewer.
+camera move. Use the Share arrow beside X in normal details for ordinary
+dated-position links.
+
+**View from here also has Share (#587).** That link automatically enters
+the same exact owner's satellite at its valid **current modeled position**,
+not the sender's saved point, time or look offsets. Initial filters and the
+dated footprint do not veto this explicit viewer intent; saved filters stay
+unchanged and later manual intent wins. It reuses the same one-shot startup,
+normal channels, 24-hour link lifetime and current model/clock/hard-expiry
+guards. No catalog expansion, new endpoint or replay is added. Auto is
+required; Flat or unavailable models leave a truthful ordinary-map fallback.
+Theme/resize keep the same mounted Share/Copy owner, temporarily disabled
+while placement is unready.
 
 ## Captured orbital view (#508)
 
 The moving 3D refinement #514, framing/input/context refinement #529 and
 travel alignment #549 extend the original #508 captured view; see the
-[current production receipt](Release-Operations#travel-aligned-earth-facing-view-549).
+[current production receipt](Release-Operations#default-relief-and-direct-view-links-585587).
 Select a curated or bounded-sample Starlink object with an accepted modeled
 position, then choose **View from here** in details. On phones, enable ORBITS
 in Layers and expand Details after selection. Old tabs can use Settings /

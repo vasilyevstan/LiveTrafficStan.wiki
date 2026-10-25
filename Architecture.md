@@ -22,7 +22,8 @@ orbital receipt supplies a session-only effective-layer override, not a
 preference write; manual orbital choice during resolution wins. Matching
 waits for the exact receipt to be committed, so an older effect cannot clear
 new intent using an obsolete layer signature. Current exact owner, snapshot/
-clock, corroboration and filters remain mandatory. Safe geographic footprints
+clock and corroboration remain mandatory. Ordinary links also apply display
+filters. Safe geographic footprints
 use containment; invalid globe geometry requires native exact-ID visibility,
 not guessed whole-world counts.
 
@@ -33,6 +34,20 @@ It never resolves/navigates again or passively renews. Manual intent, another
 selection, HISTORY/capture and expiry still win. No synthetic marker/count/
 trail/history, outside lookup or repeating camera/selection loop is added.
 Home may still update silently.
+
+An optional strict orbital-only `view: "from-here"` discriminator extends
+the same version-1 context. Its finite startup branch qualifies current
+exact owner/identity/designator/snapshot and invokes the existing capture
+before ordinary filter/dated-footprint checks. Only the initial explicit
+viewer intent gets that ordering; saved filters stay unchanged and later
+manual intent cancels it. Capture qualification precedes cancellation so
+unsupported entry retains truthful ordinary fallback. No stored subpoint
+is promoted to a current eye. Auto-only placement, pause acknowledgement,
+authoritative clocks and valid-selection Return retain their existing owners.
+
+Captured Share stays keyed by capture revision and mounted through temporary
+placement unreadiness; disable it rather than unmounting the request/cache
+owner. Theme/style/resize must not lose a copied URL or create a second link.
 
 One D1 store in the existing Worker owns minimal links, atomic UTC-day
 admission and 30-day kind/identifier counters. Shared production SQL and
@@ -935,8 +950,8 @@ unknown/default, hidden, malformed or excessive heights stay flat. It adds
 no vector source, image, provider, paint cache, parallel loader, terrain,
 projection change or camera action.
 
-The independent optional relief attachment adds one native raster-DEM source
-and hillshade layer only after explicit session RELIEF activation. Source
+The independent relief attachment adds one native raster-DEM source
+and hillshade layer while the default-on session RELIEF state is enabled. Source
 zoom is capped at 7; shading is visible at 4 to below 14 and below water. There
 is no `setTerrain`, geographic-eye adjustment, new worker, periodic scheduler,
 fetch controller, persisted field or second renderer. The attachment lives
@@ -948,7 +963,8 @@ Source-generation IDs fence obsolete errors. An active optional-source
 failure removes only relief, layer before source; it cannot replace the
 basemap, reconnect providers, interrupt capture or invalidate exact Return.
 An explicit off/on retries; ordinary theme work does not revive failure.
-App visibility/status is session-only and reset turns it off. Existing
+App visibility/status is session-only; reload/Reset restores the central on
+default, without a persisted field. Existing
 DEPTHS/RELIEF controls share one 44px two-column row, no extra dock task.
 [Canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md)
 and [source terms](Data-Providers-Licensing-and-Attribution#optional-land-relief-518)

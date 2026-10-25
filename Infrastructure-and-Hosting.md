@@ -12,6 +12,17 @@ wordmark/install metadata without an origin, storage or installation migration.
 
 ## Production topology
 
+The combined default-Relief/concise-menu/direct-view release runs application
+`05599569de5280082798835370fa66fe5489fc05`, Worker
+`67209a87-2271-49e1-a444-d8b05fe76fa9`, published at 2026-10-25 21:29:55 UTC.
+It retains all production inputs, the existing enabled sharing/D1 identity
+and atomic protected-secret path. The orbital `from-here` link discriminator
+needs no route, schema, TTL/cap/statistics change, migration or new flag.
+Relief remains keyless browser hillshade, not geometric terrain or a server
+service. [Actual release and bounded public receipt](Release-Operations#default-relief-and-direct-view-links-585587)
+distinguish this running application from later receipt-only commits/Wiki,
+which do not redeploy it.
+
 Orbital acquisition now uses production-primary Space-Track GP through the
 original single DO/SQL authority and KV. The checked source default is
 `space-track`, retaining explicit `celestrak` without automatic failover.

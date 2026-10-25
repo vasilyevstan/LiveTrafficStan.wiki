@@ -1,5 +1,51 @@
 # Local Development and Testing
 
+## Default Relief and direct view links (#585/#587)
+
+The source-App Chrome 156 menu batch retains 54 scoped observations across
+Light/Dark at 1280x900, 315x517 and 390x568, including hidden layers and denied
+location permission. Actual default-on, session-off, reload-on and Reset-on
+paths pass; bounded source-zoom-7 DEM and no geometric terrain remain.
+Ordinary fixture menus retain one scroller, at least 160px useful phone body,
+two-line default helpers and corrected map-space measurements.
+
+Direct-view acceptance adds 14 bounded functional/layout cases, independently
+qualified curated/Starlink, newer current positions, ordinary-link regression,
+Copy/fallback, Return, saved preferences, Flat and cancellation. Local
+Worker-handler/SQLite fulfillment is not Cloudflare D1 transport or billing.
+The corrected six-layout receipt includes the absolute visible brand title:
+captured Light/Dark overlays are 59.35% at315x517 and56.69% at390x568, bodies
+160/175px, 44px actions and a hit-tested120x120 map region. Cached Copy survives
+theme/size placement. Earlier incorrect map-space observations remain
+withdrawn, not silently passed.
+
+All eight final gates pass213 suites/2,543 tests plus the all-feature native
+Worker dry run with synthetic storage IDs. Two default-parallel runs time out
+in different unchanged tests; the final existing runner uses `--maxWorkers=2`
+without weakening assertions/timeouts. Initial JS596,851 Node-default-gzip
+bytes is +306/0.0513% against the accepted menu/Relief base; CSS21,987 is +80.
+
+Actual unmocked public acceptance completes at2026-10-25 21:30:55 UTC:
+STARLINK-1500/45744 creates one native201 in265.2ms, cached Copy creates none,
+actual root302 and one native resolve200 in179.7ms automatically enter the
+same exact Starlink owner's newer current model. Saved ORBITS-off preference
+bytes remain unchanged; native Returns retain valid selection, and sender
+Return restores its prior camera. Dark315x517 capture retains59.35% overlay,
+160px body, hit-tested44px actions and120x120 map space. Native vectors/DEM
+confirm default Relief and concise Layers; four ordinary cache-only catalog
+reads span sender/recipient, with zero observed runtime exceptions.
+
+The ordinary wide-view selected-satellite-plus-Layers observation is69.75%
+with no qualifying120x120 region, not a pass for #540/#554's independent
+composition criteria. Initial exact selection/camera are App-callback staged;
+subsequent controls/transport/clock/worker are native. No provider fixture,
+forced GP, board Load or new account qualification is used. Reuse unchanged
+curated, full-menu, provider, camera and PWA evidence; desktop/emulated touch
+does not prove physical-device/GPU, OS clipboard or native-hidden behavior.
+[Canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#direct-view-from-here-links-587)
+and [actual release](Release-Operations#default-relief-and-direct-view-links-585587)
+keep the running application separate from later documentation.
+
 ## Soft Earth night shading (#570)
 
 The focused client refinement passes required local gates, 212 suites /
