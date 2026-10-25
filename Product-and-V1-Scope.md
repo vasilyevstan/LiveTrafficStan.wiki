@@ -62,13 +62,15 @@ describe what is actually available.
    floating card keeps traffic counts and Provider details visible.
 8. Use **Settings** for Appearance (Auto/Light/Dark and
    Trails), browser location, history, preferences, sharing, reset and application state.
-   Desktop Places stays there; phone Find exposes the same mounted input.
+   Its Find button opens the same desktop/mobile input and retained draft.
    One expanded task/full inspector retains compact selection. Details/Back
    restores its query/scroll; X actually deselects.
-9. Choose Find's class and scope: current/received objects, loaded catalogs
-   or explicit free outside-view lookup. Identity-only ships remain Position
-   unavailable, and aircraft navigation needs original position age.
-   Apply existing vessel filters locally, and inspect
+9. Type into one Find input for objects, places or coordinates, with no class/
+   scope picker. Typing stays local; Search explicitly includes compatible
+   online sources and static catalogs, never automatic ORBITS or per-row
+   positions. Registry flags are not physical locality. Ship Locate remains
+   explicit, and aircraft last-report navigation needs original position age.
+   Keep map filters separately in Layers, and inspect
    live details and observed trails. Selection keeps the same eligible marker
    rendered and leaves the camera unchanged through live source updates.
 10. On a fine pointer, hover for a short summary. Aircraft show

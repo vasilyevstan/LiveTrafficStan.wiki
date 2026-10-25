@@ -12,6 +12,17 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**One compact Find (#578):** phone **Find**, desktop **More -> Find**, or
+Settings's **Find objects or places** uses the same retained input, without
+object-class/scope/method pickers. Results show flag, name/ID, inline
+View/Go/Locate and one short source/age label, not expandable metadata
+paragraphs. Typing stays local; **Search** explicitly includes compatible
+existing sources and static demand. Registry flags are not current location;
+ship **Locate** remains explicit. Search never enables ORBITS.
+[Using Find](Map-Navigation-Location-and-Themes#one-find-explicit-online-search),
+[measured evidence](Local-Development-and-Testing#unified-compact-find-578)
+and [actual delivery](Release-Operations#unified-compact-find-578).
+
 **Locate ships outside the view (#574) is live (2026-10-24):** after explicit identity search,
 choose a row's **Locate** for its newest original-clock report over24 hours.
 The existing map moves once at useful local zoom, keeping query/list/focus.
@@ -117,14 +128,13 @@ preferences or private history.
 number or an origin/destination airport name/code. It filters only loaded
 rows without another request or quota charge; **No matching loaded flights**
 does not mean cancelled or nonexistent.
-[Usage](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
+[Usage](Map-Navigation-Location-and-Themes#one-find-explicit-online-search)
 and [evidence](Local-Development-and-Testing#local-search-within-a-loaded-board-535).
 
-**Focused Find and navigation (#544):** use phone **Find** or desktop
-**More -> Find**, then choose **Satellites / orbits**. One selected class/scope
-replaces redundant disclosures and unrelated searches. Enter a name, NORAD or
-COSPAR identifier; try **25544** for ISS. The local draft stays through explicit
-**Enable ORBITS**. A qualified **Go to satellite** moves the map and opens
+For a satellite, enter a name, NORAD or COSPAR identifier; try **25544** for
+ISS. The local draft stays through explicit **Enable ORBITS** in Layers or
+Sources. Search never enables it automatically. A qualified
+satellite **Go** moves the map and opens
 matching details; phone **Back** restores Find/query/focus. This is not the
 separate **View from here** camera. Coverage remains accepted curated records
 and the bounded Starlink sample, not every satellite.
@@ -178,7 +188,8 @@ keeps selection compact rather than stacking two reading panels. Real
 beyond the view without pretending those results are live map traffic.
 At that historical release ships were identity-only; the later explicit
 Locate extension is documented above. Aircraft navigation requires an
-original position clock. Desktop defaults remain. [Using Find](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
+original position clock. The historical class/scope UI is superseded by #578
+above. [Using Find](Map-Navigation-Location-and-Themes#one-find-explicit-online-search)
 explains catalogs, receiver coverage and the free IMO gap.
 
 **Historical orbital recovery verified on 2026-10-14:** the normal scheduled event

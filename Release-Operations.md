@@ -1,5 +1,64 @@
 # Release Operations
 
+## Unified compact Find (#578)
+
+**Corrected presentation published on 2026-10-25 at11:06:55 UTC:**
+application **`cc3a4380c7f90ca8de4891bc4bd26e3674affcd1`**, Worker
+**`8f35ac8c-4430-45da-862c-7692c68d3645`**, through successful serialized
+[deployment40187435971](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40187435971).
+Checked #582, the demonstrated zero-content ancestry #584 and promotion #583
+retain frozen feature `36f2e205008f1f2beb069af7f6a343327e037792` and complete
+accepted tree `1e6d1980440d6a8f59b6133ca5d8537f6d505957`.
+All seven owned Actions succeed, including exact-main40187340943 and the
+unchanged strict backup-origin smoke.
+
+The user rejected the initial expanded LOKI result as too much text.
+Plain flag/name/ID rows, inline View/Go/Locate and one source/age label replace
+the metadata paragraphs, duplicate country lines and navigation prose.
+Full attribution, semantic original-clock times/native provenance, errors,
+busy actions and disabled reasons remain. Query/provider/navigation/state
+behavior is unchanged; no new request, dependency, flag, binding or storage.
+
+Promotion #583 actually reports DIRTY and a real merge finds nine conflicts.
+Current main exactly equals pre-correction dev's tree; #584 preserves every
+accepted byte. The existing guarded helper restores and deep-verifies complete
+original dev/main rules and repository settings at11:02:23 UTC.
+All current inputs, atomic main-only secrets, source/admission/physical/retry
+fences, production serialization, persistent dev and disabled automatic
+merged-branch deletion remain. No OCI operation or account/credential change.
+
+Actual unmocked public acceptance completes at11:07:57 UTC for **LOKI /
+367772280**: exactly one identity POST and one explicit Locate200.
+The427-byte DTO preserves the original2026-10-24T22:07:41Z report and distinct
+2026-10-25T11:07:56.069Z retrieval, full Open Waters credit and no metadata
+clock. Dark315x517 and Light1280x900 show one85.36px result,44px Locate,
+zero per-row paragraphs/disclosures and one short **Last report13hr ago**.
+Phone query/row/action focus/preferences survive; the report projects onto
+uncovered canvas at157.5x138.48px. Desktop retains the exact raw camera and
+same mounted row/canvas; its content body is347.75px, not an expanded dossier.
+Native transport/clock/worker,120/684 rendered vectors and zero exceptions
+pass. No orbital request or automatic per-row Locate occurs. Ordinary eligible
+traffic work remains permitted; this is not continuous whole-app availability.
+Emulated touch/focus is not physical-device/GPU/OS-keyboard proof.
+
+Reuse initial #578's genuine installed-update and unchanged provider evidence,
+not another PWA/provider matrix. Local correction evidence is213 suites /
+2,530 tests and the bounded native layout/Locate confirmation; source fixtures
+are separate from that real public operation. No complete independent
+#540/#554 map-space acceptance is claimed.
+
+The **initial technical release**, application
+`51c5439185bb27f0f3c4a31ca12240332312e1d7` /Worker
+`4e51cd64-667c-4ff7-bcd0-9f5436d8c4ae`, was published at10:28:42 UTC through
+successful40184845440 after checked #579/#581/#580. It removed the pickers,
+but the later user feedback rejected its expanded prose; retain that evidence
+as history and the compatible rollback, not final presentation acceptance.
+Existing checked revert/version rollback requires no migration or new drill.
+Wiki publication is separate from the running application; it does not
+redeploy it. [Using Find](Map-Navigation-Location-and-Themes#one-find-explicit-online-search)
+and [the final Issue receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/578)
+retain exact identities, measured evidence and source/privacy limitations.
+
 ## Explicit outside-view ship Locate (#574)
 
 **Published on 2026-10-24 at 22:10:48 UTC:** application

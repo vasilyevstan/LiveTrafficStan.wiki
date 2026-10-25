@@ -184,22 +184,34 @@ Lookup bounds are centralized in `src/config/appConfig.ts`:
 | Browser routes/body | Fixed POST `/api/find/aircraft`, `/api/find/ships`; only `{by,q}`, 2 KiB |
 | Total deadline / normalized response | Eight seconds /256 KiB streamed |
 | Result/source-record caps | 50 /500 |
-| Interaction | One active revision; explicit submit/cancel; no auto-retry, typing request, cache or persistence |
+| Interaction | One active revision per object controller; explicit Search/cancel; no auto-retry, typing request, object-result cache or persistence |
 | Aircraft admission | Shared with point work: one global in-flight/start per 20s and persistent Retry-After |
 | Ship identifiers | Anonymous name/MMSI prefix, at least two characters; exact MMSI; no free exact IMO |
 | Position policy | Original aircraft `now`/`seen_pos`; ship REST geometry always discarded |
 
-Current local matching/filter/ranking rules remain. Received metadata uses
-the existing bounded source cache; loaded catalogs do not promise current
-global coverage. Remote drafts do not change map filters. No browser endpoint
+One Find input/draft replaces class/scope/method pickers on both layouts.
+Typing searches received observations, existing bounded metadata and loaded
+catalogs locally. Explicit Search uses compatible ship/aircraft methods,
+Photon and first-use static demand. It sends non-coordinate text in Photon's
+URL, without Home/view bias. Strict coordinates stay local. A source outage
+does not disable coordinates or other result types.
+
+Current map filters remain separately in Layers. Exact matches rank first;
+received exact identities win deduplication without splicing source clocks,
+and mixed results page at20 rows. Registry flags mean MMSI/ICAO24 country
+context, not current location; ship search supplies no city. No browser endpoint
 override, `VITE_` credential, deployment flag, new binding or service is added.
-Static **Load airports/ports** adds only session demand to the existing hook;
+Rows contain identity/action and one source/age label, not an expandable
+metadata report. Exact clocks remain in native titles/time attributes; full
+credits and a limits link remain under Sources. Flag country/basis remains
+available through its accessible name and native tooltip.
+The first named **Search** adds only session demand to the existing static hooks;
 markers and saved preferences stay unchanged. Loading/error/retry remain
 visible with markers off; loaded assets are reused. **Go to airport/port**
 opens existing static details without a selected-only pin or forced board,
 weather or lookup request. Compact details use the existing Back/task path.
 See [all canonical bounds](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#scoped-object-discovery)
-and [the scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search).
+and [using Find](Map-Navigation-Location-and-Themes#one-find-explicit-online-search).
 
 ## Fixed visitor analytics
 
@@ -393,15 +405,13 @@ request/quota and never changes cache/retry deadlines. Only the existing
 explicit Load/Reload can acquire a board. See
 [the #535 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/535).
 
-Satellite search is separate from that airport-board filter. On phones use
-**Find -> Satellites / orbits**; on desktop use **More -> Find**, then that
-class. Both layouts show one selected class/scope, without a redundant catalog
-disclosure or unrelated aircraft/ship searches. Traffic starts **In view**;
-choose **Outside view** explicitly for remote lookup.
-**Satellite / orbital name, NORAD or COSPAR** accepts a local draft before
-the explicit **Enable ORBITS** action and retains it through loading.
+Satellite search is separate from that airport-board filter. Use phone
+**Find** or desktop **More -> Find**, with no class/scope picker.
+A satellite name, NORAD or COSPAR accepts a local draft before explicit
+**Enable ORBITS** in Layers or **Sources**, retaining it through loading.
 For example, **25544** identifies ISS within an accepted curated catalog.
-Choosing a class or typing makes no request, layer change or preference save.
+Typing makes no request, layer change or preference save. Search does not
+automatically enable or download orbital catalogs.
 Results still cover only accepted curated records and the bounded512-record
 Starlink sample, not every satellite or a complete constellation.
 
@@ -418,10 +428,10 @@ The14-day element limit remains. A new retrieval/publication label does not
 make an old epoch current; newer source elements, not a forced browser Retry,
 are needed for the demonstrated COSMOS2619 /NORAD100460 dependency
 [#545](https://github.com/vasilyevstan/LiveTrafficStan/issues/545).
-Outside-view ship search is an identity lookup; its row's explicit **Locate**
+Ship identity search is not a position lookup; its row's explicit **Locate**
 separately requests one original-clock report. Received metadata still
-provides no untimed map location. Use **In view** to select a currently
-received ship/aircraft; **Locate** and qualified aircraft **Go to last report**
+provides no untimed map location. Use **View** to select a currently
+received ship/aircraft; **Locate** and qualified aircraft last-report navigation
 do not synthesize live selection.
 
 Locate reuses `/api/find/ships`, an eight-second total timeout and five-second

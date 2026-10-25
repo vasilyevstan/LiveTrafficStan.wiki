@@ -40,8 +40,15 @@ Static points and weather never imitate live traffic markers.
 Impeccable's installed context/distill/craft-floor guidance and detector
 informed #300. Merely reducing the full-width bar in #291 did not meet the
 user's preference, so this refinement restores a small floating card while
-preserving the buttons. Search and its source/privacy caveats stay together
-in desktop Settings or the same mobile Find/Places model. No application
+preserving the buttons. The later #578 refinement keeps search, mixed results
+and source/privacy caveats together in one desktop/mobile Find model;
+Settings opens that same retained input. It removes class/scope selectors,
+uses plain identity rows with inline actions and one short source/age label,
+and keeps registry-country hints distinct from physical locality. Per-row
+disclosures, metadata paragraphs and duplicate country lines are removed
+after the user's explicit rejection of the verbose result. Precise clocks
+remain in native titles/time attributes; Sources retains full credits and a
+limits link. Busy, errors and disabled reasons remain explicit. No application
 dependency or new design framework was added.
 
 The historical TrackStan rename retained the neutral radar symbol and 280x88 px
@@ -186,7 +193,7 @@ y=16, inward-opening panels and an opposite left inspector. Mobile keeps its
 70 px bottom dock. At narrow widths:
 
 - panels use small margins and available width;
-- Settings keeps one 44 px location input usable at intermediate and short
+- Find keeps one 44 px location input usable at intermediate and short
   mobile sizes; counts and Provider details stay visible in the floating card;
 - the collapsed rail or dock requires no internal scrolling;
 - only one native More disclosure opens at a time;

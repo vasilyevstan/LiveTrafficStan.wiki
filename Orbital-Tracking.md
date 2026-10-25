@@ -302,7 +302,7 @@ and is the sole rank used by map tiers.
 ## Bounded Starlink child
 
 Desktop Starlink source/sample context remains inside **More -> Orbits**.
-Phones use **Layers -> ORBITS** to enable the sources and **Find -> Orbits**
+Phones use **Layers -> ORBITS** to enable the sources and the single **Find**
 for complete loaded-catalog discovery, without a separate Starlink on/off
 button. The sample follows ORBITS while Live mode
 and page visibility are effective. Legacy saved `starlinkVisible` is ignored
@@ -352,7 +352,7 @@ unique; source counts may overlap, and future passes stay source-split.
 Selected outside-view/filter context does not inflate totals. Unsafe geometry
 reports counts unavailable rather than zero. Each open panel has one outer
 scroll owner; desktop More retains its full catalog/crossing path, while
-phone Find -> Orbits searches the complete accepted loaded catalogs.
+Find searches the complete accepted loaded catalogs without an object-class picker.
 
 A second SQLite row in the existing named coordinator permits at most one
 actual Starlink GP start per 12 hours after curated work. On first activation,
@@ -445,11 +445,12 @@ or phone Layers. The desktop collapsed panel keeps its primary summary and
 disclosure and the Orbits task without creating another disclosure, fetching,
 selecting an object, or moving the camera.
 
-Phone **Find -> Orbits** is whole-loaded-catalog discovery, distinct from
-In view's current-footprint counts. If the catalog is not loaded, its
-explicit enable/load action is shown; typing does not fetch, enable a source
-or contact CelesTrak. Independent Find drafts never alter the map's orbital
-filters. See [all scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search).
+The single **Find** includes whole-loaded-catalog discovery, distinct from
+In view's current-footprint counts. If ORBITS is off, explicitly enable it
+in Layers or Find's **Sources**. Typing or pressing Search
+does not enable ORBITS or contact CelesTrak. The unified Find draft never
+alters the map's orbital filters. See
+[one Find and its source limits](Map-Navigation-Location-and-Themes#one-find-explicit-online-search).
 
 Orbits has separate **Nearby** and **Catalog** views:
 

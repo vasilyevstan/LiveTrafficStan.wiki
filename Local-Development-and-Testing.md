@@ -228,7 +228,76 @@ airport-board Load or repeat deployment is needed. Emulation/read-only
 observers are not physical-device/GPU/OS-keyboard or optical-accuracy proof.
 Reuse the accepted local mouse/touch/style/resize/lifecycle evidence.
 
+## Unified compact Find (#578)
+
+The initial unified build passes **213 files /2,529 tests** and has
+598,372 Node-default-gzip JS bytes, +1,061 /0.1776% against #574's597,311.
+The user's screenshot rejected its paragraph-heavy expanded results.
+The plain-row correction passes all eight mandatory local gates, **213 files /
+2,530 tests**, and has **597,388 Node-default-gzip JavaScript bytes**:
+984 fewer than that initial build; CSS is **21,907**, 205 fewer.
+The11-URL shell is3,762,196 raw bytes.
+No new dependency, provider, Worker route, binding, persistence or scheduler
+is added. Compare the same compression settings, not Vite's display estimate.
+
+Deterministic regressions cover one input without class/scope/method pickers,
+compatible one-per-class routing, textual identifier hints, exact deduplication,
+stable mixed ranking, 20-row pages, registry flags versus physical locality,
+raw received arrays and unchanged map-filter eligibility. Coordinates stay
+local. Immediate duplicate-submit, synchronous-error recovery, Clear and
+independent aborts retain existing deadlines. The place model checks
+hidden/offline/paused state before Photon; offline coordinates remain usable.
+
+Native Chrome156 actual-App fixtures use Light/Dark1280x900,315x517 and
+390x568, real vectors and mouse/emulated touch. Accepted evidence includes
+local-only typing; explicit fixed POST/static demand; mixed paging and caps;
+flags/full IDs/source clocks; one44px Clear,44px row actions and16px phone input;
+one body scroller; retained canvas; native ship Locate and aircraft last report;
+static/orbital details and Back; local/offline coordinates; pending object/place
+edit/Clear aborts; and immediate-error recovery. Search never enables ORBITS.
+
+The focused correction's six native Light/Dark desktop/315x517/390x568
+layouts have zero row paragraphs/disclosures,85.36-99.11px first mixed rows,
+44px actions,16px phone input, one scroller/canvas and no horizontal overflow.
+Native Locate retains row/query/action focus and one original-clock age label;
+full credits and normal details/phone Back remain available. A linked DOM
+assignment blocked the observer before Locate; returning `void` resolves only
+the pending Locate/dependent-credit observations on the retained App.
+No product edit or repeat of the six accepted layouts was needed.
+
+Original observer failures remain: padded coordinate fit is not raw-center
+equality; ranking does not put every ship first; long identity text may scroll;
+and an initially usable/hit-tested action is not a whole-row first-fold promise.
+Qualified Photon locality is checked before existing committed-navigation
+cancellation. The missing locality/page observation was completed separately
+on the retained App; already-accepted ship/aircraft navigation was not repeated.
+No third polish cycle or product change followed those observer corrections.
+
+These fixtures do not prove public providers, physical-device/GPU, OS keyboard,
+actual hidden-page behavior or the complete independent #540/#554 map budget.
+The [canonical contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#unified-compact-find-578)
+and [#578 receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/578)
+separate source/local evidence from actual released acceptance and publication.
+
+Actual corrected applicationcc3a438 /Worker8f35ac8c passes a bounded
+unmocked public LOKI367772280 identity/Locate milestone at11:07:57 UTC on
+2026-10-25. Dark315x517 and Light1280x900 retain a single85.36px plain row,
+44px action, original22:07:41 report versus11:07:56.069 retrieval, full credit,
+query/row, one canvas, native transport/clock/worker and zero exceptions.
+Phone keeps action focus/preferences and the report's uncovered projection;
+desktop retains the raw camera through resize/theme and has a347.75px
+content body. One identity POST and one explicit position POST return200;
+no orbital request occurs. Reuse initial #578's genuine update/provider
+evidence. This is not physical-device/GPU/OS-keyboard, complete #540/#554,
+continuous provider-health or new analytics-ingestion acceptance.
+[Actual delivery](Release-Operations#unified-compact-find-578)
+distinguishes the initial user-rejected presentation from this correction.
+
 ## Explicit outside-view ship Locate (#574)
+
+This dated receipt preserves the former class/scope UI as historical evidence.
+The unified Find above replaces its pickers, not its qualified position
+transport, original clocks or navigation ownership.
 
 All eight mandatory local gates pass **212 files /2,506 tests**. The matched
 initial JS grows **1,489 Node-default-gzip bytes /0.2499%** to597,311 bytes,

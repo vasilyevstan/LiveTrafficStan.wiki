@@ -178,17 +178,20 @@ Keep no-transform even when disabling the manual bootstrap.
 
 ## Mobile search and crowded panels
 
-On phones use **Find -> class -> scope**; desktop keeps local More -> Find
-and an initially collapsed additional-discovery entry. Places/coordinates
-is not a ship directory. In view uses existing received objects and filters:
+Use phone **Find** or desktop **More -> Find**, without a class/scope picker.
+Typing searches received objects/cached identities/loaded catalogs locally;
+press **Search** for compatible existing online sources and static demand.
+Settings opens the same retained input, not another Places form.
+Map filters remain in **Layers -> Map filters**:
 default non-yachts need known length >=50m, and unknown dimensions, absent
 reception or expiry can exclude them. Received metadata is a separate
 bounded source scope. In view -> Ships remains a 20-ship ranking, not a
 global directory; its Find action opens discovery. Do not reset filters or
 eligibility automatically to manufacture a result.
 
-Choose **Outside this view** explicitly for anonymous name/MMSI-prefix or
-exact-MMSI ship lookup, or exact aircraft hex/registration/callsign.
+Explicit Search supports anonymous name-prefix or exact-MMSI ship lookup,
+and compatible exact aircraft ICAO24/registration/callsign. Optional `icao24:`,
+`reg:`, `callsign:` or `mmsi:` text resolves ambiguity without a picker.
 Ship prefixes need two characters; results cap at 50 and can be truncated.
 Free exact IMO is unavailable. Identity REST `seen` is not a position clock,
 so returned geometry cannot enable navigation. Choose a row's separate
@@ -198,11 +201,17 @@ empty window, not proof that the vessel does not exist or a hidden HTTP error.
 Source/validation errors, timeout and rate limiting keep their own messages.
 Retry only explicitly after the shown cooldown/Retry-After; identity and
 position work share actual source backoff. Closing Find or newer navigation,
-selection, draft/scope/class, HISTORY, hidden or offline state invalidates
+selection, draft changes, HISTORY, hidden or offline state invalidates
 pending Locate work. It never changes Home/filters to manufacture reception.
 If framing is unavailable, close a menu or enlarge the view; context remains.
 Above absolute latitude 85 is a conservative framing rejection, not a source
-coverage claim. Received metadata remains identity-only.
+coverage claim. Cached metadata remains identity-only until explicit Locate.
+Flags are registry/allocation country, not current country/city. No per-row
+position or geocoder request invents a locality. Search never enables ORBITS;
+use its explicit control in Layers or Sources. Find rows no longer expand into
+metadata paragraphs: the short age uses the original report clock, precise
+clocks remain in native titles/time attributes, and full contributing credits
+remain in Sources. No current location is inferred from a registry flag.
 Aircraft coordinates need original `now/seen_pos`;
 receipt time cannot repair missing age. Empty, truncated, unavailable and
 rate-limited remain distinct, not proof that an object does not exist.

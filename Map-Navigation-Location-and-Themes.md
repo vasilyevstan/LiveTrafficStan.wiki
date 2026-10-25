@@ -201,28 +201,55 @@ through themes. It is not cookie consent. Default guidance is at most two
 rendered lines, not silent clipping of names, errors or source caveats.
 See [the measured phone contract](Design-and-Accessibility#responsive-behavior).
 
-## Scoped Find, not a single global search
+<a id="scoped-find-not-a-single-global-search"></a>
 
-Choose a class, then its scope before typing/submitting. Desktop **More ->
-Find** and phone **Find** use one focused selected class/scope. Choose
-**Satellites / orbits** directly; there is no redundant catalog disclosure or
-unrelated aircraft/ship list beneath its results. Traffic defaults to **In
-view**; remote lookup requires explicit **Outside view**. Places stays in desktop Settings and uses
-the same mounted input/model when shown in phone Find.
+## One Find, explicit online Search
 
-| Class | Available scope | Important boundary |
+Desktop **More -> Find**, phone **Find**, map-focused **F**, **Find ships** and
+Settings's **Find objects or places** open one retained input. Enter a name,
+identifier, callsign, place or coordinates; there is no object-class,
+method or In view/Outside view picker.
+
+Typing searches received objects, cached ship metadata and loaded catalogs
+locally. **Search** explicitly uses compatible existing online sources and
+demands both pinned static catalogs once. It never enables ORBITS, fetches
+every ship's position, reverse-geocodes cities or changes map filters.
+Submitted non-coordinate text goes to Photon in its URL, as disclosed beside
+the input; object lookup itself uses fixed POST bodies. Strict decimal
+coordinates stay local and work offline.
+
+| Source | What Find uses | Important boundary |
 | --- | --- | --- |
-| Aircraft | Current received in-view objects; explicit outside-view exact hex, registration or callsign lookup | Partial ADSB.lol receiver coverage, not an aircraft-name directory |
-| Ships | In view, already received metadata, or explicit outside-view name/MMSI lookup | Local filters still apply locally; anonymous remote name/MMSI prefix requires at least two characters, up to 50 results; exact MMSI supported |
+| Aircraft | Received observations; compatible exact ICAO24, registration or callsign on Search | Partial ADSB.lol receiver coverage, not an aircraft-name directory |
+| Ships | Received observations, cached identities and explicit name/MMSI Search | Live filters stay separate; name prefixes need two characters, at most 50 source results; exact nine-digit MMSI supported |
 | Satellites / orbits | Complete accepted loaded curated catalog and 512-record Starlink sample | A local draft is available before explicit Enable ORBITS; results require an accepted loaded catalog, not a whole-constellation or direct CelesTrak search |
-| Airports/ports | Complete loaded validated static catalogs | Explicit Load does not enable markers; Go opens existing static details, not a live observation |
-| Places/coordinates | Local strict decimal coordinates or explicit Photon place submit | Photon is not a ship/aircraft directory; only place text enters its URL |
+| Airports/ports | Complete fulfilled catalogs, demanded by explicit Search | Markers stay off; Go opens existing static details, not a live observation |
+| Places/coordinates | Strict local coordinates or explicit Photon Search | Photon supplies places, not traffic identities; submitted text appears in its URL |
+
+Mixed exact identities are deduplicated without combining clocks or sources.
+At most20 rows render per page, with honest totals, source caps and independent
+errors. Exact matches rank before prefixes. Flags/text show bundled **MMSI
+flag state** or **ICAO24 allocation**, not physical location or inferred
+ownership. Airport/place city/country comes only from its source; ship identity
+search supplies neither locality nor a timed position.
+
+Rows show identity, action and a short source/age label, without expandable
+metadata paragraphs. The flag's accessible name/native tooltip identifies its
+country and allocation basis. Precise original/retrieval clocks remain in
+native provenance tooltips and report/model time attributes; **Sources**
+retains complete credits and a link to shared coverage, privacy and optional exact-method
+text such as `callsign:`, `reg:`, `icao24:` or `mmsi:`. Six hex characters
+otherwise mean ICAO24, a hyphen/N-number registration, and another compatible
+short identifier callsign. This does not promise perfect automatic inference.
+Map display filters remain under **Layers -> Map filters**; a hidden received
+result has a disabled View and a reason rather than changing your preferences.
 
 Enter a satellite name, NORAD number or COSPAR identifier; **25544** finds
 ISS when its accepted catalog is available. The local input remains present
 and keeps the draft during explicit loading. Not loaded, loading and
-unavailable are not zero matches. Typing or choosing a class neither fetches
-a catalog nor enables a layer. There is no arbitrary-satellite directory,
+unavailable are not zero matches. Typing never fetches a catalog or enables a
+layer; **Enable ORBITS** is explicit in Layers or **Sources**.
+There is no arbitrary-satellite directory,
 fuzzy alias lookup or full Starlink-constellation promise.
 
 **Go to satellite** actually moves the map to its qualified current modeled
@@ -235,22 +262,28 @@ but ORBITS off still offers explicit **Enable ORBITS**. The demonstrated
 [COSMOS2619 source-data dependency](https://github.com/vasilyevstan/LiveTrafficStan/issues/545)
 does not justify guessing a position or loosening safeguards.
 
-In-view ships/aircraft retain normal selection/details. Outside-view ship
+Received ships/aircraft retain normal **View** selection/details. Remote ship
 search first returns identities, never navigable untimed REST geometry.
 Choose a row's **Locate** for a separate explicit newest-report request over
 the last 24 hours. A qualified report moves the ordinary map once, at useful
 local framing, and shows its actual position time and credits. The query,
 list and focused action remain; this does not create a live marker or details.
-Received ship metadata remains identity-only. Qualified aircraft outside-view
-results retain **Go to last report**, not guaranteed current reception.
+Cached metadata stays identity-only until an explicit Locate succeeds.
+Qualified aircraft **Locate** means **Go to last report** in its accessible
+name, not guaranteed current reception.
 
-**Load airports** and **Load ports** share the existing pinned asset/cache
+Explicit named **Search** shares the existing pinned airport/port asset/cache
 with Layers and, for airports, weather. No marker switch is changed or saved.
 Choosing a result navigates and opens its existing facts even with every
 catalog marker off; there is no selected-only pin. On phones, **Back**
 restores the Find query/task and **X** deselects. Layer-off map selections
 still clear normally. Home and provider controllers are not replaced, and
 airport boards/weather keep their separate explicit controls.
+
+Editing/Clear cancels pending object/place work immediately; closing, hidden,
+offline, HISTORY/captured view and unmount fence late work without resetting
+cooldowns/Retry-After. Completed place data survives a simple pause, but existing
+committed navigation still cancels transient place results.
 
 To search a board, open an airport's details from its marker or Find, then
 explicitly **Load board**. **Search loaded flights** finds reported flight

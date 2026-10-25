@@ -3,7 +3,7 @@
 - [Home](Home)
 - [Product and V1.6.0 Scope](Product-and-V1-Scope)
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
-- [Mobile Workspace and Find Scopes](Map-Navigation-Location-and-Themes#scoped-find-not-a-single-global-search)
+- [Mobile Workspace and Unified Find](Map-Navigation-Location-and-Themes#one-find-explicit-online-search)
 - [Orbital Tracking](Orbital-Tracking)
 - [Aircraft Routes and Captured Journeys](Aircraft-Plausible-Routes)
 - [Vessel Reference Photos](Vessel-Reference-Photos)
