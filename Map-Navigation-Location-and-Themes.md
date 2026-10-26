@@ -173,7 +173,7 @@ center**, not uniform scale across the whole map, a corner measurement or
 the traffic-query radius. It hides for unsupported, moving, invalid or
 obscured states and uses the existing Metric/aviation-nautical preference.
 
-**Settings -> View -> Measure distance** starts a fresh session. Settings
+**Settings -> Measure distance** starts a fresh session. Settings
 temporarily yields to a small strip; the selected inspector stays mounted
 but compact. Tap/click two points, or pan with the ordinary map keys and use
 **Set at center** at the visible reticle. This is the actual canvas center,
@@ -338,7 +338,7 @@ and [lookup bounds](Configuration#scoped-discovery-and-explicit-lookup).
 
 ## Native workspace fullscreen
 
-Choose **Settings -> View -> Enter fullscreen** to give the existing map
+Choose **Settings -> Enter fullscreen** to give the existing map
 workspace to the browser's standard Fullscreen API. Map, controls, inspectors,
 HISTORY, captured paths and attribution remain together. While this app-shell
 actually owns fullscreen, a 44px **Exit fullscreen** companion appears beside

@@ -6,6 +6,19 @@ blockers rather than being silently expanded.
 
 ## Current delivery and requested follow-ups
 
+### Delivered: necessary menu copy (#594)
+
+The user's rejected Relief-on echo and Auto-globe tutorial are deleted, not
+merely shortened or moved. The reconciled two-critic/one-defender correction
+retains useful actions/facts, meaningful errors, accessibility and required
+notices; provider/camera/storage ownership and defaults remain unchanged.
+Checked #596/#598/#597 and serialized40251482931 publish application
+`e26e233877a53fe4332930e1e06ca47b1226260f` at2026-10-26 00:54:32 UTC.
+Required gates and bounded actual public desktop/phone acceptance pass.
+See [exact runtime and qualifications](Release-Operations#necessary-menu-copy-594).
+Independent #540/#554 layout work and unrelated Wiki contradiction #595
+remain separate; this correction does not claim those criteria complete.
+
 ### Native orbital source restoration (#454 / #488)
 
 Production uses Space-Track GP after actual ordinary complete curated and

@@ -1,5 +1,54 @@
 # Local Development and Testing
 
+## Necessary menu copy (#594)
+
+Two independent critics and one defender challenged default, expanded and
+conditional copy for task value and actual source obligations, not merely
+line length. Regressions forbid toggle/ready/tutorial echoes while retaining
+facts, specific actions, meaningful errors, accessible descriptions and
+required source/privacy/safety information. Native source-App Chrome156
+inspection retains111 copy/action scenes; one67-scene corrective confirmation
+passes six Light/Dark desktop/short-phone layouts at2026-10-26 00:30:24 UTC.
+Ordinary menus measure60.87%/56.89% overlays and160/175px useful scrolling
+bodies at315x517/390x568, with120x120 hit-tested map space. Final missing
+in-scroller checks at00:34:18 retain the real blocked-location response and
+all three corrected273x44 checkbox/history-select targets at315x517.
+
+Use `checkVisibility` before choosing overlays/scrollers: closed native
+details descendants can retain client rectangles. Earlier phantom-provider
+geometry and three mis-sized tail labels are withdrawn, not product defects.
+Actual Center AX description passes with Settings closed. One retained map/
+canvas, unchanged final camera/preferences and zero observed exceptions pass.
+Controlled object protocols, native vectors/relief/worker/clock, focus/device
+emulation and DOM-staged intermediate scroll positions remain qualified;
+native end scrolling is separately proved. This is not physical-device/GPU/
+OS-popup or persistent permission-state proof, or resolution of #540/#554.
+
+All eight local gates pass213 suites/2,566 tests and the production-input
+build with existing warnings. Reuse unchanged provider/PWA/sharing evidence.
+[Canonical criteria](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#necessary-menu-copy-594)
+and [public release](Release-Operations#necessary-menu-copy-594) keep local
+inspection separate from actual deployment.
+
+Actual unmocked public acceptance finishes nine menu cases at2026-10-26
+00:58:51.723 UTC on application`e26e233877a53fe4332930e1e06ca47b1226260f`.
+Light1280x900 and Dark315x517 retain the same native map/canvas, exact new
+assets,813/285 rendered vectors and zero observed runtime exceptions.
+Phone tasks measure60.87% overlays,178px bodies minus18px padding for160px
+useful content,44px primary actions and120x120 hit-tested map space.
+Provider details is51.67%; closed-Settings native Center AX passes.
+
+Two observer failures assumed desktop tab IDs were phone controls. Preserve
+them and all six completed cases, then finish only three missing cases using
+the visible phone actions on the same document. Final network counting covers
+only that resumed window: one ordinary aircraft GET, no lookup/share/board.
+Do not infer zero traffic during interrupted/disconnected periods. Non-theme
+preferences match the actual00:58:48 Dark baseline, not a fabricated absent
+startup record. Public top scrolling is staged; native mouse/emulated touch,
+transport/worker/clock and explicit focus/device emulation remain qualified.
+No new PWA/update, sharing, forced GP, board Load or physical-device/GPU/
+OS-popup qualification is claimed; reuse the accepted unchanged evidence.
+
 ## Default Relief and direct view links (#585/#587)
 
 The source-App Chrome 156 menu batch retains 54 scoped observations across

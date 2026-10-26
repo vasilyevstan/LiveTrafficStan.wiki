@@ -245,7 +245,7 @@ See [scopes and limitations](Map-Navigation-Location-and-Themes#scoped-find-not-
 
 ## Native fullscreen unavailable, declined or not exiting
 
-Use **Settings -> View -> Enter fullscreen**. An older installed tab needs
+Use **Settings -> Enter fullscreen**. An older installed tab needs
 ordinary **REFRESH APP**, not site-data/history deletion. Browser F11 and
 installed standalone mode are separate from app-owned native fullscreen.
 
@@ -279,10 +279,12 @@ and [qualified testing](Local-Development-and-Testing#native-workspace-fullscree
 Use ordinary **REFRESH APP** for an older installed tab; do not clear site
 data, private history or preferences. The X belongs to a compact fixed
 header corner, with a full-width body scroller; Show path sits beside the
-identity. Default explanations fit at most two rendered lines. Open the
-labelled native source/privacy/limitations disclosure for full context;
-current failures are still shown. ORBITS-off help points to its main control,
-and Use location remains an explicit request with rounded, unsaved results.
+identity. Redundant state echoes and routine explanations are removed, not
+relocated. Necessary guidance stays short; actual facts, meaningful failures
+and required source/privacy/safety information remain without clipping.
+Online source failure is UNAVAILABLE rather than browser OFFLINE. ORBITS-off
+help points to Layers, and Use location remains explicit. Blocked acquisition
+keeps the current home usable; ordinary success has no extra paragraph.
 
 ## Water shading or approximate numbers are unavailable
 

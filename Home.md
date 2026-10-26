@@ -12,6 +12,13 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Menu clarity correction (#594):** menus omit toggle echoes, routine success
+and normal-behavior explanations rather than hiding them elsewhere. Controls,
+facts, actionable failures and required source/privacy/safety notices remain.
+[Accepted evidence](Local-Development-and-Testing#necessary-menu-copy-594)
+and [release](Release-Operations#necessary-menu-copy-594) distinguish this
+correction from the earlier two-line benchmark.
+
 **Default Relief and direct satellite views (#585/#587) are live.** Relief
 starts on, including reload/Reset; off remains session-only. Menus retain
 short instructions, errors and required source/privacy credits, not duplicate
@@ -185,7 +192,7 @@ Existing old-client tabs can use ordinary **REFRESH APP**, without deleting
 preferences/history or forcing a GP read.
 
 **Local map tools released on 2026-10-16:** canvas-focused **F/Find** and
-**C/Center**, a passive approximate center scale and **Settings -> View ->
+**C/Center**, a passive approximate center scale and **Settings ->
 Measure distance**. Scale/ruler require explicit Flat/top-down safe local
 views; the ruler is temporary/session-only, not a route or navigation tool.
 Reported squawk accepts only four ASCII octal digits without rewriting old
@@ -248,7 +255,7 @@ the distinction and the nondestructive reset-zoom recovery.
   [#448](https://github.com/vasilyevstan/LiveTrafficStan/issues/448) preserves
   the resolved blocker; page views/visits are not unique-person counts.
   See [privacy and metrics](Data-Providers-Licensing-and-Attribution#visitor-analytics).
-- **Settings -> View -> Enter fullscreen** uses native browser fullscreen for
+- **Settings -> Enter fullscreen** uses native browser fullscreen for
   the whole map workspace. A contextual 44px Exit beside Reset north stays
   reachable with panels, HISTORY and captured paths. No CSS imitation or
   saved fullscreen preference; unsupported browsers show an unavailable
@@ -264,9 +271,11 @@ the distinction and the nondestructive reset-zoom recovery.
   clearance information. See [water depths](Map-Navigation-Location-and-Themes#modeled-water-depths).
 - Object inspectors have a compact fixed identity/action header, a persistent
   corner-attached 44px X and one full-width body scroller. **Show path** sits
-  beside the identity, not in a separate tall row. Default helper/status
-  summaries use at most two rendered lines; full names, sources, privacy and
-  limitations remain reachable through labelled native disclosures.
+  beside the identity, not in a separate tall row. Menu text supports actions,
+  facts, meaningful conditions or required source/privacy/safety information.
+  Toggle echoes and routine explanations are omitted, not relocated.
+  Necessary guidance stays short; full names, failures and required notices
+  remain reachable without clipping.
 - **Show path** captures a non-live aircraft/ship journey, with separate past
   and remaining colors, observed gaps and explicit estimates. Fit once,
   north-up; Hide/X without movement, or Return to the prior local camera,

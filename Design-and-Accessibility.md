@@ -272,10 +272,13 @@ vector-tile proof; verify actual rendered vector features and basemap content.
   scrolling. Only the header reserves clearance; the body retains its full
   width and one scroller. Show path shares the identity row. Focused,
   unhandled Escape uses the same close callback and existing focus return.
-- Default helper/status explanations use at most two rendered lines at
-  supported widths, including layer-off and ungranted-location states.
-  Full names, sources, privacy and limitations have labelled native
-  disclosures, not line-clamping; current failures remain visible.
+- Menu text must earn its place through an action, decision, actual fact,
+  meaningful condition or source/privacy/safety requirement. Omit toggle
+  echoes, routine success narration and ordinary-behavior tutorials rather
+  than shortening or relocating them. Necessary guidance stays short,
+  including layer-off and ungranted-location states; names, current failures
+  and required notices remain reachable without clipping. Verify computed AX
+  descriptions with disclosures closed, not merely existing IDREFs.
 - Vessel-photo images have descriptive alt text, and their source and license
   links remain ordinary keyboard-reachable links beside the image.
 - Reviewed orbital images have object-specific alt text; purpose, source,

@@ -249,6 +249,20 @@ Do not speculate about token, script type, collector or permission changes.
 See [canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#fixed-visitor-analytics)
 and [runtime status](Release-Operations#current-production-analytics-bootstrap-440).
 
+## Menu feedback
+
+Controls express their own state: enabled Relief, Auto globe, normal app
+readiness and successful preference/location updates have no extra paragraph.
+Pending actions, actionable failures, unavailable/unsupported reasons, actual
+counts/clocks and required source/privacy/safety information remain.
+An online source failure says UNAVAILABLE, not browser OFFLINE.
+
+Find has a visibly named Search action and retains the pre-submit Photon URL/
+OpenStreetMap disclosure. History distinguishes its 60-minute session buffer
+from the selected 1/6/24-hour saved retention and browser eviction. Sources
+retains complete rights, privacy, datum and model qualifications once where
+needed. No provider, camera, storage or timing setting changes.
+
 ## Native workspace fullscreen
 
 No environment/deployment flag, duration setting, preference/share field,
@@ -258,7 +272,7 @@ app-shell, callable standard request/exit methods and
 `document.fullscreenElement` is that exact shell. There is no vendor-prefix
 or CSS fallback; F11 and installed standalone mode are not app-owned state.
 
-Entry is in Settings / View, with a minimum 44x44px target. Active native
+Entry is in Settings, with a minimum 44x44px target. Active native
 ownership reveals one contextual Exit beside North. The compact workspace
 positions companions/error status through its shared surface/dock geometry.
 North OR Exit stays reachable in HISTORY without exposing other hidden

@@ -1,5 +1,65 @@
 # Release Operations
 
+## Necessary menu copy (#594)
+
+**Published on2026-10-26 at00:54:32 UTC:** application
+**`e26e233877a53fe4332930e1e06ca47b1226260f`**, Worker
+**`6d6e477f-8179-4360-81cb-084739166952`**, through successful serialized
+[deployment40251482931](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40251482931).
+Checked #596, the sole demonstrated zero-tree ancestry #598 and promotion #597
+retain accepted tree`2301664555d058ede02d6f7e4cae3072b8deba8e`.
+All seven owned Actions pass, including exact-main40251316868 and the
+unchanged strict backup-origin smoke. The actual README/hosting receipt
+conflicts are resolved without changing accepted bytes; complete original
+dev/main rules and repository settings are immediately restored/deep-verified.
+
+The user rejected #585's line-length-only result. Delete redundant toggle/
+ready/success narration, duplicated headings/disclosures, ordinary globe/
+ruler tutorials and orbital accounting rather than relocating them.
+Keep controls, object facts, clocks, meaningful conditional errors, accessible
+names and evidenced source/privacy/safety notices. Truthful online UNAVAILABLE,
+context readiness/retry and chosen history retention replace misleading states.
+No provider, scheduler, camera, lookup/matching, persistence or default changes.
+Three directly coupled phone targets become44px; no layout redesign.
+
+All eight local gates pass213 suites/2,566 tests. Two critics and one defender
+are reconciled once; model/version identities were not exposed or invented.
+Qualified111-scene local copy evidence, one67-scene corrective confirmation
+and final in-scroller target/error checks remain distinct from production.
+[Testing](Local-Development-and-Testing#necessary-menu-copy-594)
+retains the closed-details observer error and other evidence limits.
+
+Nine actual unmocked public menu cases finish at00:58:51.723 UTC in
+Light1280x900 and Dark315x517. Exact served assets are
+`index-pi-wVxll.js` /`index-yGZn463p.css`. Phone tasks have60.87% overlay,
+178px bodies/160px useful content,44px primary actions and120x120 hit-tested
+map space; Provider details measures51.67%. Native vector counts are813/
+285, with one retained map/canvas and zero observed runtime exceptions.
+Actual Center AX still says `Map focused: F Find, C Center.` with Settings
+closed. Desktop controls retain their unchanged sizes.
+
+The observer twice tried hidden desktop tab IDs on mobile; retain failures
+and reuse all six completed cases, finishing only the three missing cases
+through the actual phone controls on the same document. Final observed
+network is one ordinary aircraft GET, with no lookup/share/board request in
+that window; interrupted/disconnected periods are not reconstructed as zero.
+Non-theme preferences match the actual Dark baseline at00:58:48, not an
+invented cold-start record. Native mouse/emulated touch, transport/clock/
+worker, DOM/React inspection, staged top scrolling and focus/device emulation
+remain explicit. Reuse unchanged local/provider/PWA/sharing evidence, not a
+new installed-update, physical-device/GPU/OS-popup or whole-app-health claim.
+Independent #540/#554 and unrelated Wiki #595 remain outside this correction.
+
+Every production input, enabled sharing/D1 identity, atomic main-only secret,
+serialization and operational/source/physical/retry fence remains. No OCI
+operation, forced GP or airport-board Load is performed. Compatible rollback
+is application`05599569de5280082798835370fa66fe5489fc05` /
+Worker`67209a87-2271-49e1-a444-d8b05fe76fa9`, or a checked revert; no user-data
+migration/deletion. Wiki publication does not redeploy the application.
+The [final Issue receipt](https://github.com/vasilyevstan/LiveTrafficStan/issues/594)
+records verified canonical/Wiki publication and final disposition.
+The following prior releases remain historical and rollback evidence.
+
 ## Default Relief and direct view links (#585/#587)
 
 **Published on2026-10-25 at21:29:55 UTC:** application

@@ -428,9 +428,13 @@ budgets compensate the header while retaining whole photos and the airport
 board's special budget. Unhandled focused Escape invokes the same close
 callback; background updates do not refocus the panel.
 
-Purposeful default helper/status summaries fit at most two rendered lines.
-Native disclosures retain full names, rights, privacy and route/count limits;
-current failures are not silently clipped. Show path uses one north-up fit;
+Menu text first needs an action/decision, actual fact, meaningful condition or
+evidenced rights/privacy/safety purpose. Toggle echoes, routine success and
+ordinary-behavior tutorials are absent, not moved behind disclosures.
+Necessary guidance stays short; names, rights, privacy and route/count limits
+remain reachable, and current failures are not clipped. Shared nonvisual
+descriptions stay outside closed disclosures and are verified through actual
+browser AX output. Show path uses one north-up fit;
 Return restores the immutable previous center, zoom and bearing without
 changing Home, projection or provider ownership.
 
