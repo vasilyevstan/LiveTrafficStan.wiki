@@ -1,5 +1,37 @@
 # Release Operations
 
+## Cloudflared certificate-trust maintenance (#599)
+
+**Completed on 2026-10-26 at 23:53:15 UTC:** the production OCI connector
+was upgraded from confirmed installed/running `2026.9.3` to **`2026.10.4`**
+after [Cloudflare's eMudhra advisory](https://blog.cloudflare.com/emudhra-certificate-compromise/).
+The fixed Linux minimum is `2026.10.2`; this is not evidence of a breach.
+
+An owned temporary replica reused the hardened unit and reached `/ready`
+before the original was restarted. The original's actual running executable
+then reported `2026.10.4` with `/ready` 200. The complete guest operation
+exited 0; its temporary replica, unit and staged package were removed.
+Preflight available memory was 250,364 KiB. Overlap does not guarantee that
+all long-lived connections survive a restart.
+
+The relay process/source `b54962f3cce89ea4757e4b47c829b895ebadc863`,
+application `e26e233877a53fe4332930e1e06ca47b1226260f` and Worker
+`6d6e477f-8179-4360-81cb-084739166952` remain unchanged. No application
+deployment, token rewrite/export, admission reset, reboot or network change
+was needed. One public aircraft probe at 23:54:13 UTC returned a successful
+empty HTTP 200 result with exact application release, `no-store` and no CORS.
+
+The installer/test now pin the actual `pkg.cloudflare.com` RPM checksum
+`173965b09f7268b476a8e110dc68e02377f6622a10e19a3f16631bc8d6b4a6ee`,
+which differs from the GitHub-built RPM. The host's RPM signing key was not
+installed; the verified published checksum authenticated the downloaded bytes.
+Do not disable TLS checks, rerun credential-writing bootstrap for a
+package-only update, or treat application rollback as a connector patch.
+The [canonical maintenance record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/oci-aircraft-relay.md#certificate-trust-security-update-599)
+and [#599](https://github.com/vasilyevstan/LiveTrafficStan/issues/599) retain
+source delivery and full evidence. Other account tunnels are not inventoried
+by this single-connector receipt.
+
 ## Necessary menu copy (#594)
 
 **Published on2026-10-26 at00:54:32 UTC:** application
