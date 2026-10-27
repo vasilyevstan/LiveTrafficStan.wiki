@@ -13,17 +13,24 @@ is not authentication, encryption or a secrecy promise.
 
 Store only exact public kind/identity, bounded label/corroboration/source,
 optional three-decimal object position and its actual observation/model time,
-and server creation/expiry. Orbital provenance retains exact type/owner and
+optional concrete visible Light/Dark mode, and server creation/expiry.
+Orbital provenance retains exact type/owner and
 snapshot digest/retrieval/epoch, never elements. No sender Home, camera,
-preferences, search text/message, photo/enrichment, raw response, trail or
+other preferences, search text/message, photo/enrichment, raw response, trail or
 private history is included. Validation does not certify sender-supplied
 information as current/provider-verified.
 
-The captured viewer's Share adds only an optional orbital `from-here`
-intent to that same version-1 context. It publishes no look offsets or replay
+The captured viewer's Share adds an optional orbital `from-here`
+intent to that same version-1 context and can retain the visible theme.
+It publishes no look offsets or replay
 clock. The recipient uses its own valid current exact-owner model; 24-hour
 link validity does not extend element/clock/hard-expiry rules. Storage,
 retention, quotas, aggregate dimensions and source rights are unchanged.
+
+Share view remains a fragment-only camera link with effective Light/Dark.
+Received themes are visit-only. Pale-blue default-Light sky and category-specific
+Find framing introduce no provider, lookup, persistence or rights expansion;
+existing basemap/provider attribution remains visible.
 
 Source credits and rights stay with ADSB.lol, Fintraffic Digitraffic and
 applicable AISStream/Open Waters contributors, or the actual Space-Track.org /

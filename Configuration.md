@@ -3,6 +3,21 @@
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 
+## Shared theme, light sky and Find framing
+
+Version-1 object contexts optionally include concrete `theme: "light" | "dark"`.
+New Share view fragments also capture the effective visible mode, not Auto;
+older Auto fragments remain compatible. This is a visit-only override, not a
+saved-preference transfer or schema migration. Theme changes invalidate an
+object sender's cached link/obsolete work without resetting its creation cooldown.
+
+`LIGHT_MAP_SKY` in `src/config/appConfig.ts` owns the default-Light
+`#b7d5ed` sky/background and `#e1edf4` horizon/fog. Custom, Dark and fallback
+styles are excluded. `FIND_VIEW_RADIUS_KM` owns one-shot radii of 25/20/40/40/50/
+1,500km for aircraft/vessels/airports/ports/places/satellites. These are Find
+frames, not changes to shared-object frames or the 100km traffic coverage rule.
+No new flag, provider endpoint, scheduler or dependency is required.
+
 ## Exact object sharing (#553)
 
 Source defaults are off. Repository variables `OBJECT_SHARING_ENABLED` and
@@ -37,8 +52,9 @@ off; explicit re-enable grants one matching opportunity of at most 30s and
 never past the original link deadline, without another resolve or navigation.
 Other layer/filter changes cancel the old intent; passive updates cannot renew it.
 
-The Share arrow also appears in **View from here**. Its only additional field
-is strict orbital-only `view: "from-here"` in the existing version-1 record.
+The Share arrow also appears in **View from here**. Its view intent is strict
+orbital-only `view: "from-here"` in the existing version-1 record; new links
+also retain the effective theme described above.
 The recipient enters the same exact owner's valid current model, not stored
 sender-time coordinates or look offsets. Auto is required; initial display
 filters/dated footprint do not veto this explicit view request, but saved

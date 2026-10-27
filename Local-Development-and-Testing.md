@@ -1,5 +1,46 @@
 # Local Development and Testing
 
+## Shared themes, light sky and contextual Find
+
+All eight required local gates pass, including 213 suites/2,576 tests.
+Native Chrome 156 desktop and 390x568 emulated-phone acceptance verifies
+effective Light/Dark sharing, visit-only storage isolation, legacy no-theme
+links, explicit theme/Reset winning over delayed resolution, cached Copy
+invalidation without cooldown reset, and captured Light/Dark/Light plus Return.
+Actual pale-blue sky/background is visible, not merely asserted in style JSON.
+
+Find-first desktop reopening and all six contextual categories pass.
+The selected phone ISS is visible and unobscured near (195.165, 147.968) at
+zoom 1.319645 on 390x568, accounting for the pre-fit traffic-pause notice.
+Desktop ISS/Starlink zooms are about 3.49/3.46. One retained canvas and no
+observed runtime exceptions pass. Controlled provider fixtures and synthetic
+fresh-clock orbital catalogs are not evidence of fresh authentic elements.
+Emulation is not a physical-device/OS/GPU qualification.
+
+Exact-source GitHub CI remains required through promotion and ancestry-only
+syncs; a new commit identity does not invalidate unchanged-source acceptance.
+[Canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#shared-themes-light-sky-and-contextual-find)
+and [public delivery](Release-Operations#shared-themes-light-sky-and-contextual-find)
+separate the local contract from the deployed result.
+
+After publication on 2026-10-27, six actual unmocked public cases pass in
+native headless Chrome 156 at 1280x900: desktop Find-first reopening, current
+ISS framing at zoom 2.511761, one real Dark public object creation, its one
+resolution against saved Light with an unrelated units update, effective-Dark
+Share view, and visibly pale-blue globe/background. Actual native vectors,
+one retained canvas and zero observed runtime exceptions pass. The final
+globe zoom is observer-staged; this is not physical-device/OS/GPU or another
+mobile/captured-view qualification. No provider, orbital epoch or response was
+fabricated, and no direct GP acquisition was forced.
+
+The built-in Browser attempt was hidden/timed out and was not counted as
+rendered evidence. Native observer startup/DOM-selector assumptions were
+corrected, retaining completed cases rather than rerunning the whole matrix.
+The deployment's initial METAR identity mismatch leaves its Actions run failed;
+the unchanged complete strict smoke later passes both live origins against
+the identical production-input build. The release receipt preserves that
+distinction and the separate operational follow-up.
+
 ## Necessary menu copy (#594)
 
 Two independent critics and one defender challenged default, expanded and

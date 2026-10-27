@@ -1,5 +1,49 @@
 # Release Operations
 
+## Shared themes, light sky and contextual Find
+
+**Published on 2026-10-27 at 12:16:21 UTC:** application
+**`ed45f8d0da5ffca8965632fd19841fb3df0dcfec`**, Worker
+**`611874b2-0cef-4e13-b40f-6585b971f644`**, through serialized
+[deployment 40502264809](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40502264809).
+Feature #602, required zero-tree ancestry #605 and promotion #604 retain
+accepted tree `71f50bfdb7de44ef93b3416fb44029c26e1e3188`. Exact-main
+Validation **40502053587** passed. The sole temporary dev merge-method
+addition was immediately restored; complete original dev/main rules and
+repository settings were deep-verified, including persistent dev protection.
+
+The deployment published successfully, but its immediate strict smoke failed
+on a METAR release-header mismatch. **The Actions run remains failed.**
+Later, the unchanged full strict smoke passed against both
+`livetrafficstan.syntal.workers.dev` and `trackstan.xyz`, using a local build
+with the identical production flags and verifying exact served bytes/release.
+Both METAR origins then returned the expected SHA. No assertion relaxation,
+cache purge, source change, rollback or duplicate deployment was performed.
+The transient mismatch's precise edge/cache cause is not proven;
+[#606](https://github.com/vasilyevstan/LiveTrafficStan/issues/606) records that
+separate operational follow-up rather than claiming a green workflow.
+
+Actual unmocked native Chrome 156 desktop acceptance verifies Find-first
+reopening, a real current ISS contextual frame at zoom 2.511761, one real Dark
+object-link creation and one resolution against saved Light, no preference
+leak on a units change, effective-Dark Share view, and visible pale-blue native
+globe/background. One retained canvas and zero observed runtime exceptions
+pass. Local phone/captured-view evidence is reused, not relabeled as new
+production/device proof. [Experience](Map-Navigation-Location-and-Themes#shared-themes-light-sky-and-contextual-find)
+and [observer limits](Local-Development-and-Testing#shared-themes-light-sky-and-contextual-find)
+retain legacy-link, visit-only and framing boundaries.
+
+Preserved inputs are `artifact=application`,
+`aircraft_delivery=oci-private-relay`, photos/routes/curated orbital/Starlink/
+marine supplement/airport boards all `true`, and `orbital_source=space-track`.
+Enabled sharing and existing D1/KV/coordinator identities, atomic main-only
+secrets, serialization and operational/source/physical/retry fences remain.
+No OCI operation, forced GP acquisition or airport-board Load was performed.
+The compatible immediate predecessor is application
+`e26e233877a53fe4332930e1e06ca47b1226260f` /
+Worker `6d6e477f-8179-4360-81cb-084739166952`; a checked revert is also
+compatible. No user-data reset or new rollback exercise is required.
+
 ## Cloudflared certificate-trust maintenance (#599)
 
 **Completed on 2026-10-26 at 23:53:15 UTC:** the production OCI connector

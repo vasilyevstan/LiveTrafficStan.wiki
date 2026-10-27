@@ -1,5 +1,27 @@
 # Map Navigation, Location, and Themes
 
+## Shared themes, light sky and contextual Find
+
+New object links, captured-view links and **Share view** preserve the sender's
+visible Light or Dark mode, including when the sender uses Auto. The received
+mode applies only to that visit; unrelated preference changes do not save it.
+An explicit recipient theme choice or Reset wins over a late link resolution.
+Older object links without a recorded theme retain the recipient's normal mode;
+short links learn their theme through the existing asynchronous resolution.
+
+The default Light map has a pale-blue sky and a subtle lighter horizon,
+including the background exposed around a zoomed-out globe. Dark, custom and
+fallback styles retain their own treatment. View from here and Return restore
+the current theme's sky without replacing the map.
+
+Desktop **More** opens on **Find** every time it is reopened. Phones keep
+separate Find and Layers controls. Activating a Find result uses one contextual
+frame: aircraft 25km, vessels 20km, airports/ports 40km, named places 50km and
+satellites 1,500km. This is not tracking. Coordinates, Center/Home, map clicks,
+In view and shared-link framing are unchanged. Broad satellite context can
+truthfully pause live traffic under the existing full-canvas 100km limit; its
+pause notice is included in the useful framing area.
+
 ## Share this exact object (#553)
 
 In ordinary aircraft/vessel/orbital details, the **Share arrow beside X** creates a public
@@ -16,7 +38,8 @@ map. For at most 30 seconds, qualified current recipient data in the accepted
 view may open normal exact-object details; names/callsigns alone cannot match.
 The snapshot never becomes a synthetic marker/count/trail/history row.
 
-Saved preferences, filters, projection and Home stay intact. A validated
+The optional shared theme is visit-only. Saved preferences, filters, projection
+and Home stay intact. A validated
 satellite link enables ORBITS for that session unless an explicit layer choice
 wins during resolution. Ordinary no-token startup is unchanged; an absent
 target never triggers an outside lookup. Manual off remains off. Explicit
