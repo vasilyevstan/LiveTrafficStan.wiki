@@ -1,5 +1,34 @@
 # Release Operations
 
+## Reviewed correctness corrections (#603)
+
+**Published on 2026-10-27 at 12:41:17 UTC:** application
+**`35eb4ebba103b015e87790b50e79d81d4ec28374`**, Worker
+**`edbc296f-0737-4db8-acbb-ba4e77c1dd94`**, through successful serialized
+[deployment 40505550090](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40505550090).
+Accepted #603, necessary zero-tree ancestry #608 and checked promotion #607
+preserve tree `c0f7bbab6674015556116c7a0dd834ad9a218ea5`; exact-main
+Validation 40505371703 passed. Complete original dev/main rules and repository
+merge settings were immediately restored and deep-verified.
+
+Publication, atomic-secret cleanup and the unchanged complete strict backup
+smoke passed in Actions. The identical-input exact-source local build also
+passed the same full strict smoke on `trackstan.xyz`. The enabled combined
+shell is 3,760,390 bytes / 11 URLs and the deployment suite passes
+214 files / 2,614 tests. Reuse qualified
+[local native acceptance](Local-Development-and-Testing#correctness-regression-acceptance-603);
+these HTTP checks do not claim another rendered/device matrix.
+
+All existing production inputs, enabled sharing, D1/KV/coordinator identities,
+main-only secrets and serialization/operation/source/physical/retry fences
+remain. No migration, OCI operation or forced provider acquisition was needed.
+The actual immediate rollback predecessor is application
+`ed45f8d0da5ffca8965632fd19841fb3df0dcfec`, Worker
+`611874b2-0cef-4e13-b40f-6585b971f644`. Later docs/Wiki commits do not redeploy
+or replace the running application. The
+[canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/hosting-and-deployment.md#reviewed-correctness-corrections-603)
+records the same source, scope and evidence limits.
+
 ## Shared themes, light sky and contextual Find
 
 **Published on 2026-10-27 at 12:16:21 UTC:** application

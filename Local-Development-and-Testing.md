@@ -1,5 +1,30 @@
 # Local Development and Testing
 
+## Correctness regression acceptance (#603)
+
+The six isolated corrections pass all eight mandatory commands and
+214 files / 2,604 tests. Actual React/Chrome IndexedDB checks retain durable
+observations during Enable/Clear overlapping retention. Deterministic
+marine tests cover shared Retry-After, future clocks and native unavailable
+static metadata through relay/browser reconnect.
+
+Actual-App Chrome 156 fixtures in Light/Dark at 1280x900, 315x517 and 390x568
+retain native selection, one map/canvas, source data and visibility across
+themes without extra aircraft requests or MQTT connections. Delayed-style
+desktop drag and emulated touch retain camera intent; untouched startup and
+newer explicit destinations still frame. Modified keys retain target/pending
+search ownership, plain zoom keys work, and real resize reports a viewport.
+These are local fixtures, not physical-device, OS-magnification or new public
+provider qualification. Existing #540/#554 phone-space limitations remain.
+
+The combined enabled release passes 214 files / 2,614 tests. Exact-SHA CI is
+retained through ancestry/promotion; unchanged-source browser evidence is
+reused. Complete strict backup/primary production smoke passes but is not
+rendered-interaction proof.
+[Canonical evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#correctness-regression-acceptance-603)
+and [actual deployment](Release-Operations#reviewed-correctness-corrections-603)
+distinguish the isolated measurements from the combined release.
+
 ## Shared themes, light sky and contextual Find
 
 All eight required local gates pass, including 213 suites/2,576 tests.

@@ -1,5 +1,22 @@
 # Architecture
 
+## Reviewed correctness ownership (#603)
+
+History recording intent is independent from status intent: overlapping
+retention cannot suppress a committed Enable/Clear admission or conceal
+suspension. Digitraffic REST endpoints share Retry-After deadlines across
+query/pause changes, with platform-bounded timer waits. Excessively future
+positions are rejected before cache admission or freshness advancement.
+Reconnect borrowing cannot override newer native static unavailable values.
+
+Manual movement fences delayed startup framing by view-request identity;
+a newer explicit destination can still frame. Modified, composing and
+already-consumed map keys do not claim camera intent. These corrections add
+no scheduler, schema, persistence or timing default.
+[Canonical contracts](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md)
+and [measured acceptance](Local-Development-and-Testing#correctness-regression-acceptance-603)
+retain cancellation, failure and lifecycle boundaries.
+
 ## Exact-object link ownership (#553)
 
 A versioned public context is separate from live entities, orbital output and

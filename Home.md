@@ -12,6 +12,15 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Reviewed correctness fixes (#603) are live.** History recording survives
+retention changes; marine recovery retains retry deadlines, valid report clocks
+and authoritative unavailable metadata. Startup camera movement and
+browser-owned keys retain their intent, without a saved-data migration or
+production feature change.
+[Acceptance](Local-Development-and-Testing#correctness-regression-acceptance-603)
+and [actual release](Release-Operations#reviewed-correctness-corrections-603)
+keep local browser evidence separate from production smoke.
+
 **Menu clarity correction (#594):** menus omit toggle echoes, routine success
 and normal-behavior explanations rather than hiding them elsewhere. Controls,
 facts, actionable failures and required source/privacy/safety notices remain.
