@@ -1,5 +1,43 @@
 # Release Operations
 
+## Curated orbital recovery (#616)
+
+**Published on 2026-10-28 at 23:39:09 UTC:** application
+**`184302bba08856f565ce95ed891855379901bdea`**, Worker
+**`2097a563-edd1-4743-b6e7-dd4baca745a5`**, through successful
+[deployment 40788361250, attempt 2](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40788361250/attempts/2).
+Exact-main Validation 40788139171 passed. Checked #620/#621 and tree-neutral
+#622 retain accepted tree `41c76124ec4568e568e383adeab1ae16ef309195`; complete
+original protections/settings were immediately restored and deep-verified.
+Attempt 1 failed before publication on Cloudflare internal error 10500.
+The same unchanged owned run succeeded on retry, including protected-secret
+cleanup and strict smoke.
+
+**Native data actually recovered at 2026-10-29T01:17:29.965Z** through normal
+admitted acquisition: schema 3, reference `curated-reference-2026-10-17-v2`,
+460 complete records, digest
+`d7c4a1b56f31736a6e865c44668172fae5bd3c1a4916c2183f456d6c52c08577`.
+Native contract/reference/digest/freshness and all three famous targets pass.
+No forced acquisition, partial publication, deadline reset or expiry extension
+was used; Starlink/aggregate/compatibility smoke did not substitute for recovery.
+
+Actual public Chrome 156 acceptance completed at 01:34:01 UTC: all three
+aliases open canonical details and move the same map on Light 1280x900 desktop
+and Dark 390x900 phone, with discovery also checked at 315x517. Real vector
+features, one canvas, no horizontal overflow or observed runtime exceptions,
+and zero catalog reads from typing/Go/reopening pass. Earlier enriched ISS
+framing guards at 390x740/390x900 and independent #540 remain qualified;
+this is neither a general phone-layout fix nor physical-device acceptance.
+
+Every existing production feature/input/binding and secret/serialization/
+source/physical/retry fence remains. Immediate predecessor: application
+`74449d6b3a7928bc716c5283a3cb0f14b4f77056`, Worker
+`d16771fa-0f73-47f6-abc0-cc6e72684b3b`. Receipt-only docs do not redeploy.
+The [canonical receipt](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/hosting-and-deployment.md#curated-orbital-recovery-616)
+and [acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/development-and-testing.md#curated-expiry-and-famous-satellite-aliases-616)
+retain exact evidence and boundaries; [Find usage](Orbital-Tracking#find-aliases-and-curated-recovery-616)
+explains aliases and expiry/recheck.
+
 ## Reviewed correctness corrections (#603)
 
 **Published on 2026-10-27 at 12:41:17 UTC:** application

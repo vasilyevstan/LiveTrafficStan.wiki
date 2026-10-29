@@ -1,5 +1,27 @@
 # Orbital Tracking
 
+## Find aliases and curated recovery (#616)
+
+Find recognizes **ISS / International Space Station** (NORAD 25544),
+**Hubble / Hubble Space Telescope** (20580) and **Tiangong** (48274), using
+the existing exact/prefix/substring ranking. Provider labels remain
+`ISS (ZARYA)`, `HST` and `CSS (TIANHE-1)`; `Huble` is not autocorrected.
+Saved matching shares the reviewed aliases without changing saved data.
+
+Expired curated rows stay excluded at the unchanged 24-hour boundary.
+Find shows the dated coverage problem and offers a storage-only curated
+recheck even if Starlink works; rechecking cannot initiate upstream GP work
+or make matching cached data fresh.
+
+Normal scheduled acquisition restored a complete, fresh **460-member**
+curated snapshot on **2026-10-29 at 01:17:29.965 UTC** after independent
+decay evidence justified removing only NORAD 67686 from the reviewed
+reference. [Release and public acceptance](Release-Operations#curated-orbital-recovery-616)
+distinguish native recovery from aggregate/Starlink success and local
+fixtures. Public desktop/phone Find and Go passed for all three targets;
+earlier enriched-phone framing guards and independent #540 remain open,
+not fixed or disproven by the final passing cases.
+
 ## Incoming satellite links (#563)
 
 A validated exact-object link enables ORBITS for the current session unless
