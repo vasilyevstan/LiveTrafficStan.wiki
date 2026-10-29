@@ -1,5 +1,17 @@
 # Release Operations
 
+## Aircraft View from here (#625)
+
+**Published on 2026-10-29 at about 23:09 UTC:** application
+**`71721a0968e4699abbe0df4fb855bb6a73875e39`**, Worker
+**`58f5fbfb-0511-4085-b2fe-9702d1a6d9e3`**, through successful
+[deployment 40970928949](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/40970928949).
+The deployment inputs were unchanged from #616. Feature PR #626 (source
+`49b3f58`) and release PR #627 passed exact-SHA `validate`. The rollback
+predecessor is application `184302b`, Worker
+`2097a563-edd1-4743-b6e7-dd4baca745a5`. Auto-merge stayed armed on a CLEAN
+release PR with satisfied rules, so the CLI merged it directly.
+
 ## Curated orbital recovery (#616)
 
 **Published on 2026-10-28 at 23:39:09 UTC:** application

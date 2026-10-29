@@ -127,6 +127,18 @@ it off/on to retry. Custom/fallback styles do not receive this treatment.
 and [release evidence](Release-Operations#lightweight-map-detail-518)
 retain the distinction between approximation, local proof and public delivery.
 
+## Aircraft View from here (#625)
+
+A live airborne aircraft at or above 300 m offers View from here in Auto
+projection. The eye rides along observed ADS-B positions at the reported
+barometric altitude, about 20 s behind and only between reports, so it never
+predicts. It holds when reports stop and Returns after the two-minute expiry.
+
+While the view is active, a temporary vertical-perspective projection keeps
+aircraft eye zooms on the globe. Return restores the saved projection and the
+previous camera, and focus goes back to the entry button. The view hides
+other traffic and adds no provider request or query change.
+
 ## Captured orbital navigation (#508)
 
 View from here starts at one accepted orbital eye in Auto, then advances
