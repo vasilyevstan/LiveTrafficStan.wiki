@@ -1,5 +1,35 @@
 # Release Operations
 
+## Compact aircraft details and wider aircraft views (#636)
+
+**Published on 2026-10-31 at 22:01 UTC:** application
+**`5a35de847592af6c478dd3ec939ff31cde7e1715`**, Worker
+**`59044b6e-59e7-4e81-aaf2-bd7cb731c5a6`**, through successful
+[deployment 41246128984](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41246128984).
+The bounded 135 NM production probe through `oci-private-relay` returned HTTP
+200, 7,021 bytes in 556 ms, and the complete production smoke passed.
+
+Feature #638, necessary zero-tree ancestry #640 and checked promotion #639
+preserve the accepted release tree. Exact-main Validation 41246031233 passed.
+The OCI relay was deployed first at source
+`c91aa09332bef0fe85552e84f0a4cb823797800a`; checksum verification, active and
+enabled service state, and exact matching health passed. The previous relay
+release `b54962f3cce89ea4757e4b47c829b895ebadc863` remains the relay rollback
+predecessor.
+
+All prior production inputs remain enabled: aircraft photos and routes,
+curated orbital and Starlink catalogs with `space-track`, marine supplement,
+airport boards and object sharing. The application rollback predecessor is
+`2930c1023b824f9b0c6df6908e177a36fa3a318f`, Worker
+`99e075c7-a304-4923-a600-70fc6bd53578`, from deployment 41240006230.
+
+Pre-release real Chrome acceptance covered phone portrait and short portrait,
+short and wider landscape, coarse 1024x600/1280x720, and Tesla-like
+1920x1080/1920x1200. Exposed controls remained at least 44px, with one details
+scroller, one MapLibre canvas, no horizontal overflow and a hit-tested 120px
+map square. A post-deployment Browser-canvas DOM read timed out twice, so the
+release does not relabel HTTP smoke as another rendered-production check.
+
 ## Aircraft View from here (#625)
 
 **Published on 2026-10-29 at about 23:09 UTC:** application

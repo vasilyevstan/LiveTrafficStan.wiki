@@ -1,5 +1,27 @@
 # Map Navigation, Location, and Themes
 
+## Compact aircraft details and wider aircraft views (#636)
+
+Selected aircraft now keep **Show path**, **View from here**, Save, Share and
+Close together in one desktop action row, so route, photo and source content
+starts higher in the inspector. Phone layouts retain the task-oriented
+Details/Back flow and one body scroller. Disabled **View from here** still has
+a visible reason.
+
+Overlay geometry follows usable visual-viewport and safe-area bounds. Short
+landscape compacts only **In view**; Settings retains its existing landscape
+width. Controls remain at least 44px, and required content remains reachable by
+native scrolling. This targets phones, coarse-pointer browsers and Tesla-like
+landscape screens without scaling text or controls into desktop-sized chrome.
+
+Aircraft remain eligible while the safely representable full-canvas radius is
+at most 250km. Ships and local airport/weather context retain the 100km
+boundary. Between 100km and 250km, aircraft can stay live while ships report
+that the view is too wide; above 250km or for unsafe geometry, both sources
+pause. The application does not clamp, subdivide or present partial coverage
+as complete. The fixed aircraft transport radius is at most 135 NM and the
+ordinary 20-second cadence is unchanged.
+
 ## Shared themes, light sky and contextual Find
 
 New object links, captured-view links and **Share view** preserve the sender's

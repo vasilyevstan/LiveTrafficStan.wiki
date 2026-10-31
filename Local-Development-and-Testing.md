@@ -1,5 +1,31 @@
 # Local Development and Testing
 
+## Compact aircraft details and wider aircraft views (#636)
+
+All mandatory repository commands passed on the feature source, followed by
+checked feature, ancestry, promotion and exact-main validation. Deterministic
+coverage includes 100km/250km eligibility edges, 250km-to-135-NM outward
+rounding, Worker/OCI acceptance of 135 and rejection of 136, marine pause
+lifecycle preservation, transport fringe filtering, antimeridian and rotated
+geometry, traffic action variants, accessible disabled reasons and generic
+inspector regressions.
+
+Real Chrome acceptance covered 390x844, 390x568, 568x320, 844x390,
+coarse-pointer 1024x600/1280x720 and Tesla-like 1920x1080/1920x1200. Every
+exposed action measured at least 44x44 CSS px. Captures retained one MapLibre
+canvas, one overflowing details-body scroller, no panel/document horizontal
+overflow and a hit-tested unobstructed 120x120 map region. At 568x320, the
+In view surface measured 272x176 including its heading; tabs exceeded 48px
+height and search measured 254x44. Settings remained on its prior shared 52%
+landscape sizing contract.
+
+This is emulated/coarse-pointer browser evidence, not a physical Tesla display,
+OS magnification or keyboard proof. One short-landscape run remained in the
+truthful traffic-paused state rather than selecting a live aircraft; selected
+aircraft were measured at the other phone, landscape, coarse and Tesla-like
+sizes. Production HTTP and 135 NM smoke passed, but a post-deployment
+Browser-canvas DOM read timed out and is not claimed as rendered acceptance.
+
 ## Correctness regression acceptance (#603)
 
 The six isolated corrections pass all eight mandatory commands and
