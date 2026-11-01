@@ -1,5 +1,53 @@
 # Release Operations
 
+## Compact detail inspectors and successful-only enrichment
+
+**Published on 2026-11-01 at about 21:42 UTC:** application
+**`0878fe6e3296993a020745582636d6cfbb25e56d`**, Worker
+**`1e08a073-5908-48e0-bd42-68e11e98226d`**, through successful
+[deployment 41353221040](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41353221040).
+Feature #656, tree-neutral ancestry repair #658 and checked promotion #657
+deliver the generalized compact-inspector follow-up. Candidate Validation
+41352320172, initial release Validation 41352530944, ancestry Validation
+41352717597, synchronized exact-head Validations 41352907025/41352910978 and
+exact-main Validation 41353044734 passed.
+
+All non-Settings object/detail inspectors now use bounded responsive geometry.
+Pause/Play, Return, Hide path, View from here, Show path, Save, Share and Close
+use accessible 44x44 header icon controls rather than action-only body or
+second rows. Captured aircraft/orbital controls remain reachable while compact.
+At 315px portrait and the 568px landscape surface, identity keeps a separate
+compact header line while every action stays together in one row.
+
+Selected-aircraft route/photo enrichment now renders only on success above
+telemetry. Routes show Departure and Destination only. Photos show the complete
+unchanged source-linked image plus required visible photographer/source credit.
+Idle, loading, unavailable and error states create no empty card, retry control
+or explanatory prose. Provider controllers, privacy/caching boundaries,
+MapLibre ownership and independent traffic lifecycles are unchanged. Existing
+aircraft zoom-out support remains 250 km / 135 NM transport while marine/local
+coverage remains 100 km.
+
+Public production acceptance measures 364.8x420 px (7.39% viewport area) at
+Tesla-like 1920x1080 and 299x250 px at 315x517. The narrow header retains 273
+px of visible identity. Every measured control is 44x44, selection opens
+without a second click, the body has one scroll owner, no tested profile has
+horizontal overflow or another MapLibre canvas, and the narrow view retains a
+hit-tested 120x120 map square. The repository map-experience reviewer found two
+release-blocking issues during review; complete contained photo rendering and
+narrow/landscape identity width were corrected before validation and release.
+
+All incumbent production inputs remain enabled: `application`,
+`oci-private-relay`, aircraft photos and routes, curated orbital and Starlink
+catalogs with `space-track`, marine supplement, airport boards and object
+sharing. Exact-main verification, protected-secret cleanup, strict smoke and
+the bounded OCI aircraft probe passed.
+
+The immediate compatible rollback is application
+`57551c65d30a230ea2bfea44816586e33997ace0`, Worker
+`5b08a0df-947a-4f25-8be8-4857fc5db4c6`, from deployment 41338854875.
+Earlier receipts below remain historical qualification and rollback evidence.
+
 ## Pointer-independent compact Tesla traffic details (#649)
 
 **Published on 2026-11-01 at about 18:54 UTC:** application
