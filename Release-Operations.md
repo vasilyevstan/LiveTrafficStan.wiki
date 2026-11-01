@@ -1,5 +1,37 @@
 # Release Operations
 
+## Compact responsive traffic panels (#641)
+
+**Published on 2026-11-01:** application
+**`f7a45c7765d98386376b33b372a99f015de122ab`**, Worker
+**`784dc407-c8e4-4a8c-94c5-d0062f479a1c`**, through successful
+[deployment 41255502147](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41255502147).
+Feature #642, necessary zero-tree ancestry #644 and checked promotion #643
+preserve the accepted release tree.
+
+All prior production inputs remain enabled: `application`,
+`oci-private-relay`, aircraft photos and routes, curated orbital and Starlink
+catalogs with `space-track`, marine supplement, airport boards and object
+sharing. Publication, protected-secret cleanup and strict smoke passed. The
+bounded OCI wide-view aircraft probe returned HTTP 200, 693 bytes in 446 ms.
+
+Real Chrome acceptance covered 739x1047, 390x844, 390x568, 568x320, 844x390,
+1024x600, 1280x720, 1920x1080 and 1920x1200. At the reported 739x1047 size,
+ordinary aircraft selection opened expanded on the first click; the inspector
+measured 400x306 px (15.8% viewport area), all five path/view/save/share/close
+targets measured 44x44 px, and one body scroller, one MapLibre canvas and no
+horizontal overflow remained. The 568x320 live provider returned no aircraft,
+so that run proves the truthful empty/paused In view geometry, not selected
+aircraft interaction. Tesla-like wide acceptance verifies that In view sizes to
+content rather than retaining the former blank 620px body.
+
+The immediate compatible rollback is application
+`5a35de847592af6c478dd3ec939ff31cde7e1715`, Worker
+`59044b6e-59e7-4e81-aaf2-bd7cb731c5a6`, from deployment 41246128984.
+Documentation-only commit/PR #646 and this Wiki publication do not redeploy or
+replace the running application SHA. Earlier receipts below remain historical
+qualification and rollback evidence.
+
 ## Compact aircraft details and wider aircraft views (#636)
 
 **Published on 2026-10-31 at 22:01 UTC:** application

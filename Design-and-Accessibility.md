@@ -1,5 +1,30 @@
 # Design and Accessibility
 
+## Content-sized traffic panels (#641)
+
+In view and selected live-traffic panels spend space on current content rather
+than a generic large menu rectangle. Normal counts live in the tabs; search is
+absent for five or fewer results unless a query is active; ordinary healthy
+count narration is omitted; exceptional provider/coverage state remains
+explicit. Explore orbits appears only in the Orbits context. Settings keeps its
+independent reading size and behavior.
+
+Ordinary live phone selection opens expanded on the first click. Captured views
+start compact with Details/X because their retained snapshot actions and
+disabled reasons must not become active over hidden content. Expanded mobile
+traffic details put icon-only Show path and View from here in the same utility
+row as Save, Share and the accessible 44px Close. The body remains the only
+reading scroller. Desktop uses the same compact identity/action vocabulary.
+
+Widths and reading heights are bounded from the actual visual workspace.
+Coarse-pointer short landscape and Tesla-like wide layouts therefore keep
+44x44 targets and useful map space without inheriting blank mouse-desktop
+height. Production at 739x1047 measured a 400x306 inspector, 15.8% of the
+viewport, with all five utility controls, no second click, one body scroller,
+no horizontal overflow and one MapLibre canvas. The 568x320 In view surface
+measured 272x132 with 44px tabs. These Chrome measurements validate responsive
+geometry and interaction, not every physical vehicle browser.
+
 ## Concise operation and captured sharing (#585/#587)
 
 Menus remove redundant explanations rather than moving them into another
