@@ -151,8 +151,8 @@ retain the distinction between approximation, local proof and public delivery.
 
 ## Aircraft View from here (#625)
 
-A live airborne aircraft at or above 300 m offers View from here in Auto
-projection. The eye rides along observed ADS-B positions at the reported
+A live airborne aircraft with a positive reported altitude offers View from
+here in Auto projection. The eye rides along observed ADS-B positions at the reported
 barometric altitude, about 20 s behind and only between reports, so it never
 predicts. It holds when reports stop and Returns after the two-minute expiry.
 
@@ -160,6 +160,14 @@ While the view is active, a temporary vertical-perspective projection keeps
 aircraft eye zooms on the globe. Return restores the saved projection and the
 previous camera, and focus goes back to the entry button. The view hides
 other traffic and adds no provider request or query change.
+
+There is no fixed altitude floor. Low eyes enter when the map can draw them.
+MapLibre's vertical-perspective globe draws nothing past a latitude-corrected
+zoom of about 16.65, so the floor is roughly 300 m on a desktop and about 180 m
+on a phone. Below that, the view Returns with "The map cannot draw a view this
+close to the ground". Looking down past the limit shows **Map display limit**
+instead of a blank view. During the ride, buildings stand at full height
+rather than following the zoom ramp; Return restores the ramp. See #645.
 
 ## Captured orbital navigation (#508)
 
