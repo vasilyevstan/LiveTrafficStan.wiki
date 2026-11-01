@@ -1,6 +1,42 @@
 # Release Operations
 
-## Compact Tesla and coarse-screen traffic details (#649)
+## Pointer-independent compact Tesla traffic details (#649)
+
+**Published on 2026-11-01 at about 18:54 UTC:** application
+**`57551c65d30a230ea2bfea44816586e33997ace0`**, Worker
+**`5b08a0df-947a-4f25-8be8-4857fc5db4c6`**, through successful
+[deployment 41338854875](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41338854875).
+Feature #653, zero-tree ancestry repair #655 and checked promotion #654 deliver
+the physical-Tesla follow-up. Exact candidate Validation 41338099634,
+release Validations 41338257056 and 41338607849/41338611818, and ancestry
+Validation 41338469580 passed.
+
+The real Tesla browser did not reliably advertise `pointer: coarse`, so compact
+nonmobile traffic details now depend on workspace geometry and the existing
+mobile-workspace boundary instead. Show path, View from here, Save, Share and
+Close share the heading's top-right area rather than consuming a second row.
+The phone contract, fact-first body order and one-scroller/one-map ownership are
+unchanged.
+
+Public production acceptance measures 364.8x420 px (7.39% viewport area) at
+1920x1080 with either fine- or coarse-pointer reporting, 340x331.2 px (12.22%)
+at 1280x720 and 340x320 px (17.71%) at 1024x600. All five controls remain
+44x44, selection opens without a second click, and no tested profile has
+horizontal overflow or another MapLibre canvas. The repository map-experience
+reviewer returned PASS on the final source and production evidence.
+
+All incumbent production inputs remain enabled: `application`,
+`oci-private-relay`, aircraft photos and routes, curated orbital and Starlink
+catalogs with `space-track`, marine supplement, airport boards and object
+sharing. Exact-main verification, protected-secret cleanup, strict smoke and
+the bounded OCI aircraft probe passed.
+
+The immediate compatible rollback is application
+`374dc6e594d03e2725c1d30f4e3df795612d9df9`, Worker
+`f1dff182-9297-4f3a-a6fa-7836310f335c`, from deployment 41328072629.
+Earlier receipts below remain historical qualification and rollback evidence.
+
+## Historical coarse-pointer compacting attempt (#649)
 
 **Published on 2026-11-01 at about 16:48 UTC:** application
 **`374dc6e594d03e2725c1d30f4e3df795612d9df9`**, Worker

@@ -17,22 +17,25 @@ row as Save, Share and the accessible 44px Close. The body remains the only
 reading scroller. Desktop uses the same compact identity/action vocabulary.
 
 Widths and reading heights are bounded from the actual visual workspace.
-Coarse-pointer short landscape and Tesla-like wide layouts therefore keep
-44x44 targets and useful map space without inheriting blank mouse-desktop
-height. Production at 739x1047 measured a 400x306 inspector, 15.8% of the
-viewport, with all five utility controls, no second click, one body scroller,
-no horizontal overflow and one MapLibre canvas. The 568x320 In view surface
-measured 272x132 with 44px tabs. These Chrome measurements validate responsive
-geometry and interaction, not every physical vehicle browser.
+Short landscape and Tesla-like wide layouts therefore keep 44x44 targets and
+useful map space without relying on pointer-capability reporting or inheriting
+blank mouse-desktop height. Production at 739x1047 measured a 400x306
+inspector, 15.8% of the viewport, with all five utility controls, no second
+click, one body scroller, no horizontal overflow and one MapLibre canvas. The
+568x320 In view surface measured 272x132 with 44px tabs. These Chrome
+measurements validate responsive geometry and interaction, not every physical
+vehicle browser.
 
-The later real Tesla report showed selected traffic details still inherited the
-430x620 mouse-desktop cap even though In view had been corrected. #649 keeps
-the phone contract unchanged and gives coarse-pointer nonmobile traffic details
-an adaptive 340-380 px width and 320-420 px height. Primary aircraft/vessel
-facts now precede optional route/photo enrichment in the same body scroller.
-Production measures 364.8x420 (7.39% viewport area) at 1920x1080 and 340x320
-(17.71%) at 1024x600, with five 44x44 actions, no horizontal overflow and one
-MapLibre canvas.
+The later physical Tesla report showed that vehicle browsers do not reliably
+advertise a coarse pointer. #649 therefore keeps the phone contract unchanged
+and gives every nonmobile traffic inspector above the 760 px cutoff an adaptive
+340-380 px width and 320-420 px height. Show path, View from here, Save, Share
+and Close share the heading's top-right area instead of consuming a second row.
+Primary aircraft/vessel facts precede optional route/photo enrichment in the
+same body scroller. Production measures 364.8x420 (7.39% viewport area) at
+1920x1080 with either fine- or coarse-pointer reporting, 340x331.2 (12.22%) at
+1280x720 and 340x320 (17.71%) at 1024x600, with five 44x44 actions, no
+horizontal overflow and one MapLibre canvas.
 
 ## Concise operation and captured sharing (#585/#587)
 
