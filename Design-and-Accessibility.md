@@ -1,6 +1,6 @@
 # Design and Accessibility
 
-## Content-sized traffic panels (#641)
+## Content-sized traffic panels (#641/#649)
 
 In view and selected live-traffic panels spend space on current content rather
 than a generic large menu rectangle. Normal counts live in the tabs; search is
@@ -24,6 +24,15 @@ viewport, with all five utility controls, no second click, one body scroller,
 no horizontal overflow and one MapLibre canvas. The 568x320 In view surface
 measured 272x132 with 44px tabs. These Chrome measurements validate responsive
 geometry and interaction, not every physical vehicle browser.
+
+The later real Tesla report showed selected traffic details still inherited the
+430x620 mouse-desktop cap even though In view had been corrected. #649 keeps
+the phone contract unchanged and gives coarse-pointer nonmobile traffic details
+an adaptive 340-380 px width and 320-420 px height. Primary aircraft/vessel
+facts now precede optional route/photo enrichment in the same body scroller.
+Production measures 364.8x420 (7.39% viewport area) at 1920x1080 and 340x320
+(17.71%) at 1024x600, with five 44x44 actions, no horizontal overflow and one
+MapLibre canvas.
 
 ## Concise operation and captured sharing (#585/#587)
 

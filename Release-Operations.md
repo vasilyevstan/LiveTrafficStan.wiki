@@ -1,5 +1,36 @@
 # Release Operations
 
+## Compact Tesla and coarse-screen traffic details (#649)
+
+**Published on 2026-11-01 at about 16:48 UTC:** application
+**`374dc6e594d03e2725c1d30f4e3df795612d9df9`**, Worker
+**`f1dff182-9297-4f3a-a6fa-7836310f335c`**, through successful
+[deployment 41328072629](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41328072629).
+Feature #650, necessary zero-tree ancestry #652 and checked promotion #651
+preserve accepted tree `2466f218b447cb9d9d10af5c1b8d5aea2391d83e`.
+Exact candidate Validation 41327631187, ancestry Validation 41327775732 and
+synchronized exact-head Validations 41327892744/41327898815 passed.
+
+All prior production inputs remain enabled: `application`,
+`oci-private-relay`, aircraft photos and routes, curated orbital and Starlink
+catalogs with `space-track`, marine supplement, airport boards and object
+sharing. Publication, protected-secret cleanup and strict smoke passed. The
+bounded OCI wide-view aircraft probe returned HTTP 200, 8,336 bytes in 549 ms.
+
+Production Chrome acceptance measures selected traffic details at 364.8x420 px
+(7.39% viewport area) on 1920x1080 coarse/Tesla-like geometry and 340x320 px
+(17.71%) at 1024x600. Both expose core traffic facts before optional
+route/photo enrichment, retain all five 44x44 path/view/save/share/close
+actions, one body scroller, one MapLibre canvas, no second click and no
+horizontal overflow. These browser measurements qualify responsive geometry,
+not every physical vehicle browser.
+
+The immediate compatible rollback is application
+`65722933dee5a4ba3d8ca9106107d079d3124e0d`, Worker
+`f8c395a4-6e93-4319-9959-b9e343c62b89`, from deployment 41293967379.
+This Wiki publication does not redeploy or replace the running application SHA.
+Earlier receipts below remain historical qualification and rollback evidence.
+
 ## Aircraft View from here low-altitude rides (#645)
 
 **Published on 2026-11-01 at about 09:39 UTC:** application
