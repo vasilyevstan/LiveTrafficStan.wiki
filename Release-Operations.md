@@ -1,5 +1,45 @@
 # Release Operations
 
+## Aircraft View from here low-altitude rides (#645)
+
+**Published on 2026-11-01 at about 09:39 UTC:** application
+**`65722933dee5a4ba3d8ca9106107d079d3124e0d`**, Worker
+**`f8c395a4-6e93-4319-9959-b9e343c62b89`**, through successful
+[deployment 41293967379](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41293967379).
+Feature #645 (source `8345ec9`), docs receipt #646 and checked promotion #647
+preserve the accepted release tree. Promotion `validate` 41293668043 passed and
+GitHub reported #647 CLEAN even though the previous squash commit is not an
+ancestor of `dev`, so no ancestry repair was created; the merge-tree result
+equals dev tree `ed94dc2`. Exact-main Validation 41293811664 passed. The #645
+merge into `dev` used the owner bypass only for the merge-method rule; required
+`validate` passed (rule suite 4837107488).
+
+All prior production inputs remain enabled: `application`,
+`oci-private-relay`, aircraft photos and routes, curated orbital and Starlink
+catalogs with `space-track`, marine supplement, airport boards and object
+sharing. Publication, protected-secret cleanup and strict smoke passed, and the
+in-workflow suite ran 2,784 tests. The bounded OCI wide-view aircraft probe
+returned HTTP 200, 11,984 bytes in 645 ms. No environment gate was pending.
+
+Real production Chrome acceptance at 315x517 used live Heathrow traffic read
+from the app's own aircraft responses. DAL33 at 290 m, below the former 300 m
+floor, offered View from here with no disabled reason and entered
+`vertical-perspective` at zoom 14.95 and pitch 76 with buildings pinned to full
+`render_height`. A real Return click restored globe, zoom 10, pitch 0, the DAL33
+selection, entry-button focus and the zoom building ramp. `406a3e` at 274 m
+also entered and drew. Releasing the emulation mid-ride resized it to 1920x993,
+where the eye could not be drawn, and it returned with "The map cannot draw a
+view this close to the ground." while restoring the ramp, projection, pitch
+limit and field of view. One page-load aircraft poll received the relay's
+designed `503` with `Retry-After`; the next poll returned 200 with 37 aircraft.
+
+The immediate compatible rollback is application
+`f7a45c7765d98386376b33b372a99f015de122ab`, Worker
+`784dc407-c8e4-4a8c-94c5-d0062f479a1c`, from deployment 41255502147.
+Documentation-only commit/PR #648 and this Wiki publication do not redeploy or
+replace the running application SHA. Earlier receipts below remain historical
+qualification and rollback evidence.
+
 ## Compact responsive traffic panels (#641)
 
 **Published on 2026-11-01:** application
