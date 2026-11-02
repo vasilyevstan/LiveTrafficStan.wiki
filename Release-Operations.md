@@ -1,5 +1,39 @@
 # Release Operations
 
+## Consistent aircraft and ship details (#661)
+
+**Published on 2026-11-01 at about 23:00 UTC:** application
+**`293e082defbcf128982453b735c45ff338a0e2ec`**, Worker
+**`159dba86-1d1d-4562-b2fb-7f42c0556dd5`**, through successful
+[deployment 41365201142](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41365201142).
+Feature #661 (`4666336`), zero-tree ancestry sync #663 (merge commit) and
+checked release #662 passed exact-SHA Validation.
+
+Aircraft and ship inspectors share one layout: photo, then route, then facts,
+with no status prose. Ship route is the AIS Destination/ETA; vessel photo
+status cards, retry button and AIS-lag footer are gone; the View-from-here
+disabled reason lives in the icon title; aircraft metadata renders only an
+available record. Details photo controllers make one fresh lookup on
+reselection after a transient failure without a provider retry time; hover
+memory and `Retry-After`/`429` blocking are unchanged.
+
+Public production acceptance (Chrome CDP, coarse pointer): ship MEGASTAR at
+1920x1080 renders photo/route/facts at DOM order 2/9/17 in a 365x420 px panel
+(7% of the viewport) with visible "Pjotr Mahhonin · Wikimedia Commons ·
+CC BY-SA 4.0 · modified" credit and Destination/ETA rows; 390x844 gives a
+374x306 px panel. Aircraft details show no "Metadata unavailable" or
+View-from-here prose; the AX tree keeps the reason as the button description.
+All actions are 44x44, with one scroll owner, one MapLibre canvas and no
+horizontal overflow. The map-experience reviewer's retry and stale-docs
+findings were fixed before release.
+
+The preceding `55b0c29` deployment (41355236397) did publish Worker
+`b0fdb64a-5601-469f-942f-01a94e86aa0e` but failed strict smoke on an
+intermittent upstream METAR `504`; this release's smoke passed. All incumbent
+production inputs remain enabled. Rollback: redeploy `55b0c29` (Worker
+`b0fdb64a-5601-469f-942f-01a94e86aa0e`) or the last fully smoked `0878fe6`
+(Worker `1e08a073-5908-48e0-bd42-68e11e98226d`).
+
 ## Compact detail inspectors and successful-only enrichment
 
 **Published on 2026-11-01 at about 21:42 UTC:** application
