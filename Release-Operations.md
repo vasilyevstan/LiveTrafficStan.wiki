@@ -1,5 +1,47 @@
 # Release Operations
 
+## Bounded METAR deployment timeout recovery (#665)
+
+**Published on 2026-11-02 at 21:44 UTC:** application
+**`8478c57d76b951ef33c99ca45c81939661e0bdeb`**, Worker
+**`ef6ea374-b747-4e89-887a-b4599c57a309`**, through successful
+[deployment 41530946167](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41530946167).
+Implementation [#665](https://github.com/vasilyevstan/LiveTrafficStan/pull/665)
+and checked release [#666](https://github.com/vasilyevstan/LiveTrafficStan/pull/666)
+passed their exact-head checks. Release mergeability became clean after CI;
+no ancestry-repair PR or protection bypass was needed.
+
+The preceding deployment `41513087458` published application `c1ebd61` but
+failed when METAR returned `504` after the proxy's eight-second deadline.
+A bounded investigation subsequently received valid `200` from production
+in 320 ms and directly from AWC in 141 ms. This was a transient provider
+timeout, not evidence that the details or orbital-focus release was absent.
+The historical failed run remains failed.
+
+Deployment smoke now allows one retry after 60 seconds only for an
+exact-release `504` with `no-store`, plain-text content, `nosniff`, no CORS
+and no `Retry-After`. It cancels the failed body, logs the retry and keeps a
+90-second total METAR deadline. Wrong/missing release, other errors,
+provider retry guidance, unsafe response policy and persistent timeouts
+still fail. A real `200`/`204` must satisfy every existing payload and
+boundary check. Browser requests, the eight-second proxy deadline and all
+production feature flags are unchanged.
+
+All required local commands passed (230 test files / 2,823 tests), including
+deterministic measurements of the full 60-second spacing and 90-second cap.
+The canonical deployment smoke passed on `livetrafficstan.syntal.workers.dev`;
+the same complete smoke passed separately on `https://trackstan.xyz` for
+the exact SHA above. Both live METAR requests succeeded on the first attempt;
+no production timeout was injected or claimed as retry-path evidence.
+
+The preceding published Worker is `72c10155-32ea-4356-b5f4-771f5dfc9b1b`
+(`c1ebd611e1e66b956f8d35c468d26f291db175c6`), whose original post-deploy
+check failed. The earlier fully successful deployment is `293e082` / run
+`41365201142` / Worker `159dba86-1d1d-4562-b2fb-7f42c0556dd5`. Reverting
+the smoke repair restores its previous one-attempt policy; it does not
+change application or proxy behavior. See the canonical
+[METAR deployment-check contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md#deployment-metar-checks).
+
 ## Consistent aircraft and ship details (#661)
 
 **Published on 2026-11-01 at about 23:00 UTC:** application
