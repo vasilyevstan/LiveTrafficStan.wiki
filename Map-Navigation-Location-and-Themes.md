@@ -210,7 +210,11 @@ silently but cannot steal the camera. Explicit Return/X/owned Escape retain
 the originating satellite when its owning generation still qualifies.
 Newer navigation and automatic/error exits do not revive obsolete selection;
 cancelled ruler/journey commands stay cancelled.
-Share is disabled and no captured state is persisted.
+The **Share arrow beside X** creates a 24-hour link to the same exact satellite's
+valid current modeled view, as described in [Share View from here](#share-view-from-here-587).
+It does not replay the sender's time, Pause or manual look offsets, save the
+captured camera, or change ordinary map/PWA links. Unavailable or expired views
+retain the ordinary-map fallback.
 
 Phones start compact with visible modeled/paused time/height and 44px
 Pause/Play, Return/X; Details

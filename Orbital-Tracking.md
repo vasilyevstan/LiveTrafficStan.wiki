@@ -19,8 +19,12 @@ decay evidence justified removing only NORAD 67686 from the reviewed
 reference. [Release and public acceptance](Release-Operations#curated-orbital-recovery-616)
 distinguish native recovery from aggregate/Starlink success and local
 fixtures. Public desktop/phone Find and Go passed for all three targets;
-earlier enriched-phone framing guards and independent #540 remain open,
-not fixed or disproven by the final passing cases.
+Those final passing cases did not fix or disprove the earlier enriched-phone
+framing guards. The independent short-phone footprint defects #540/#554 were
+subsequently delivered through #628/#631; the accepted
+[map-first phone measurements](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#map-first-phone-workspace-540--554--641)
+and [successful production deployment](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41239579483)
+establish that separate fix, not a new physical-phone or live-provider claim.
 
 ## Incoming satellite links (#563)
 
