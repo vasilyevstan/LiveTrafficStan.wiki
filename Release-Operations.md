@@ -1,5 +1,43 @@
 # Release Operations
 
+## Aircraft capture Save and complete Ships In view (#670)
+
+**Published 2026-11-03 at 20:56 UTC:** application
+**`c25a2229b9880ba13018b10920b2d2ffe2852e03`**, Worker
+**`6cd79cf8-36c2-40dd-908a-f8b7453c7979`**, through successful
+[deployment 41716867580](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41716867580).
+Feature [#670](https://github.com/vasilyevstan/LiveTrafficStan/pull/670),
+required tree-neutral ancestry [#672](https://github.com/vasilyevstan/LiveTrafficStan/pull/672)
+and release [#671](https://github.com/vasilyevstan/LiveTrafficStan/pull/671)
+preserve the accepted feature tree. Final dev was
+`efb1218b33834e34f803befac9208b3ac4427484`; exact-main Validation
+[41716585889](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41716585889)
+passed. The sync used the configured admin merge path after checks solely to
+retain ancestry; no protection setting or accepted source bytes changed.
+
+Aircraft capture adds identity-only Save/Remove, not a stored view or Share.
+Ships lists all filtered unexpired viewport ships on 20-row pages, with
+unknown measurements last by MMSI. Local 230 suites / 2,861 tests and required
+checks passed. Real rendered fixture acceptance covered desktop/mobile/narrow
+Light/Dark, native touch, later-page ship halo, paging focus, unchanged camera
+and source requests, 44px captured actions and identity-only Saved records.
+No live-provider/physical-device inference is made from those fixtures.
+
+Production inputs remain unchanged: private aircraft relay, photos, plausible
+routes, orbital/Starlink Space-Track, marine supplementation, airport boards
+and existing object sharing are enabled. Both Worker-origin workflow smoke and
+public `trackstan.xyz` smoke passed all eight checks (assets, aircraft, METAR,
+boards, orbital, Starlink, Digitraffic REST and MQTT).
+An initial custom-domain smoke used the wrong local build flags and stopped
+at asset comparison; rebuilding with exact production flags resolved it,
+without changing or redeploying production.
+
+Compatible rollback is prior application
+`66c1f091d85f75fa7b599c20aafb032a6c5fc339` / Worker
+`9891714b-8ca1-42ab-9126-72e83403f37c`. No rollback drill, migration or
+data clearing occurred. This Wiki-only publication does not replace the
+running application SHA. Earlier releases below remain historical.
+
 ## Truthful METAR unavailability and complete smoke diagnostics (#667)
 
 **Published on 2026-11-03 at 00:46 UTC:** application

@@ -1,5 +1,23 @@
 # Configuration
 
+## Aircraft capture Save and complete Ships In view
+
+Aircraft View from here has the ordinary identity-only Save/Remove header
+action, including preparation, pause and hold. It retains the canonical
+aircraft identity before selection clears, uses action-time saving and stores
+no position, camera or playback. Existing browser-profile Saved limits and
+privacy feedback apply; captured aircraft Share is not added.
+
+Ships In view lists every unexpired received ship in the viewport matching
+active map filters, with existing 20-row pages. Longest/Deepest draught sorts
+measured ships first; unknown/nonpositive/nonfinite measurements remain
+unavailable and their ships are listed last by MMSI. The default 50 m,
+include-unknown-length option and yacht eligibility remain authoritative.
+This explicitly supersedes the former top-20 measurement shortlist, not
+Find, map filters or provider coverage. No production flag changes.
+
+[Canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md)
+
 TrackStan's checked-in default build needs no provider key and exposes no
 provider credential to the browser.
 

@@ -1,5 +1,21 @@
 # Architecture
 
+## Aircraft capture Save and complete Ships In view
+
+Capture owns a frozen identity-only Saved seed from `createSavedTrafficObject`
+before ordinary selection is cleared. The captured header reuses
+`SavedObjectControl` and the existing Saved persistence owner. Observation
+updates, interpolation and hold cannot rebind the saved aircraft; no
+camera/position/playback enters Saved.
+
+`rankVesselsInView` now retains every original filtered unexpired viewport ship,
+with measured values ordered as before and missing measurements last by MMSI.
+The existing `inViewPage` and result/focus mechanism bound each page to 20;
+the map's active filters, truthful source states and full-canvas eligibility
+remain authoritative. There is no new provider, scheduler, preference, map
+instance or persistence mechanism. The previous shortlist decision/evidence
+is historical.
+
 ## Reviewed correctness ownership (#603)
 
 History recording intent is independent from status intent: overlapping
