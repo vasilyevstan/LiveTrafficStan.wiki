@@ -1,5 +1,52 @@
 # Release Operations
 
+## Truthful METAR unavailability and complete smoke diagnostics (#667)
+
+**Published on 2026-11-03 at 00:46 UTC:** application
+**`66c1f091d85f75fa7b599c20aafb032a6c5fc339`**, Worker
+**`9891714b-8ca1-42ab-9126-72e83403f37c`**, through successful
+[deployment 41555015994](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41555015994).
+Checked implementation [#667](https://github.com/vasilyevstan/LiveTrafficStan/pull/667),
+required tree-neutral ancestry [#669](https://github.com/vasilyevstan/LiveTrafficStan/pull/669)
+and release [#668](https://github.com/vasilyevstan/LiveTrafficStan/pull/668)
+retain accepted tree `7bcd4c3335cde9c940e51bbf57eae7179bc2e774`.
+Exact-main Validation
+[41554791494](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/41554791494)
+passed before deployment. No protection setting changed.
+
+The user selected retaining failed smoke for persistent METAR unavailability.
+A final exact-release, policy-qualified `504` now runs all remaining existing
+checks sequentially and reports each result, without turning the run green.
+Later check failures take precedence; other errors retain normal fail-fast
+behavior and explicit not-run coverage. Publication and rollback success are
+recorded separately from smoke. The earlier two-attempt, 60-second-spaced
+retry and 90-second budget remain unchanged, as do all successful-response,
+identity and security requirements. No browser or Worker behavior changed.
+
+All required local commands passed (230 test files / 2,852 tests). Independent
+planning reviews used GPT-6.1 Sol, Claude Opus 5.5 and Grok 4.7. Direct Worker
+evidence resolved the timeout-provenance disagreement: forwarding an upstream
+504 is possible, so status/headers/body wording do not prove an internal
+timeout or a defect-free release.
+
+The canonical deployed smoke reported all eight checks passed: assets,
+aircraft, METAR, airport boards, orbital catalog, Starlink catalog, Digitraffic
+REST and MQTT. A provider-free invalid-input request on `trackstan.xyz`
+returned `400` with the exact new SHA. No duplicate full provider smoke or
+injected live outage was performed; persistent-504 continuation is proven by
+deterministic fixtures and nonzero child-Node exit evidence.
+
+The prior fully successful production is `8478c57d76b951ef33c99ca45c81939661e0bdeb`,
+Worker `ef6ea374-b747-4e89-887a-b4599c57a309`, deployment `41530946167`.
+No rollback was performed for this release. Revert #667 through checked PRs
+to restore fail-fast diagnostics while retaining the earlier #665 retry.
+Historical failures remain failed. This Wiki receipt is documentation, not
+another deployed application SHA.
+
+See the canonical
+[METAR smoke contract](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md#deployment-metar-checks)
+and [deterministic testing guide](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md).
+
 ## Bounded METAR deployment timeout recovery (#665)
 
 **Published on 2026-11-02 at 21:44 UTC:** application

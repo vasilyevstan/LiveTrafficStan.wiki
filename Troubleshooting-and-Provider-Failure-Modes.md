@@ -1,5 +1,24 @@
 # Troubleshooting and Provider Failure Modes
 
+## Publication succeeded but METAR smoke is unavailable (#667)
+
+The operation record and smoke result are different facts. A qualified final
+exact-release METAR `504` keeps Actions failed while checking airport boards,
+orbital/Starlink catalogs and Digitraffic. The report marks each check passed,
+failed or not-run; additional failures override the provider-only result.
+Missing reports are incomplete, never success. All other errors retain
+fail-fast behavior, and existing retry limits remain unchanged.
+
+If the result is `metar-unavailable` and every other check passed, METAR success
+is still unverified but no release regression has been demonstrated.
+Investigate availability before assuming rollback is needed. A 504, matching
+headers or timeout text cannot prove which upstream/proxy deadline fired.
+Identity, asset, policy and contract failures stay strict. Do not relabel failed
+runs green or repeatedly probe providers merely to obtain a green receipt.
+
+See [the canonical diagnostic and rollback guidance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md#deployment-metar-checks)
+and the verified [release receipt](Release-Operations#truthful-metar-unavailability-and-complete-smoke-diagnostics-667).
+
 ## Shared identity does not become live details (#553)
 
 Shared object is dated sender-supplied context, not proof of a current report.
