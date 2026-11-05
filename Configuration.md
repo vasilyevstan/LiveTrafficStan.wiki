@@ -16,6 +16,12 @@ include-unknown-length option and yacht eligibility remain authoritative.
 This explicitly supersedes the former top-20 measurement shortlist, not
 Find, map filters or provider coverage. No production flag changes.
 
+Aircraft In view ranks by reported altitude by default, with Fastest speed as
+the alternate. Exact/prefix/substring search relevance remains primary;
+measurements use the selected units, unavailable values are listed last, and
+ties use the secondary measurement followed by ICAO24/entity identity. The
+ranking is component-local and does not change map population or provider work.
+
 [Canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md)
 
 TrackStan's checked-in default build needs no provider key and exposes no
@@ -432,7 +438,9 @@ credential, direction, time-window or location override. Deployment input
 `AIRPORT_BOARDS_ENABLED` and independent `AIRPORT_BOARD_COORDINATOR` binding.
 Production is enabled; the checked-in default remains off. Protected
 `AERODATABOX_RAPIDAPI_KEY` is never a `VITE_` value and is installed atomically
-with the other selected secrets.
+with the other selected secrets. Its selection follows `AIRPORT_BOARDS_ENABLED`
+independently of `MARINE_ENABLED`, so airport-only deployments still select
+the key while disabled board mode does not.
 
 `AIRPORT_BOARD_CONFIG`, re-exported by `appConfig.ts`, owns the fixed -60-minute
 offset/six-hour window, both directions, ten-second server/twelve-second client
