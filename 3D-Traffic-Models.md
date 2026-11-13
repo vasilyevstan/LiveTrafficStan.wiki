@@ -1,9 +1,9 @@
 # 3D Traffic Models
 
-LiveTrafficStan's aircraft, vessel and orbital markers use 18 original
-low-poly models in one 60,680-byte GLB. The production release is application
-SHA `3643b1949cd17b36bbae5beee391eb89acd16ed4`, published through successful
-[deployment 43438346962](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43438346962).
+LiveTrafficStan's aircraft, vessel and orbital markers use 20 original
+low-poly models in one 70,608-byte GLB. The production release is application
+SHA `cb1cdf9ef572bec2e9a1a97b83503a099a96fdba`, published through successful
+[deployment 43457071246](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43457071246).
 Publication and unchanged strict smoke passed on the Worker and public origins.
 Earlier release outcomes remain preserved in the release history.
 
@@ -13,9 +13,12 @@ Earlier release outcomes remain preserved in the release history.
 - **Vessels:** generic, cargo, tanker, passenger, fishing, tug, sailing,
   pleasure craft and high-speed craft.
 - **Orbital:** payload, rocket body, debris, unknown and Starlink spacecraft.
+- **Featured spacecraft:** dedicated ISS and Hubble Space Telescope models,
+  chosen only through the existing exact reviewed featured identity, never by
+  name alone.
 
-These are symbolic category silhouettes, not specific aircraft airframes or
-vessel identities. They preserve the existing application taxonomy and color
+Apart from the two featured spacecraft, these are symbolic category
+silhouettes, not specific aircraft airframes or vessel identities. They preserve the existing application taxonomy and color
 meaning. They add no provider classification or inference.
 
 ## Placement and interaction
@@ -29,9 +32,17 @@ for aircraft, 34 for vessels, 28 for ordinary orbital objects, 40 for featured
 orbital objects and 30 for Starlink. Aircraft/vessels retain their existing
 marker-scale treatment. Uniform scaling preserves proportions, and natural
 physical size takes over when larger at close zoom. Flat fallback artwork,
-flags and stopped badges are unchanged. The vessel floor was reduced from
-42 to 34 after production feedback: about 19% shorter overview silhouettes
-without compressing their length axis or changing close-up physical scaling.
+vessel flags and stopped badges are unchanged. The vessel floor was reduced from
+42 to 34 after production feedback: about 19% shorter overview silhouettes.
+Long hulls then also became wider and shorter: while the floor enlarges a
+vessel, an area-preserving overview stretch keeps it at most 3.5 times longer
+than wide, without stretching height. Close-up hulls return to true
+proportions.
+
+An airborne aircraft's country flag is drawn by the model layer beside the
+lifted model, at the same 14x11 CSS-px size and bundled artwork, rather than
+at its ground position below the drop line. The flat aircraft flag returns
+whenever aircraft use the flat fallback.
 
 A camera-relative globe matrix and bounded depth-buffer offsets keep
 near-surface hulls complete against the quantized globe surface. Vessels use
@@ -100,7 +111,22 @@ sail/bow/raised picks and theme/context restoration pass; aircraft and orbital
 size/depth settings are unchanged. This focused follow-up did not claim a new
 expert review or repeat unrelated unchanged orbital acceptance.
 
-See the
-[canonical compact-ship acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#compact-vessel-overview-follow-up)
+The wide-ship follow-up measured cargo at 33.7 x 11.1 CSS px instead of
+43.6 x 8.6, and passenger at 40.5 x 12.7 instead of 52.0 x 10.1; pleasure craft
+are unchanged. At zoom 4.5 one ISS and one Hubble model are drawn and
+click-select `ISS (ZARYA)` and `HST`. Exactly tied hits between the ISS and its
+co-located docked modules prefer the larger projected model.
+
+The aircraft-flag follow-up measured, in Light, Dark DPR 2, after a live theme
+switch and on 390x844 mobile, each flag 29-41 px from its model at any
+altitude. At 2,743 m (186 px lift, pitch 55) the flag is 40 px from the plane
+and 163 px from its ground point. The same check passed against production
+after deployment.
+
+See the canonical
+[compact-ship](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#compact-vessel-overview-follow-up),
+[wide-ship and featured spacecraft](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#wide-ship-overview-and-featured-spacecraft)
 and
-[production release receipt](Release-Operations#compact-ship-overview-models-2026-11-13).
+[aircraft-flag](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#aircraft-flags-beside-lifted-models)
+acceptance, and the production receipts in
+[Release Operations](Release-Operations#aircraft-flags-beside-lifted-models-2026-11-13).

@@ -1,5 +1,52 @@
 # Release Operations
 
+## Aircraft flags beside lifted models, 2026-11-13
+
+**Published at 15:55:01 UTC:** application
+**`cb1cdf9ef572bec2e9a1a97b83503a099a96fdba`**, Worker
+**`b5275d0c-b93a-4f28-9fb5-04d45e55676a`**, through successful
+[deployment 43457071246](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43457071246).
+Feature [#693](https://github.com/vasilyevstan/LiveTrafficStan/pull/693)
+(head `efb495124913421f3fa238b1166ad2ac168f64d4`, dev squash
+`e083712b574c4e1a94c87b3fd2e54fd346b068ba`) was promoted through merge-commit
+release [#694](https://github.com/vasilyevstan/LiveTrafficStan/pull/694),
+preserving persistent `dev`. Exact-feature, dev and release-PR validation
+passed, followed by exact-main
+[Validation 43456721347](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43456721347).
+
+Production feedback reported aircraft flags on the ground below airborne 3D
+models. The model layer now draws aircraft flags beside the lifted model from
+the existing bundled artwork; the flat aircraft flag is hidden only while
+aircraft models are active. Vessel flags, flag rules, providers and fallbacks
+are unchanged. Workflow smoke passed 8/8, and a post-deploy real-browser check
+against production measured flags 29-41 px from their models at any altitude.
+
+Rollback target: application `44efbbf9d1dc599cbdbc9eb27bc9f3cad44290e9`,
+Worker `58610bea-74c2-4240-a480-1dc9c8985c74`.
+
+## Wide overview ships and featured spacecraft models, 2026-11-13
+
+**Published at 15:33:40 UTC:** application
+**`44efbbf9d1dc599cbdbc9eb27bc9f3cad44290e9`**, Worker
+**`58610bea-74c2-4240-a480-1dc9c8985c74`**, through
+[deployment 43452820034](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43452820034).
+Its first attempt failed on a transient Cloudflare API error (10002) before
+publication. The release header was confirmed unchanged before only the
+failed job was rerun; the second attempt published and passed smoke 8/8.
+Feature [#691](https://github.com/vasilyevstan/LiveTrafficStan/pull/691)
+(head `aeb0f257aa073468b53c7737245eae5ec0d1217e`, dev squash
+`f67a07ede3c2f83dd4b78e5c7af4cac87f46ae4f`) was promoted through merge-commit
+release [#692](https://github.com/vasilyevstan/LiveTrafficStan/pull/692) after
+exact-main
+[Validation 43452428700](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43452428700).
+
+Overview ships became wider and shorter through an area-preserving stretch
+capped at 3.5 times longer than wide, and the ISS and Hubble gained dedicated
+models selected only through the exact reviewed featured identity. Rollback
+target at the time: application `3643b1949cd17b36bbae5beee391eb89acd16ed4`,
+Worker `df5d0a10-5989-4c07-8300-8a25b703688a`. Superseded as live by
+`cb1cdf9e` above.
+
 ## Compact ship overview models, 2026-11-13
 
 **Published at 13:59:55 UTC:** application
