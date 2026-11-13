@@ -5,6 +5,7 @@
 - [Map Navigation, Location, and Themes](Map-Navigation-Location-and-Themes)
 - [Mobile Workspace and Unified Find](Map-Navigation-Location-and-Themes#one-find-explicit-online-search)
 - [Orbital Tracking](Orbital-Tracking)
+- [3D Traffic Models](3D-Traffic-Models)
 - [Aircraft Routes and Captured Journeys](Aircraft-Plausible-Routes)
 - [Vessel Reference Photos](Vessel-Reference-Photos)
 - [Architecture](Architecture)

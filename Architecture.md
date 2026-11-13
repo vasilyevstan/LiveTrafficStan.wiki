@@ -509,6 +509,28 @@ selection. Very narrow magnified layouts wrap the dock without shrinking text. M
 remains the sole orbital scroll owner; theme, navigation and disclosure changes retain the
 existing map, provider and worker lifecycles.
 
+## Live 3D traffic models (#682)
+
+One persistent MapLibre custom layer renders the bundled 18-model GLB through
+WebGL2. Model installation and updates reuse the existing map/style lifecycle;
+there is no DOM-marker layer, second map, provider controller or new dependency.
+The same-origin model asset is included in the offline shell.
+
+Aircraft use positive finite reported altitude, satellites use their modeled
+altitude, and vessels remain at sea level. Aircraft and selected or featured
+orbital objects have ground drop lines; near-camera footprints and projected
+picking keep raised objects visible and selectable. Picking projects the
+actual mesh bounds, including asymmetric geometry. Trails, selection context
+and orbital tracks remain ground-anchored.
+
+Unavailable assets, unsupported/lost WebGL2, clustering and captured views
+retain the automatic flat-symbol path. The model layer is not a new traffic
+source and does not change provider cadence or observation state.
+[Model contract and production evidence](3D-Traffic-Models) link to the
+[canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#3d-traffic-models-682)
+and
+[acceptance record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#3d-traffic-models-acceptance-682).
+
 ## Viewport and traffic pipeline
 
 1. Build an application-owned unwrapped polygon from the four canvas corners.

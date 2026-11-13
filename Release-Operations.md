@@ -1,5 +1,47 @@
 # Release Operations
 
+## 3D traffic models at real altitude, 2026-11-13
+
+**Published 2026-11-13 at 07:30:12 UTC:** application
+**`7d163d8f5eea70b7d3803efb0ba739e0f9675607`**, Worker
+**`70fa95f3-3152-45ed-8c30-c43585950929`**, through successful
+[deployment 43386006987](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43386006987).
+The workflow verified exact current `main`; production smoke passed at
+07:30:22 UTC. Feature [#685](https://github.com/vasilyevstan/LiveTrafficStan/pull/685)
+was promoted by checked release
+[#686](https://github.com/vasilyevstan/LiveTrafficStan/pull/686).
+The release source on `dev` was
+`9c4b0d65f5b9f629259f5553375180d28106568b`; exact-main Validation
+[43385802346](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43385802346)
+passed before deployment.
+
+The release adds 18 original aircraft, vessel and orbital models in a 60,680-byte
+GLB and one persistent WebGL2 custom layer. Browser evidence covered both
+themes, flat/globe views, desktop and narrow mobile touch, style/context
+restoration, model selection and heavy load. At 405 aircraft and 306 vessels,
+DPR 2 frame intervals were 16.6/18.7/20.0 ms p50/p95/max; model-layer render
+CPU was 0.1/0.3/0.9 ms p50/p95/max.
+
+Production inputs preserve the existing private aircraft relay, photos,
+plausible routes, curated orbital and Starlink catalogs using Space-Track,
+marine supplements and airport boards. No provider protocol or cadence,
+credential, location or privacy behavior changed. The only new runtime asset is
+the same-origin GLB, included in the offline shell.
+
+The verified previous live baseline was application
+`dd0d97082fbbb99bda9036c21162f9e293ec756e`, Worker
+`059d79e0-59f1-42d2-a7bf-aa34da996f11`, from successful
+[deployment 42100449581](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/42100449581).
+That is the compatible rollback target if a release regression is demonstrated.
+No rollback drill, migration or data clearing occurred. This Wiki publication
+does not replace the running application SHA; later documentation-only commits
+remain distinct from the deployed application.
+
+Canonical model details:
+[architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#3d-traffic-models-682),
+[licensing](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#3d-traffic-models-682)
+and [acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#3d-traffic-models-acceptance-682).
+
 ## Aircraft capture Save and complete Ships In view (#670)
 
 **Published 2026-11-03 at 20:56 UTC:** application

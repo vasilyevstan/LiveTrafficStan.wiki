@@ -250,6 +250,18 @@ collection, source and retention references are in
 | Selected-aircraft plausible route | ADSB.lol / VRS Standing Data | One direct browser request on committed live selection; ADSB.lol ODbL 1.0 and standing data CC0 1.0 |
 | Selected-aircraft photos | Planespotters Photo API | Direct browser request and unchanged provider-hosted image; enabled in production |
 | Dynamic vessel photos | Open Waters / Wikimedia Commons | Fixed same-origin metadata route; direct anonymous Commons image; reported IMO/MMSI match and per-image artist/file/license |
+| Traffic model geometry | Repository-original Blender-built GLB | Apache-2.0 application asset; same-origin and included in the offline shell; no external model provider |
+
+## Repository-original traffic models (#682)
+
+Aircraft, vessel and orbital geometry is original application artwork under
+the repository's Apache-2.0 source license. It is not downloaded from a model
+provider and does not alter provider data, classification, source attribution
+or observation clocks. The single GLB is delivered from the application's
+same origin and included in the offline shell. Its Blender builder, model
+contract and acceptance evidence are linked from
+[3D Traffic Models](3D-Traffic-Models) and the
+[canonical licensing record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#3d-traffic-models-682).
 
 V1.6 retains ADSB.lol after dated comparison with Airplanes.live and OpenSky.
 The current marine decision combines Digitraffic, AISStream and Open Waters.

@@ -12,6 +12,16 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**3D traffic models (#682) are live (2026-11-13).** Eighteen
+repository-original aircraft, vessel and orbital silhouettes render through
+one persistent WebGL2 custom layer. Altitude-aware placement, mesh-aware
+selection and automatic flat-marker fallback preserve the existing map and
+provider lifecycles; the GLB is included in the offline shell.
+[Model details](3D-Traffic-Models),
+[architecture](Architecture#live-3d-traffic-models-682),
+[acceptance evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#3d-traffic-models-acceptance-682)
+and [production receipt](Release-Operations#3d-traffic-models-at-real-altitude-2026-11-13).
+
 **Reviewed correctness fixes (#603) are live.** History recording survives
 retention changes; marine recovery retains retry deadlines, valid report clocks
 and authoritative unavailable metadata. Startup camera movement and
