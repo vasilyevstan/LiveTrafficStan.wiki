@@ -1,5 +1,59 @@
 # Release Operations
 
+## Compact ship overview models, 2026-11-13
+
+**Published at 13:59:55 UTC:** application
+**`3643b1949cd17b36bbae5beee391eb89acd16ed4`**, Worker
+**`df5d0a10-5989-4c07-8300-8a25b703688a`**, through successful
+[deployment 43438346962](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43438346962).
+Feature [#689](https://github.com/vasilyevstan/LiveTrafficStan/pull/689)
+was promoted through merge-commit release
+[#690](https://github.com/vasilyevstan/LiveTrafficStan/pull/690), preserving
+persistent `dev`. Accepted feature head
+`397c516f3b86f2e0f3bd60e89f6e64a0192068f7`, dev
+`2bc2689fa2122cfa4ad71cd500d033aff73b4bb8`, and deployed main have identical
+trees. Exact-feature, dev and release-PR validation passed, followed by
+exact-main [Validation 43438034486](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43438034486).
+
+Production feedback identified excessively long overview ships. Their base
+screen-size floor is now 34 instead of 42 CSS px, approximately 19% shorter.
+Uniform scaling preserves mesh proportions, reported vessel dimensions,
+physical altitude and naturally larger close-up size. Aircraft and orbital
+floors remain 40/28/40/30; flags, badges, fallback icons and model assets are
+unchanged. Compact hull height required an eight-unit globe depth offset for
+vessels only, while all other groups retain four. Depth/color pass parity,
+state cleanup and native map occlusion remain intact; no geometry lift,
+depth clearing or culling bypass was introduced.
+
+Local 238 suites / 2,960 tests and required checks passed. Rendered fixture
+acceptance covers both themes, desktop DPR 1/2, 390x844 mobile and 315x517
+narrow touch, dense and pitched harbors, selection and theme/context
+restoration. Painted CSS lengths changed: cargo 54.24 to 43.63, passenger
+64.37 to 51.97, pleasure craft 33.82 to 27.41 and moored mobile cargo
+49.50 to 40.50. Both isolated hulls remain complete across Auto zooms
+10.5-11.9 and Flat. Native extrusion fully occludes the neighbor and removal
+restores it. Four-group tests preserve aircraft/orbital offsets. The GLB is
+unchanged at 60,680 bytes; runtime gzip is 13,484 bytes; the atomic shell
+is 18 URLs / 3,930,740 bytes.
+
+Workflow smoke passed at 14:00:03 UTC on the Worker origin. Separate unchanged
+strict smoke also passed all eight checks on `https://trackstan.xyz`: static
+asset byte equality, aircraft, METAR, airport boards, orbital catalog, Starlink,
+Digitraffic REST and MQTT. The public invalid aircraft route returned HTTP 400,
+`no-store` and the exact deployed release SHA.
+
+Production settings retain the private aircraft relay, photos, plausible
+routes, curated/Starlink Space-Track catalogs, marine supplements, airport
+boards and object sharing. No provider, credential, storage, licensing or
+privacy behavior changed. The prior verified rollback target is application
+`a18de9709d773a884551c03ee093c2387c06e836`, Worker
+`96b7fb95-a378-435d-a657-4e90b100cfa8`, recorded below with its distinct
+publication and initial-smoke outcomes. No rollback or migration occurred.
+This Wiki revision is separate from the running application SHA.
+
+See [3D Traffic Models](3D-Traffic-Models) and the
+[canonical compact-ship acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#compact-vessel-overview-follow-up).
+
 ## Readable 3D models and complete hulls, 2026-11-13
 
 **Published at 09:25:59 UTC; verified by 09:28:03 UTC:** application
