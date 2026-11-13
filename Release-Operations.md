@@ -1,5 +1,65 @@
 # Release Operations
 
+## Readable 3D models and complete hulls, 2026-11-13
+
+**Published at 09:25:59 UTC; verified by 09:28:03 UTC:** application
+**`a18de9709d773a884551c03ee093c2387c06e836`**, Worker
+**`96b7fb95-a378-435d-a657-4e90b100cfa8`**, through
+[deployment 43401077903](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43401077903).
+Feature [#687](https://github.com/vasilyevstan/LiveTrafficStan/pull/687)
+was promoted through merge-commit release
+[#688](https://github.com/vasilyevstan/LiveTrafficStan/pull/688), preserving
+persistent `dev`. Source `dev` was
+`90e2716baab8cf3cd1270d9f9dd70c8ac2c12a3d`; the accepted feature head was
+`bc3f420eaf0ee89f0fa671fe57abad75803bdcc8`, with an identical tree.
+Exact-main Validation
+[43400845469](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43400845469)
+passed before deployment.
+
+**Publication and smoke are separate outcomes.** The deployment step
+succeeded, but the workflow remains failed because its immediate smoke
+received an aircraft response whose release SHA did not match the deployed
+source. It stopped before the remaining provider checks. The public invalid
+aircraft route subsequently returned the expected new release header.
+Without changing source, loosening checks or redeploying, the unchanged
+`scripts/smoke-production.mjs` then passed all eight checks against both
+`https://livetrafficstan.syntal.workers.dev` and `https://trackstan.xyz`:
+static asset byte equality, aircraft, METAR, airport boards, orbital catalog,
+Starlink, Digitraffic REST and MQTT. This later verification does not
+reclassify the failed workflow as green. The initial mismatch's cause was
+not established; no release regression was demonstrated.
+
+The UI-requested readability floors are 40 CSS px aircraft, 42 vessels,
+28 ordinary orbital, 40 featured orbital and 30 Starlink, retaining existing
+traffic marker scaling. Painted cargo beam grew 6.51 to 10.75 CSS px,
+passenger 7.42 to 12.24, pleasure craft 6.69 to 10.97. Proportions, actual
+altitude and natural close-up size remain unchanged. The same map/UI expert
+closed both tanker hull-continuity findings in final Light/Dark images.
+Camera-relative globe projection plus a fixed four-depth-buffer-unit
+zero-slope offset preserves complete hulls. Native extrusion occlusion,
+both rendering passes and GL cleanup are covered; neither depth testing
+nor culling is disabled.
+
+Local 238 suites / 2,957 tests and all required checks passed. Rendered
+acceptance covers both themes, desktop/narrow touch, Auto/Flat, selection,
+clustering, theme/context restoration and both orbital populations. At
+405 aircraft + 306 vessels, DPR 2, frame p50/p95/max was
+16.6/18.9/22.1 ms; model render CPU 0.1/0.2/0.7 ms. The unchanged GLB
+is 60,680 bytes; the model runtime is 13,471 gzip bytes; the atomic shell
+is 18 URLs / 3,930,665 bytes.
+
+Production settings retain the private aircraft relay, photos, plausible
+routes, curated/Starlink Space-Track catalogs, marine supplements, airport
+boards and object sharing. No provider, credential, storage or privacy
+behavior changed. The prior verified rollback target is application
+`7d163d8f5eea70b7d3803efb0ba739e0f9675607`, Worker
+`70fa95f3-3152-45ed-8c30-c43585950929`, recorded below. No rollback or
+migration occurred. This Wiki publication is separate from the running
+application SHA.
+
+See [3D Traffic Models](3D-Traffic-Models) and the
+[canonical acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#3d-model-readability-follow-up).
+
 ## 3D traffic models at real altitude, 2026-11-13
 
 **Published 2026-11-13 at 07:30:12 UTC:** application

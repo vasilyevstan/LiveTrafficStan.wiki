@@ -2,9 +2,11 @@
 
 LiveTrafficStan's aircraft, vessel and orbital markers use 18 original
 low-poly models in one 60,680-byte GLB. The production release is application
-SHA `7d163d8f5eea70b7d3803efb0ba739e0f9675607`, published through
-[deployment 43386006987](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43386006987);
-the exact-source production smoke passed.
+SHA `a18de9709d773a884551c03ee093c2387c06e836`, published through
+[deployment 43401077903](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43401077903).
+Publication succeeded; the initial workflow smoke failed an aircraft release-SHA
+comparison. Subsequent unchanged strict smoke passed on both the Worker and
+public origins without redeployment. The failed workflow remains recorded.
 
 ## Model coverage
 
@@ -23,8 +25,18 @@ One persistent MapLibre WebGL2 custom layer renders the models; it does not add
 DOM markers or a second map. Aircraft with positive finite reported altitude
 are placed above the sea-level map sphere. Negative, zero or unavailable
 altitude stays at ground level. Satellite positions use their modeled altitude;
-vessels remain at sea level. The minimum visible size remains the existing
-marker size, with reported vessel length used when true scale becomes larger.
+vessels remain at sea level. Model-only minimum screen extents are 40 CSS px
+for aircraft, 42 for vessels, 28 for ordinary orbital objects, 40 for featured
+orbital objects and 30 for Starlink. Aircraft/vessels retain their existing
+marker-scale treatment. Uniform scaling preserves proportions, and natural
+physical size takes over when larger at close zoom. Flat fallback artwork,
+flags and stopped badges are unchanged.
+
+A camera-relative globe matrix and a bounded four-depth-buffer-unit offset
+keep near-surface hulls complete against the quantized globe surface. This
+changes neither geometry nor altitude; depth testing, back-face culling and
+map occlusion remain enabled. The offset has no slope term and is applied
+identically in both rendering passes, then disabled.
 
 Aircraft and selected or featured orbital objects have ground drop lines. As an
 object approaches camera altitude, its 3D model fades into a ground footprint
@@ -57,13 +69,22 @@ visibility predictions.
 ## Acceptance
 
 The final heavy-load browser scenario used 405 aircraft and 306 vessels at DPR
-2. Frame intervals measured p50/p95/max of 16.6/18.7/20.0 ms; model-layer
-render CPU measured p50/p95/max of 0.1/0.3/0.9 ms. Browser acceptance also
+2. Frame intervals measured p50/p95/max of 16.6/18.9/22.1 ms; model-layer
+render CPU measured p50/p95/max of 0.1/0.2/0.7 ms. Browser acceptance also
 covered desktop, narrow mobile touch, both themes, flat/globe views, context
 restoration, Starlink/orbital scenarios and selection of the sailing vessel's
 asymmetric sail overhang.
 
+The readability follow-up was reviewed by the same map/UI expert in Light
+and Dark. Measured painted cargo beam grew from 6.51 to 10.75 CSS px,
+passenger from 7.42 to 12.24 and pleasure craft from 6.69 to 10.97. These
+are DPR-normalized framebuffer silhouettes, not padded hit boxes. Both
+previously fragmented tanker hulls remain complete across Auto zooms
+10.5-11.9 and Flat. A native map extrusion hides the neighboring tanker
+completely; removing it restores the full hull in both themes. The expert
+closed both visual findings and retained the chosen sizes.
+
 See the
-[canonical acceptance record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#3d-traffic-models-acceptance-682)
+[canonical readability acceptance](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#3d-model-readability-follow-up)
 and
-[production release receipt](Release-Operations#3d-traffic-models-at-real-altitude-2026-11-13).
+[production release receipt](Release-Operations#readable-3d-models-and-complete-hulls-2026-11-13).
