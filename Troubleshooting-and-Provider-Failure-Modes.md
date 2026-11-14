@@ -12,6 +12,11 @@
   Earlier positions stay until they expire after ten minutes; other sources
   keep updating. Fintraffic can take up to 14 s. A `429` waits for
   `Retry-After` or a back-off of up to five minutes.
+- **No `Trains:` item in the map credits.** The compact credits name only
+  the feeds whose rail-network rectangles overlap the settled view, and only
+  while TRAINS is on outside HISTORY and captured views. A view without
+  coverage, such as Tallinn, shows none. **Settings → Data credits** always
+  names all four feeds and a selected train's details show its exact credit.
 - **Dots instead of 3D trains.** Models need zoom 9 or closer and a course.
   Without a reported bearing, a course needs two positions at least 30 m
   apart; a stopped train stays a dot.
@@ -979,6 +984,39 @@ trigger acquisition, delete the namespace, change groups, or add a fallback.
 Rollback to a pre-orbital target must use the protected workflow so the Cron
 is removed while the Durable Object namespace remains preserved through the
 compatibility export.
+
+### A curated refresh reports missing pinned IDs (#616, #683)
+
+`Last-Outcome-Reason` of `Space-Track curated GP records N of M, missing <ids>,
+unpinned <ids>` means the fixed GP query returned fewer complete rows than the
+pinned reference requires, so nothing was published and the previous snapshot
+ages toward its 24-hour hard expiry; ORBITS then says the catalog is too old.
+The reason names at most three missing IDs plus a count, and Space-Track does
+not register every decay at the same moment, so a one-ID diagnostic can hide a
+second decayed member that fails the next attempt (#683 found 67687 beside
+28485).
+
+Before authoring a reviewed removal:
+
+1. Read each named ID's CelesTrak SATCAT record and require
+   `OPS_STATUS_CODE: D` with a `DECAY_DATE`, plus an independent source when
+   one exists. Record each response's retrieval time, size and SHA-256.
+2. Audit every pinned ID once against CelesTrak's published `satcat.csv`,
+   recording its retrieval time, size, row count and SHA-256, and remove every
+   decayed member in the same revision so one release repairs the whole set.
+3. Keep objects that are merely low, or whose element set is old, pinned and
+   list them in the Issue. A removal needs a decay record, not a prediction.
+4. Publish the change as a new `curated-reference-<date>-vN` id with the
+   original `retrievedAt` and `sha256`, and update the pinned id/count tests
+   and docs.
+
+These SATCAT reads are offline review requests, not an application request
+path. Do not loosen the completeness rule, expiry or element-age limits, force
+acquisition, shorten the cadence or reset the coordinator: the next ordinary
+admitted curated attempt after deployment publishes the repaired snapshot.
+Three pinned objects decayed in 13 days (67686, 67687, 28485); how to handle
+that class of outage is the open decision in
+[#709](https://github.com/vasilyevstan/LiveTrafficStan/issues/709).
 
 ## STARLINK is unavailable or shows fewer objects than expected
 

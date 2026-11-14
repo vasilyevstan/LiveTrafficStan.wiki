@@ -17,6 +17,26 @@ Helsinki in acceptance), and a camera-independent per-source scheduler keeps
 panning from adding requests. Trains keep flat dots when no course exists,
 so orientation is never invented.
 
+### Viewport-scoped train credits (#705)
+
+After trains shipped, the expanded map credits listed four separate
+`Trains: ...` items in every view, even Tallinn where no train feed applies,
+including the long MTA disclaimer. In production that box measured 23-46% of
+a phone's visual viewport. The cause was attaching all four credits to the
+`traffic-trains` source, so MapLibre listed every one whenever the layer was
+visible.
+
+The credit now follows the same evidence as the request: the feeds whose
+rail-network rectangles overlap the settled traffic viewport (the predicate
+that already gates polling) contribute their exact, unchanged credit strings
+as one `Trains:` item, only while TRAINS is on and HISTORY and captured views
+are inactive. Selected-train details retain their source's exact credit, and
+**Settings → Data credits** still names every feed. The expanded box is capped
+at 40% of the visual viewport and
+scrolls, and the mobile shell uses 0.72rem text; desktop type is unchanged.
+Rejected: shrinking the box with CSS alone, which would keep crediting unused
+feeds, and shortening provider licence and disclaimer wording.
+
 ### Lightweight moving 3D orbital view (#514)
 
 Upgrade the existing selected orbital view, not a new simulator. Oblique

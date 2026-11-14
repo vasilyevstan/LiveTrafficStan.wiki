@@ -17,6 +17,16 @@ One persistent `traffic-trains` GeoJSON source draws flat markers, labels and
 selection; from zoom 9 the shared 3D model layer draws `train` or
 `train-freight` for trains with a reported or derived course. Theme changes
 reinstall the layers from current data without a new request.
+
+Train credits are not attached to that GeoJSON source. `App` derives
+`trainCreditSourceIds` with the same `activeTrainSources` viewport predicate
+that gates requests; `TrafficMap` updates a single canonical-order `Trains:`
+item through `InitiallyCompactAttributionControl.setCustomAttribution`.
+Updating credits preserves an open disclosure. The item is empty outside
+coverage, with TRAINS off, in HISTORY or in captured views. Selected details
+and Settings keep their existing source credits. Expanded mobile/narrow
+credits scroll within a 40%-of-visual-viewport cap.
+
 [Canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#live-trains)
 
 ## Aircraft capture Save and complete Ships In view

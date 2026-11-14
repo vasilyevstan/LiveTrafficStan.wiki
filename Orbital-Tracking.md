@@ -1,5 +1,22 @@
 # Orbital Tracking
 
+## Curated recovery and reviewed retirements (#683)
+
+The current reviewed reference is `curated-reference-2026-10-17-v3`, with
+458 members. SWIFT (28485) and LEOPARD (67687) were retired after primary
+SATCAT decay evidence and an audit of every pinned member; the existing
+ISS, Hubble and Tiangong memberships are unchanged. The expired catalog
+recovered through normal scheduled acquisition at **2026-11-14
+17:47:28.966 UTC**, after release #708 deployed the revised reference.
+
+Production desktop/phone Find and Go opened the matching NORAD details and
+moved the map for all three familiar targets without additional catalog reads.
+See the [release evidence](Release-Operations#train-credits-and-orbital-reference-v3-2026-11-14).
+The 24-hour hard expiry and complete-publication rule are unchanged.
+[#709](https://github.com/vasilyevstan/LiveTrafficStan/issues/709) records
+the remaining decay-driven availability question; no automated pruning or
+runtime SATCAT acquisition was introduced.
+
 ## Find aliases and curated recovery (#616)
 
 Find recognizes **ISS / International Space Station** (NORAD 25544),
@@ -13,7 +30,7 @@ Find shows the dated coverage problem and offers a storage-only curated
 recheck even if Starlink works; rechecking cannot initiate upstream GP work
 or make matching cached data fresh.
 
-Normal scheduled acquisition restored a complete, fresh **460-member**
+The earlier #616 recovery restored a complete, fresh **460-member**
 curated snapshot on **2026-10-29 at 01:17:29.965 UTC** after independent
 decay evidence justified removing only NORAD 67686 from the reviewed
 reference. [Release and public acceptance](Release-Operations#curated-orbital-recovery-616)

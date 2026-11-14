@@ -304,10 +304,14 @@ terms; other regions show a no-coverage note instead of inferred positions.
 | [MBTA](https://www.mbta.com/developers/v3-api) | MassDOT Developers License Agreement | `Data provided by MassDOT/MBTA; not endorsed by MassDOT or MBTA`; keyless |
 | [MTA Long Island Rail Road](https://api.mta.info/#/lirrFeeds) | MTA data feed terms | `Data from the MTA, redistributed by LiveTrafficStan; not endorsed by the MTA. Reports may lag and may be incomplete.` |
 
-Credits appear in the map attribution, **Settings → Data credits** and each
-selected train's details. The fixed `livetrafficstan-trackstan` identifier
-is the only client identity sent: no API key, account, coordinates,
-location or search text.
+The map's compact credits carry one `Trains:` item with the exact credit of
+only the feeds whose rail-network rectangles overlap the settled view. It
+appears only while TRAINS is on and HISTORY and captured views are inactive,
+so a view with no train coverage, such as Tallinn, shows no train credit. Each
+selected train's details show its own source's exact credit, and **Settings →
+Data credits** names and links all four feeds. The fixed
+`livetrafficstan-trackstan` identifier is the only client identity sent: no
+API key, account, coordinates, location or search text.
 
 Fintraffic, Entur and MBTA are direct browser requests with credentials,
 referrer and cache omitted, so those providers see the visitor's IP address
@@ -626,6 +630,17 @@ read, browser credential, raw-response archive, type inference or arbitrary
 endpoint is introduced. Every row validates before publication/sampling;
 overflow, missing pinned IDs or partial responses fail closed. Browsers
 contact only the literal same-origin catalog routes and never Space-Track.
+
+Current curated membership is the 458-ID
+`curated-reference-2026-10-17-v3`. Its original membership provenance remains
+the validated CelesTrak snapshot retrieved `2026-10-17T12:17:07.523Z`, digest
+`d062e417f365701d3ef2951e400a9196700c514ced47960305f010681d0da5c0`.
+Reviewed v2 retired decayed 67686; v3 retires SWIFT 28485 (decay 2026-11-04)
+and LEOPARD 67687 (decay 2026-11-03). A one-off offline SATCAT audit found
+exactly those two decayed members among v2's 460 IDs. It adds no runtime
+SATCAT request, automatic pruning, partial publication or fresh timestamp
+on retained elements. The [canonical provenance record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md)
+preserves retrieval times, response sizes, checksums and independent sources.
 
 The [runtime receipt](Release-Operations#native-orbital-primary-2026-10-17)
 records actual source digests, schedule, real-browser evidence and the

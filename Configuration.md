@@ -740,9 +740,10 @@ Neither Home nor search coordinates are automatically persisted.
   explicit legacy choice, not acquisition failover. Native keys are
   `orbital:space-track:curated:v3` / `orbital:space-track:starlink:v3`, separate
   from retained legacy keys/bootstrap bytes.
-- Native curated membership is the dated 460-ID
-  `curated-reference-2026-10-17-v2`, not automatic group expansion; its reviewed
-  revision removes only decayed NORAD 67686 from the original 461 IDs.
+- Native curated membership is the dated 458-ID
+  `curated-reference-2026-10-17-v3`, not automatic group expansion; its reviewed
+  revisions remove only decayed members from the original 461 IDs: NORAD 67686
+  (v2, #616) and then 28485 and 67687 (v3, #683).
   The single GP owner preserves the original two-hour parent,
   actual-Starlink twelve-hour, source-stop/physical/retry and expiry fences.
 - Native eligibility Cron: `17,47 * * * *`; legacy: `17 */2 * * *`.

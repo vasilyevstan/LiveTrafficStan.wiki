@@ -1,5 +1,89 @@
 # Release Operations
 
+## Train credits and orbital reference v3, 2026-11-14
+
+**Published at 16:39:30 UTC:** application
+**`f91d14551ea0a0f573a9dcbf4c355c4fdbbf8415`**, Worker
+**`e68ac6a5-103c-443b-8017-f8654aa74b08`**, through successful
+[deployment 43616705836](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43616705836).
+Features [#706](https://github.com/vasilyevstan/LiveTrafficStan/pull/706)
+(head `7a64b4a8babe541b5efcd6e00de8ed4f94271612`, dev squash
+`629e9e12205e4db764601bd076196fe9db0228f7`) and
+[#707](https://github.com/vasilyevstan/LiveTrafficStan/pull/707)
+(head `4a0a0caabe9f202e1ddba2dc3d2de57fab30550d`, dev squash
+`ec6b1400422c57cd2c2cc0a6b6f07e342100bed8`) were promoted through merge-commit
+release [#708](https://github.com/vasilyevstan/LiveTrafficStan/pull/708),
+preserving persistent `dev`. Exact-feature
+[Validation 43614542490](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43614542490)
+and [43615954414](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43615954414),
+dev [Validation 43614778375](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43614778375)
+and [43616173009](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43616173009),
+release-PR [Validation 43616330964](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43616330964)
+and exact-main [Validation 43616530909](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43616530909)
+passed.
+
+Two production reports drove it. The expanded map credits listed all four train
+feeds in every view, including Tallinn where none applies, and covered 23-46%
+of a phone's visual viewport ([#705](https://github.com/vasilyevstan/LiveTrafficStan/issues/705)).
+ORBITS said the orbital catalog was too old to model safely
+([#683](https://github.com/vasilyevstan/LiveTrafficStan/issues/683)): the last
+complete curated snapshot (`2026-11-05T13:17:29.550Z`) had passed the 24-hour
+hard expiry because the ordinary curated attempt started
+`2026-11-12T20:17:27.684Z` returned 459 of 460 pinned records and published
+nothing.
+
+The credits now name only the feeds whose rail-network rectangles overlap the
+settled view, only while TRAINS is on outside HISTORY and captured views; the
+expanded box is capped at 40% of the visual viewport and the mobile shell uses
+0.72rem text. Reference `curated-reference-2026-10-17-v3` removes NORAD 28485
+(SWIFT) and 67687 (LEOPARD), leaving 458 IDs, on CelesTrak SATCAT decay records
+and an audit of all 460 IDs against `satcat.csv` that found exactly those two.
+The five low-orbit objects that remain pinned have no decay record and are
+tracked in [#709](https://github.com/vasilyevstan/LiveTrafficStan/issues/709).
+
+Workflow smoke passed 8/8 (static assets, aircraft, METAR, airport boards,
+orbital catalog, Starlink catalog, Digitraffic REST and MQTT). Its aircraft
+wide-view probe returned `200` from the private OCI relay after 141,891 ms,
+the relay's global admission wait rather than an ADSB.lol outage (#500).
+
+A post-deploy real-browser check against `https://trackstan.xyz` (Tallinn,
+expanded credits) measured the credits box at 97 px / 17% of the visual
+viewport at 320x568 (was 180 px / 32%), 82 px / 10% at 390x844 (222 px / 26%),
+82 px / 21% at 844x390 (180 px / 46%), 67 px / 8% at 700x800 (182 px / 23%)
+and 40 px / 4% on a 1280-px desktop; overflow cases stay at or under 40%. 23
+scenarios and the live-update checks passed (217 PASS, 0 FAIL).
+
+**Native curated data recovered at 2026-11-14T17:47:28.966Z** through the
+first ordinary admitted curated attempt after deployment: schema 3, reference
+`curated-reference-2026-10-17-v3`, 458 complete records, digest
+`77c60cfc22f50a1a65bf5efe666de513eec15f40ea8e2281e655d54be661cf6f`.
+The response reports `last-curated-publication: fulfilled`; ISS 25544, Hubble
+20580 and Tiangong 48274 are present, and retired 28485/67687 are absent.
+The 17:17 Cron did not acquire before the two-hour eligibility timestamp, so
+the ordinary 17:47 tick performed recovery. No forced acquisition, partial
+publication, deadline reset, shorter cadence or expiry extension was used.
+
+The browser baseline reproduced the expired curated catalog on desktop and
+phone. After recovery, actual Chrome acceptance passed Find and Go for all
+three targets on measured Light 1280x900 desktop and Dark 390x844 phone:
+matching NORAD details, camera movement, no runtime/console errors, zero
+startup catalog reads with ORBITS off, and one catalog read after enabling
+(or at startup with the saved on preference). Typing/Search/Go added no reads.
+Aircraft/marine were fixtured and other providers blocked for this orbital
+check; it is not an acceptance claim for those providers or physical phones.
+
+Representation correction: an earlier no-`Accept` curl probe saw the retained
+schema-1 visual snapshot dated 2026-10-17. The app's native schema-3 media
+preference instead saw the expired 460-record v2 snapshot dated 2026-11-05.
+Recovery above is established against the native representation, not a
+legacy response or the independently healthy Starlink channel.
+
+[Production receipt](https://github.com/vasilyevstan/LiveTrafficStan/pull/708#issuecomment-6882566947).
+This Wiki-only record does not change the deployed application SHA.
+
+Rollback target: application `bf1c2790e6cb74c309311911059a48fcf962d929`,
+Worker `0464b701-a6fb-4ac0-a8da-1bf4b53a2576`.
+
 ## Live trains, 2026-11-14
 
 **Published at 14:19:34 UTC:** application
