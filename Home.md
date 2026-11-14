@@ -13,16 +13,20 @@ records and aggregate counters, not a vessel-history archive.
 **Public application:** <https://trackstan.xyz>
 
 **Live trains are live (2026-11-14).** TRAINS is on by default and shows
-real-time positions from four free regional feeds: Fintraffic (Finland),
+real-time positions from regional feeds: Fintraffic (Finland),
 Entur (Norway), the MBTA (Boston commuter rail) and the MTA Long Island Rail
-Road. Mainline and commuter trains appear, plus freight where a source reports
+Road, plus community-converted Elron reports in Estonia. Elron refreshes
+once a minute and discloses unofficial trip matching and an unspecified feed
+licence; no passenger GPS is collected. Mainline and commuter trains appear, plus freight where a source reports
 it. From zoom 9, unbranded 3D train and freight models point along the
-reported or derived course; a train without a course stays a dot. Elsewhere
+reported or derived course; a train without a course stays a stronger dot.
+Wider overview models now render about 29 x 10 CSS px, versus 24 x 6 before,
+and labels appear from zoom 9. Elsewhere
 the layer says no live train source covers the view.
 [Architecture](Architecture#live-trains),
-[sources and attribution](Data-Providers-Licensing-and-Attribution#live-trains-fintraffic-entur-mbta-and-mta-lirr),
+[sources and attribution](Data-Providers-Licensing-and-Attribution#live-trains),
 [acceptance evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#live-trains-acceptance)
-and [production receipt](Release-Operations#live-trains-2026-11-14).
+and [current production receipt](Release-Operations#elron-trains-and-visibility-2026-11-14).
 
 **3D traffic models (#682) are live (2026-11-13).** Eighteen
 repository-original aircraft, vessel and orbital silhouettes render through

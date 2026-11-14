@@ -2,6 +2,22 @@
 
 ## Key decisions
 
+### Elron community feed and visibility (#710)
+
+The user requested clearer trains and integration unless the project clearly
+forbids use. The usable Elron converter preserves operator-map reports;
+the earlier passenger-crowdsourcing description was wrong. No clear no-use
+statement was found, but a separate feed licence remains unspecified and
+must not be invented from software/static-data licences. Source and details
+disclose that uncertainty and imperfect trip matching.
+
+Reuse existing train models, bounded GTFS proxy and per-source lifecycle.
+Elron alone uses a 60 s cadence and edge reuse; service-day/trip identity
+allows course derivation from actual consecutive reports. No schedules, GPS
+contributions, internal-map request or guessed train number. Improve train
+overview width/size, dot contrast and label zoom without changing other models.
+[Canonical decision](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/decisions.md#elron-community-positions-and-clearer-trains-710)
+
 ### Live trains from free regional feeds
 
 No reliable free worldwide train-position feed exists: global aggregators are
@@ -20,7 +36,7 @@ so orientation is never invented.
 ### Viewport-scoped train credits (#705)
 
 After trains shipped, the expanded map credits listed four separate
-`Trains: ...` items in every view, even Tallinn where no train feed applies,
+`Trains: ...` items in every view, even Tallinn where no train feed applied then,
 including the long MTA disclaimer. In production that box measured 23-46% of
 a phone's visual viewport. The cause was attaching all four credits to the
 `traffic-trains` source, so MapLibre listed every one whenever the layer was

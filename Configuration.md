@@ -10,7 +10,7 @@ or endpoint settings.
 | Setting | Value |
 | --- | --- |
 | Default layer | TRAINS on; preference and share key `trains` |
-| Poll cadence | 15 s per source, one request in flight |
+| Poll cadence | 15 s per source; Elron 60 s; one request in flight |
 | `429` back-off | `Retry-After`, otherwise doubling to 5 min |
 | Deadline | 8 s; Fintraffic 14 s |
 | Response limits | 512 KiB, 1,000 trains, 60 s future tolerance |
@@ -18,6 +18,8 @@ or endpoint settings.
 | Derived course | two positions 30 m to 3 min apart |
 | 3D models | zoom 9 and closer, with a course |
 | LIRR Worker | 8 s deadline, 512 KiB cap, 15 s edge reuse |
+| Elron Worker | fixed `/api/trains/elron`, 8 s deadline, 512 KiB cap, 60 s edge reuse |
+| Train overview | 48 px pre-aspect floor, 3:1 maximum ratio; labels from zoom 9 |
 
 [Canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#live-trains)
 

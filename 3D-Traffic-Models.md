@@ -1,7 +1,7 @@
 # 3D Traffic Models
 
 LiveTrafficStan's aircraft, vessel, train and orbital markers use 22 original
-low-poly models in one 79,400-byte GLB. The production release is application
+low-poly models in one 79,400-byte GLB. The first train-model release was application
 SHA `bf1c2790e6cb74c309311911059a48fcf962d929`, published through successful
 [deployment 43604148759](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43604148759).
 The previous 20-model, 70,608-byte GLB was released as application
@@ -36,7 +36,7 @@ are placed above the sea-level map sphere. Negative, zero or unavailable
 altitude stays at ground level. Satellite positions use their modeled altitude;
 vessels remain at sea level and trains at ground level. Train models appear
 from zoom 9 only for trains with a reported or derived course. Model-only minimum screen extents are 40 CSS px
-for aircraft, 34 for vessels, 28 for ordinary orbital objects, 40 for featured
+for aircraft, 34 for vessels, 48 for trains, 28 for ordinary orbital objects, 40 for featured
 orbital objects and 30 for Starlink. Aircraft/vessels retain their existing
 marker-scale treatment. Uniform scaling preserves proportions, and natural
 physical size takes over when larger at close zoom. Flat fallback artwork,
@@ -46,6 +46,13 @@ Long hulls then also became wider and shorter: while the floor enlarges a
 vessel, an area-preserving overview stretch keeps it at most 3.5 times longer
 than wide, without stretching height. Close-up hulls return to true
 proportions.
+
+Train overview shapes now use at most a 3:1 ratio while the floor enlarges
+them, returning to native geometry at close zoom. Matched light/dark
+desktop/phone views show about 29 x 10 CSS px instead of 24 x 6 and roughly
+twice the visible model pixels. Labels begin at zoom 9 and no-course dots have
+stronger contrast. This changes no bundled mesh or other model class.
+[Train readability evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#elron-and-train-visibility-acceptance-710)
 
 An airborne aircraft's country flag is drawn by the model layer beside the
 lifted model, at the same 14x11 CSS-px size and bundled artwork, rather than

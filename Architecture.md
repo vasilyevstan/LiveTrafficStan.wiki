@@ -7,7 +7,7 @@ polls a source only while TRAINS is on, the page is visible, HISTORY and
 captured views are inactive, and the settled safe traffic viewport overlaps
 one of its rail-network rectangles. `TrainController` keeps one scheduler,
 generation and abort controller per source, with at most one request in
-flight every 15 s and `Retry-After` or doubling `429` back-off. Pausing aborts
+flight every 15 s (Elron 60 s) and `Retry-After` or doubling `429` back-off. Pausing aborts
 only the in-flight request, and late responses are discarded. A failing
 source never affects the other train sources or traffic families.
 
@@ -17,6 +17,19 @@ One persistent `traffic-trains` GeoJSON source draws flat markers, labels and
 selection; from zoom 9 the shared 3D model layer draws `train` or
 `train-freight` for trains with a reported or derived course. Theme changes
 reinstall the layers from current data without a new request.
+
+Elron's fixed same-origin `/api/trains/elron` route shares the bounded GTFS
+proxy/decoder with LIRR, but has its own 60 s edge-cache key and cadence.
+Only complete feeds are accepted. The exact Elron source alone permits its
+observed missing Content-Type after full protobuf validation. Stable identity
+is service date plus trip ID, not its changing entity timestamp. Native
+position times are retained. No schedule download, internal operator-map
+scraping, GPS contribution or guessed public train number is added.
+
+Train overview models use a 48 px pre-aspect floor and 3:1 maximum ratio;
+actual rendered meshes measure about 29 x 10 CSS px in the matched views.
+Labels start at zoom 9, and fallback dots have a 2 px contrasting stroke.
+Close-up models retain their original geometry; other classes are unchanged.
 
 Train credits are not attached to that GeoJSON source. `App` derives
 `trainCreditSourceIds` with the same `activeTrainSources` viewport predicate

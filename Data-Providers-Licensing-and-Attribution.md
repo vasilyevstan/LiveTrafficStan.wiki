@@ -291,11 +291,13 @@ non-future positions become stale after two minutes and expire after ten;
 invalid reports stay excluded. Class B supplementation does not itself
 establish yacht type, length or reception of a particular boat.
 
-## Live trains: Fintraffic, Entur, MBTA and MTA LIRR
+## Live trains
 
 No reliable free worldwide train-position feed exists. Trains therefore use
 four free regional feeds that publish real-time positions under reusable
-terms; other regions show a no-coverage note instead of inferred positions.
+terms, plus the explicitly disclosed community Elron conversion whose separate
+feed licence is unspecified. Other regions show a no-coverage note instead
+of inferred positions.
 
 | Source | Terms | Credit and handling |
 | --- | --- | --- |
@@ -303,29 +305,50 @@ terms; other regions show a no-coverage note instead of inferred positions.
 | [Entur](https://developer.entur.org/pages-real-time-vehicle/) | NLOD 2.0 | `Contains data from Entur, made available under NLOD 2.0`; `ET-Client-Name` identifies the application; participating operators only |
 | [MBTA](https://www.mbta.com/developers/v3-api) | MassDOT Developers License Agreement | `Data provided by MassDOT/MBTA; not endorsed by MassDOT or MBTA`; keyless |
 | [MTA Long Island Rail Road](https://api.mta.info/#/lirrFeeds) | MTA data feed terms | `Data from the MTA, redistributed by LiveTrafficStan; not endorsed by the MTA. Reports may lag and may be incomplete.` |
+| [Elron community feed](https://codeberg.org/jbb/elron-rt) | Project usage policy; feed licence not specified | `Elron positions via Jonah Brüchert / Transitous community feed; not an official Elron API.` |
 
 The map's compact credits carry one `Trains:` item with the exact credit of
 only the feeds whose rail-network rectangles overlap the settled view. It
 appears only while TRAINS is on and HISTORY and captured views are inactive,
-so a view with no train coverage, such as Tallinn, shows no train credit. Each
+so a view with no train coverage shows no train credit. Each
 selected train's details show its own source's exact credit, and **Settings →
-Data credits** names and links all four feeds. The fixed
-`livetrafficstan-trackstan` identifier is the only client identity sent: no
+Data credits** names and links all five feeds. Application identifiers are
+`livetrafficstan-trackstan` and Elron's versioned TrackStan User-Agent: no
 API key, account, coordinates, location or search text.
 
 Fintraffic, Entur and MBTA are direct browser requests with credentials,
 referrer and cache omitted, so those providers see the visitor's IP address
 and user agent. A source is contacted only while TRAINS is on and the view
-overlaps its rail-network rectangles, at most every 15 seconds. The MTA
+overlaps its rail-network rectangles, at most every 15 seconds (Elron 60 s). The MTA
 protobuf is fetched by the Worker at `GET /api/trains/lirr`, decoded with
 bounded limits and returned as JSON. Each edge reuses a successful result
 for 15 seconds; the Worker forwards no browser headers and stores nothing
 else.
 
+The usable Elron feed is `https://jbb.ghsq.de/gtfs/elron/VehiclePositions`.
+Its converter reads operator-map coordinates/times and matches trips against
+timetables, including fuzzy departure matching. It is not the separate
+passenger-phone GPS project. The app consumes hosted GTFS output, never copies
+converter code or calls the internal map API, and submits no GPS.
+The fixed Worker route uses 60 s successful per-edge reuse, application/version/
+website identification, and no visitor headers. Per-edge reuse is not a
+global one-request-per-minute guarantee.
+
+[Transitous policy](https://transitous.org/api/) allows lightweight open-source
+non-commercial use, requires identification and visible
+[source attribution](https://transitous.org/sources/), and prohibits commercial
+use. Its routing-endpoint example of >720/day is not a stated GTFS quota.
+No separate licence for this realtime feed was found. Absence is neither
+proof of prohibition nor a licence grant; integration was user-directed with
+that uncertainty disclosed, not labelled CC0 or AGPL. Static GTFS/registry
+metadata rights and software licences do not automatically license output.
+The routing privacy policy does not establish retention for the jbb host.
+[Exact primary-source/policy findings](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#elron-provenance-and-exact-policy-scope-710)
+
 Positions are last reports, not predictions, schedules or track-snapped
 geometry. Freight appears only when a source reports it. Trains are not
 written to history, Saved activity or share links. See the
-[canonical licensing record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#trains-fintraffic-entur-mbta-and-mta-lirr).
+[canonical licensing record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#trains-fintraffic-entur-mbta-mta-lirr-and-community-elron).
 
 ## Modeled water-depth sources
 

@@ -1,5 +1,55 @@
 # Release Operations
 
+## Elron trains and visibility, 2026-11-14
+
+Published at **19:59:04 UTC**: application
+**`a6de7fb7260ce57923765f15b5598f9bc9c2ad2a`**, Worker
+**`6a411d6e-cc39-45db-89b2-abc83f7970b3`**, through successful
+[deployment 43634878701](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43634878701).
+Feature [#711](https://github.com/vasilyevstan/LiveTrafficStan/pull/711),
+head `c432420433d6bd83db081784b5cfcdcfab658885`, merged to dev as
+`97d96b58652527aadca9b208674bca9b36455a26`; merge-commit release
+[#712](https://github.com/vasilyevstan/LiveTrafficStan/pull/712) preserved dev.
+Feature [43634304603](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43634304603),
+dev [43634499672](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43634499672),
+release-PR [43634542358](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43634542358)
+and exact-main [43634750947](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43634750947)
+Validation all passed. No protection was bypassed, persistent dev remains,
+and only the merged feature remote branch was removed. These jobs used
+GitHub-hosted Ubuntu, no Azure runner VMs; final guardrails passed with no
+runner leftovers.
+
+The release adds the fixed community Elron route and one-minute source cadence,
+with stable service-date/trip identity and explicit unofficial provenance/
+unspecified feed licence. It changes only train readability: approximately
+29 x 10 CSS px overview bodies instead of 24 x 6, stronger dots and earlier
+labels. No provider clock, guessed train number, GPS collection, new
+dependency, secret, binding or infrastructure migration is introduced.
+
+Strict deployment smoke passed for assets, aircraft (including the 135 NM
+wide-view check), METAR, airport boards, orbital/Starlink catalogs and
+Digitraffic REST/MQTT on the Worker origin. At **20:00:26 UTC**, the public
+`https://trackstan.xyz/api/trains/elron` returned the exact release marker,
+`no-store` JSON and **14 reports**, all **2.6-5.6 seconds old** at receipt.
+One real browser GET then rendered a current train south of Tallinn in a
+390 x 844 / DPR 3 dark phone layout. Tap opened its details with native
+observation time, no invented course and full provenance. All six live-browser
+checks passed, with no other train feed, visitor coordinates/credentials or
+runtime errors. Fixture-based before/after and 60,000 ms cadence measurements
+remain distinct from this current-feed evidence.
+
+Production settings remain aircraft photos=true, private OCI aircraft relay,
+flight routes=true, orbital=true, Starlink=true, Space-Track source,
+marine supplementation=true and airport boards=true, plus existing
+object-sharing configuration and atomic protected secrets.
+
+Rollback predecessor: application
+`f91d14551ea0a0f573a9dcbf4c355c4fdbbf8415`, Worker
+`e68ac6a5-103c-443b-8017-f8654aa74b08`. Restore that pair to remove Elron and
+restore prior marker sizes without a preference, Home or history migration.
+No new rollback exercise is claimed. This Wiki receipt does not redeploy or
+change the running application SHA.
+
 ## Train credits and orbital reference v3, 2026-11-14
 
 **Published at 16:39:30 UTC:** application

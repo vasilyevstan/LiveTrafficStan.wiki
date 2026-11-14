@@ -1,5 +1,29 @@
 # Local Development and Testing
 
+## Elron and train visibility (#710)
+
+All 3,082 tests in 251 files passed with bounded local concurrency, plus lint,
+typecheck, the four required data validators and the build. No timeouts were
+raised after two unchanged Earth-shading tests timed out under the first
+unbounded run. Regressions cover stable service-date/trip identity, complete
+protobuf headers, source clock preservation, separate cadence/back-off,
+Estonia coverage, privacy and no invented train number.
+
+Chrome 157 compared identical fixture reports/cameras in light/dark,
+1280x900 DPR1 and 390x844 DPR3, zooms 9/11/13. Actual mesh pixels span
+28.9-29.3 by 9.8-10.9 CSS px versus 23.4-24.3 by 6.0-6.7 before. Selection,
+theme restoration, one map and off/on behavior passed. A targeted phone
+rerun corrected a harness assertion about a nonexistent layer; blocked
+analytics/marine warnings were not claimed as app defects.
+
+The Tallinn phone fixture retained selection from first-report dot to
+second-report derived course at exactly 60,000 ms. Only Elron was requested,
+without visitor coordinates/credentials. Provenance and licence uncertainty
+were visible; no runtime errors occurred. The saved real protobuf sample
+decoded 15 positions with 15 stable service-day/trip identities.
+[Full measured evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#elron-and-train-visibility-acceptance-710)
+separates fixtures from the live production receipt in Release Operations.
+
 ## Compact aircraft details and wider aircraft views (#636)
 
 All mandatory repository commands passed on the feature source, followed by

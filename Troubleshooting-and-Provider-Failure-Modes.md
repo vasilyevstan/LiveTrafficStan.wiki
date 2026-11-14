@@ -3,7 +3,7 @@
 ## Trains are missing, stale, or show a coverage note
 
 - **"No live train source covers this view."** The view does not overlap
-  the Finland, Norway, Boston or Long Island rail rectangles. No feed is
+  the Finland, Norway, Boston, Long Island or Estonia rail rectangles. No feed is
   contacted; this is expected elsewhere.
 - **"Zoom in to see trains."** The view is too large or tilted for the
   safe traffic footprint, the same rule as other traffic.
@@ -15,13 +15,18 @@
 - **No `Trains:` item in the map credits.** The compact credits name only
   the feeds whose rail-network rectangles overlap the settled view, and only
   while TRAINS is on outside HISTORY and captured views. A view without
-  coverage, such as Tallinn, shows none. **Settings → Data credits** always
-  names all four feeds and a selected train's details show its exact credit.
+  coverage shows none. **Settings → Data credits** always
+  names all five feeds and a selected train's details show its exact credit.
 - **Dots instead of 3D trains.** Models need zoom 9 or closer and a course.
   Without a reported bearing, a course needs two positions at least 30 m
   apart; a stopped train stays a dot.
 - **LIRR lag notice.** The MTA feed timestamp is more than one minute old.
   Locally, `/api/trains/lirr` exists only under `npm run preview:worker`.
+- **Elron reports are sparse or unnamed.** The unofficial converter may omit
+  services or mis-match trips; a separate feed licence is unspecified.
+  Refreshes are one minute apart. Without a public number, "Elron train" is
+  intentional; without two moving reports, a dot is intentional.
+  `/api/trains/elron` also requires the Worker preview locally.
 - **CSP errors.** `public/_headers` `connect-src` must include
   `https://rata.digitraffic.fi`, `https://api.entur.io` and
   `https://api-v3.mbta.com`.

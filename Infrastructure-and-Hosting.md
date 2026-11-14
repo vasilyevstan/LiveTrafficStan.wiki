@@ -50,6 +50,8 @@ The Worker serves:
 - the fixed bounded explicit POST routes `/api/find/aircraft` and
   `/api/find/ships`, separate from traffic acquisition;
 - the fixed weather route `/api/weather/metar`;
+- the bounded fixed train routes `/api/trains/lirr` and `/api/trains/elron`,
+  sharing a GTFS decoder with separate 15 s / 60 s successful edge reuse;
 - the optional same-origin marine WebSocket route `/api/marine/stream`;
 - the fixed photo-metadata route `/api/vessel-photos/{IMO-or-MMSI}`;
 - the fixed curated orbital route `/api/orbits/catalog`;
