@@ -1,5 +1,24 @@
 # Architecture
 
+## Live trains
+
+Trains are a fourth live traffic family with their own lifecycle. `useTrains`
+polls a source only while TRAINS is on, the page is visible, HISTORY and
+captured views are inactive, and the settled safe traffic viewport overlaps
+one of its rail-network rectangles. `TrainController` keeps one scheduler,
+generation and abort controller per source, with at most one request in
+flight every 15 s and `Retry-After` or doubling `429` back-off. Pausing aborts
+only the in-flight request, and late responses are discarded. A failing
+source never affects the other train sources or traffic families.
+
+Requests carry no map coordinates; each regional snapshot is normalized into
+application-owned `TrainPosition` records and filtered locally to the view.
+One persistent `traffic-trains` GeoJSON source draws flat markers, labels and
+selection; from zoom 9 the shared 3D model layer draws `train` or
+`train-freight` for trains with a reported or derived course. Theme changes
+reinstall the layers from current data without a new request.
+[Canonical architecture](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/architecture.md#live-trains)
+
 ## Aircraft capture Save and complete Ships In view
 
 Capture owns a frozen identity-only Saved seed from `createSavedTrafficObject`

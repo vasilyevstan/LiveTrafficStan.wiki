@@ -12,6 +12,18 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Live trains are live (2026-11-14).** TRAINS is on by default and shows
+real-time positions from four free regional feeds: Fintraffic (Finland),
+Entur (Norway), the MBTA (Boston commuter rail) and the MTA Long Island Rail
+Road. Mainline and commuter trains appear, plus freight where a source reports
+it. From zoom 9, unbranded 3D train and freight models point along the
+reported or derived course; a train without a course stays a dot. Elsewhere
+the layer says no live train source covers the view.
+[Architecture](Architecture#live-trains),
+[sources and attribution](Data-Providers-Licensing-and-Attribution#live-trains-fintraffic-entur-mbta-and-mta-lirr),
+[acceptance evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#live-trains-acceptance)
+and [production receipt](Release-Operations#live-trains-2026-11-14).
+
 **3D traffic models (#682) are live (2026-11-13).** Eighteen
 repository-original aircraft, vessel and orbital silhouettes render through
 one persistent WebGL2 custom layer. Altitude-aware placement, mesh-aware
@@ -470,6 +482,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Map | OpenFreeMap, OpenMapTiles, OpenStreetMap | Direct browser access; visible attribution |
 | Aircraft | ADSB.lol | ODbL 1.0; same-origin Worker through private OCI relay |
 | Marine | Digitraffic + AISStream + Open Waters AIS | Direct Digitraffic REST/MQTT plus shared same-origin supplementation; CC BY 4.0, documented AISStream service use and Open Waters original-source terms/credits |
+| Trains | Fintraffic, Entur, MBTA, MTA LIRR | Direct Fintraffic, Entur and MBTA browser requests plus a fixed same-origin LIRR route; CC BY 4.0, NLOD 2.0, MassDOT license and MTA feed terms with visible credits |
 | Place search | Photon / OpenStreetMap | Explicit submitted query; OSM attribution |
 | Aircraft metadata | Mictronics aircraft database projection | Pinned ODC-By/DbCL static shards |
 | Country allocation | Pinned MID and ICAO24 projections | Bundled Apache-2.0/CC0 lookup; no runtime request |

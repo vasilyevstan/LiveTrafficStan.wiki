@@ -2,6 +2,21 @@
 
 ## Key decisions
 
+### Live trains from free regional feeds
+
+No reliable free worldwide train-position feed exists: global aggregators are
+commercial, and most operators publish timetables or predictions rather than
+positions. The first release uses Fintraffic, Entur, the MBTA and the MTA
+LIRR, which publish real-time positions under reusable terms. Paid,
+approval-only, schedule-only and display-restricted feeds were deferred.
+Fintraffic, Entur and MBTA allow browser CORS without a secret, so they are
+direct requests; the MTA protobuf has no CORS and asks for limited fetching,
+so a fixed Worker route decodes it and reuses each result for 15 s per edge.
+Rail-network rectangles gate polling (one Norway box polled Entur over
+Helsinki in acceptance), and a camera-independent per-source scheduler keeps
+panning from adding requests. Trains keep flat dots when no course exists,
+so orientation is never invented.
+
 ### Lightweight moving 3D orbital view (#514)
 
 Upgrade the existing selected orbital view, not a new simulator. Oblique
@@ -522,6 +537,12 @@ deleting preferences or IndexedDB history.
 
 ## Known limitations
 
+- Live trains cover only Finland, Norway, Greater Boston commuter rail and
+  the Long Island Rail Road; other regions show a no-coverage note. Entur
+  includes participating operators only, and freight appears only when
+  reported. Positions are last reports, not predictions, schedules or
+  track-snapped geometry. MTA reports can lag. Trains have no trails,
+  history, Saved items or share links.
 - Public providers offer no application SLA.
 - Production is live on Workers Free at
   `https://livetrafficstan.syntal.workers.dev`.

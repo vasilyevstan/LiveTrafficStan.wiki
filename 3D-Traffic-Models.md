@@ -1,8 +1,11 @@
 # 3D Traffic Models
 
-LiveTrafficStan's aircraft, vessel and orbital markers use 20 original
-low-poly models in one 70,608-byte GLB. The production release is application
-SHA `cb1cdf9ef572bec2e9a1a97b83503a099a96fdba`, published through successful
+LiveTrafficStan's aircraft, vessel, train and orbital markers use 22 original
+low-poly models in one 79,400-byte GLB. The production release is application
+SHA `bf1c2790e6cb74c309311911059a48fcf962d929`, published through successful
+[deployment 43604148759](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43604148759).
+The previous 20-model, 70,608-byte GLB was released as application
+`cb1cdf9ef572bec2e9a1a97b83503a099a96fdba` through
 [deployment 43457071246](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43457071246).
 Publication and unchanged strict smoke passed on the Worker and public origins.
 Earlier release outcomes remain preserved in the release history.
@@ -12,13 +15,17 @@ Earlier release outcomes remain preserved in the release history.
 - **Aircraft:** generic aircraft, light aircraft, heavy aircraft and helicopter.
 - **Vessels:** generic, cargo, tanker, passenger, fishing, tug, sailing,
   pleasure craft and high-speed craft.
+- **Trains:** `train` (204 triangles) for mainline, commuter and other
+  passenger trains, and `train-freight` (192 triangles) for reported freight.
+  Both are unbranded, with no operator livery.
 - **Orbital:** payload, rocket body, debris, unknown and Starlink spacecraft.
 - **Featured spacecraft:** dedicated ISS and Hubble Space Telescope models,
   chosen only through the existing exact reviewed featured identity, never by
   name alone.
 
 Apart from the two featured spacecraft, these are symbolic category
-silhouettes, not specific aircraft airframes or vessel identities. They preserve the existing application taxonomy and color
+silhouettes, not specific aircraft airframes, vessel identities or rolling
+stock. They preserve the existing application taxonomy and color
 meaning. They add no provider classification or inference.
 
 ## Placement and interaction
@@ -27,7 +34,8 @@ One persistent MapLibre WebGL2 custom layer renders the models; it does not add
 DOM markers or a second map. Aircraft with positive finite reported altitude
 are placed above the sea-level map sphere. Negative, zero or unavailable
 altitude stays at ground level. Satellite positions use their modeled altitude;
-vessels remain at sea level. Model-only minimum screen extents are 40 CSS px
+vessels remain at sea level and trains at ground level. Train models appear
+from zoom 9 only for trains with a reported or derived course. Model-only minimum screen extents are 40 CSS px
 for aircraft, 34 for vessels, 28 for ordinary orbital objects, 40 for featured
 orbital objects and 30 for Starlink. Aircraft/vessels retain their existing
 marker-scale treatment. Uniform scaling preserves proportions, and natural
@@ -123,10 +131,21 @@ altitude. At 2,743 m (186 px lift, pitch 55) the flag is 40 px from the plane
 and 163 px from its ground point. The same check passed against production
 after deployment.
 
+The live-trains follow-up rebuilt the GLB byte for byte with headless
+Blender 5.2.3 (SHA-256
+`8f87035f0f40240f85989a044dad397b7039b5e4fdbb10c004f449e77ef976a0`).
+Real-browser acceptance with live train feeds passed all 39 checks across
+Helsinki, Oslo, Boston, Long Island and 390x844 mobile. Train models painted
+pixels at 33 of 34 on-screen anchors; the remaining one was a Long Island
+anchor. A post-deploy check against production passed rendering, source
+isolation, selection, theme, layer and HISTORY checks in Helsinki and Long
+Island.
+
 See the canonical
 [compact-ship](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#compact-vessel-overview-follow-up),
 [wide-ship and featured spacecraft](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#wide-ship-overview-and-featured-spacecraft)
-and
 [aircraft-flag](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#aircraft-flags-beside-lifted-models)
+and
+[live-trains](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#live-trains-acceptance)
 acceptance, and the production receipts in
-[Release Operations](Release-Operations#aircraft-flags-beside-lifted-models-2026-11-13).
+[Release Operations](Release-Operations#live-trains-2026-11-14).

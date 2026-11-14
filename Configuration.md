@@ -1,5 +1,26 @@
 # Configuration
 
+## Live trains
+
+`TRAIN_CONFIG` (`src/config/trainConfig.ts`, re-exported from `appConfig.ts`)
+holds timing; `src/providers/rail/trainSources.ts` holds names, coverage
+rectangles, terms and attribution. There are no environment overrides, keys
+or endpoint settings.
+
+| Setting | Value |
+| --- | --- |
+| Default layer | TRAINS on; preference and share key `trains` |
+| Poll cadence | 15 s per source, one request in flight |
+| `429` back-off | `Retry-After`, otherwise doubling to 5 min |
+| Deadline | 8 s; Fintraffic 14 s |
+| Response limits | 512 KiB, 1,000 trains, 60 s future tolerance |
+| Stale / expired | 2 min / 10 min |
+| Derived course | two positions 30 m to 3 min apart |
+| 3D models | zoom 9 and closer, with a course |
+| LIRR Worker | 8 s deadline, 512 KiB cap, 15 s edge reuse |
+
+[Canonical configuration](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/configuration.md#live-trains)
+
 ## Aircraft capture Save and complete Ships In view
 
 Aircraft View from here has the ordinary identity-only Save/Remove header

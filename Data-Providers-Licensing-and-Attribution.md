@@ -239,6 +239,7 @@ collection, source and retention references are in
 | Marine | Fintraffic Digitraffic | CC BY 4.0; direct REST and MQTT; source attribution in UI |
 | Supplemental marine | AISStream | Private server-side API key; documented service use, not a blanket MIT data license; source attribution in UI |
 | Supplemental marine | Open Waters AIS | Private server-side personal token; normalized native stream and REST metadata; original-source licenses and credits retained |
+| Trains | Fintraffic, Entur, MBTA, MTA LIRR | Direct Fintraffic, Entur and MBTA browser requests and a fixed same-origin LIRR Worker route; CC BY 4.0, NLOD 2.0, MassDOT license and MTA feed terms; credits in the map, Settings and details |
 | Captured ship history / coded voyage | Open Waters AIS / Digitraffic Portnet | Explicit anonymous bounded browser GETs; original root credits and Digitraffic CC BY 4.0; session-only |
 | Shipping-network illustration | Searoute / Eurostat / ORNL; Natural Earth land exclusion | On-demand pinned source-form graph; MPL/provenance notices remain separate from Apache application code |
 | Modeled water depths | EMODnet World Base Layer / EMODnet DTM / GEBCO | Default-on direct anonymous tile/value requests; source/vintage/metres/datum and non-navigation caveats |
@@ -254,7 +255,7 @@ collection, source and retention references are in
 
 ## Repository-original traffic models (#682)
 
-Aircraft, vessel and orbital geometry is original application artwork under
+Aircraft, vessel, train and orbital geometry is original application artwork under
 the repository's Apache-2.0 source license. It is not downloaded from a model
 provider and does not alter provider data, classification, source attribution
 or observation clocks. The single GLB is delivered from the application's
@@ -289,6 +290,38 @@ them. Any reported speed includes stopped and unknown-speed yachts. Finite
 non-future positions become stale after two minutes and expire after ten;
 invalid reports stay excluded. Class B supplementation does not itself
 establish yacht type, length or reception of a particular boat.
+
+## Live trains: Fintraffic, Entur, MBTA and MTA LIRR
+
+No reliable free worldwide train-position feed exists. Trains therefore use
+four free regional feeds that publish real-time positions under reusable
+terms; other regions show a no-coverage note instead of inferred positions.
+
+| Source | Terms | Credit and handling |
+| --- | --- | --- |
+| [Fintraffic / Digitraffic](https://www.digitraffic.fi/en/railway-traffic/) | CC BY 4.0 | `Source: Fintraffic / digitraffic.fi, license CC 4.0 BY`; `Digitraffic-User` identifies the application |
+| [Entur](https://developer.entur.org/pages-real-time-vehicle/) | NLOD 2.0 | `Contains data from Entur, made available under NLOD 2.0`; `ET-Client-Name` identifies the application; participating operators only |
+| [MBTA](https://www.mbta.com/developers/v3-api) | MassDOT Developers License Agreement | `Data provided by MassDOT/MBTA; not endorsed by MassDOT or MBTA`; keyless |
+| [MTA Long Island Rail Road](https://api.mta.info/#/lirrFeeds) | MTA data feed terms | `Data from the MTA, redistributed by LiveTrafficStan; not endorsed by the MTA. Reports may lag and may be incomplete.` |
+
+Credits appear in the map attribution, **Settings → Data credits** and each
+selected train's details. The fixed `livetrafficstan-trackstan` identifier
+is the only client identity sent: no API key, account, coordinates,
+location or search text.
+
+Fintraffic, Entur and MBTA are direct browser requests with credentials,
+referrer and cache omitted, so those providers see the visitor's IP address
+and user agent. A source is contacted only while TRAINS is on and the view
+overlaps its rail-network rectangles, at most every 15 seconds. The MTA
+protobuf is fetched by the Worker at `GET /api/trains/lirr`, decoded with
+bounded limits and returned as JSON. Each edge reuses a successful result
+for 15 seconds; the Worker forwards no browser headers and stores nothing
+else.
+
+Positions are last reports, not predictions, schedules or track-snapped
+geometry. Freight appears only when a source reports it. Trains are not
+written to history, Saved activity or share links. See the
+[canonical licensing record](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#trains-fintraffic-entur-mbta-and-mta-lirr).
 
 ## Modeled water-depth sources
 

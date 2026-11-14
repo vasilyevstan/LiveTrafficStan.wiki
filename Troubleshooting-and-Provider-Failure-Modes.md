@@ -1,5 +1,28 @@
 # Troubleshooting and Provider Failure Modes
 
+## Trains are missing, stale, or show a coverage note
+
+- **"No live train source covers this view."** The view does not overlap
+  the Finland, Norway, Boston or Long Island rail rectangles. No feed is
+  contacted; this is expected elsewhere.
+- **"Zoom in to see trains."** The view is too large or tilted for the
+  safe traffic footprint, the same rule as other traffic.
+- **Hidden in HISTORY or a captured view.** Trains are live only.
+- **A source is unavailable.** It failed, timed out or was rate limited.
+  Earlier positions stay until they expire after ten minutes; other sources
+  keep updating. Fintraffic can take up to 14 s. A `429` waits for
+  `Retry-After` or a back-off of up to five minutes.
+- **Dots instead of 3D trains.** Models need zoom 9 or closer and a course.
+  Without a reported bearing, a course needs two positions at least 30 m
+  apart; a stopped train stays a dot.
+- **LIRR lag notice.** The MTA feed timestamp is more than one minute old.
+  Locally, `/api/trains/lirr` exists only under `npm run preview:worker`.
+- **CSP errors.** `public/_headers` `connect-src` must include
+  `https://rata.digitraffic.fi`, `https://api.entur.io` and
+  `https://api-v3.mbta.com`.
+
+[Canonical guide](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/troubleshooting.md#trains-are-missing-stale-or-show-a-coverage-note)
+
 ## Publication succeeded but METAR smoke is unavailable (#667)
 
 The operation record and smoke result are different facts. A qualified final

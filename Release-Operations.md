@@ -1,5 +1,36 @@
 # Release Operations
 
+## Live trains, 2026-11-14
+
+**Published at 14:19:34 UTC:** application
+**`bf1c2790e6cb74c309311911059a48fcf962d929`**, Worker
+**`0464b701-a6fb-4ac0-a8da-1bf4b53a2576`**, through successful
+[deployment 43604148759](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43604148759).
+Feature [#702](https://github.com/vasilyevstan/LiveTrafficStan/pull/702)
+(head `6bf30214b66afcf44f4cf647c72072f3caa6d619`, dev squash
+`b66f3b5c2bbdaf0e58b66496259dbe177c4bd054`) was promoted through merge-commit
+release [#704](https://github.com/vasilyevstan/LiveTrafficStan/pull/704), preserving persistent `dev`. Exact-feature
+[CI 43603696187](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43603696187), release-PR
+[Validation 43603945133](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43603945133) and exact-main
+[Validation 43604089693](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43604089693) passed.
+
+TRAINS, on by default, shows real-time Fintraffic, Entur, MBTA and MTA LIRR
+positions with unbranded 3D train and freight models from zoom 9. Workflow
+smoke passed, including the aircraft wide-view probe through the private OCI
+relay. On both production origins, `GET /api/trains/lirr` returned `200`
+JSON with `no-store` and 49 vehicles; `POST` returned `405` and a query
+string `400`. The CSP allows the three direct train origins.
+
+A post-deploy real-browser check against `https://trackstan.xyz` used live
+train feeds. Helsinki showed 10 trains from Fintraffic only, with models at
+all 5 on-screen anchors; selection, theme rehydration, TRAINS off/on and
+HISTORY passed. Long Island showed 27 trains from the LIRR route only. No
+coordinates or credentials were sent, and no CSP or train errors occurred.
+[Receipt](https://github.com/vasilyevstan/LiveTrafficStan/pull/704#issuecomment-6878758813).
+
+Rollback target: application `14239e47f1a0a9b6b0cc2cbeb3f8633c1451a0f4`,
+Worker `3a0cfc9f-1855-4f23-b50b-357261d20de3`.
+
 ## Aircraft flags beside lifted models, 2026-11-13
 
 **Published at 15:55:01 UTC:** application
