@@ -1,5 +1,53 @@
 # Release Operations
 
+## Fleet train models and Elron train details, 2026-11-14
+
+Published at **22:36:58 UTC**: application
+**`449f578bd41236e20209436bb1f833ce3f1cd95c`**, Worker
+**`b0567718-ed8c-4ad3-9d5b-cbc5159da439`**, through
+[deployment 43648269522](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43648269522)
+attempt 2. Feature [#715](https://github.com/vasilyevstan/LiveTrafficStan/pull/715),
+head `c8fef7e`, squash-merged to dev as `373b927`; merge-commit release
+[#716](https://github.com/vasilyevstan/LiveTrafficStan/pull/716) preserved dev.
+Feature [43647862381](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43647862381),
+dev [43648051502](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43648051502),
+release-PR [43648099813](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43648099813)
+and exact-main [43648257398](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43648257398)
+Validation all passed on GitHub-hosted Ubuntu. No protection was bypassed and
+persistent dev remains.
+
+Attempt 1 published the same exact source as Worker
+`d1c6241e-3223-4f21-a77e-e269adb6a8a2`, then its strict smoke failed only on
+aircraft: the private relay's local admission `503` with `Retry-After: 18`
+persisted through bounded retries. The release changes no aircraft code, so the
+unchanged run was rerun as documented, not rolled back; attempt 2 passed full
+smoke for assets, aircraft, METAR, airport boards, orbital/Starlink catalogs and
+Digitraffic REST/MQTT.
+
+The release adds five original, logo-free Blender trainsets selected only from
+source-reported fields: `train-flirt` (Elron), `train-pendolino` (Fintraffic S),
+`train-intercity` (Fintraffic IC/PYO), `train-us-push-pull` (MBTA and LIRR
+diesel/coach ranges) and `train-us-emu` (LIRR M7/M9). Unknown, freight and
+other services keep the generic models. The reproducible GLB has 27 models,
+5,016 triangles, 118,720 bytes and SHA-256
+`d11c2039159e9273c9839353e21a8ba0719a789783365a9c217c5675f746fabe`.
+Elron now reads the bounded public `map_data.json` through the Worker, adding
+train number, line, departure/arrival times, delay and last stop with explicit
+"not an official API and not endorsed by Elron" provenance. No train photos are
+shown because no per-train photo source exists.
+
+At production, `/api/trains/elron` returned `200` with the release marker, and a
+real browser rendered Elron 147 "(Tartu) Tapa - Tallinn" as `train-flirt`;
+selection showed the train number, line, 23:54 EET departure, 00:43 EET arrival
+and last stop Kitseküla on build `449f578`.
+
+Rollback predecessor: application
+`a6de7fb7260ce57923765f15b5598f9bc9c2ad2a`, Worker
+`6a411d6e-cc39-45db-89b2-abc83f7970b3`. Restore that pair to remove fleet models
+and Elron trip details without a preference, Home or history migration. No new
+rollback exercise is claimed. This Wiki receipt does not redeploy or change the
+running application SHA.
+
 ## Elron trains and visibility, 2026-11-14
 
 Published at **19:59:04 UTC**: application

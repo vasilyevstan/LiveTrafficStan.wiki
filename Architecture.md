@@ -14,17 +14,20 @@ source never affects the other train sources or traffic families.
 Requests carry no map coordinates; each regional snapshot is normalized into
 application-owned `TrainPosition` records and filtered locally to the view.
 One persistent `traffic-trains` GeoJSON source draws flat markers, labels and
-selection; from zoom 9 the shared 3D model layer draws `train` or
-`train-freight` for trains with a reported or derived course. Theme changes
+selection; from zoom 9 the shared 3D model layer draws a trainset for trains
+with a reported or derived course. The model is chosen only from source-reported
+fields: Elron FLIRT; Fintraffic S Pendolino and IC/PYO InterCity; MBTA and
+LIRR diesel push-pull; LIRR M7/M9 electric units; reported freight; otherwise
+generic. Fleet sets are tinted in operator liveries per theme. Theme changes
 reinstall the layers from current data without a new request.
 
-Elron's fixed same-origin `/api/trains/elron` route shares the bounded GTFS
-proxy/decoder with LIRR, but has its own 60 s edge-cache key and cadence.
-Only complete feeds are accepted. The exact Elron source alone permits its
-observed missing Content-Type after full protobuf validation. Stable identity
-is service date plus trip ID, not its changing entity timestamp. Native
-position times are retained. No schedule download, internal operator-map
-scraping, GPS contribution or guessed public train number is added.
+Elron's fixed same-origin `/api/trains/elron` route reads Elron's public
+train-map JSON in the Worker, validates and bounds it, converts Tallinn times
+to UTC and returns JSON with its own 60 s edge-cache key and cadence. Stable
+identity is service date plus train number. Details show train number, line,
+origin/departure, destination/arrival, delay and last stop where reported, in
+the source's time zone; Fintraffic, Entur and MBTA supply what they report.
+No photo or schedule download is added.
 
 Train overview models use a 48 px pre-aspect floor and 3:1 maximum ratio;
 actual rendered meshes measure about 29 x 10 CSS px in the matched views.

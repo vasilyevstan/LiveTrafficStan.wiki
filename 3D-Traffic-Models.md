@@ -1,7 +1,8 @@
 # 3D Traffic Models
 
-LiveTrafficStan's aircraft, vessel, train and orbital markers use 22 original
-low-poly models in one 79,400-byte GLB. The first train-model release was application
+LiveTrafficStan's aircraft, vessel, train and orbital markers use 27 original
+low-poly models (5,016 triangles) in one 118,720-byte GLB. #713 added five
+fleet trainsets. The first train-model release was application
 SHA `bf1c2790e6cb74c309311911059a48fcf962d929`, published through successful
 [deployment 43604148759](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/43604148759).
 The previous 20-model, 70,608-byte GLB was released as application
@@ -15,15 +16,19 @@ Earlier release outcomes remain preserved in the release history.
 - **Aircraft:** generic aircraft, light aircraft, heavy aircraft and helicopter.
 - **Vessels:** generic, cargo, tanker, passenger, fishing, tug, sailing,
   pleasure craft and high-speed craft.
-- **Trains:** `train` (204 triangles) for mainline, commuter and other
-  passenger trains, and `train-freight` (192 triangles) for reported freight.
-  Both are unbranded, with no operator livery.
+- **Trains:** `train` (204 triangles) for other passenger trains and
+  `train-freight` (192) for reported freight, plus fleet trainsets chosen only
+  from source-reported fields: `train-flirt` (320, Elron Stadler FLIRT),
+  `train-pendolino` (416, VR S Pendolino), `train-intercity` (392, VR
+  InterCity double-deck), `train-us-push-pull` (348, MBTA/LIRR diesel
+  push-pull) and `train-us-emu` (224, LIRR M7/M9). Fleet sets are original,
+  logo-free geometry tinted in operator liveries for each theme.
 - **Orbital:** payload, rocket body, debris, unknown and Starlink spacecraft.
 - **Featured spacecraft:** dedicated ISS and Hubble Space Telescope models,
   chosen only through the existing exact reviewed featured identity, never by
   name alone.
 
-Apart from the two featured spacecraft, these are symbolic category
+Apart from the two featured spacecraft and the fleet trainsets, these are symbolic category
 silhouettes, not specific aircraft airframes, vessel identities or rolling
 stock. They preserve the existing application taxonomy and color
 meaning. They add no provider classification or inference.

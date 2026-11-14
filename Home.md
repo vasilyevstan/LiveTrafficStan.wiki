@@ -15,18 +15,21 @@ records and aggregate counters, not a vessel-history archive.
 **Live trains are live (2026-11-14).** TRAINS is on by default and shows
 real-time positions from regional feeds: Fintraffic (Finland),
 Entur (Norway), the MBTA (Boston commuter rail) and the MTA Long Island Rail
-Road, plus community-converted Elron reports in Estonia. Elron refreshes
-once a minute and discloses unofficial trip matching and an unspecified feed
-licence; no passenger GPS is collected. Mainline and commuter trains appear, plus freight where a source reports
-it. From zoom 9, unbranded 3D train and freight models point along the
-reported or derived course; a train without a course stays a stronger dot.
+Road, plus Elron's public train map in Estonia. Elron refreshes once a minute
+and is disclosed as unofficial, with no published open-data licence; no
+passenger GPS is collected. Selected trains show the train number, line, origin
+and departure, destination and arrival, delay and last stop where the source
+reports them. Mainline and commuter trains appear, plus freight where a source reports
+it. From zoom 9, original 3D trainsets point along the reported or derived
+course: Elron FLIRT, VR Pendolino and InterCity, US push-pull and electric
+units in operator liveries, otherwise generic train and freight models; a train without a course stays a stronger dot.
 Wider overview models now render about 29 x 10 CSS px, versus 24 x 6 before,
 and labels appear from zoom 9. Elsewhere
 the layer says no live train source covers the view.
 [Architecture](Architecture#live-trains),
 [sources and attribution](Data-Providers-Licensing-and-Attribution#live-trains),
 [acceptance evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/development-and-testing.md#live-trains-acceptance)
-and [current production receipt](Release-Operations#elron-trains-and-visibility-2026-11-14).
+and [current production receipt](Release-Operations#fleet-train-models-and-elron-train-details-2026-11-14).
 
 **3D traffic models (#682) are live (2026-11-13).** Eighteen
 repository-original aircraft, vessel and orbital silhouettes render through
