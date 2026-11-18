@@ -466,14 +466,27 @@ retains the exact window, counts, limits and caveats.
 
 ### Aircraft metadata
 
-- Source: pinned Mictronics aircraft database release/projection.
-- Rights: ODC-By 1.0 database with DbCL 1.0 individual contents.
+- Source: Mictronics aircraft database at pinned commit
+  `2473c04e7d9e34c33c65e1fdc60395de7bcfbf4c`, published
+  `2026-11-15T08:55:47Z` (internal database version 531). The pinned archive
+  SHA-256 is
+  `1b4b27b58a189c37710d424525cfba9889aa4566d493e350f795a9262ce61291`;
+  the pinned license SHA-256 is
+  `11a6d83734845ad09d809667aa219857a5b985b28c258a2eebf5677668a6bd3b`.
+- Snapshot: immutable `/aircraft-metadata/2026-11-15-v1`, valid through
+  `2026-12-30T08:55:47Z`. Prior immutable versions remain available for
+  predecessor clients and rollback; the 45-day age limit is unchanged.
+- Rights: ODC-By 1.0 derivative database; individual contents remain under
+  DbCL 1.0. The full dataset license is co-located at
+  `/aircraft-metadata/2026-11-15-v1/LICENSE`.
 - Use: lazily loaded ICAO24 shards for exact registration/type consistency,
   model, configuration and wake context; country allocation is separate.
 - Guard: registration conflicts, missing records, reassignment risk, and
   malformed data remain unavailable rather than being guessed.
-- Footprint: 6,996,485 raw bytes and 2,605,020 deterministic gzip-9 bytes for
-  the generated metadata directory.
+- Footprint: 7,014,761 raw bytes, 2,611,790 deterministic gzip-9 bytes, and
+  1,770,384 Brotli-quality-11 bytes for the immutable version, including the
+  index, license, and all shards. The projection contains 408,414 available
+  aircraft records and 428 explicit ambiguous records.
 
 ### Airports
 
