@@ -12,6 +12,16 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**ADSB.fi aircraft migration and repair acceptance (2026-11-20).** Current
+live aircraft now use ADSB.fi through the existing private OCI relay, with
+linked personal/non-commercial terms, not ODbL. Legacy ADSB.lol history and
+the separate plausible-route service keep their original credits. The checked
+release also accepts the light-theme globe-transition washout, missing dark
+city-dot sprite, low-perigee pins and bounded smoke-header fixes.
+[Production receipt](Release-Operations#adsbfi-migration-and-repair-acceptance-2026-11-20)
+records all eight canonical smoke checks passed on `2727758`, while retaining
+earlier failed deployments and the unresolved historical relay 504 cause.
+
 **Live trains are live (2026-11-14).** TRAINS is on by default and shows
 real-time positions from regional feeds: Fintraffic (Finland),
 Entur (Norway), the MBTA (Boston commuter rail) and the MTA Long Island Rail

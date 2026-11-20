@@ -4,6 +4,37 @@ TrackStan separates application source licensing from provider and
 dataset rights. Apache-2.0 covers application source; runtime and distributed
 data retain their own terms and attribution.
 
+## Current aircraft provider: ADSB.fi (2026-11-20)
+
+Live aircraft and explicit aircraft identity lookups use ADSB.fi through the
+existing private OCI relay. The fixed upstream is
+`https://opendata.adsb.fi/api`, with canonical v3 point and v2 exact
+hex/registration/callsign paths. The browser's app-owned route and normalized
+model stay unchanged. There is no direct Worker/browser fallback.
+
+[Official API and terms](https://github.com/adsbfi/opendata) allow personal,
+non-commercial use only, require linked [adsb.fi](https://adsb.fi/) credit,
+prohibit licensing/selling/renting/leasing the data/service, and provide it
+as-is with possible suspension. It is not ODbL. Public rate is one request per
+second; the relay retains stricter 20-second aggregate starts, one in flight,
+persisted backoff and unchanged deadline/body/status/Retry-After guards.
+
+The existing personal, explicit-opt-in, origin-local playback uses an
+ADSB.fi-specific rights decision. No export, account, operator-side history
+archive, new sharing field or commercial use is added. Legacy ADSB.lol rows
+retain their ODbL decision and credit; selected-aircraft ADSB.lol/VRS plausible
+routes remain a distinct source. Existing public object links keep their
+actual original provider, not a relabeled source. Database reader version 3
+preserves rows, consent and epoch while fencing destructive older readers.
+
+This supersedes old live-aircraft ADSB.lol wording elsewhere in the Wiki,
+not historical release evidence or separate route credits.
+[Canonical source and rights](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#live-aircraft-adsbfi)
+and [provider decision](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/aircraft-provider-evaluation.md)
+retain evidence limits. The documented ADSB.lol quota/cadence mismatch is
+plausible, not proof of its observed 429 cause; migration is mitigation,
+not a diagnosis of historical 504s.
+
 ## Public object links (#553)
 
 Share object is explicit public publication through the existing Worker and

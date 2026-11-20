@@ -1,5 +1,71 @@
 # Release Operations
 
+## ADSB.fi migration and repair acceptance, 2026-11-20
+
+Published at **06:49:24 UTC**: application and immutable relay
+**`272775896fc4603fbf2463fb0898cfb2226b3935`**, Cloudflare version
+**`5d65e407-d657-41ad-bd75-2051cb34aa89`**, through canonical
+[deployment 44690363389](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/44690363389),
+attempt 1. Migration [#726](https://github.com/vasilyevstan/LiveTrafficStan/pull/726)
+head `e6d257266cde9b13c1dbbc2e48e75b3c6b8bb63a` merged as dev
+`f212c3d3c99e430833889e68c76391ac46d32d81`; merge-commit release
+[#727](https://github.com/vasilyevstan/LiveTrafficStan/pull/727) preserved dev.
+Final feature Validation `44689023292`, dev `44689307514` and release PR
+`44689411561` passed. No standalone main Validation event was emitted;
+the unchanged canonical deployment itself checked exact current main and
+passed prepublication lint/typecheck, all **253 files/3,124 tests**, data,
+build and exact Worker dry-run gates. Nothing was bypassed.
+
+Strict smoke **passed at 06:50:55 UTC**: static assets, Aircraft, METAR,
+airport boards, orbital catalog, Starlink catalog, Digitraffic REST and MQTT.
+The exact aircraft diagnostic was
+`Aircraft wide-view probe passed delivery=oci-private-relay status=200 bytes=11606 duration_ms=81092`.
+Existing bounded admission/retry policy is unchanged. The application artifact
+was deployed; the PWA-retirement branch and failure-only rollback warning were
+correctly skipped. GitHub-hosted runner `GitHub Actions 1000045827` was used,
+not an Azure runner VM.
+
+Actual protected OCI point-egress qualification returned HTTP200, 1,121 bytes
+in 310 ms, with `ac`, millisecond `now`, and seconds-based ages. A separate
+v2 exact-identity request returned a successful-empty compatible envelope.
+The sanitized fixture uses synthetic aircraft identities/positions. The
+user authorized the free-only networking prerequisite: the existing home-region
+Always Free Micro's included ephemeral public IP on its primary VNIC, stable
+across stop/start; stateful IPv4 HTTPS egress via the existing Internet Gateway;
+private Object Storage via the existing Service Gateway. Oracle's All Services
+SGW/IGW route incompatibility required that explicitly approved workaround.
+No new public application/SSH ingress, NAT, VM, volume, account, key or paid
+resource was added. Existing IPv6/Tunnel/platform rules remain.
+
+Hash-pinned relay activation completed at **06:46:23 UTC**, exit0/full footer,
+health reporting exact SHA, active/enabled, and expected relay/server hashes.
+Credentials/admission state were retained. Two startup connection-refused
+readiness polls preceded the final healthy result; they are not hidden.
+Previous immutable relay/application `9080e204...` remains rollback evidence.
+Prefer the updated database-v3 reader for rollback; older readers must not
+recreate/delete retained history.
+
+The earlier [deployment 44580363661](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/44580363661)
+attempt1 remains **failed**, despite publishing `9080e204...` at
+2026-11-19 17:45:54 UTC as version
+`12c9d61d-e743-4df2-88f5-2a2374e2e436`. Its aircraft failure was exactly
+`Private aircraft relay returned an unsafe Retry-After: 299 seconds (allowed 1-30; local admission; attempt 1)`.
+Static assets passed; METAR, boards, orbital, Starlink, Digitraffic REST/MQTT
+were not run. Later success does not rewrite it.
+
+[#714](https://github.com/vasilyevstan/LiveTrafficStan/issues/714),
+[#684](https://github.com/vasilyevstan/LiveTrafficStan/issues/684),
+[#709](https://github.com/vasilyevstan/LiveTrafficStan/issues/709) and
+[#606](https://github.com/vasilyevstan/LiveTrafficStan/issues/606) are
+production-accepted and closed, reusing their existing deterministic/browser
+evidence. [#725](https://github.com/vasilyevstan/LiveTrafficStan/issues/725)
+is completed. [#724](https://github.com/vasilyevstan/LiveTrafficStan/issues/724)
+is superseded/not-planned, not an explained ADSB.lol access cause; no support
+report was submitted. [#500](https://github.com/vasilyevstan/LiveTrafficStan/issues/500)
+remains open for its unresolved historical 504 cause. Earlier #545/#624/#717
+dispositions remain unchanged. This Wiki publication does not redeploy or
+change the running application SHA.
+
 ## Fleet train models and Elron train details, 2026-11-14
 
 Published at **22:36:58 UTC**: application
