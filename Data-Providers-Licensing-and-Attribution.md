@@ -29,7 +29,7 @@ preserves rows, consent and epoch while fencing destructive older readers.
 
 This supersedes old live-aircraft ADSB.lol wording elsewhere in the Wiki,
 not historical release evidence or separate route credits.
-[Canonical source and rights](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#live-aircraft-adsbfi)
+[Canonical source and rights](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/data-sources-and-licensing.md#live-aircraft-adsbfi-2026-11-19-decision)
 and [provider decision](https://github.com/vasilyevstan/LiveTrafficStan/blob/main/docs/aircraft-provider-evaluation.md)
 retain evidence limits. The documented ADSB.lol quota/cadence mismatch is
 plausible, not proof of its observed 429 cause; migration is mitigation,
