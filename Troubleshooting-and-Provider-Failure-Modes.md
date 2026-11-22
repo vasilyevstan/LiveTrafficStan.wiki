@@ -419,10 +419,10 @@ coverage is implied. Enabled orbital ground subpoints/tracks may remain,
 while map/crossing counts truthfully say unavailable.
 
 Zoom-out from a recent local view can leave a labelled **Last local sample**:
-at most twelve observed aircraft and twelve ships, faded between zoom 7 and
-3 and expired within two minutes or the existing shorter provider expiry.
-It is non-interactive context, not wider live reception; live counts, details
-and trails do not include it. Initial wide startup, explicit navigation,
+at most twelve aircraft and twelve ships inside their own last local areas.
+Click or tap to read the observation time. Dots expire within two minutes or
+the existing shorter provider expiry. They are not wider live reception;
+live counts and trails do not include them. Initial wide startup, explicit navigation,
 HISTORY and offline mode cannot display an inappropriate inherited sample.
 History return does not refresh observation age.
 

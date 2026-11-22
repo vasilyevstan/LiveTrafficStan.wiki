@@ -561,15 +561,16 @@ Zooming out from a recent eligible view can retain a small **Last local
 sample** while live updates remain paused. At most twelve aircraft and twelve
 ships are selected deterministically, separated by at least 64 CSS pixels
 within each kind, at their real observed positions rather than cluster
-centroids. Native opacity fades from 85% of normal freshness opacity at
-zoom 7 to zero at zoom 3. Observations expire within two minutes or their
-existing shorter provider expiry.
+centroids. Each source retains its own last eligible area. In the 100–250 km
+band, live aircraft coexist with last-reported ships. Dots remain on a
+representable map until the observation expires (at most two minutes).
 
-This is read-only local context, **not wider live coverage**. It makes no
-additional request and does not enter live counts/search, selection, details,
-photos, metadata, trails or history. Existing layer preferences, ship filters,
-themes and Auto/Flat remain effective. Normal interaction and the saved
-clustering preference return on zoom-in or Center.
+Click or tap a dot to open its timestamped last report without moving the map.
+If the existing marine connection delivers a new position in the last area,
+the ship moves; paused aircraft are not extrapolated. This is **not wider
+live coverage**. It makes no additional requests and does not enter live
+counts/search, enrichment, trails or history. Ordinary live markers retain
+their saved clustering preference.
 
 An initial wide view has no inherited sample. Committed navigation clears its
 footprint; HISTORY and offline mode hide it. Returning from History does not

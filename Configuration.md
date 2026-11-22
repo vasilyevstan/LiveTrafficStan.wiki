@@ -608,13 +608,12 @@ constrain a camera Mercator cannot represent.
 `ZOOM_TRAFFIC_CONTEXT_CONFIG` in `src/config/appConfig.ts` is display-only,
 not a new stored preference or environment/deployment flag:
 
-- Maximum twelve aircraft and twelve ships from the last eligible footprint.
+- Maximum twelve aircraft and twelve ships, each from its own last eligible footprint.
 - Minimum 64 CSS px separation within each kind, with unchanged coordinates.
 - Maximum age two minutes, or the existing provider expiry if shorter.
-- Native opacity at 85% of ordinary freshness opacity at zoom 7, fading
-  continuously to zero at zoom 3.
+- Inspectable dots remain visible while the current map footprint is representable.
 
-The exact 100 km live-query limit and all provider deadlines stay unchanged.
+The 100 km marine and 250 km aircraft live-query limits and provider deadlines stay unchanged.
 Wide startup has no sample; committed navigation clears its footprint.
 History/offline hide it and never reset observation age. Ordinary layer and
 ship-filter preferences still apply.
