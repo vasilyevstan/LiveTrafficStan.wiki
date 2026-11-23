@@ -330,9 +330,11 @@ the distinction and the nondestructive reset-zoom recovery.
   including its original bearing. Ships use
   bounded received history and supported water-network sections, never an
   arbitrary straight shore connector. See [captured journeys](Aircraft-Plausible-Routes#captured-aircraft-and-ship-journeys).
-- ADSB.lol aircraft on one non-overlapping 20-second scheduler through the
-  same-origin Worker, fixed Workers VPC Service, private Cloudflare Tunnel,
-  and isolated OCI relay. Relay admission and provider failures remain
+- ADSB.fi aircraft, live up to 250 NM transport / 463 km view, on one
+  non-overlapping 20-second scheduler per viewer through the same-origin
+  Worker, fixed Workers VPC Service, private Cloudflare Tunnel, and isolated
+  OCI relay. The relay shares at most one upstream start per 2 seconds across
+  all viewers. Relay admission and provider failures remain
   truthful and affect aircraft only.
 - Live Fintraffic Digitraffic vessels initialized by REST and updated through
   one MQTT connection, complemented by AISStream and Open Waters AIS through
@@ -497,7 +499,7 @@ Vite supplies the local fixed aircraft and weather proxy routes.
 | Purpose | Source | Access / rights |
 | --- | --- | --- |
 | Map | OpenFreeMap, OpenMapTiles, OpenStreetMap | Direct browser access; visible attribution |
-| Aircraft | ADSB.lol | ODbL 1.0; same-origin Worker through private OCI relay |
+| Aircraft | ADSB.fi | Personal non-commercial use with home-page credit (not ODbL); same-origin Worker through private OCI relay |
 | Marine | Digitraffic + AISStream + Open Waters AIS | Direct Digitraffic REST/MQTT plus shared same-origin supplementation; CC BY 4.0, documented AISStream service use and Open Waters original-source terms/credits |
 | Trains | Fintraffic, Entur, MBTA, MTA LIRR | Direct Fintraffic, Entur and MBTA browser requests plus a fixed same-origin LIRR route; CC BY 4.0, NLOD 2.0, MassDOT license and MTA feed terms with visible credits |
 | Place search | Photon / OpenStreetMap | Explicit submitted query; OSM attribution |

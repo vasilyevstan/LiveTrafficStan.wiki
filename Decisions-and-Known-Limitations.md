@@ -2,6 +2,21 @@
 
 ## Key decisions
 
+### Wider live aircraft and shared relay capacity (#729/#730/#740)
+
+Without a receiver, ADSB.fi's documented public point endpoint is the
+qualified no-key aircraft source. Live aircraft now reach 250 NM transport
+and 463 km display (#738/#739), so planes stay live, clickable and moving to
+about zoom 6 on a 1260×840 view near 60°N; wider views keep the dated
+last-report sample. Ships keep the 100 km Digitraffic bound.
+
+The relay's former single start per 20 seconds let one viewer phase-lock the
+only slot, so concurrent viewers saw zero aircraft (#740). The relay now starts
+at most one upstream request per 2 seconds (half ADSB.fi's documented rate),
+and a browser retries a marked relay-admission `503` once without spending its
+20-second cadence. Two concurrent production browsers each received HTTP 200
+at 232 NM with 21 live aircraft in view (main `4dd1fb4`).
+
 ### Elron community feed and visibility (#710)
 
 The user requested clearer trains and integration unless the project clearly

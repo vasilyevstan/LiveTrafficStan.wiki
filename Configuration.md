@@ -258,7 +258,7 @@ Lookup bounds are centralized in `src/config/appConfig.ts`:
 | Total deadline / normalized response | Eight seconds /256 KiB streamed |
 | Result/source-record caps | 50 /500 |
 | Interaction | One active revision per object controller; explicit Search/cancel; no auto-retry, typing request, object-result cache or persistence |
-| Aircraft admission | Shared with point work: one global in-flight/start per 20s and persistent Retry-After |
+| Aircraft admission | Shared with point work: one global in-flight/start per 2s and persistent Retry-After |
 | Ship identifiers | Anonymous name/MMSI prefix, at least two characters; exact MMSI; no free exact IMO |
 | Position policy | Original aircraft `now`/`seen_pos`; ship REST geometry always discarded |
 
@@ -613,7 +613,7 @@ not a new stored preference or environment/deployment flag:
 - Maximum age two minutes, or the existing provider expiry if shorter.
 - Inspectable dots remain visible while the current map footprint is representable.
 
-The 100 km marine and 250 km aircraft live-query limits and provider deadlines stay unchanged.
+The 100 km marine and 463 km (250 NM) aircraft live-query limits and provider deadlines stay unchanged.
 Wide startup has no sample; committed navigation clears its footprint.
 History/offline hide it and never reset observation age. Ordinary layer and
 ship-filter preferences still apply.
@@ -635,8 +635,13 @@ Neither Home nor search coordinates are automatically persisted.
 
 ### Aircraft
 
-- Minimum request-start spacing: 20 seconds.
+- Minimum request-start spacing per viewer: 20 seconds.
 - Requests do not overlap.
+- Maximum ADSB.fi transport radius: 250 NM; display eligibility 463 km.
+- The private relay starts at most one upstream request per 2 seconds across
+  all viewers (half ADSB.fi's documented 1 request/second). A marked
+  relay-admission `503` is retried once after its `Retry-After` without
+  spending the 20-second cadence.
 - `Retry-After` and newer deadlines remain authoritative.
 - Four aircraft silhouettes use five altitude-color bands.
 - Selected country allocation is bundled and request-free.

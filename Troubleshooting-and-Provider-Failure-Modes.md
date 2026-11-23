@@ -630,14 +630,17 @@ request through the fixed VPC Service, private Tunnel, and loopback OCI relay.
 
 - `503` plus numeric `Retry-After` and
   `X-LiveTrafficStan-Relay-Status: admission` is relay-local admission or
-  persisted backoff. That request did not reach ADSB.lol; the existing
-  scheduler waits without reporting an empty sky.
+  persisted backoff. That request did not reach ADSB.fi; the scheduler
+  retries once after that guidance without spending its 20-second cadence,
+  then returns to cadence, without reporting an empty sky. Persistent
+  admission for one viewer while others succeed was the #740 starvation
+  defect, fixed by 2-second shared relay starts.
 - an unmarked `503` is the provider's response and is not treated as local
   admission.
 - `401` means the Worker and relay secrets do not match.
 - `502` means VPC/Tunnel/upstream connection, redirect, or body-limit failure.
 - `504` means the bounded upstream deadline expired.
-- provider `429` means ADSB.lol throttled the stable OCI identity and is a stop
+- provider `429` means ADSB.fi throttled the stable OCI identity and is a stop
   condition for operator review.
 
 Do not change User-Agent, spoof client IP headers, expose a public CORS relay,
