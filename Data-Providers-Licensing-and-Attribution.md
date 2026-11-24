@@ -338,12 +338,10 @@ of inferred positions.
 | [MTA Long Island Rail Road](https://api.mta.info/#/lirrFeeds) | MTA data feed terms | `Data from the MTA, redistributed by LiveTrafficStan; not endorsed by the MTA. Reports may lag and may be incomplete.` |
 | [Elron (AS Eesti Liinirongid) public train map](https://elron.ee/) | [Elron terms of use](https://elron.ee/en/kasutustingimused); no published open-data licence | `Train positions and schedules from the public Elron (AS Eesti Liinirongid) train map; not an official API and not endorsed by Elron.` |
 
-The map's compact credits carry one `Trains:` item with the exact credit of
-only the feeds whose rail-network rectangles overlap the settled view. It
-appears only while TRAINS is on and HISTORY and captured views are inactive,
-so a view with no train coverage shows no train credit. Each
-selected train's details show its own source's exact credit, and **Settings →
-Data credits** names and links all five feeds. Application identifiers are
+Since #743, the map control contains only native basemap attribution, initially
+collapsed and limited to one line when opened. **Sources** names and links all
+five train feeds; each selected train's details retains its own source's exact
+credit. Provider credit and disclaimer wording is not shortened. Application identifiers are
 `livetrafficstan-trackstan` and Elron's versioned TrackStan User-Agent: no
 API key, account, coordinates, location or search text.
 

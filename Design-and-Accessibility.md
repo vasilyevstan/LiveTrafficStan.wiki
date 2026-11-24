@@ -1,13 +1,26 @@
 # Design and Accessibility
 
+## Map credits in Sources (#743)
+
+Native basemap attribution starts collapsed at every viewport size, including
+when source metadata arrives late. Theme changes and resize preserve that
+closed state; explicit user open/closed choices are retained. Opening it shows
+one naturally sized line of OpenFreeMap, OpenMapTiles and OpenStreetMap credit,
+not a duplicate provider banner. Full provider and basemap credits remain in
+Sources and existing detail/status disclosures.
+
+Production Chrome checks at 320x640 and 390x844 measured an unclipped
+280x17.6875 px line; 853x640 and 1280x840 measured 237.171875x11.6875 px.
+Both themes, native touch/mouse/keyboard interaction and one persistent map
+canvas passed. See the [production receipt](Release-Operations#compact-map-credits-2026-11-24).
+
 ## Compact, viewport-scoped map credits (#705)
 
-Expanded native credits are capped at 40% of the visual viewport in the mobile
-shell and narrow workspaces, scrolling rather than covering the map. Mobile
-type is 0.72rem; desktop type and exact provider licence/disclaimer text are
-unchanged. One `Trains:` item names only feeds covering the settled view while
-TRAINS is on outside HISTORY and captured views. Selected-train details retain
-their own source credit; Settings retains all four sources.
+Historical, superseded by #743 above. This earlier release capped expanded
+credits at 40% of the visual viewport and used 0.72rem mobile text. One
+`Trains:` item named feeds covering the settled view while TRAINS was on
+outside HISTORY and captured views. The current release instead keeps those
+credits in Sources/details and only native basemap credit in the map control.
 
 Production Tallinn measurements at 390x844 went from 222 px (26%) to 82 px
 (10%); at 844x390, from 180 px (46%) to 82 px (21%). The

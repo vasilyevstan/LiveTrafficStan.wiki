@@ -12,6 +12,14 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Compact map credits are live (2026-11-24).** Full provider credits stay in
+Sources and existing details, not a duplicate banner on the map. The native
+basemap control starts collapsed at every size and opens to one unclipped
+line. Production `d6ff141` passed real Chrome checks at 320, 390, 853 and
+1280 px in both themes, with the same map canvas throughout.
+[Production receipt](Release-Operations#compact-map-credits-2026-11-24)
+records the exact build, measured geometry and relay release-alignment recovery.
+
 **ADSB.fi aircraft migration and repair acceptance (2026-11-20).** Current
 live aircraft now use ADSB.fi through the existing private OCI relay, with
 linked personal/non-commercial terms, not ODbL. Legacy ADSB.lol history and

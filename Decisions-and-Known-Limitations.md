@@ -50,6 +50,9 @@ so orientation is never invented.
 
 ### Viewport-scoped train credits (#705)
 
+Historical decision, superseded by #743: full provider credits now remain in
+Sources/details, with only a collapsed, one-line basemap control on the map.
+
 After trains shipped, the expanded map credits listed four separate
 `Trains: ...` items in every view, even Tallinn where no train feed applied then,
 including the long MTA disclaimer. In production that box measured 23-46% of

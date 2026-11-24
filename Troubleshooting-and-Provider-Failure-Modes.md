@@ -12,11 +12,10 @@
   Earlier positions stay until they expire after ten minutes; other sources
   keep updating. Fintraffic can take up to 14 s. A `429` waits for
   `Retry-After` or a back-off of up to five minutes.
-- **No `Trains:` item in the map credits.** The compact credits name only
-  the feeds whose rail-network rectangles overlap the settled view, and only
-  while TRAINS is on outside HISTORY and captured views. A view without
-  coverage shows none. **Settings → Data credits** always
-  names all five feeds and a selected train's details show its exact credit.
+- **No `Trains:` item in the map credits.** Expected since #743: the map
+  control contains only native basemap attribution. **Sources** retains all
+  five feeds, and selected-train details show the exact source credit. Credit
+  visibility is not evidence of provider coverage or freshness.
 - **Dots instead of 3D trains.** Models need zoom 9 or closer and a course.
   Without a reported bearing, a course needs two positions at least 30 m
   apart; a stopped train stays a dot.

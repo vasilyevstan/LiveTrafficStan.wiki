@@ -1,5 +1,42 @@
 # Release Operations
 
+## Compact map credits, 2026-11-24
+
+Application and relay are **`d6ff14164df53ebebb71c4be2a12200255a3566f`**.
+Feature [#744](https://github.com/vasilyevstan/LiveTrafficStan/pull/744)
+was released through merge-commit [#745](https://github.com/vasilyevstan/LiveTrafficStan/pull/745);
+persistent dev remains. Final publication at **19:02:13 UTC** is Cloudflare
+version **`018f2650-24ec-4522-9f6f-089ee066e03f`**, through
+[deployment 45463640028](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/45463640028),
+attempt 2. All eight smoke groups passed at **19:02:21 UTC**. Feature, dev,
+release and exact-main validation passed; no checks or feature flags changed.
+
+Actual Chrome acceptance on **https://trackstan.xyz/** began at
+**19:03:42 UTC**. At 320x640, 390x844, 853x640 and 1280x840, both themes kept
+credits collapsed on cold load, theme replacement and resize. The opened line
+measured 280x17.6875 px on phones and 237.171875x11.6875 px at larger widths,
+with no text clipping. Native touch/mouse/keyboard toggles, full Sources
+credits and one unchanged map canvas passed, with no runtime exceptions.
+The response header and browser release label matched the full SHA; the
+loaded entry asset was `index-CQjbzF_I.js`. Screenshots were inspected.
+
+Attempt 1 remains failed: it published version
+`b4c4809c-6b4a-4545-a8a8-fa37ed84b6df`, but aircraft smoke rejected an admission
+response carrying the old relay release SHA. The preliminary assumption that
+a UI-only release needed no relay activation was wrong for this contract.
+The relay files were byte-identical; the existing checksum-verified activator
+aligned their release identity to current main, retaining the token and
+admission-state file. OCI Run Command `lts-relay-deploy-d6ff141` succeeded,
+exit 0, with exact-SHA health and active/enabled service. The original
+production job then passed with unchanged inputs.
+
+The prior known-good rollback target remains application/relay
+`4dd1fb496c092b609fb03a929702c9671cb948f8`, Cloudflare version
+`dd38ccbb-3751-426c-b779-dbb55def2f37`. No rollback was executed.
+[Issue #743](https://github.com/vasilyevstan/LiveTrafficStan/issues/743)
+holds the acceptance record. This Wiki update does not change the running
+application SHA; earlier release records below remain historical.
+
 ## ADSB.fi migration and repair acceptance, 2026-11-20
 
 Published at **06:49:24 UTC**: application and immutable relay
