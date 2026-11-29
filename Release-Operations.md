@@ -1,6 +1,101 @@
 # Release Operations
 
+## Application review and curation follow-up, 2026-11-29
+
+Checked release [#771](https://github.com/vasilyevstan/LiveTrafficStan/pull/771)
+merged `dev` head `8c932d8fb572172f5f79009a4b1ac2f6aac63dad` into `main` as
+merge commit and running application/Worker SHA
+**`e4fbef103189585c34e19dc98a0179c26240beb5`**. This follows the earlier
+#765 release receipt below; later documentation/Wiki commits do not redeploy or
+replace this runtime.
+
+The release includes the twenty accepted #747–#764 remediations plus the
+approved #735 curation follow-up. Exact-head Validation
+[46269586721](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/46269586721),
+canonical `push:main` Validation
+[46269768386](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/46269768386),
+and serialized production deployment
+[46269960819](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/46269960819)
+passed. The production profile retains the private OCI relay, Space-Track
+orbital/Starlink catalogs, marine supplementation, airport boards and object
+sharing. No provider activation, credential rotation, location persistence or
+automatic curation mutation was introduced.
+
+| Receipt field | Verified value |
+| --- | --- |
+| Active Cloudflare version | `1bcfad83-3844-4999-9051-00010cf55d76` |
+| Prior active version | `5ea85ea1-775e-4ec2-830d-fa1d0ded4256` |
+| Prior known-good version | `018f2650-24ec-4522-9f6f-089ee066e03f` |
+| Prior application source | `5832cb0fab6b5a39d172249b3ca72927615588fb` |
+| `index.html` SHA-256 | `176660aed3a2c5193402b23dd1f5f057f6bd49e7c189f0bd798792e7dca81458` |
+| `sw.js` SHA-256 | `5f589ab3beac40d7c259e0885cf6c924522287fa93a35488d1637e280ea1677d` |
+| Static asset byte identity | `recorded-verified` |
+
+One bounded post-relay smoke passed all eight groups: static assets, aircraft,
+METAR, airport boards, orbital catalog, Starlink catalog, Digitraffic REST and
+Digitraffic MQTT. Static bytes matched the recorded hashes.
+
+OCI Run Command
+`ocid1.instanceagentcommand.oc1.eu-frankfurt-1.amaaaaaa3fxuwoqaafq3ebdcspmxkce3wdb26q4yr54kfana3yqzz534owua`
+completed `SUCCEEDED`, exit 0. Provider-free health verified the exact `e4fbef1`
+release and active/enabled service; current and previous symlinks identified
+`e4fbef1` and `5832cb0`. The relay token fingerprint was unchanged. Admission
+state remained non-empty with the same owner/group/mode and 51-byte size, but
+its checksum changed during activation; byte identity is not claimed. No
+explicit reset or token rotation was run.
+
+The posted read-only Space-Track v3 receipts report v5/449 and digest
+`9cb9f08da23a5d54d17826e330febd8e776b9edac295bdd0876ed117d09e0eda`. The 14:17
+receipt reports retrieved/published time **2026-11-29T14:17:28.515Z**; the
+later 14:49 receipt reports **2026-11-29T12:17:28.515Z** for the same digest.
+Raw bodies and headers for both observations could not be recovered. On e4,
+the snapshot digest input includes both timestamps, while the route emits
+snapshot timestamps separately from an independently generated `Served-At`.
+Thus both publication-time claims cannot describe the same snapshot digest;
+neither time is independently verified, and `Served-At` must not be used as a
+snapshot timestamp. The v5/449 values are observer-reported; e4 bundles v6/443,
+but that reference is not verified as the served snapshot. No acquisition was
+forced and production smoke was not repeated.
+
+The reported v5/449 reference ID matches the reference bundled by prior
+application SHA `5832cb0fab6b5a39d172249b3ca72927615588fb`; e4 bundles v6/443.
+The exact e4 source traces the configured `17,47 * * * *` schedule through
+`runScheduledOrbitalCatalogRefresh`, the `OrbitalCatalogCoordinator` Durable
+Object, and `refreshSpaceTrackCatalog`, which imports the bundled reference
+and writes the same curated KV key served by the route. Deployment run
+[46269960819](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/46269960819)
+checked out e4, configured `space-track`, and reported the active e4 Worker
+version. No alternate production writer for this key exists in the checked
+repository.
+
+The reported 14:17 publication time is unverified, so there is no verified
+14:17 write to attribute. The reported snapshot has no producer release
+identity, and Worker observability is disabled. Do not infer an alternate
+writer or new post-deployment write from the timestamp discrepancy. The 14:49
+receipt reports the 14:47 e4 coordinator run published Starlink but marked
+curated publication `not-attempted`; it does not identify the producer of the
+reported v5 data. Keep #735 served-v6/443 open. See
+[Cloudflare's code-update behavior](https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/).
+The configured schedule is `17,47 * * * *`; **16:47 UTC** is only the next
+nominal admission window, not a confirmed curation publish. The existing
+300 km runtime rejection, all-or-nothing publication, 24-hour snapshot expiry
+and two-hour refresh remain unchanged. The create-only monthly review reminder
+next runs **2026-12-01 11:17 UTC** and does not fetch provider data or mutate
+membership.
+
+L2-05 remains access-blocked: deployed Cloudflare zone rules were not inspected,
+and a `403` does not prove that protections are absent; no limiter was added.
+L2-06 remains deferred: the retained profile does not establish a V8
+isolate-heap peak or production memory-limit safety. The #735 maintenance
+policy is implemented, but v6/443 is not verified as the served snapshot.
+Keep the criterion open until a normal publication and its producer are
+verified. No forced transition or rollback was performed.
+
 ## Application-review remediations (#746), 2026-11-29
+
+This is the historical #765 receipt for the preceding runtime. Its L2-01
+status below records what remained unresolved then and is superseded by the
+current receipt above.
 
 [Release #765](https://github.com/vasilyevstan/LiveTrafficStan/pull/765)
 merged accepted fixes #747–#764 from dev
@@ -47,11 +142,12 @@ One connection-refused readiness poll preceded healthy startup. Passing
 ordinary aircraft smoke was not treated as proof of relay alignment.
 
 [Issue #746](https://github.com/vasilyevstan/LiveTrafficStan/issues/746)
-retains the complete accepted-finding evidence. L2-01 remains blocked under
-#735 for reviewed orbital curation policy; L2-05 awaits deployed-zone edge-rule
-evidence; L2-06 awaits real workerd CPU/peak-memory profiling. These three are
-not marked fixed. Later receipt-only documentation/Wiki commits leave the
-running application unchanged; earlier receipts remain historical.
+retains the complete accepted-finding evidence. At this earlier release,
+L2-01 remained blocked under #735 for reviewed orbital curation policy; L2-05
+awaited deployed-zone edge-rule evidence; and L2-06 awaited real workerd
+CPU/peak-memory profiling. The current #735 follow-up and L2-05/L2-06
+dispositions are recorded above. Later receipt-only documentation/Wiki commits
+leave the running application unchanged; earlier receipts remain historical.
 
 ## Compact map credits, 2026-11-24
 
