@@ -12,6 +12,19 @@ records and aggregate counters, not a vessel-history archive.
 
 **Public application:** <https://trackstan.xyz>
 
+**Application-review remediations (2026-11-29, #746).** Twenty accepted
+correctness, lifecycle, test, compressed-JavaScript-budget, dependency, and
+release-contract fixes from #747–#764 are deployed from application
+`5832cb0fab6b5a39d172249b3ca72927615588fb`.
+[Production receipt](Release-Operations#application-review-remediations-746-2026-11-29)
+records exact-main validation, all eight bounded production smoke groups,
+new static-byte identity metadata, and prior active/known-good versions.
+[Acceptance evidence](Local-Development-and-Testing#application-review-regressions-746)
+keeps actual fixture-Chrome interactions separate from production checks.
+The #735 curation decision, deployed-zone protection evidence, and native
+workerd profiling remain blocked/deferred, not completed fixes. Later Wiki
+or documentation commits do not change the running application SHA.
+
 **Compact map credits are live (2026-11-24).** Full provider credits stay in
 Sources and existing details, not a duplicate banner on the map. The native
 basemap control starts collapsed at every size and opens to one unclipped

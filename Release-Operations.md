@@ -1,5 +1,58 @@
 # Release Operations
 
+## Application-review remediations (#746), 2026-11-29
+
+[Release #765](https://github.com/vasilyevstan/LiveTrafficStan/pull/765)
+merged accepted fixes #747–#764 from dev
+`d2a0d4a069e3d9749a3874f1360d0096674891dc` with a merge commit and preserved
+persistent dev. Running application/Worker source is
+**`5832cb0fab6b5a39d172249b3ca72927615588fb`**, built at
+**`2026-11-29T04:35:17Z`**. Exact release-head validation
+[46225141974](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/46225141974)
+and canonical push-main validation
+[46225274038](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/46225274038)
+passed.
+
+Serialized exact-main production
+[46225430070](https://github.com/vasilyevstan/LiveTrafficStan/actions/runs/46225430070)
+published active Cloudflare version **`5ea85ea1-775e-4ec2-830d-fa1d0ded4256`**.
+Prior active and prior known-good versions were separately recorded; both
+are **`018f2650-24ec-4522-9f6f-089ee066e03f`**, application
+`d6ff14164df53ebebb71c4be2a12200255a3566f`. The explicit existing production
+profile and protected credentials were retained. No pending environment
+approval was observed, and no gate or wait timer was bypassed.
+
+All eight bounded smoke groups passed: static assets, aircraft/private relay,
+METAR, airport boards, orbital catalog, Starlink catalog, Digitraffic REST
+and MQTT. Static-byte identity is **build-verified**, with version metadata:
+
+- index.html SHA-256:
+  `ba84ce122860ccf84b8fe026a2bf27d675b5600ba3bba3be2089ea369d85fc4b`
+- sw.js SHA-256:
+  `434e938fbb21128c68f532fa441382dd0e28ee8ccd4413cf3e267b0eaef28592`
+
+This is the first production use of the new deployment identity receipt,
+not a rollback drill. The older prior version has no retroactively invented
+byte hashes: rollback verifies its active version and release SHA and marks
+byte identity unverified, restoring the target's own cron/D1 resources.
+No rollback, credential rotation, admission reset, or state migration occurred.
+
+OCI Run Command `lts-release-5832cb0` succeeded, exit 0. The existing installer
+verified exact relay/server/unit checksums and activated the full application
+SHA above. Provider-free health reported that SHA and `status: ok`, service
+active/enabled, current release `5832cb0…` and previous release `d6ff141…`.
+The credential environment/admission path were retained, with unchanged
+admission-state inode across activation; no token rotation or state reset.
+One connection-refused readiness poll preceded healthy startup. Passing
+ordinary aircraft smoke was not treated as proof of relay alignment.
+
+[Issue #746](https://github.com/vasilyevstan/LiveTrafficStan/issues/746)
+retains the complete accepted-finding evidence. L2-01 remains blocked under
+#735 for reviewed orbital curation policy; L2-05 awaits deployed-zone edge-rule
+evidence; L2-06 awaits real workerd CPU/peak-memory profiling. These three are
+not marked fixed. Later receipt-only documentation/Wiki commits leave the
+running application unchanged; earlier receipts remain historical.
+
 ## Compact map credits, 2026-11-24
 
 Application and relay are **`d6ff14164df53ebebb71c4be2a12200255a3566f`**.

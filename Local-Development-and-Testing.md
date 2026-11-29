@@ -1,5 +1,36 @@
 # Local Development and Testing
 
+## Application-review regressions (#746)
+
+The twenty accepted fixes in #747–#764 retain pinned cross-family challenges
+and exact-SHA CI evidence. Final source validation passed lint, typecheck,
+269 files / 3,271 tests, all four required metadata/country/vessel/orbital
+checks, and build. Targeted deterministic coverage exercises provider
+eligibility/cadence, denied marine readmission, stale orbital successes,
+metadata-hook disposal, strict local timestamps, and release/rollback identity.
+
+Opt-in real-Chrome fixtures prove the specific browser claims without live
+provider requests. The controlled offline document at `/` was literally
+reloaded offline with shell content and service-worker control intact;
+legacy `/index.html` redirect handling remains separate evidence. Style
+replacement restored selection, camera and custom sources/layers with one
+map and one unchanged MQTT connection. Deferred geolocation lost camera
+ownership to newer explicit navigation while retaining rounded session Home.
+
+The native Find fixture measured 20 results at 390x568 and 390x517 visual
+viewports on a 390x568 emulated screen. The local panel scrolled 0 to 1768px,
+scrollHeight/clientHeight 1946/178; the document stayed at scrollTop 0.
+Last result FIND20 was hit-testable; trusted mouse and Enter each selected
+exact `aircraft:f00013`. Escape restored visible, hit-tested Layers-owner
+focus, and inspector Escape cleared selection. This is emulated Chrome
+mouse/keyboard evidence, not physical phone touch or full keyboard traversal.
+
+[Canonical development evidence](https://github.com/vasilyevstan/LiveTrafficStan/blob/dev/docs/development-and-testing.md)
+preserves measured limits and historical evidence.
+[Production receipt](Release-Operations#application-review-remediations-746-2026-11-29)
+separately records exact-main deployment and bounded live smoke; fixture
+browser passes do not substitute for those checks.
+
 ## Elron and train visibility (#710)
 
 All 3,082 tests in 251 files passed with bounded local concurrency, plus lint,
